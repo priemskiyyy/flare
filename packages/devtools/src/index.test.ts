@@ -9,5 +9,9 @@ test("each entry exposes the inspector and nothing else", () => {
     "FlareDevtoolsPanel",
     "flareDevtoolsPlugin",
   ]);
-  expect(Object.keys(react)).toEqual(["FlareDevtools"]);
+  expect(Object.keys(react)).toEqual([
+    "FlareDevtools",
+    "FlareDevtoolsPanel",
+    "flareDevtoolsPlugin",
+  ]);
 });
