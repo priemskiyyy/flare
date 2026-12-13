@@ -4,7 +4,7 @@ description: "Reach the provider SDK behind a Flare destination for features Fla
 
 # Native provider access
 
-Flare wraps error reporting and nothing else. For everything else a provider offers, such as feature flags, user feedback dialogs, session replay or performance spans, use the SDK. `destination()` gives it to you, typed as the SDK you passed in.
+Flare wraps error reporting and nothing else. For everything else a provider offers, such as feature flags, user feedback dialogs, session replay or performance spans, use the SDK. `destination()` gives it to you, typed as the handle the adapter exposes: the SDK you passed in, or for Crashlytics the instance from `getCrashlytics()`.
 
 ```ts
 const handle = flare.destination("sentry");

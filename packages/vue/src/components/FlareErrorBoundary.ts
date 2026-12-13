@@ -32,9 +32,10 @@ type FlareErrorBoundarySlots = SlotsType<{
  * Vue's capture is wider than React's: it also sees errors thrown by event
  * handlers, watchers and lifecycle hooks below the boundary. A captured error
  * stops here, so an application error handler does not report it again. It
- * does not see asynchronous code, or its own fallback, whose error goes to the
- * parent. On the server it reports too, but renders nothing in place of the
- * failed tree, because server rendering is a single pass.
+ * does not see asynchronous work Vue is not handed, such as a timer, or its own
+ * fallback, whose error goes to the parent. On the server it reports too, but
+ * renders nothing in place of the failed tree, because server rendering is a
+ * single pass.
  *
  * @example
  * ```vue

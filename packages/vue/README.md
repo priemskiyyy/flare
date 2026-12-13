@@ -92,7 +92,7 @@ const handleSaveClick = () => save().catch(flare.value.capture);
 
 It reports each captured error once and adds where Vue caught it as the `vue` context, such as `{ info: "render function" }`. In a production build Vue passes a link into its error reference instead of that text, such as `https://vuejs.org/error-reference/#runtime-1`. With a typed schema, declare that context or it is dropped and recorded as a loss.
 
-Vue's error capture is wider than React's. Besides render errors, it sees errors thrown by event handlers, watchers and lifecycle hooks in the tree below, so the boundary reports those too and shows its fallback. What it does not see is asynchronous code after an `await`, and an error in its own fallback, which goes to the parent.
+Vue's error capture is wider than React's. Besides render errors, it sees errors thrown by event handlers, watchers and lifecycle hooks in the tree below, so the boundary reports those too and shows its fallback. That includes an `async` handler or hook whose promise rejects, because Vue is handed the promise. What it does not see is asynchronous work Vue is not handed, such as a timer or a promise a handler starts without returning it, and an error in its own fallback, which goes to the parent.
 
 On the server Vue's capture runs too. A render error there is reported through the server's Flare and stops at the boundary, but nothing is rendered in its place: server rendering is a single pass, so the fallback never gets its turn. The client then renders the tree itself.
 

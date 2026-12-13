@@ -100,7 +100,7 @@ The launcher and every control are native buttons with a visible focus ring. The
 ## Diagnose a missing report
 
 1. Press the Errors chip. A `report dropped` row names its reason: `stale-scope`, `rate-limited`, `reentrant`, `sanitizer-failed`, `route-failed`, `no-destinations` or `disposed`.
-2. If the report was accepted, expand `report accepted` and check that the destination you expected is in its `destinations`. If not, it is a routing question: `defaults.to` or the report's own `to`.
+2. If the report was accepted, switch to All or Reports, which show what Errors hides, then expand `report accepted` and check that the destination you expected is in its `destinations`. If not, it is a routing question: `defaults.to` or the report's own `to`.
 3. Select that destination and find its `destination outcome`. `skipped` and `dropped` name their reason. `indeterminate` with `timeout` means the provider took too long, which does not prove the report was lost.
 4. If the outcome is `submitted`, Flare handed the report over. Check what its `evidence` proves in [receipts](../../docs/receipts.md#evidence), then look in the provider's own tools.
 

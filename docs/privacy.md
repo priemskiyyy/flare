@@ -10,7 +10,7 @@ Sanitizing happens at the door. Session data is sanitized when it is set, and re
 
 `redact` decides which values are replaced with `[Redacted]`. It is asked about every key in tags, contexts, breadcrumb data and the user, with its dotted path, such as `iban` at `contexts.payment.iban`. It is also asked about each context and breadcrumb by its name: a context it names is left out whole, and a breadcrumb it names keeps its name and loses its data.
 
-Without configuration, `isSensitiveKey` decides. It matches a key that names a credential anywhere in it, whatever the case or separator: `token`, `authorization`, `password` or `passwd`, `secret`, `cookie`, `credential`, `bearer`, `jwt`, `session_id`, and `api_key`, `access_key` or `private_key`. So `cardToken` and `x-api-key` are redacted too.
+Without configuration, `isSensitiveKey` decides. It matches a key that names a credential anywhere in it, in any case: `token`, `authorization`, `password` or `passwd`, `secret`, `cookie`, `credential`, `bearer`, `jwt`, `session_id`, and `api_key`, `access_key` or `private_key`, with `_`, `-` or nothing between the parts. So `cardToken` and `x-api-key` are redacted too.
 
 ```ts
 flare.context("request", {

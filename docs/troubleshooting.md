@@ -33,7 +33,7 @@ console.log(flare.destination("sentry").status.get());
 // { state: "failed", error: FlareError { code: "NOT_INITIALIZED", ... } }
 ```
 
-The error is a `FlareError` whose `code` says what to fix. `NOT_INITIALIZED` means the provider SDK was not set up before `flare.start()`, `UNSUPPORTED` that it lacks what the adapter needs, such as PostHog without error tracking, and `INVALID_ANSWER` that the adapter's `open` returned no usable session. Set the SDK up and call `start()` again: it retries a destination whose start failed, and delivers the reports that waited for it within the buffer's bounds.
+The error is what the adapter's `open` threw. For a condition the adapter checks, it is a `FlareError` whose `code` says what to fix. `NOT_INITIALIZED` means the provider SDK was not set up before `flare.start()`, `UNSUPPORTED` that it lacks what the adapter needs, such as PostHog without error tracking, and `INVALID_ANSWER` that the adapter's `open` returned no usable session. Set the SDK up and call `start()` again: it retries a destination whose start failed, and delivers the reports that waited for it within the buffer's bounds.
 
 **The outcome is `dropped` with `buffer-expired`.** Nothing started the destination within `buffer.maxAge` of the capture, a minute by default.
 
@@ -53,8 +53,8 @@ The error is a `FlareError` whose `code` says what to fix. `NOT_INITIALIZED` mea
 
 ## Metadata is missing
 
-- **Check `losses` on the outcome.** A tag that failed its schema is `invalid`, a value that was cut is `truncated`, and something the provider cannot carry is `unsupported`.
-- **A value reads `[Redacted]`.** `redact` named its key. By default `isSensitiveKey` does, for keys that name a credential: `token`, `authorization`, `password`, `secret`, `cookie`, `credential`, `bearer`, `jwt`, `session_id`, `api_key`, `access_key` and `private_key`, in any case or spelling of the separator.
+- **Check `losses`.** The report's own `losses`, which every destination receives, hold what the core rejected or cut: a tag that failed its schema is `invalid`, a value that was cut is `truncated`. A session call such as `flare.tag` with an invalid value is recorded as a `session losses` diagnostic instead. The outcome's `losses` hold what that provider cannot carry, such as `unsupported`.
+- **A value reads `[Redacted]`.** `redact` named its key. By default `isSensitiveKey` does, for keys that name a credential: `token`, `authorization`, `password`, `secret`, `cookie`, `credential`, `bearer`, `jwt`, `session_id`, `api_key`, `access_key` and `private_key`, in any case, with `_`, `-` or nothing between the parts of the two-word names.
 - **A whole context, or a breadcrumb's data, is gone.** `redact` named the context or the breadcrumb itself. See [privacy](privacy.md).
 - **The level is not the one you passed.** A `level` that is not `fatal`, `error`, `warning` or `info` is an `invalid` loss, and the report keeps its default.
 - **Tags and breadcrumbs vanished after sign-in.** That is the [account boundary](identity.md) working.
