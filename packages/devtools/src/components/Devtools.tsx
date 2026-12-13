@@ -1,15 +1,9 @@
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
+import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 import type { Accessor } from "solid-js";
 
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
-import { useObservableValue } from "src/hooks/useObservableValue";
+import { useRecording } from "src/hooks/useRecording";
 import { useStoredValue } from "src/hooks/useStoredValue";
 import { styles } from "src/styles";
 import type { ObservedFlare } from "src/types/ObservedFlare";
@@ -46,10 +40,16 @@ export const Devtools = (props: DevtoolsProps) => {
     initialDevtoolsState(preferences().isOpen ?? props.initialIsOpen),
   );
 
-  const snapshot = useObservableValue(() => props.flare().diagnostics);
-  const events = useObservableValue(() => props.log);
   const panel = createMemo(() => state().panel);
   const isPaused = createMemo(() => state().isPaused);
+
+  const { snapshot, events } = useRecording({
+    flare: props.flare,
+    maxEvents: props.maxEvents,
+    log: props.log,
+    isPaused,
+  });
+
   const position = createMemo(() => preferences().position ?? "bottom");
 
   const size = createMemo(() => {
@@ -118,20 +118,6 @@ export const Devtools = (props: DevtoolsProps) => {
 
     assertUnreachable(current);
   };
-
-  createEffect(() => {
-    props.log.setLimit(props.maxEvents());
-  });
-
-  createEffect(() => {
-    if (isPaused()) {
-      return;
-    }
-
-    const { diagnostics } = props.flare();
-
-    onCleanup(diagnostics.events.subscribe(props.log.add));
-  });
 
   // Only the panel state is tracked here; reading the preferences would re-run this on its own write.
   createEffect(() => {

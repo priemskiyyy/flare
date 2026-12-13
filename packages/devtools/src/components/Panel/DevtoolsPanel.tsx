@@ -1,11 +1,9 @@
 import type { FlareSnapshot } from "@priemskiyyy/flare";
 
-import { DestinationList } from "src/components/Destinations/DestinationList";
-import { PanelHeader } from "src/components/Panel/PanelHeader";
+import { Inspector } from "src/components/Inspector";
+import { PanelControls } from "src/components/Panel/PanelControls";
 import { ResizeHandle } from "src/components/Panel/ResizeHandle";
-import { Timeline } from "src/components/Timeline/Timeline";
 import { useAutoFocus } from "src/hooks/useAutoFocus";
-import { useEventFilters } from "src/hooks/useEventFilters";
 import type { PanelPosition } from "src/types/PanelPosition";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import type { RecordedEvent } from "src/utils/EventLog";
@@ -41,7 +39,6 @@ type DevtoolsPanelProps = {
 
 export const DevtoolsPanel = (props: DevtoolsPanelProps) => {
   const focusOnMount = useAutoFocus(props.autoFocus);
-  const filters = useEventFilters(() => props.events);
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key !== "Escape") {
@@ -67,32 +64,19 @@ export const DevtoolsPanel = (props: DevtoolsPanelProps) => {
         size={props.size}
         onSizeChange={(size) => props.onSizeChange(size)}
       />
-      <PanelHeader
+      <Inspector
         snapshot={props.snapshot}
-        position={props.position}
-        onDock={() => props.onDock()}
-        onClose={() => props.onClose()}
-      />
-      <div class="body">
-        <DestinationList
-          destinations={props.snapshot.destinations}
-          selected={filters.filters().destination}
-          onSelect={(destination) => filters.update({ destination })}
+        events={props.events}
+        isPaused={props.isPaused}
+        onTogglePause={() => props.onTogglePause()}
+        onClear={() => props.onClear()}
+      >
+        <PanelControls
+          position={props.position}
+          onDock={() => props.onDock()}
+          onClose={() => props.onClose()}
         />
-        <div class="main">
-          <Timeline
-            events={props.events}
-            isPaused={props.isPaused}
-            filters={filters}
-            onTogglePause={() => props.onTogglePause()}
-            onClear={() => props.onClear()}
-          >
-            <Timeline.Toolbar />
-            <Timeline.Kinds />
-            <Timeline.Rows emptyState={<Timeline.Empty />} />
-          </Timeline>
-        </div>
-      </div>
+      </Inspector>
     </aside>
   );
 };

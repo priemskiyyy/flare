@@ -1,11 +1,11 @@
 import { FlareError } from "@priemskiyyy/flare";
-import { createComponent, createSignal } from "solid-js";
-import type { Accessor, Setter } from "solid-js";
+import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
 
 import { Devtools } from "src/components/Devtools";
 import type { ObservedFlare } from "src/types/ObservedFlare";
-import { EventLog } from "src/utils/EventLog";
+import { createInspectorInputs } from "src/utils/createInspectorInputs";
+import type { InspectorInputs } from "src/utils/createInspectorInputs";
 
 export type FlareDevtoolsOptions = {
   /** The Flare to inspect. Only its `diagnostics` are ever read. */
@@ -33,28 +33,13 @@ export type FlareDevtoolsOptions = {
  * ```
  */
 export class FlareDevtools {
-  #flare: Accessor<ObservedFlare>;
-  #setFlare: Setter<ObservedFlare>;
-  #maxEvents: Accessor<number>;
-  #setMaxEvents: Setter<number>;
+  #inputs: InspectorInputs;
   #initialIsOpen: boolean;
-  #log: EventLog;
   #dispose: (() => void) | null = null;
 
-  constructor({
-    flare,
-    initialIsOpen = false,
-    maxEvents = 200,
-  }: FlareDevtoolsOptions) {
-    const [currentFlare, setFlare] = createSignal(flare);
-    const [currentMaxEvents, setMaxEvents] = createSignal(maxEvents);
-
-    this.#flare = currentFlare;
-    this.#setFlare = setFlare;
-    this.#maxEvents = currentMaxEvents;
-    this.#setMaxEvents = setMaxEvents;
+  constructor({ initialIsOpen = false, ...options }: FlareDevtoolsOptions) {
+    this.#inputs = createInspectorInputs(options);
     this.#initialIsOpen = initialIsOpen;
-    this.#log = new EventLog(maxEvents);
   }
 
   /** Renders into `element` through a shadow root and starts recording. Throws when already mounted. */
@@ -67,14 +52,15 @@ export class FlareDevtools {
     }
 
     const root = element.shadowRoot ?? element.attachShadow({ mode: "open" });
+    const { flare, maxEvents, log } = this.#inputs;
 
     this.#dispose = render(
       () =>
         createComponent(Devtools, {
-          flare: this.#flare,
-          maxEvents: this.#maxEvents,
+          flare,
+          maxEvents,
           initialIsOpen: this.#initialIsOpen,
-          log: this.#log,
+          log,
         }),
       root,
     );
@@ -92,10 +78,10 @@ export class FlareDevtools {
 
   /** Points the inspector at another Flare, for example after its destinations changed. */
   setFlare = (flare: ObservedFlare) => {
-    this.#setFlare(() => flare);
+    this.#inputs.setFlare(flare);
   };
 
   setMaxEvents = (maxEvents: number) => {
-    this.#setMaxEvents(maxEvents);
+    this.#inputs.setMaxEvents(maxEvents);
   };
 }
