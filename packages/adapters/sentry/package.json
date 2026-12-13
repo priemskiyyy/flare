@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/sentry-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -58,7 +59,8 @@
     "react-native",
     "typescript",
     "flare",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/flare/"
 }
