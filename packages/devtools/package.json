@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/flare-devtools"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -108,7 +109,8 @@
     "solid",
     "svelte",
     "typescript",
-    "flare"
+    "flare",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/flare/"
 }
