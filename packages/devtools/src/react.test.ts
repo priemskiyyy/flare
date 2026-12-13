@@ -194,6 +194,33 @@ test("a plugin created again on every render keeps its panel", async () => {
   expect((await waitForPluginPane("flare")).host).toBe(host);
 });
 
+test("a plugin for another Flare replaces the panel", async () => {
+  stubResizeObserver();
+
+  const { flare } = createFlare();
+  const { flare: nextFlare } = createFlare();
+
+  const Shell = ({ current }: { current: Flare }) =>
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [
+        { ...flareDevtoolsPlugin({ flare: current }), defaultOpen: true },
+      ],
+    });
+
+  const view = render(createElement(Shell, { current: flare }));
+  const { host } = await waitForPluginPane("flare");
+
+  view.rerender(createElement(Shell, { current: nextFlare }));
+
+  await vi.waitFor(async () => {
+    const { pane } = await waitForPluginPane("flare");
+
+    expect(host.isConnected).toBe(false);
+    expect(pane.querySelectorAll("[data-flare-devtools]")).toHaveLength(1);
+  });
+});
+
 test("the plugin renders the inspector in a TanStack Devtools pane, closing its tab unmounts it, and reopening mounts it with the same timeline", async () => {
   stubResizeObserver();
 

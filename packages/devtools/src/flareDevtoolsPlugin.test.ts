@@ -59,6 +59,34 @@ test("the plugin renders the inspector in a TanStack Devtools pane, follows the 
   expect(pane.contains(host)).toBe(false);
 });
 
+test("a plugin for another Flare replaces the inspector in the pane", async () => {
+  const { flare } = createFlare();
+  const { flare: nextFlare } = createFlare();
+
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [{ ...flareDevtoolsPlugin({ flare }), defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host } = await waitForPluginPane("flare");
+  const next = flareDevtoolsPlugin({ flare: nextFlare });
+  const render = vi.spyOn(next, "render");
+
+  shell.setConfig({ plugins: [{ ...next, defaultOpen: true }] });
+  await vi.waitFor(() => expect(render).toHaveBeenCalled());
+
+  const { pane } = await waitForPluginPane("flare");
+  const hosts = Array.from(pane.querySelectorAll("[data-flare-devtools]"));
+
+  expect(hosts).toHaveLength(1);
+  expect(hosts).not.toContain(host);
+  expect(host.isConnected).toBe(false);
+
+  shell.unmount();
+});
+
 test("a plugin created again for the same Flare keeps one inspector in the pane", async () => {
   const { flare } = createFlare();
 

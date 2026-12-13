@@ -1,6 +1,7 @@
 import { FlareDevtoolsPanel } from "src/FlareDevtoolsPanel";
 import type { FlareDevtoolsPanelOptions } from "src/FlareDevtoolsPanel";
 import { getPluginPanel } from "src/internal/getPluginPanel";
+import { mountPluginPanel } from "src/internal/mountPluginPanel";
 import type { FlareDevtoolsTheme } from "src/types/FlareDevtoolsTheme";
 
 /**
@@ -26,7 +27,7 @@ export const flareDevtoolsPlugin = (options: FlareDevtoolsPanelOptions) => {
       element: HTMLElement,
       { theme }: { theme: FlareDevtoolsTheme },
     ) => {
-      panel.mount(element, { theme });
+      mountPluginPanel(element, panel, theme);
     },
     destroy: () => {
       panel.unmount();
