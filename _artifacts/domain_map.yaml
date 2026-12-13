@@ -1,0 +1,757 @@
+library:
+  name: flare-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/flare
+  description: Provider-independent error reporting with one runtime, framework bindings and adapters for error and analytics providers.
+  primary_framework: framework-agnostic
+domains:
+  - name: Running Flare
+    slug: runtime
+    description: "The runtime lifecycle, destinations and their handles, status observables, flush and dispose."
+  - name: Reporting errors
+    slug: reporting
+    description: "Capturing errors and messages, receipts and outcomes, duplicates, and who owns uncaught errors."
+  - name: Identity and metadata
+    slug: metadata
+    description: "The signed-in user, session and per-report metadata, scopes, and typed schemas."
+  - name: Privacy and routing
+    slug: privacy-routing
+    description: "Redaction, scrubbing and bounds before anything is kept, and choosing destinations."
+  - name: Reporting from components
+    slug: framework-bindings
+    description: "The React, Vue, Solid and Svelte bindings over one Flare."
+  - name: Connecting providers
+    slug: adapters
+    description: "Destinations over a provider SDK or your own backend, existing or new."
+  - name: Testing reporting
+    slug: testing
+    description: "Tests for code that reports, over the mock adapter."
+  - name: Inspecting reporting
+    slug: tooling
+    description: "Seeing destination status and following reports during development."
+  - name: Adopting Flare
+    slug: adoption
+    description: "Moving an application from direct provider SDK calls to Flare."
+  - name: Bridging other libraries
+    slug: integrations
+    description: "Turning other libraries' events into Flare breadcrumbs."
+skills:
+  - name: flare-runtime
+    slug: flare-runtime
+    domain: runtime
+    description: "Use when setting up or driving the Flare error reporting runtime (@priemskiyyy/flare): new Flare({ destinations, defaults, timeout, buffer }), start and its retry, flush before a page hides or a process exits, dispose, the status and destination status observables, flare.destination(name) and its native handle, flare.diagnostics, one Flare per application or per server, or reading reporting state outside components."
+    packages:
+      - "@priemskiyyy/flare"
+    tasks:
+      - Create and start one Flare over named destinations
+      - Flush and dispose at the right moments
+      - Observe runtime and destination status without polling
+      - Reach a provider SDK through a destination handle
+    covers: []
+    failure_modes:
+      - mistake: "Session calls on a Flare shared by server requests"
+        mechanism: "Calling `flare.user({ id })` or `flare.tag(...)` inside a request handler on a module-level Flare writes that user into the session every concurrent request reports with, and the next request's `flare.user` clears the previous one's metadata mid-flight."
+        source: "docs/server-rendering.md, docs/scopes.md"
+        priority: CRITICAL
+        status: active
+      - mistake: "Copying `native` or a status once"
+        mechanism: "Destructuring at module scope runs before the destination is ready, so `native` stays `null` forever and the dialog never opens."
+        source: "src/utils/Flare.ts (`destination`), docs/native-access.md"
+        priority: HIGH
+        status: active
+      - mistake: "Polling a status or expecting `subscribe` to hand over the value"
+        mechanism: "Polling misses changes between ticks and never stops. The listener takes no argument and is not called with the current state, so code that waits for the first callback never sees a destination that was already `ready`."
+        source: "src/types/ObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Starting before the SDK is initialized, once"
+        mechanism: "A `flare.start()` that runs before `Sentry.init`, `posthog.init` or `Bugsnag.start` leaves that destination `failed` with `NOT_INITIALIZED`."
+        source: "docs/flush.md#start, docs/troubleshooting.md"
+        priority: HIGH
+        status: active
+      - mistake: "Creating, starting or disposing the Flare in a component"
+        mechanism: "`new Flare(...)` in a component body makes a new runtime with empty buffers and no session on every render, and a `dispose()` in an effect cleanup ends the application's reporting at the first unmount, Strict Mode's included."
+        source: "docs/react.md#set-it-up, docs/flush.md#dispose"
+        priority: HIGH
+        status: active
+      - mistake: "One SDK under two destination names"
+        mechanism: "Sentry and PostHog are one instance per application. Registering the same SDK under two names sends every report to it twice."
+        source: "docs/provider-limitations.md#sentry, packages/adapters/posthog/README.md"
+        priority: HIGH
+        status: active
+      - mistake: "Setting tags or the user through `native`"
+        mechanism: '`flare.destination("sentry").native?.setTag(...)` skips redaction and is not cleared on an account switch, so Sentry merges it into the next account''s events, Flare''s included.'
+        source: "docs/native-access.md#what-stops-applying"
+        priority: MEDIUM
+        status: active
+      - mistake: "Treating a flush or a `ready` status as delivery"
+        mechanism: "A `flushed` result means the provider's own flush completed; for Sentry in React Native that is a handoff to the native SDK."
+        source: "docs/flush.md, docs/troubleshooting.md"
+        priority: MEDIUM
+        status: active
+  - name: report-errors
+    slug: report-errors
+    domain: reporting
+    description: "Use when reporting errors through Flare (@priemskiyyy/flare): flare.capture and flare.message with tags, contexts, level, operation, to and dedupe, what happens to a thrown non-Error value, receipts and their settled outcomes, duplicates and error storms, scopes for one unit of work, or deciding who reports uncaught errors and native crashes so nothing is reported twice. Not for configuring users and typed metadata (identity-and-metadata) or redaction and routing (privacy-and-routing)."
+    packages:
+      - "@priemskiyyy/flare"
+    tasks:
+      - Report a caught error or an abnormal condition
+      - Read a receipt when the outcome matters
+      - Avoid duplicate and storm reports
+      - Decide who owns uncaught errors
+    covers: []
+    failure_modes:
+      - mistake: "A global handler next to a provider SDK that already has one"
+        mechanism: 'Adding `window.addEventListener("error", ...)` or `ErrorUtils.setGlobalHandler` that calls `flare.capture` while Sentry, Bugsnag, Crashlytics, Datadog or PostHog autocapture is active reports every uncaught error twice, once through Flare and once by the SDK, in an order neither controls.'
+        source: "docs/automatic-capture.md"
+        priority: HIGH
+        status: active
+      - mistake: "Rebuilding the error to add context"
+        mechanism: "A new `Error` loses the original name, stack and cause, and it is a different object, so a boundary or an outer catch that reports the original error is not deduped against it."
+        source: "docs/capture-and-message.md"
+        priority: HIGH
+        status: active
+      - mistake: "Treating `submitted` or an event id as delivery"
+        mechanism: "`submitted` means the destination reached the boundary its `evidence` names."
+        source: "docs/receipts.md#evidence"
+        priority: HIGH
+        status: active
+      - mistake: "Capturing again after `indeterminate` or `failed`"
+        mechanism: "An `indeterminate` outcome may already have arrived, so a second capture produces a duplicate."
+        source: "docs/receipts.md, docs/http-backend.md"
+        priority: HIGH
+        status: active
+      - mistake: "Awaiting `settled` before the user can continue"
+        mechanism: "A report waiting for a destination that has not started stays `pending` up to `buffer.maxAge`, a minute by default, and a slow provider up to `timeout`."
+        source: "docs/receipts.md#before-start"
+        priority: MEDIUM
+        status: active
+      - mistake: "Using `message` as a log"
+        mechanism: "Calling `flare.message` for routine events spends the per-minute budget the real failures need, and most error providers skip messages."
+        source: "docs/capture-and-message.md#message"
+        priority: MEDIUM
+        status: active
+      - mistake: "A dedupe key per occurrence, or one expected to expire"
+        mechanism: "A key that includes an id or a time never repeats, so it dedupes nothing."
+        source: "src/types/CaptureOptions.ts, docs/capture-and-message.md#duplicates"
+        priority: MEDIUM
+        status: active
+  - name: identity-and-metadata
+    slug: identity-and-metadata
+    domain: metadata
+    description: "Use when wiring sign-in, sign-out and account switches into Flare (@priemskiyyy/flare) or attaching metadata: flare.user, flare.tag, flare.context, flare.breadcrumb, session versus per-report options, defaults, scopes that go stale after an account change, per-request scopes on a server, or typing tags, contexts and breadcrumbs with a Standard Schema validator such as Zod, Valibot or ArkType."
+    packages:
+      - "@priemskiyyy/flare"
+    tasks:
+      - Tell Flare who is signed in
+      - Attach session and per-report metadata
+      - Type metadata with a schema
+      - Scope work that can outlive an account
+    covers: []
+    failure_modes:
+      - mistake: "Session calls per request on a server"
+        mechanism: "`flare.user({ id })` and `flare.tag(...)` in a request handler change the session every concurrent request reports with, so one request's failure is filed under another request's user."
+        source: "docs/scopes.md#scopes-on-a-server, docs/server-rendering.md"
+        priority: CRITICAL
+        status: active
+      - mistake: "Session metadata set before the user"
+        mechanism: "A new id clears every session tag, context and breadcrumb, so a tag set first is gone by the time anything is reported."
+        source: "docs/identity.md#an-id-change-starts-a-new-identity"
+        priority: HIGH
+        status: active
+      - mistake: "Not telling Flare about sign-out or an account switch"
+        mechanism: "Without `flare.user(null)` on sign-out and `flare.user({ id })` on switch, the previous account's tags, contexts and breadcrumbs stay in the session and appear on the next account's reports, and destinations that compare the report's user with the SDK's own (PostHog, Datadog) skip its reports as `identity-mismatch` once the SDK names the new user."
+        source: "docs/identity.md"
+        priority: HIGH
+        status: active
+      - mistake: "Account data in `defaults`"
+        mechanism: "`defaults` survive every account change. A workspace id or plan placed there is attributed to every later account."
+        source: "docs/configuration.md, docs/identity.md"
+        priority: HIGH
+        status: active
+      - mistake: "Casting past the schema instead of declaring the name"
+        mechanism: "Silencing the compile error on an undeclared name with `as never`, or by calling through a reference typed as a plain `Flare`, gets past TypeScript, and the runtime validator then leaves the value out as `invalid`, because a declared category accepts only its declared names."
+        source: "src/utils/internal/schema/validateDeclared.ts, docs/metadata.md"
+        priority: HIGH
+        status: active
+      - mistake: "A scope created once and reused across accounts"
+        mechanism: "A scope created at module scope or at sign-in is stale after the next account change, and everything captured through it is dropped as `stale-scope`."
+        source: "docs/scopes.md#scopes-and-accounts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting `context` to merge"
+        mechanism: '`flare.context("workspace", { members: 13 })` replaces the whole `workspace` context, dropping `id`.'
+        source: "docs/metadata.md#session-and-report"
+        priority: MEDIUM
+        status: active
+      - mistake: "An asynchronous validator"
+        mechanism: "A schema with an async refinement returns a promise, which Flare treats as a failure, so the metadata is always left out as `invalid`."
+        source: "docs/metadata.md#typing-them"
+        priority: MEDIUM
+        status: active
+  - name: privacy-and-routing
+    slug: privacy-and-routing
+    domain: privacy-routing
+    description: "Use when keeping secrets and personal data out of Flare reports or choosing where reports go (@priemskiyyy/flare): privacy.redact with isSensitiveKey, privacy.scrub for free text, privacy.limits, what a failing redactor or scrubber costs, defaults.to as a list or a per-report function, a report's own to, routing per environment, filtering a report out, and what native SDK calls bypass."
+    packages:
+      - "@priemskiyyy/flare"
+    tasks:
+      - Redact keys and scrub text before anything is kept or sent
+      - Route reports to destinations
+    covers: []
+    failure_modes:
+      - mistake: "A custom `redact` that drops the defaults"
+        mechanism: "Your `redact` replaces `isSensitiveKey`, so the wrong version sends `authorization`, `password` and `apiToken` values in clear text."
+        source: "docs/privacy.md#redacting-by-key"
+        priority: CRITICAL
+        status: active
+      - mistake: "Sending through `native` to get around redaction or routing"
+        mechanism: "A call on `flare.destination(name).native`, such as `setContext` or `captureException`, goes straight to the provider: no redaction, no scrubbing, no account isolation, no routing and no receipt."
+        source: "docs/privacy.md#what-flare-cannot-protect, docs/native-access.md"
+        priority: CRITICAL
+        status: active
+      - mistake: "Secrets in free text expected to be redacted"
+        mechanism: "`redact` sees keys only. A token inside an error message, a URL or any string value passes unless `scrub` removes it."
+        source: "docs/privacy.md#scrubbing-text"
+        priority: HIGH
+        status: active
+      - mistake: "Data in names"
+        mechanism: "A tag named `user-ada@example.com` or a context named after a customer sends the data as a key, and keys are never redacted by value or scrubbed."
+        source: "docs/privacy.md#scrubbing-text"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `to` to merge with or be limited by `defaults.to`"
+        mechanism: '`{ to: ["backend"] }` sends to `backend` only, not to `defaults.to` plus `backend`, and a report''s `to` can name a destination that `defaults.to` excludes.'
+        source: "docs/routing.md#choosing-destinations"
+        priority: HIGH
+        status: active
+      - mistake: "A redactor or scrubber that can throw"
+        mechanism: "A `scrub` that calls `text.replace` on a value it assumes, or a `redact` that parses the path, and throws drops every report it runs on as `sanitizer-failed`."
+        source: "docs/privacy.md#when-redaction-or-scrubbing-fails"
+        priority: MEDIUM
+        status: active
+      - mistake: "Filtering by throwing from `defaults.to`"
+        mechanism: "Throwing to skip a report works by accident and is reported as `route-failed`, which reads as a bug."
+        source: "docs/routing.md"
+        priority: MEDIUM
+        status: active
+  - name: test-error-reporting
+    slug: test-error-reporting
+    domain: testing
+    description: "Use when testing code that reports through Flare (@priemskiyyy/flare): createMockAdapter from @priemskiyyy/flare/mock, asserting on the sanitized report a destination received, holding, settling and failing submissions, a destination whose start fails, fake timers with the now option, disposing between tests, and rendering framework bindings over a mock-backed Flare. For testing an adapter you wrote, see write-adapter."
+    packages:
+      - "@priemskiyyy/flare"
+    tasks:
+      - Assert on what a destination received
+      - Drive slow, failing and late providers
+      - Isolate tests from each other
+    covers: []
+    failure_modes:
+      - mistake: "Mocking Flare instead of its destination"
+        mechanism: 'A spy on `capture` runs the real method but asserts only that it was called, and `vi.mock("@priemskiyyy/flare")` replaces Flare entirely.'
+        source: "docs/testing.md"
+        priority: HIGH
+        status: active
+      - mistake: "Asserting on the thrown object"
+        mechanism: "`expect(report.exception).toBe(error)` fails: a destination never receives the thrown value, only its sanitized `name`, `message`, `stack`, `causes` and `aggregated`."
+        source: "src/types/SanitizedReport.ts, docs/capture-and-message.md"
+        priority: HIGH
+        status: active
+      - mistake: "Forgetting `start()`"
+        mechanism: "Without `flare.start()` the mock is never opened, every capture waits in the buffer, and `mock.submissions` stays empty until the buffer expires."
+        source: "docs/flush.md#start"
+        priority: HIGH
+        status: active
+      - mistake: "Sleeping for timeouts and buffers"
+        mechanism: "Waiting five real seconds for an `indeterminate` outcome, or a minute for `buffer-expired`, makes the suite slow and flaky."
+        source: "docs/testing.md#drive-a-providers-timing"
+        priority: MEDIUM
+        status: active
+      - mistake: "One Flare shared across tests without disposal"
+        mechanism: "A shared Flare carries the session, the dedupe history and the rate limit from one test into the next, so a report can be deduped or rate-limited in a test that never repeated it."
+        source: "docs/testing.md#dispose-between-tests"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: adapters
+    description: "Use when connecting Flare (@priemskiyyy/flare) to an error reporting provider that has no adapter, or reviewing an adapter: ReporterAdapter with name and open, the session's native, submit, flush, ambient and dispose, SanitizedError, submission results with evidence and losses, FlareError codes NOT_INITIALIZED, UNSUPPORTED and SUBMISSION_FAILED, the abort signal and identity generation, ambient mirrors, and the testReporterAdapter conformance suite from @priemskiyyy/flare/testing."
+    packages:
+      - "@priemskiyyy/flare"
+    tasks:
+      - Write a cold adapter over an injected SDK
+      - Answer each report honestly
+      - Mirror session state for provider-captured crashes
+      - Run the conformance suite
+    covers: []
+    failure_modes:
+      - mistake: "Writing a report to provider globals"
+        mechanism: "Setting a global and unsetting it around the call is how one report's user and tags land on another event, including the crashes and unhandled errors the SDK captures on its own between the two calls."
+        source: "docs/writing-an-adapter.md#the-rules, src/types/ReporterSession.ts"
+        priority: CRITICAL
+        status: active
+      - mistake: "Initializing, importing or closing the provider SDK"
+        mechanism: "An adapter that calls `init`, imports the provider package or closes the client on `dispose` fights the application, which owns the SDK, and bundles a provider it may not use."
+        source: "docs/writing-an-adapter.md#the-rules, CONTRIBUTING.md#adapters"
+        priority: HIGH
+        status: active
+      - mistake: "Claiming more than the provider proves"
+        mechanism: "Answering `backend-acknowledged` for an SDK whose call returns before anything is sent, or `submitted` for an event the SDK's filter reported as discarded, makes receipts lie."
+        source: "src/types/SubmissionEvidence.ts, docs/receipts.md#evidence"
+        priority: HIGH
+        status: active
+      - mistake: "Sending a message as a fake exception"
+        mechanism: "A provider without messages should answer `skipped` with `unsupported-report-kind` rather than wrap `report.message` in an `Error`."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: HIGH
+        status: active
+      - mistake: "Work in the factory"
+        mechanism: "Reading the SDK, subscribing to it or checking initialization when the adapter is created breaks on a server, where the factory runs at import time, and makes a failed check unrecoverable: only `open` is retried by `flare.start()`."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: HIGH
+        status: active
+      - mistake: "Dropping the signal"
+        mechanism: "A `submit` that awaits a network call without passing `signal` keeps running after its deadline and after disposal, and its late answer is ignored anyway."
+        source: "src/types/SubmissionContext.ts"
+        priority: MEDIUM
+        status: active
+  - name: react-flare
+    slug: react-flare
+    domain: framework-bindings
+    description: "Use when adding Flare (@priemskiyyy/flare-react) to a React or React Native application: FlareProvider, useFlare, useFlareStatus and useDestinationStatus with their onChange callback, FlareErrorBoundary with fallback, reset, capture options and onError, the react component stack context, typing with the Register interface, what a boundary does not catch, server rendering and hydration, React Strict Mode, and duplicate reports from a provider's own boundary or console capture."
+    packages:
+      - "@priemskiyyy/flare-react"
+    tasks:
+      - Publish one Flare to a React tree
+      - Report render errors with a boundary
+      - Report handler and async errors from components
+      - Render reporting status
+    covers: []
+    failure_modes:
+      - mistake: "Creating, starting or disposing the Flare in a component"
+        mechanism: "Strict Mode runs the cleanup and the effect again on mount, and `dispose()` is permanent: the second `start()` does nothing, every report is dropped as `disposed`, and the adapters have taken back what they set up in the SDK."
+        source: "docs/react.md#set-it-up, docs/flush.md#dispose"
+        priority: CRITICAL
+        status: active
+      - mistake: "Reading status once during render"
+        mechanism: "`get()` in render shows the value at that render and never updates when the destination later fails or becomes ready, and on the client's hydrating render it can differ from the server's `idle`."
+        source: "src/hooks/internal/useObservableValue.ts, docs/server-rendering.md#react-on-the-server"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the boundary to catch handler and async errors"
+        mechanism: "A rejected `fetch` in `onClick`, a timer or an effect's promise never reaches `FlareErrorBoundary`, and the error goes unreported."
+        source: "src/components/FlareErrorBoundary.tsx, docs/react.md#report-from-a-component"
+        priority: HIGH
+        status: active
+      - mistake: "A second reporter for the same render error"
+        mechanism: "React 19 logs every error a boundary caught through `console.error`, so Sentry's capture console integration reports it a second time."
+        source: "docs/react.md#one-thing-to-check-in-your-provider, packages/react/README.md"
+        priority: HIGH
+        status: active
+      - mistake: "Capturing again in `onError`"
+        mechanism: "`onError={({ error }) => flare.capture(error)}` reports what the boundary already reported."
+        source: "src/components/FlareErrorBoundary.tsx, docs/capture-and-message.md#duplicates"
+        priority: MEDIUM
+        status: active
+      - mistake: "A typed schema without the `react` context"
+        mechanism: "With `schema.contexts` declared and no `react` entry, the component stack is left out of every boundary report and recorded as an `invalid` loss."
+        source: "src/components/FlareErrorBoundary.tsx, docs/react.md#render-errors"
+        priority: MEDIUM
+        status: active
+      - mistake: "Registering on the wrong module"
+        mechanism: '`declare module "@priemskiyyy/flare" { interface Register … }` types nothing: the hooks read `Register` from `@priemskiyyy/flare-react`.'
+        source: "src/types/Register.ts"
+        priority: MEDIUM
+        status: active
+  - name: vue-flare
+    slug: vue-flare
+    domain: framework-bindings
+    description: "Use when adding Flare (@priemskiyyy/flare-vue) to a Vue 3.5+ or Nuxt application: FlareProvider, useFlare as a computed ref, useFlareStatus and useDestinationStatus as read-only refs with a name ref or getter and an onChange callback, FlareErrorBoundary with its fallback slot, capture and onError, the vue context, what Vue's error capture reaches including event handlers, watchers and lifecycle hooks, app.config.errorHandler, server rendering and hydration, and typing with the Register interface."
+    packages:
+      - "@priemskiyyy/flare-vue"
+    tasks:
+      - Publish one Flare to a Vue app
+      - Report what Vue's error capture sees
+      - Render reporting status
+    covers: []
+    failure_modes:
+      - mistake: "Creating, starting or disposing the Flare in a component"
+        mechanism: "Every mount builds a new runtime with an empty session and buffers, nothing reports until `onMounted`, and errors outside that component have no Flare to report through."
+        source: "docs/vue.md#set-it-up, docs/flush.md#dispose"
+        priority: HIGH
+        status: active
+      - mistake: "Treating `useFlare()` as the Flare"
+        mechanism: "`useFlare()` returns a computed ref, not the Flare. In a template it unwraps, but in `setup` code `flare.capture` is `undefined`: TypeScript rejects it, and in plain JavaScript the handler throws a `TypeError` instead of reporting."
+        source: "src/composables/useFlare.ts, packages/vue/README.md#composables"
+        priority: HIGH
+        status: active
+      - mistake: "Copying a status out of its ref"
+        mechanism: "Reading `.value` once in `setup` copies `idle`, the value before mount, and never updates."
+        source: "src/composables/internal/useObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Calling a composable inside a handler"
+        mechanism: "`useFlare()` called from a click handler or after an `await` runs outside `setup`, where `inject` finds no provider, so it throws `INVALID_CONFIGURATION`."
+        source: "src/composables/internal/useFlareContext.ts"
+        priority: HIGH
+        status: active
+      - mistake: "An `app.config.errorHandler` next to the provider SDK's"
+        mechanism: "Adding `app.config.errorHandler = (error) => flare.value.capture(error)` while Sentry's Vue integration also handles errors outside boundaries reports each of them twice, or replaces the SDK's handler."
+        source: "docs/automatic-capture.md, docs/vue.md#what-the-boundary-sees"
+        priority: MEDIUM
+        status: active
+      - mistake: "A typed schema without the `vue` context"
+        mechanism: "With `schema.contexts` declared and no `vue` entry, where Vue caught the error is left out of every boundary report and recorded as an `invalid` loss."
+        source: "src/components/FlareErrorBoundary.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Registering on the wrong module"
+        mechanism: "`Register` must be augmented on `@priemskiyyy/flare-vue`. Augmenting another module types nothing, and a misspelled name in `useDestinationStatus` compiles and throws `INVALID_CONFIGURATION` at runtime."
+        source: "src/types/Register.ts"
+        priority: MEDIUM
+        status: active
+  - name: solid-flare
+    slug: solid-flare
+    domain: framework-bindings
+    description: "Use when adding Flare (@priemskiyyy/flare-solid) to a Solid 1.9+ or SolidStart application: FlareProvider, useFlare as an accessor, useFlareStatus and useDestinationStatus as accessors with a name accessor and an onChange callback, FlareErrorBoundary over Solid's ErrorBoundary with fallback, reset, capture and onError, what it does not catch, reading accessors inside tracked scopes, server rendering with the hydration replay, and typing with the Register interface."
+    packages:
+      - "@priemskiyyy/flare-solid"
+    tasks:
+      - Publish one Flare to a Solid tree
+      - Report what Solid's ErrorBoundary catches
+      - Render reporting status
+    covers: []
+    failure_modes:
+      - mistake: "Reading an accessor once in the component body"
+        mechanism: "A Solid component body runs once, and before mount the accessor reads `idle`."
+        source: "src/primitives/internal/useObservableValue.ts, docs/solid.md#primitives"
+        priority: HIGH
+        status: active
+      - mistake: "Creating, starting or disposing the Flare in a component"
+        mechanism: "`new Flare` inside a component builds a new runtime on every mount, with an empty session and buffers, and leaves errors raised before mount or outside that component with no Flare to report through."
+        source: "docs/solid.md#set-it-up, docs/flush.md#dispose"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the boundary to catch handler and async errors"
+        mechanism: "A rejected fetch in `onClick` or a failing timer callback never reaches `FlareErrorBoundary` and goes unreported."
+        source: "src/components/FlareErrorBoundary.ts, docs/solid.md#what-the-boundary-sees"
+        priority: HIGH
+        status: active
+      - mistake: "Capturing again in `onError`"
+        mechanism: "`onError={({ error }) => flare().capture(error)}` reports what the boundary already reported."
+        source: "src/components/FlareErrorBoundary.ts, docs/capture-and-message.md#duplicates"
+        priority: MEDIUM
+        status: active
+      - mistake: "Calling a primitive inside a handler"
+        mechanism: "`useFlare()` called from a click handler runs outside the component's owner, where `useContext` finds no provider, so it throws `INVALID_CONFIGURATION`."
+        source: "src/primitives/internal/useFlareContext.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Registering on the wrong module"
+        mechanism: "`Register` must be augmented on `@priemskiyyy/flare-solid`. Augmenting another module types nothing, and a misspelled name in `useDestinationStatus` compiles and throws `INVALID_CONFIGURATION` at runtime."
+        source: "src/types/Register.ts"
+        priority: MEDIUM
+        status: active
+  - name: svelte-flare
+    slug: svelte-flare
+    domain: framework-bindings
+    description: "Use when adding Flare (@priemskiyyy/flare-svelte) to a Svelte 5.7+ or SvelteKit application: FlareProvider, useFlare, useFlareStatus and useDestinationStatus as objects read through current, a name getter and an onChange callback, calling them during component initialization, FlareErrorBoundary over svelte:boundary with the fallback snippet, capture and onError, what it does not catch, server rendering where a boundary catches nothing, and typing with the Register interface."
+    packages:
+      - "@priemskiyyy/flare-svelte"
+    tasks:
+      - Publish one Flare to a Svelte tree
+      - Report what svelte:boundary catches
+      - Render reporting status
+    covers: []
+    failure_modes:
+      - mistake: "Destructuring `current`"
+        mechanism: "`current` is a getter. Destructuring it, or assigning `status.current` to a plain variable, copies the value read during initialization, which is always `idle`, and never updates."
+        source: "src/utilities/internal/useObservableValue.svelte.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Calling a utility in a handler or after `await`"
+        mechanism: "`useFlare()` called from `onclick` or after an `await` runs outside component initialization, so Svelte's `getContext` throws its `lifecycle_outside_component` error and nothing is reported."
+        source: "src/utilities/internal/useFlareContext.ts, docs/svelte.md#utilities"
+        priority: HIGH
+        status: active
+      - mistake: "Creating, starting or disposing the Flare in a component"
+        mechanism: "`new Flare` in a component's `<script>` builds a new runtime on every mount, with an empty session and buffers, and leaves errors raised before mount or outside that component with no Flare to report through."
+        source: "docs/svelte.md#set-it-up, docs/flush.md#dispose"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the boundary to catch handler, async or server errors"
+        mechanism: "A rejected fetch in `onclick`, a timer, or a render error during server rendering never reaches `FlareErrorBoundary`, and goes unreported."
+        source: "src/components/FlareErrorBoundary.svelte, docs/server-rendering.md#bindings-on-the-server"
+        priority: HIGH
+        status: active
+      - mistake: "Capturing again in `onError`"
+        mechanism: "`onError={({ error }) => flare.current.capture(error)}` reports what the boundary already reported."
+        source: "src/components/FlareErrorBoundary.svelte, docs/capture-and-message.md#duplicates"
+        priority: MEDIUM
+        status: active
+      - mistake: "Registering on the wrong module"
+        mechanism: "`Register` must be augmented on `@priemskiyyy/flare-svelte`. Augmenting another module types nothing, and a misspelled name in `useDestinationStatus` compiles and throws `INVALID_CONFIGURATION` at runtime."
+        source: "src/types/Register.ts"
+        priority: MEDIUM
+        status: active
+  - name: sentry-adapter
+    slug: sentry-adapter
+    domain: adapters
+    description: "Use when sending Flare (@priemskiyyy/flare-sentry) reports to Sentry with @sentry/browser, @sentry/react or @sentry/react-native: the sentry({ sdk, ambient }) destination, initializing Sentry before flare.start(), NOT_INITIALIZED and SUBMISSION_FAILED, what an event id proves, the flare.report_id tag, tag length losses, the ambient mirror into Sentry's global scope, who owns unhandled errors, and calling the SDK through native."
+    packages:
+      - "@priemskiyyy/flare-sentry"
+    tasks:
+      - Send reports to Sentry
+      - Give Sentry-captured crashes Flare's session
+      - Keep one owner per error source
+    covers: []
+    failure_modes:
+      - mistake: "Setting the user and tags on Sentry directly"
+        mechanism: "`Sentry.setUser` never reaches Flare's reports, which replace the user, yet it keeps naming that account on every event Sentry captures itself, across sign-outs Flare is told about."
+        source: "src/utils/applyReportToEvent.ts, packages/adapters/sentry/README.md#how-a-report-is-mapped"
+        priority: CRITICAL
+        status: active
+      - mistake: "Reporting handled errors through `Sentry.captureException`"
+        mechanism: "A handled error sent with `Sentry.captureException` or `native.captureException` skips Flare's redaction, routing, dedupe and receipt, and is filed with whatever is on Sentry's scopes."
+        source: "docs/native-access.md, docs/privacy.md#what-flare-cannot-protect"
+        priority: HIGH
+        status: active
+      - mistake: "Forwarding window errors to Flare next to Sentry's handlers"
+        mechanism: 'Adding `window.addEventListener("error", (event) => flare.capture(event.error))` while Sentry''s global handlers are on reports every uncaught error twice.'
+        source: "docs/automatic-capture.md#who-reports-what"
+        priority: HIGH
+        status: active
+      - mistake: "Starting Flare before `Sentry.init`, once"
+        mechanism: "`flare.start()` before `Sentry.init` leaves the destination `failed` with `NOT_INITIALIZED`."
+        source: "src/sentry.ts"
+        priority: HIGH
+        status: active
+      - mistake: "One Sentry SDK under two destination names"
+        mechanism: "`destinations: { errors: sentry({ sdk: Sentry }), crashes: sentry({ sdk: Sentry }) }` reports every event twice, because Sentry is one process-wide client."
+        source: "packages/adapters/sentry/README.md#behavior"
+        priority: HIGH
+        status: active
+      - mistake: "Treating an event id as delivery"
+        mechanism: "Sentry returns an id even for an event that sampling, `beforeSend` or a rate limit then drops."
+        source: "src/sentry.ts, docs/receipts.md#evidence"
+        priority: MEDIUM
+        status: active
+      - mistake: "Long tag keys"
+        mechanism: "Sentry cuts a tag key past 32 characters and a value past 200. The outcome lists such a tag as `truncated`; keep tag keys short and put long values in a context."
+        source: "src/utils/constants/limits.ts"
+        priority: MEDIUM
+        status: active
+  - name: http-adapter
+    slug: http-adapter
+    domain: adapters
+    description: "Use when sending Flare (@priemskiyyy/flare-http) reports to your own backend: the http({ request }) destination over fetch or your API client, resolving only once the backend accepted the report, returning { id }, the abort signal, report.id as the idempotency key, the JSON body and the endpoint contract, auth-subject-mismatch after an account change, retries in your client, flush reporting unsupported, and uncaught errors when no provider SDK owns them."
+    packages:
+      - "@priemskiyyy/flare-http"
+    tasks:
+      - Write the request that sends one report
+      - Build an endpoint that receives reports
+    covers: []
+    failure_modes:
+      - mistake: "Resolving before the backend accepted the report"
+        mechanism: "The wrong version returns before the request is sent and swallows its failure, so every receipt says `backend-acknowledged` while the server may answer 500 or never be reached."
+        source: "src/types/HttpAdapterOptions.ts, docs/http-backend.md#what-request-must-do"
+        priority: CRITICAL
+        status: active
+      - mistake: "Not passing `signal`"
+        mechanism: "A request without `signal` keeps running past the `timeout` and after `flare.dispose()`, and a retry loop inside it keeps sending after the receipt already settled as `indeterminate`."
+        source: "src/types/HttpRequest.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Retrying without an idempotency key"
+        mechanism: "Retries, proxies and service workers deliver some requests twice, and without `report.id` as the key the backend stores the report twice."
+        source: "docs/http-backend.md#what-your-endpoint-must-do"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `flush` to wait for a queue"
+        mechanism: "The adapter has no queue and no `flush`: `flare.flush()` waits for in-flight submissions, then reports this destination's boundary as `unsupported`."
+        source: "packages/adapters/http/README.md#behavior"
+        priority: MEDIUM
+        status: active
+      - mistake: "Trusting the report body on the server"
+        mechanism: "The endpoint receives client input. A body that claims a user or a level is what some client sent, not what Flare guarantees."
+        source: "docs/http-backend.md#what-your-endpoint-must-do"
+        priority: MEDIUM
+        status: active
+  - name: posthog-adapter
+    slug: posthog-adapter
+    domain: adapters
+    description: "Use when sending Flare (@priemskiyyy/flare-posthog) exceptions to PostHog error tracking in the browser with posthog-js: the posthog({ sdk }) destination, keeping posthog.identify and flare.user on the same id, identity-mismatch skips, messages skipped as unsupported-report-kind, reserved property names such as $set and distinct_id, $exception_steps from breadcrumbs, provider-filtered drops, NOT_INITIALIZED and UNSUPPORTED, exception autocapture, and no flush or ambient mirror."
+    packages:
+      - "@priemskiyyy/flare-posthog"
+    tasks:
+      - Send reports to PostHog
+      - Keep PostHog's person and Flare's user in step
+    covers: []
+    failure_modes:
+      - mistake: "Different ids in PostHog and Flare"
+        mechanism: "PostHog's distinct id never equals the report's user id, so every report of a signed-in user is skipped as `identity-mismatch` and nothing reaches PostHog."
+        source: "src/posthog.ts, packages/adapters/posthog/README.md#who-a-report-belongs-to"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting messages in PostHog"
+        mechanism: '`flare.message("Payment state unknown")` is `skipped` as `unsupported-report-kind` here, because PostHog tracks exceptions.'
+        source: "src/posthog.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Metadata named in PostHog's reserved space"
+        mechanism: "A tag or context named `$set`, `$current_url`, `distinct_id` or `token` is not written and is listed as an `unsupported` loss, because PostHog would change the person, move the event or overwrite it."
+        source: "src/utils/constants/properties.ts, packages/adapters/posthog/README.md#how-a-report-is-mapped"
+        priority: HIGH
+        status: active
+      - mistake: "Autocapture and forwarding together"
+        mechanism: "With PostHog's exception autocapture on and a `window` error listener calling `flare.capture`, each uncaught error arrives twice."
+        source: "docs/automatic-capture.md"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting `flush` or an ambient mirror"
+        mechanism: "The destination has no `flush`, so `flare.flush()` reports it as `unsupported`, and posthog-js sends batches on its own schedule."
+        source: "packages/adapters/posthog/README.md#no-ambient-integration"
+        priority: MEDIUM
+        status: active
+      - mistake: "One instance under two destination names"
+        mechanism: "Two destinations over the same posthog-js instance report every exception twice."
+        source: "packages/adapters/posthog/README.md#behavior"
+        priority: MEDIUM
+        status: active
+  - name: flare-devtools
+    slug: flare-devtools
+    domain: tooling
+    description: "Use when adding the Flare inspector (@priemskiyyy/flare-devtools) to an application or using it to find a missing report: FlareDevtools for React, Vue and Solid, createDevtools as a Svelte attachment, the framework-free FlareDevtools class with mount, unmount, setFlare and setMaxEvents, FlareDevtoolsPanel, flareDevtoolsPlugin for TanStack Devtools, keeping it out of production builds, and reading the timeline of drops, routing and destination outcomes."
+    packages:
+      - "@priemskiyyy/flare-devtools"
+    tasks:
+      - Mount the inspector in development
+      - Add Flare to TanStack Devtools
+      - Find a missing report
+    covers: []
+    failure_modes:
+      - mistake: "Shipping the inspector in production"
+        mechanism: "Without a condition the bundler can remove, every user downloads the inspector and sees its launcher."
+        source: "packages/devtools/README.md#mount-it"
+        priority: HIGH
+        status: active
+      - mistake: "A wrapper outside `FlareProvider`"
+        mechanism: "`<FlareDevtools />` from a binding entry, and `createDevtools()`, read the Flare from the provider and throw `INVALID_CONFIGURATION` outside it."
+        source: "src/react.ts, src/svelte.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Mounting one instance twice"
+        mechanism: "Calling `devtools.mount` again, for example from an effect that never unmounts, throws `INVALID_CONFIGURATION`."
+        source: "src/FlareDevtools.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Looking for report content in the panel"
+        mechanism: "The inspector never shows tags, contexts, messages or a destination's provider error, by design."
+        source: "packages/devtools/README.md#privacy"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting events from before it mounted"
+        mechanism: "The timeline starts when the inspector mounts. An inspector rendered only after a route change shows the current destination statuses but not the drops and failures that happened earlier."
+        source: "packages/devtools/README.md#what-it-shows"
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: migrate-to-flare
+    question: "Write the migration skill from direct provider SDK calls to Flare."
+    context: "Each adapter README covers its provider; the move itself (identity calls, global handlers, duplicate owners) has its own mistakes."
+    status: open
+  - skill: bugsnag-adapter
+    question: "Write the bugsnag adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: crashlytics-adapter
+    question: "Write the crashlytics adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: datadog-adapter
+    question: "Write the datadog adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: datadog-logs-adapter
+    question: "Write the datadog-logs adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: datadog-react-native-adapter
+    question: "Write the datadog-react-native adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: opentelemetry-adapter
+    question: "Write the opentelemetry adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: posthog-react-native-adapter
+    question: "Write the posthog-react-native adapter skill."
+    context: "posthog-adapter covers the browser package; the React Native SDK has its own identity and flush behavior."
+    status: open
+  - skill: trace-breadcrumbs
+    question: "Write the skill for bridging Trace events into breadcrumbs."
+    context: "identity-and-metadata covers breadcrumbs in general; the bridge's mapping and stop lifecycle have their own mistakes."
+    status: open
+  - skill: svelte-flare
+    question: "Run a Svelte component test from the skill under vitest."
+    context: "The Svelte examples are checked by svelte-check, but the skill describes testing in prose; React, Vue and Solid have a runnable boundary test."
+    status: open
+  - skill: solid-flare
+    question: "Exercise the server render and hydration replay that the skill describes."
+    context: "The double report on hydration is Solid's documented behavior and the README's; no test in this repository hydrates a guarded tree."
+    status: open
+  - skill: sentry-adapter
+    question: "Verify React Native behavior on a device."
+    context: "withScope answering undefined and the native flush handoff come from the adapter source and README; nothing here runs on a device."
+    status: open
+tensions:
+  - name: Who owns uncaught errors
+    skills:
+      - report-errors
+      - sentry-adapter
+      - posthog-adapter
+      - http-adapter
+      - vue-flare
+    description: "Provider SDKs capture uncaught errors and crashes themselves, outside Flare, while with only HTTP, console or OpenTelemetry destinations nothing does; Vue's own errorHandler is a second path."
+    implication: "Adding a global handler next to a provider SDK reports every uncaught error twice, and relying on Flare alone with only the HTTP destination loses them."
+  - name: Who holds identity
+    skills:
+      - identity-and-metadata
+      - sentry-adapter
+      - posthog-adapter
+    description: "Flare sets the user per report and Sentry takes it from the report, while PostHog keeps its own person and Flare only checks that it matches."
+    implication: "Applying Sentry's rule to PostHog (set the user through Flare only) skips every signed-in report as identity-mismatch; applying PostHog's rule to Sentry (identify in the SDK) never reaches Flare's reports."
+  - name: Boundary reach across bindings
+    skills:
+      - react-flare
+      - vue-flare
+      - solid-flare
+      - svelte-flare
+    description: "Vue's boundary also catches handler, watcher and lifecycle errors and swaps in its fallback; React, Solid and Svelte boundaries see render errors only. On the server React and Svelte boundaries catch nothing, Vue reports and renders nothing, and Solid reports twice."
+    implication: "Carrying the React habit to Vue replaces a section with its fallback for a recoverable handler error; carrying the Vue habit to the others leaves handler errors unreported."
+  - name: What submitted proves
+    skills:
+      - report-errors
+      - http-adapter
+      - sentry-adapter
+      - posthog-adapter
+      - write-adapter
+    description: "A submitted outcome means the boundary its evidence names: an SDK call that returned for Sentry and PostHog, a backend's answer for HTTP."
+    implication: "Treating every submitted outcome as stored skips the checks a destination needs, and recapturing after indeterminate files duplicates."
+cross_references:
+  - from: test-error-reporting
+    to: write-adapter
+    reason: "An adapter of your own is verified with the conformance suite and its own tests beside the mock adapter."
+  - from: flare-runtime
+    to: flare-devtools
+    reason: "The diagnostics the runtime records are what the panel shows."
+  - from: identity-and-metadata
+    to: posthog-adapter
+    reason: "PostHog sends a report only while its person is the report's user."
+  - from: privacy-and-routing
+    to: sentry-adapter
+    reason: "What Sentry collects by itself is outside Flare's redaction; harden it with Sentry's own options."
+  - from: report-errors
+    to: react-flare
+    reason: "Render errors belong to the binding's boundary, handler errors to flare.capture."

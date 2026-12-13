@@ -1,0 +1,482 @@
+library:
+  name: flare-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: flare-runtime
+    slug: flare-runtime
+    domain: runtime
+    package: packages/core
+    path: skills/flare-runtime/SKILL.md
+    description:
+      "Use when setting up or driving the Flare error reporting runtime
+      (@priemskiyyy/flare): new Flare({ destinations, defaults, timeout, buffer
+      }), start and its retry, flush before a page hides or a process exits,
+      dispose, the status and destination status observables,
+      flare.destination(name) and its native handle, flare.diagnostics, one
+      Flare per application or per server, or reading reporting state outside
+      components."
+    sources:
+      - src/utils/Flare.ts
+      - src/types/FlareOptions.ts
+      - src/types/ObservableValue.ts
+      - src/types/DestinationHandle.ts
+      - priemskiyyy/flare:docs/mental-model.md
+      - priemskiyyy/flare:docs/configuration.md
+      - priemskiyyy/flare:docs/flush.md
+      - priemskiyyy/flare:docs/native-access.md
+      - priemskiyyy/flare:docs/server-rendering.md
+    requires: []
+    purpose: "Teach the lifecycle of one Flare: who creates, starts, flushes and
+      disposes it, how code outside components observes runtime and destination
+      status through subscriptions instead of copied values, and what a
+      destination's native handle gives and bypasses."
+  - name: report-errors
+    slug: report-errors
+    domain: reporting
+    package: packages/core
+    path: skills/report-errors/SKILL.md
+    references:
+      - references/outcomes.md
+    description: "Use when reporting errors through Flare (@priemskiyyy/flare):
+      flare.capture and flare.message with tags, contexts, level, operation, to
+      and dedupe, what happens to a thrown non-Error value, receipts and their
+      settled outcomes, duplicates and error storms, scopes for one unit of
+      work, or deciding who reports uncaught errors and native crashes so
+      nothing is reported twice. Not for configuring users and typed metadata
+      (identity-and-metadata) or redaction and routing (privacy-and-routing)."
+    sources:
+      - src/utils/Flare.ts
+      - src/types/CaptureOptions.ts
+      - src/types/Receipt.ts
+      - src/types/DestinationOutcome.ts
+      - priemskiyyy/flare:docs/capture-and-message.md
+      - priemskiyyy/flare:docs/receipts.md
+      - priemskiyyy/flare:docs/automatic-capture.md
+      - priemskiyyy/flare:docs/scopes.md
+      - priemskiyyy/flare:docs/troubleshooting.md
+    requires:
+      - flare-runtime
+    purpose:
+      "Teach how application code reports a failure through one Flare: pass the
+      thrown value as it is, describe it with per-report options or a scope,
+      read the receipt only when the outcome matters and believe only what its
+      evidence says, and leave uncaught errors to exactly one owner."
+  - name: identity-and-metadata
+    slug: identity-and-metadata
+    domain: metadata
+    package: packages/core
+    path: skills/identity-and-metadata/SKILL.md
+    description:
+      "Use when wiring sign-in, sign-out and account switches into Flare
+      (@priemskiyyy/flare) or attaching metadata: flare.user, flare.tag,
+      flare.context, flare.breadcrumb, session versus per-report options,
+      defaults, scopes that go stale after an account change, per-request scopes
+      on a server, or typing tags, contexts and breadcrumbs with a Standard
+      Schema validator such as Zod, Valibot or ArkType."
+    sources:
+      - src/utils/Flare.ts
+      - src/types/FlareSchema.ts
+      - src/types/FlareUser.ts
+      - src/types/FlareScope.ts
+      - src/types/ReportOptions.ts
+      - priemskiyyy/flare:docs/identity.md
+      - priemskiyyy/flare:docs/metadata.md
+      - priemskiyyy/flare:docs/scopes.md
+    requires:
+      - flare-runtime
+    purpose:
+      "Teach how Flare ties metadata to an account: one user id per identity,
+      session metadata that an id change clears, per-report options and scopes
+      that never touch the session, and a schema that makes metadata names and
+      shapes a typed contract checked at the call and at runtime."
+  - name: privacy-and-routing
+    slug: privacy-and-routing
+    domain: privacy-routing
+    package: packages/core
+    path: skills/privacy-and-routing/SKILL.md
+    description:
+      "Use when keeping secrets and personal data out of Flare reports or
+      choosing where reports go (@priemskiyyy/flare): privacy.redact with
+      isSensitiveKey, privacy.scrub for free text, privacy.limits, what a
+      failing redactor or scrubber costs, defaults.to as a list or a per-report
+      function, a report's own to, routing per environment, filtering a report
+      out, and what native SDK calls bypass."
+    sources:
+      - src/types/FlarePrivacy.ts
+      - src/utils/isSensitiveKey.ts
+      - src/types/FlareOptions.ts
+      - priemskiyyy/flare:docs/privacy.md
+      - priemskiyyy/flare:docs/routing.md
+      - priemskiyyy/flare:docs/configuration.md
+    requires:
+      - flare-runtime
+    purpose:
+      "Teach the two policies the core applies before any destination sees a
+      report: redaction, scrubbing and bounds that fail closed, and typed
+      routing that never widens a report's audience when a rule breaks."
+  - name: test-error-reporting
+    slug: test-error-reporting
+    domain: testing
+    package: packages/core
+    path: skills/test-error-reporting/SKILL.md
+    description: "Use when testing code that reports through Flare
+      (@priemskiyyy/flare): createMockAdapter from @priemskiyyy/flare/mock,
+      asserting on the sanitized report a destination received, holding,
+      settling and failing submissions, a destination whose start fails, fake
+      timers with the now option, disposing between tests, and rendering
+      framework bindings over a mock-backed Flare. For testing an adapter you
+      wrote, see write-adapter."
+    sources:
+      - src/mock/createMockAdapter.ts
+      - priemskiyyy/flare:docs/testing.md
+    requires:
+      - flare-runtime
+    purpose:
+      "Teach tests that keep the real Flare and replace only the destination:
+      the mock adapter records the frozen, sanitized report exactly as a
+      provider would receive it and lets the test decide when and how each
+      provider answers, so schema, privacy and routing stay under test."
+  - name: write-adapter
+    slug: write-adapter
+    domain: adapters
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description: "Use when connecting Flare (@priemskiyyy/flare) to an error
+      reporting provider that has no adapter, or reviewing an adapter:
+      ReporterAdapter with name and open, the session's native, submit, flush,
+      ambient and dispose, SanitizedError, submission results with evidence and
+      losses, FlareError codes NOT_INITIALIZED, UNSUPPORTED and
+      SUBMISSION_FAILED, the abort signal and identity generation, ambient
+      mirrors, and the testReporterAdapter conformance suite from
+      @priemskiyyy/flare/testing."
+    sources:
+      - src/types/ReporterAdapter.ts
+      - src/types/ReporterSession.ts
+      - src/types/SubmissionResult.ts
+      - src/types/SubmissionContext.ts
+      - src/types/AmbientReporterContext.ts
+      - src/utils/SanitizedError.ts
+      - src/testing/testReporterAdapter.ts
+      - priemskiyyy/flare:docs/writing-an-adapter.md
+    requires:
+      - flare-runtime
+    purpose:
+      "Teach the adapter contract: a cold factory over an SDK the application
+      owns, a session that maps one sanitized report onto one provider event
+      without touching provider globals, honest results with the weakest true
+      evidence and the losses the provider cannot carry, and the conformance
+      suite plus the tests it cannot replace."
+  - name: react-flare
+    slug: react-flare
+    domain: framework-bindings
+    package: packages/react
+    path: skills/react-flare/SKILL.md
+    description: "Use when adding Flare (@priemskiyyy/flare-react) to a React or
+      React Native application: FlareProvider, useFlare, useFlareStatus and
+      useDestinationStatus with their onChange callback, FlareErrorBoundary with
+      fallback, reset, capture options and onError, the react component stack
+      context, typing with the Register interface, what a boundary does not
+      catch, server rendering and hydration, React Strict Mode, and duplicate
+      reports from a provider's own boundary or console capture."
+    sources:
+      - src/context/FlareProvider.tsx
+      - src/components/FlareErrorBoundary.tsx
+      - src/hooks/useFlare.ts
+      - src/hooks/useDestinationStatus.ts
+      - src/hooks/internal/useObservableValue.ts
+      - src/types/Register.ts
+      - priemskiyyy/flare:docs/react.md
+      - priemskiyyy/flare:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+      - "@priemskiyyy/flare#report-errors"
+    purpose:
+      "Teach the React binding as a thin view over one Flare created outside
+      React: a provider that owns no lifetime, hooks that subscribe instead of
+      reading once, a boundary that reports render errors exactly once, and
+      flare.capture for everything a boundary cannot see."
+  - name: vue-flare
+    slug: vue-flare
+    domain: framework-bindings
+    package: packages/vue
+    path: skills/vue-flare/SKILL.md
+    description:
+      "Use when adding Flare (@priemskiyyy/flare-vue) to a Vue 3.5+ or
+      Nuxt application: FlareProvider, useFlare as a computed ref,
+      useFlareStatus and useDestinationStatus as read-only refs with a name ref
+      or getter and an onChange callback, FlareErrorBoundary with its fallback
+      slot, capture and onError, the vue context, what Vue's error capture
+      reaches including event handlers, watchers and lifecycle hooks,
+      app.config.errorHandler, server rendering and hydration, and typing with
+      the Register interface."
+    sources:
+      - src/context/FlareProvider.ts
+      - src/components/FlareErrorBoundary.ts
+      - src/composables/useFlare.ts
+      - src/composables/useDestinationStatus.ts
+      - src/composables/internal/useObservableValue.ts
+      - src/composables/internal/useFlareContext.ts
+      - src/types/Register.ts
+      - priemskiyyy/flare:docs/vue.md
+      - priemskiyyy/flare:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+      - "@priemskiyyy/flare#report-errors"
+    purpose:
+      "Teach the Vue binding as a thin view over one Flare created outside Vue:
+      a provider that owns no lifetime, composables that return live refs to
+      read through .value inside setup, and a boundary built on onErrorCaptured
+      that reports once, stops the error and swaps in its fallback, also for
+      handler and watcher errors."
+  - name: solid-flare
+    slug: solid-flare
+    domain: framework-bindings
+    package: packages/solid
+    path: skills/solid-flare/SKILL.md
+    description:
+      "Use when adding Flare (@priemskiyyy/flare-solid) to a Solid 1.9+
+      or SolidStart application: FlareProvider, useFlare as an accessor,
+      useFlareStatus and useDestinationStatus as accessors with a name accessor
+      and an onChange callback, FlareErrorBoundary over Solid's ErrorBoundary
+      with fallback, reset, capture and onError, what it does not catch, reading
+      accessors inside tracked scopes, server rendering with the hydration
+      replay, and typing with the Register interface."
+    sources:
+      - src/context/FlareProvider.ts
+      - src/components/FlareErrorBoundary.ts
+      - src/primitives/useFlare.ts
+      - src/primitives/useDestinationStatus.ts
+      - src/primitives/internal/useObservableValue.ts
+      - src/types/Register.ts
+      - priemskiyyy/flare:docs/solid.md
+      - priemskiyyy/flare:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+      - "@priemskiyyy/flare#report-errors"
+    purpose:
+      "Teach the Solid binding as a thin view over one Flare created outside
+      Solid: a provider that owns no lifetime, primitives that return accessors
+      to call inside JSX or effects, and a boundary that reports what Solid's
+      ErrorBoundary catches once, with flare().capture for handlers and async
+      code."
+  - name: svelte-flare
+    slug: svelte-flare
+    domain: framework-bindings
+    package: packages/svelte
+    path: skills/svelte-flare/SKILL.md
+    description:
+      "Use when adding Flare (@priemskiyyy/flare-svelte) to a Svelte 5.7+
+      or SvelteKit application: FlareProvider, useFlare, useFlareStatus and
+      useDestinationStatus as objects read through current, a name getter and an
+      onChange callback, calling them during component initialization,
+      FlareErrorBoundary over svelte:boundary with the fallback snippet, capture
+      and onError, what it does not catch, server rendering where a boundary
+      catches nothing, and typing with the Register interface."
+    sources:
+      - src/context/FlareProvider.svelte
+      - src/components/FlareErrorBoundary.svelte
+      - src/types/FlareErrorBoundaryProps.ts
+      - src/utilities/useFlare.ts
+      - src/utilities/useDestinationStatus.ts
+      - src/utilities/internal/useObservableValue.svelte.ts
+      - src/utilities/internal/useFlareContext.ts
+      - src/types/Register.ts
+      - priemskiyyy/flare:docs/svelte.md
+      - priemskiyyy/flare:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+      - "@priemskiyyy/flare#report-errors"
+    purpose:
+      "Teach the Svelte binding as a thin view over one Flare created outside
+      Svelte: a provider that owns no lifetime, utilities that return live {
+      current } objects read during component initialization, and a boundary
+      that reports what svelte:boundary catches once, with flare.current.capture
+      for handlers, async code and server render errors."
+  - name: sentry-adapter
+    slug: sentry-adapter
+    domain: adapters
+    package: packages/adapters/sentry
+    path: skills/sentry-adapter/SKILL.md
+    description: "Use when sending Flare (@priemskiyyy/flare-sentry) reports to
+      Sentry with @sentry/browser, @sentry/react or @sentry/react-native: the
+      sentry({ sdk, ambient }) destination, initializing Sentry before
+      flare.start(), NOT_INITIALIZED and SUBMISSION_FAILED, what an event id
+      proves, the flare.report_id tag, tag length losses, the ambient mirror
+      into Sentry's global scope, who owns unhandled errors, and calling the SDK
+      through native."
+    sources:
+      - src/sentry.ts
+      - src/types/SentryAdapterOptions.ts
+      - src/utils/applyReportToEvent.ts
+      - src/utils/createAmbientMirror.ts
+      - src/utils/constants/event.ts
+      - src/utils/constants/limits.ts
+      - priemskiyyy/flare:packages/adapters/sentry/README.md
+      - priemskiyyy/flare:docs/automatic-capture.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+    purpose:
+      "Teach the Sentry destination as a per-event mapping over an SDK the
+      application initialized: Flare sets nothing on Sentry's shared scopes
+      unless the ambient mirror is asked for, the user and tags come from Flare
+      rather than Sentry.setUser, Sentry keeps owning unhandled errors and
+      native crashes, and an event id proves only that the call returned."
+  - name: http-adapter
+    slug: http-adapter
+    domain: adapters
+    package: packages/adapters/http
+    path: skills/http-adapter/SKILL.md
+    description:
+      "Use when sending Flare (@priemskiyyy/flare-http) reports to your
+      own backend: the http({ request }) destination over fetch or your API
+      client, resolving only once the backend accepted the report, returning {
+      id }, the abort signal, report.id as the idempotency key, the JSON body
+      and the endpoint contract, auth-subject-mismatch after an account change,
+      retries in your client, flush reporting unsupported, and uncaught errors
+      when no provider SDK owns them."
+    sources:
+      - src/http.ts
+      - src/types/HttpAdapterOptions.ts
+      - src/types/HttpRequest.ts
+      - src/types/HttpAcknowledgement.ts
+      - priemskiyyy/flare:packages/adapters/http/README.md
+      - priemskiyyy/flare:docs/http-backend.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+    purpose: "Teach the HTTP destination as a contract the application's request
+      function must keep: its resolution is backend-acknowledged evidence, so it
+      resolves only after the backend accepted this exact report, passes the
+      signal, sends the idempotency key, and leaves retry and queueing to the
+      client."
+  - name: posthog-adapter
+    slug: posthog-adapter
+    domain: adapters
+    package: packages/adapters/posthog
+    path: skills/posthog-adapter/SKILL.md
+    description:
+      "Use when sending Flare (@priemskiyyy/flare-posthog) exceptions to
+      PostHog error tracking in the browser with posthog-js: the posthog({ sdk
+      }) destination, keeping posthog.identify and flare.user on the same id,
+      identity-mismatch skips, messages skipped as unsupported-report-kind,
+      reserved property names such as $set and distinct_id, $exception_steps
+      from breadcrumbs, provider-filtered drops, NOT_INITIALIZED and
+      UNSUPPORTED, exception autocapture, and no flush or ambient mirror."
+    sources:
+      - src/posthog.ts
+      - src/types/PostHogAdapterOptions.ts
+      - src/types/PostHogLike.ts
+      - src/utils/constants/properties.ts
+      - priemskiyyy/flare:packages/adapters/posthog/README.md
+      - priemskiyyy/flare:docs/identity.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+      - "@priemskiyyy/flare#identity-and-metadata"
+    purpose:
+      "Teach the PostHog destination as one $exception event per report, sent
+      only while PostHog identifies the report's own user: the application keeps
+      posthog.identify and flare.user in step, routes messages elsewhere, keeps
+      metadata names out of PostHog's reserved space, and gives autocaptured
+      exceptions one owner."
+  - name: flare-devtools
+    slug: flare-devtools
+    domain: tooling
+    package: packages/devtools
+    path: skills/flare-devtools/SKILL.md
+    description:
+      "Use when adding the Flare inspector (@priemskiyyy/flare-devtools)
+      to an application or using it to find a missing report: FlareDevtools for
+      React, Vue and Solid, createDevtools as a Svelte attachment, the
+      framework-free FlareDevtools class with mount, unmount, setFlare and
+      setMaxEvents, FlareDevtoolsPanel, flareDevtoolsPlugin for TanStack
+      Devtools, keeping it out of production builds, and reading the timeline of
+      drops, routing and destination outcomes."
+    sources:
+      - src/FlareDevtools.ts
+      - src/FlareDevtoolsPanel.ts
+      - src/flareDevtoolsPlugin.ts
+      - src/internal/getPluginPanel.ts
+      - src/react.ts
+      - src/vue.ts
+      - src/solid.ts
+      - src/svelte.ts
+      - priemskiyyy/flare:packages/devtools/README.md
+      - priemskiyyy/flare:docs/devtools.md
+    requires:
+      - "@priemskiyyy/flare#flare-runtime"
+    purpose:
+      "Teach the inspector as a development-only reader of flare.diagnostics:
+      mounted once per page from the binding's wrapper or the class, inside the
+      provider or given the Flare explicitly, removed from production builds,
+      and used to follow a report from capture to its outcome without ever
+      showing report content."
+  - name: migrate-to-flare
+    slug: migrate-to-flare
+    domain: adoption
+    package: packages/core
+    path: skills/migrate-to-flare/SKILL.md
+    status: planned
+    description: "Moving from direct Sentry, Bugsnag, PostHog or Datadog calls to Flare."
+  - name: bugsnag-adapter
+    slug: bugsnag-adapter
+    domain: adapters
+    package: packages/adapters/bugsnag
+    path: skills/bugsnag-adapter/SKILL.md
+    status: planned
+    description: "Bugsnag through @priemskiyyy/flare-bugsnag."
+  - name: crashlytics-adapter
+    slug: crashlytics-adapter
+    domain: adapters
+    package: packages/adapters/crashlytics
+    path: skills/crashlytics-adapter/SKILL.md
+    status: planned
+    description: "Firebase Crashlytics on React Native through
+      @priemskiyyy/flare-crashlytics."
+  - name: datadog-adapter
+    slug: datadog-adapter
+    domain: adapters
+    package: packages/adapters/datadog
+    path: skills/datadog-adapter/SKILL.md
+    status: planned
+    description: "Datadog RUM in the browser through @priemskiyyy/flare-datadog."
+  - name: datadog-logs-adapter
+    slug: datadog-logs-adapter
+    domain: adapters
+    package: packages/adapters/datadog-logs
+    path: skills/datadog-logs-adapter/SKILL.md
+    status: planned
+    description: "Datadog Logs in the browser through @priemskiyyy/flare-datadog-logs."
+  - name: datadog-react-native-adapter
+    slug: datadog-react-native-adapter
+    domain: adapters
+    package: packages/adapters/datadog-react-native
+    path: skills/datadog-react-native-adapter/SKILL.md
+    status: planned
+    description: "Datadog RUM on React Native through
+      @priemskiyyy/flare-datadog-react-native."
+  - name: opentelemetry-adapter
+    slug: opentelemetry-adapter
+    domain: adapters
+    package: packages/adapters/opentelemetry
+    path: skills/opentelemetry-adapter/SKILL.md
+    status: planned
+    description: "OpenTelemetry Logs through @priemskiyyy/flare-opentelemetry."
+  - name: posthog-react-native-adapter
+    slug: posthog-react-native-adapter
+    domain: adapters
+    package: packages/adapters/posthog-react-native
+    path: skills/posthog-react-native-adapter/SKILL.md
+    status: planned
+    description: "PostHog error tracking on React Native through
+      @priemskiyyy/flare-posthog-react-native."
+  - name: trace-breadcrumbs
+    slug: trace-breadcrumbs
+    domain: integrations
+    package: packages/trace
+    path: skills/trace-breadcrumbs/SKILL.md
+    status: planned
+    description: "Trace analytics events as Flare breadcrumbs through
+      @priemskiyyy/flare-trace."
+distribution:
+  mode: none
