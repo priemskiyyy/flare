@@ -19,7 +19,13 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/flare-runtime",
+    "skills/report-errors",
+    "skills/identity-and-metadata",
+    "skills/privacy-and-routing",
+    "skills/test-error-reporting",
+    "skills/write-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -55,7 +61,8 @@
     "typescript",
     "flare",
     "react-native",
-    "expo"
+    "expo",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/flare/",
   "peerDependencies": {
