@@ -414,6 +414,18 @@
       "evidence": [
         "Changed: packages/vue/README.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "f3e33c822db75b92862a2df2852527f9aecad5d748d25f4e89653dfb9d3062ae",
+      "snapshot": {
+        "CONTRIBUTING.md": "af4bc63f6a127b96c9d74775f00c34b912ef87335bc882eff604bffe37bc6e2c"
+      },
+      "head": "fb70c8870531227930f8c3a24d89640f27cd50da",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at fb70c8870531227930f8c3a24d89640f27cd50da"
+      ]
     }
   }
 }
