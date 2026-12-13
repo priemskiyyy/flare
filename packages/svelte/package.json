@@ -22,7 +22,8 @@
     "!dist/**/*.fixture.*",
     "!dist/**/*.contracts.*",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-flare"
   ],
   "types": "./dist/index.d.ts",
   "svelte": "./dist/index.js",
@@ -50,7 +51,8 @@
     "error-boundary",
     "error-reporting",
     "typescript",
-    "flare"
+    "flare",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/flare/"
 }
