@@ -502,7 +502,7 @@ const surfaces = [
   [datadogLogs, ["datadogLogs"]],
   [opentelemetry, ["opentelemetry"]],
   [trace, ["traceBreadcrumbs"]],
-  [devtools, ["FlareDevtools", "FlareDevtoolsPanel"]],
+  [devtools, ["FlareDevtools", "FlareDevtoolsPanel", "flareDevtoolsPlugin"]],
   [react, ["FlareErrorBoundary", "FlareProvider", "useDestinationStatus", "useFlare", "useFlareStatus"]],
   [vue, ["FlareErrorBoundary", "FlareProvider", "useDestinationStatus", "useFlare", "useFlareStatus"]],
   [solid, ["FlareErrorBoundary", "FlareProvider", "useDestinationStatus", "useFlare", "useFlareStatus"]],

@@ -1,5 +1,6 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { vi } from "vitest";
 
 export const createFlare = () => {
   const mock = createMockAdapter({ name: "mocked" });
@@ -29,3 +30,29 @@ export const getEventTypes = (inspector: HTMLElement) =>
     inspector.querySelectorAll(".event-type"),
     (element) => element.textContent,
   );
+
+/** The TanStack Devtools shell measures its panes, which jsdom cannot. */
+export const stubResizeObserver = () => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+};
+
+/** The shell loads its UI asynchronously, so a plugin's pane appears after a few turns. */
+export const waitForPluginPane = (pluginId: string) =>
+  vi.waitFor(() => {
+    const pane = document.querySelector(
+      `[data-testid="plugin-pane-${pluginId}"]`,
+    );
+
+    if (pane === null) {
+      throw new Error(`Expected the ${pluginId} pane`);
+    }
+
+    return { pane, ...getDevtoolsHost(pane) };
+  });

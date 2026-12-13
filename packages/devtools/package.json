@@ -1,7 +1,7 @@
 {
   "name": "@priemskiyyy/flare-devtools",
   "version": "0.1.0",
-  "description": "Devtools for flare: a framework-independent inspector for destination statuses, buffers, pending receipts and a payload-free timeline, with React, Vue, Solid and Svelte wrappers.",
+  "description": "Devtools for flare: a framework-independent inspector for destination statuses, buffers, pending receipts and a payload-free timeline, with React, Vue, Solid and Svelte wrappers and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -93,10 +93,13 @@
     "@priemskiyyy/flare-react": "workspace:*",
     "@priemskiyyy/flare-solid": "workspace:*",
     "@priemskiyyy/flare-svelte": "workspace:*",
-    "@priemskiyyy/flare-vue": "workspace:*"
+    "@priemskiyyy/flare-vue": "workspace:*",
+    "@tanstack/devtools": "0.17.0",
+    "@tanstack/react-devtools": "0.10.15"
   },
   "keywords": [
     "devtools",
+    "tanstack-devtools",
     "inspector",
     "diagnostics",
     "error-reporting",
