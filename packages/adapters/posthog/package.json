@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/posthog-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -53,7 +54,8 @@
     "error-reporting",
     "typescript",
     "flare",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/flare/"
 }
