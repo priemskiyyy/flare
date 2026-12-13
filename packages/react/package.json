@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/react-flare"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -49,7 +50,8 @@
     "hooks",
     "error-reporting",
     "typescript",
-    "flare"
+    "flare",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/flare/"
 }
