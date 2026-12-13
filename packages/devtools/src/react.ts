@@ -10,6 +10,8 @@ import type {
 import { useFlare } from "@priemskiyyy/flare-react";
 import { createElement, useEffect, useState } from "react";
 
+import { getPluginPanel } from "src/internal/getPluginPanel";
+
 export type FlareDevtoolsProps = Omit<FlareDevtoolsOptions, "flare">;
 
 export type FlareDevtoolsPanelProps = Omit<
@@ -67,7 +69,7 @@ export const FlareDevtools = ({
 };
 
 type PanelHostProps = {
-  panel: Panel;
+  panel: Pick<Panel, "mount" | "unmount">;
   theme: FlareDevtoolsTheme | undefined;
 };
 
@@ -131,7 +133,7 @@ export const FlareDevtoolsPanel = ({
  */
 export const flareDevtoolsPlugin = (options: FlareDevtoolsPanelOptions) => {
   // The shell keeps a closed tab's portal, so its effects never clean up; the plugin owns the panel instead.
-  const panel = new Panel(options);
+  const panel = getPluginPanel(Panel, options);
 
   return {
     id: "flare",

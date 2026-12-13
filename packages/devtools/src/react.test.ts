@@ -11,7 +11,7 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { StrictMode, createElement } from "react";
+import { Fragment, StrictMode, createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -166,6 +166,32 @@ test("on the server the panel renders only its empty container and observes noth
 
   expect(html).toBe('<div style="height:100%"></div>');
   expect(subscribe).not.toHaveBeenCalled();
+});
+
+test("a plugin created again on every render keeps its panel", async () => {
+  stubResizeObserver();
+
+  const { flare } = createFlare();
+
+  const Shell = ({ title }: { title: string }) =>
+    createElement(
+      Fragment,
+      null,
+      createElement("h1", null, title),
+      createElement(TanStackDevtools, {
+        config: { defaultOpen: true },
+        plugins: [{ ...flareDevtoolsPlugin({ flare }), defaultOpen: true }],
+      }),
+    );
+
+  const view = render(createElement(Shell, { title: "Inbox" }));
+  const { host } = await waitForPluginPane("flare");
+
+  view.rerender(createElement(Shell, { title: "Settings" }));
+  await act(async () => {});
+
+  expect(host.isConnected).toBe(true);
+  expect((await waitForPluginPane("flare")).host).toBe(host);
 });
 
 test("the plugin renders the inspector in a TanStack Devtools pane, closing its tab unmounts it, and reopening mounts it with the same timeline", async () => {

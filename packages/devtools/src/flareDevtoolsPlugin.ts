@@ -1,5 +1,6 @@
 import { FlareDevtoolsPanel } from "src/FlareDevtoolsPanel";
 import type { FlareDevtoolsPanelOptions } from "src/FlareDevtoolsPanel";
+import { getPluginPanel } from "src/internal/getPluginPanel";
 import type { FlareDevtoolsTheme } from "src/types/FlareDevtoolsTheme";
 
 /**
@@ -16,7 +17,7 @@ import type { FlareDevtoolsTheme } from "src/types/FlareDevtoolsTheme";
  * ```
  */
 export const flareDevtoolsPlugin = (options: FlareDevtoolsPanelOptions) => {
-  const panel = new FlareDevtoolsPanel(options);
+  const panel = getPluginPanel(FlareDevtoolsPanel, options);
 
   return {
     id: "flare",
