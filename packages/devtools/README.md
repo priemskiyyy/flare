@@ -49,6 +49,23 @@ devtools.mount(document.body.appendChild(document.createElement("div")));
 
 Keep it out of production builds with a condition your bundler can remove, as above. The inspector is a development tool, and nothing in Flare depends on it.
 
+## TanStack Devtools
+
+In an application that already uses [TanStack Devtools](https://tanstack.com/devtools), add Flare as a plugin. It renders the inspector in a TanStack pane, without the launcher, and follows the shell's theme:
+
+```tsx
+import { flareDevtoolsPlugin } from "@priemskiyyy/flare-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+
+export const Devtools = () => (
+  <TanStackDevtools plugins={[flareDevtoolsPlugin({ flare })]} />
+);
+```
+
+The plugin takes the Flare explicitly, because the shell is usually rendered outside the `FlareProvider`. `flareDevtoolsPlugin` from the main entry does the same for `TanStackDevtoolsCore` in any framework. Closing the tab unmounts the inspector and keeps its timeline for when the tab is opened again.
+
+`FlareDevtoolsPanel` mounts the inspector into an element of your own instead: it fills the element, has no launcher, close button, docking or resizing, and takes a `theme`. React has a `FlareDevtoolsPanel` component that reads the Flare from its provider.
+
 ## Options
 
 | Option          | Default | Meaning                                                                       |
@@ -58,6 +75,8 @@ Keep it out of production builds with a condition your bundler can remove, as ab
 | `maxEvents`     | `200`   | Events kept in memory, clamped to 1 to 1000.                                  |
 
 The class also has `unmount()`, `setFlare(flare)` and `setMaxEvents(count)`. Mounting twice throws; unmounting twice does nothing. Recorded events survive an unmount, so the timeline is still there when the inspector is mounted again.
+
+`FlareDevtoolsPanel` and `flareDevtoolsPlugin` take `flare` and `maxEvents`. The panel's `mount(element, { theme })` renders into `element`, with `theme` being `"light"`, `"dark"` or left out to follow the system. Calling it again with the same element only applies the theme and keeps the panel's state; another element moves the panel there. It has the same `unmount()`, `setFlare(flare)` and `setMaxEvents(count)`. The plugin has the id `flare` and the name `Flare`. The React `FlareDevtoolsPanel` takes `maxEvents` and `theme`.
 
 ## What it shows
 
@@ -87,7 +106,7 @@ The launcher and every control are native buttons with a visible focus ring. The
 
 ## Tests
 
-The tests render into a real shadow root in jsdom and query it by role, over Flare's mock adapter. They count live listeners to prove that unmounting leaves none behind, render each wrapper through its own binding, render on the server to prove the wrappers are inert there, and assert that a secret placed in a report appears nowhere in the panel. The example's browser tests open the panel in Chromium and check that it lists every destination. Resizing and pointer dragging are not covered in a browser.
+The tests render into a real shadow root in jsdom and query it by role, over Flare's mock adapter. They count live listeners to prove that unmounting leaves none behind, render each wrapper through its own binding, run both TanStack plugins inside the real TanStack Devtools shell, closing and reopening the React plugin's tab, render on the server to prove the wrappers are inert there, and assert that a secret placed in a report appears nowhere in the panel. The example's browser tests open the panel in Chromium and check that it lists every destination. Resizing and pointer dragging are not covered in a browser.
 
 ## License
 

@@ -1,5 +1,5 @@
 ---
-description: "Mount the Flare devtools to see each destination's status and queues, and follow a report from capture to its outcome, without exposing report content."
+description: "Mount the Flare devtools, or add them to TanStack Devtools as a plugin, to see each destination's status and queues and follow a report from capture to its outcome, without exposing report content."
 ---
 
 # Devtools
@@ -37,6 +37,34 @@ devtools.mount(document.body.appendChild(document.createElement("div")));
 ```
 
 Keep it out of production with a condition your bundler can remove, as above.
+
+## TanStack Devtools
+
+If your application already uses [TanStack Devtools](https://tanstack.com/devtools), add Flare as a plugin instead of mounting a second panel. The plugin renders the inspector in a TanStack pane, without the launcher, and follows the shell's light or dark theme. The shell is usually rendered outside your `FlareProvider`, so the plugin takes the Flare as an option.
+
+```tsx
+import { flareDevtoolsPlugin } from "@priemskiyyy/flare-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+
+export const Devtools = () => (
+  <TanStackDevtools plugins={[flareDevtoolsPlugin({ flare })]} />
+);
+```
+
+Without React, pass the plugin from the main entry to `TanStackDevtoolsCore`:
+
+```ts
+import { flareDevtoolsPlugin } from "@priemskiyyy/flare-devtools";
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+
+new TanStackDevtoolsCore({ plugins: [flareDevtoolsPlugin({ flare })] }).mount(
+  document.body.appendChild(document.createElement("div")),
+);
+```
+
+Spread the plugin and add `defaultOpen: true` to open the Flare tab first. Closing the tab unmounts the inspector and stops recording. The timeline is kept, and reopening the tab shows it again.
+
+To place the inspector in a page of your own, mount `FlareDevtoolsPanel`. It fills its container, has no launcher, close button, docking or resizing, and takes an optional `theme` of `"light"` or `"dark"`, following the system without one. Mounting it again into the same element only applies the new theme. React has a `FlareDevtoolsPanel` component that reads the Flare from its provider.
 
 ## What you get
 

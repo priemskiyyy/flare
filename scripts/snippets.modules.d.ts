@@ -9,3 +9,45 @@ declare module "react-native" {
     ) => { remove: () => void };
   };
 }
+
+// Installed only inside the devtools package, so the snippets cannot reach
+// them. The plugin shapes match the real ones.
+declare module "@tanstack/devtools" {
+  export type TanStackDevtoolsPlugin = {
+    name: string;
+    id?: string;
+    defaultOpen?: boolean;
+    render: (
+      element: HTMLDivElement,
+      props: { theme: "light" | "dark"; devtoolsOpen: boolean },
+    ) => void;
+    destroy?: (pluginId: string) => void;
+  };
+
+  export class TanStackDevtoolsCore {
+    constructor(init: { plugins?: TanStackDevtoolsPlugin[] });
+    mount(element: HTMLElement): void;
+    unmount(): void;
+  }
+}
+
+declare module "@tanstack/react-devtools" {
+  import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
+  import type { JSX } from "react";
+
+  export type TanStackDevtoolsReactPlugin = Omit<
+    TanStackDevtoolsPlugin,
+    "render"
+  > & {
+    render:
+      | JSX.Element
+      | ((
+          element: HTMLElement,
+          props: { theme: "light" | "dark"; devtoolsOpen: boolean },
+        ) => JSX.Element);
+  };
+
+  export const TanStackDevtools: (props: {
+    plugins?: TanStackDevtoolsReactPlugin[];
+  }) => JSX.Element | null;
+}
