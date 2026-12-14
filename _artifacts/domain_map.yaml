@@ -581,7 +581,7 @@ skills:
   - name: posthog-adapter
     slug: posthog-adapter
     domain: adapters
-    description: "Use when sending Flare (@priemskiyyy/flare-posthog) exceptions to PostHog error tracking in the browser with posthog-js: the posthog({ sdk }) destination, keeping posthog.identify and flare.user on the same id, identity-mismatch skips, messages skipped as unsupported-report-kind, reserved property names such as $set and distinct_id, $exception_steps from breadcrumbs, provider-filtered drops, NOT_INITIALIZED and UNSUPPORTED, exception autocapture, and no flush or ambient mirror."
+    description: "Use when sending Flare (@priemskiyyy/flare-posthog) exceptions to PostHog error tracking in the browser with posthog-js: initializing PostHog with error tracking before Flare starts, keeping PostHog's person and Flare's user on the same id, reading what PostHog answered, choosing metadata names PostHog accepts, routing messages elsewhere, and giving autocaptured exceptions one owner. Not for setting up the Flare (flare-runtime) or the signed-in user in general (identity-and-metadata)."
     packages:
       - "@priemskiyyy/flare-posthog"
     tasks:
