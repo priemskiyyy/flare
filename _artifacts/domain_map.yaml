@@ -319,7 +319,7 @@ skills:
   - name: react-flare
     slug: react-flare
     domain: framework-bindings
-    description: "Use when adding Flare (@priemskiyyy/flare-react) to a React or React Native application: FlareProvider, useFlare, useFlareStatus and useDestinationStatus with their onChange callback, FlareErrorBoundary with fallback, reset, capture options and onError, the react component stack context, typing with the Register interface, what a boundary does not catch, server rendering and hydration, React Strict Mode, and duplicate reports from a provider's own boundary or console capture."
+    description: "Use when adding Flare (@priemskiyyy/flare-react) to a React or React Native application: handing the one Flare to components, reporting from event handlers, showing reporting status or reacting when it changes, catching render errors with a boundary, typing destination names, rendering on the server, and avoiding duplicate reports from a provider's own boundary or console capture. Not for creating the Flare (flare-runtime) or reporting outside components (report-errors)."
     packages:
       - "@priemskiyyy/flare-react"
     tasks:

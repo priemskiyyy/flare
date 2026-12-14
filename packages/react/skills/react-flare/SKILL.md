@@ -1,12 +1,6 @@
 ---
 name: react-flare
-description: "Use when adding Flare (@priemskiyyy/flare-react) to a React or
-  React Native application: FlareProvider, useFlare, useFlareStatus and
-  useDestinationStatus with their onChange callback, FlareErrorBoundary with
-  fallback, reset, capture options and onError, the react component stack
-  context, typing with the Register interface, what a boundary does not catch,
-  server rendering and hydration, React Strict Mode, and duplicate reports
-  from a provider's own boundary or console capture."
+description: "Use when adding Flare (@priemskiyyy/flare-react) to a React or React Native application: handing the one Flare to components, reporting from event handlers, showing reporting status or reacting when it changes, catching render errors with a boundary, typing destination names, rendering on the server, and avoiding duplicate reports from a provider's own boundary or console capture. Not for creating the Flare (flare-runtime) or reporting outside components (report-errors)."
 metadata:
   purpose: "Teach the React binding as a thin view over one Flare created outside React: a provider that owns no lifetime, hooks that subscribe instead of reading once, a boundary that reports render errors exactly once, and flare.capture for everything a boundary cannot see."
   type: framework
@@ -31,7 +25,15 @@ requires:
 
 Read the flare-runtime and report-errors skills first: this binding publishes a Flare those skills create and report with.
 
-The binding is a provider, `useFlare`, two status hooks and an error boundary. It never starts, stops or disposes anything, and reporting is still `flare.capture`. Create and start the Flare in a module, outside React, so a remount, Strict Mode or a fast refresh cannot touch it.
+The binding is a provider, `useFlare`, two status hooks and an error boundary. It never starts, stops or disposes anything, and reporting is still `flare.capture`.
+
+## Rules
+
+- Create and start the Flare in a module, outside React, and hand it to `FlareProvider` (Setup).
+- Report errors from handlers, promises and timers with `flare.capture` from `useFlare` (Report from handlers with useFlare).
+- Read status with a hook's read form, and react to its changes with the hook's callback, never with an effect (Read status, or react to its changes).
+- Put `FlareErrorBoundary` inside the provider, and give a section its own boundary when it needs its own fallback (Give a section its own boundary).
+- Let only Flare report render errors: no provider boundary or console capture beside it (Common Mistakes: A second reporter for the same render error).
 
 ## Setup
 
@@ -89,11 +91,17 @@ createRoot(container).render(
 );
 ```
 
-Registering the Flare types every hook and the boundary with its destination names and schema; without it names are plain strings. The boundary adds React's component stack as the `react` context, so a schema that declares `contexts` must declare `react`, or the stack is left out as an `invalid` loss.
+- A module outside React creates and starts the Flare, so a remount, Strict Mode or a fast refresh cannot touch it.
+- Registering the Flare types every hook and the boundary with its destination names and schema. Without it, names are plain strings.
+- The boundary adds React's component stack as the `react` context. A schema that declares `contexts` must declare `react`, or the stack is left out as an `invalid` loss.
+- `FlareProvider`, the hooks and the boundary render on the server without effect. The entry carries `"use client"`, so a React Server Components tree can import it.
+- Both hooks read `idle` on the server and during the hydrating render, even when the client has already started Flare, and then update.
 
 ## Core Patterns
 
-### Report from handlers and effects with `useFlare`
+### Report from handlers with `useFlare`
+
+Use this for errors a boundary never sees, in event handlers, effects, promises and timers.
 
 ```tsx
 import { useFlare } from "@priemskiyyy/flare-react";
@@ -120,9 +128,14 @@ export const SaveButton = ({ documentId }: SaveButtonProps) => {
 };
 ```
 
-`useFlare` returns the provider's Flare and throws a `FlareError` with the code `INVALID_CONFIGURATION` outside a provider. Reading it starts nothing. Its methods are bound, so `promise.catch(flare.capture)` works.
+- `useFlare` returns the provider's Flare. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`. Reading it starts nothing.
+- Its methods are bound, so `promise.catch(flare.capture)` works.
+- A React error boundary sees errors thrown while rendering, in lifecycle methods and in constructors of the tree below it. Errors in event handlers, promises, timers, server rendering or the boundary itself never reach it.
+- On the server, catch render errors in the framework's server error hook and capture them there.
 
 ### Read status, or react to its changes
+
+Use this to show reporting status, or to act when a destination fails or recovers.
 
 ```tsx
 import { useDestinationStatus } from "@priemskiyyy/flare-react";
@@ -144,22 +157,22 @@ export const ReportingNotice = ({ onPaused }: ReportingNoticeProps) => {
 };
 ```
 
-`useFlareStatus()` reads `idle`, `started` or `disposed`; `useDestinationStatus(name)` reads `idle`, `ready`, `failed` with its `error`, or `disposed`. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. Both hooks have a read form and a react form, and one call can use both, as here:
-
 | Form       | Call                                                      | What it does                                       |
 | ---------- | --------------------------------------------------------- | -------------------------------------------------- |
 | Read form  | `const sentry = useDestinationStatus("sentry")`           | Reads the status and renders again on every change |
 | React form | `useDestinationStatus("sentry", onChange)`                | Calls `onChange` with each later status            |
-| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both                                          |
+| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both, as above                                |
 
-- `onChange` runs for each change after the component mounted, never for the status the first render read. Read the returned status when the current one matters.
-- It receives the status current when it runs, so it can skip an intermediate status but never the latest one.
+- `useFlareStatus()` reads idle, started or disposed. `useDestinationStatus(name)` reads idle, ready, failed with its `error`, or disposed. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable.
+- `onChange` runs for each change after the component mounted, never for the status the first render read. It receives the status current when it runs, so it can skip an intermediate status but never the latest one.
 - It always sees the latest props, so it needs no `useCallback`, and a new function on every render does not subscribe again.
 - It may return a promise. A throw or a rejection surfaces as an uncaught error without disturbing rendering or other listeners, and the component renders again either way.
 
 A reaction that belongs to the whole application, such as logging a failed destination, subscribes once next to `flare.start()` instead, as flare-runtime shows.
 
 ### Give a section its own boundary
+
+Use this when one part of the page needs its own fallback, tags or level.
 
 ```tsx
 import { FlareErrorBoundary } from "@priemskiyyy/flare-react";
@@ -183,17 +196,17 @@ export const CartSection = () => (
 );
 ```
 
-`fallback` is a node or a function of `{ error, reset }`; `reset` renders the children again. `capture` takes the options of `flare.capture`: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`. The boundary reports each caught error once, Strict Mode included, then calls `onError` with the `error` and the report's `receipt`. It must sit inside a `FlareProvider`, and throws while rendering when it does not.
-
-### Report what a boundary cannot see
-
-A React error boundary sees errors thrown while rendering, in lifecycle methods and in constructors of the tree below it. It does not see errors in event handlers, promises, timers, server rendering or the boundary itself. Report those with `flare.capture`, as `SaveButton` does. On the server, catch render errors in the framework's server error hook and capture them there.
-
-### Render on the server without a mismatch
-
-`FlareProvider`, the hooks and the boundary render on the server without effect, and the entry carries `"use client"`, so it can be imported from a React Server Components tree. Both hooks read `idle` on the server and during the hydrating render, even when the client has already started Flare, and then update. Never branch markup on `flare.status.get()` during render instead.
+- `fallback` is a node or a function of `{ error, reset }`, and `reset` renders the children again.
+- `capture` takes the options of `flare.capture`:
+  - `tags`, `contexts` and `level`;
+  - `operation` and `to`;
+  - `user` and `dedupe`.
+- The boundary reports each caught error once, Strict Mode included. Then it calls `onError` with the `error` and the report's `receipt`.
+- It must sit inside a `FlareProvider`, and throws while rendering when it does not.
 
 ### Test a component over a mock-backed Flare
+
+Use this to check what a boundary or a handler reported.
 
 ```tsx
 // @vitest-environment jsdom
@@ -243,7 +256,9 @@ test("the boundary reports a render error once, with the component stack", async
 });
 ```
 
-Pass the test's Flare to `FlareProvider` as the application passes its own; nothing needs module mocking. React logs every error a boundary catches through `console.error`, so the test silences that one expected log. With `Register` augmented, give the test's destinations the application's names, here `sentry`, so the provider accepts it.
+- Pass the test's Flare to `FlareProvider` as the application passes its own. Nothing needs module mocking.
+- React logs every error a boundary catches through `console.error`, so the test silences that one expected log.
+- With `Register` augmented, give the test's destinations the application's names, here `sentry`, so the provider accepts it.
 
 ## Common Mistakes
 
@@ -296,7 +311,7 @@ export const Root = () => (
 );
 ```
 
-Strict Mode runs the cleanup and the effect again on mount, and `dispose()` is permanent: the second `start()` does nothing, every report is dropped as `disposed`, and the adapters have taken back what they set up in the SDK. In production, a remount builds a new Flare with an empty session, and errors raised outside the tree have no Flare to report through. Source: docs/react.md#set-it-up, docs/flush.md#dispose.
+Strict Mode runs the cleanup and the effect again on mount, and `dispose()` is permanent. The second `start()` does nothing, every report is dropped as `disposed`, and the adapters have taken back what they set up in the SDK. In production, a remount builds a new Flare with an empty session, and errors raised outside the tree have no Flare to report through. Source: docs/react.md#set-it-up, docs/flush.md#dispose.
 
 ### HIGH: Reading status once during render
 
@@ -329,7 +344,7 @@ export const ReportingNotice = () => {
 };
 ```
 
-`get()` in render shows the value at that render and never updates when the destination later fails or becomes ready, and on the client's hydrating render it can differ from the server's `idle`. The hook subscribes and reads `idle` until hydrated. The same holds for copying a hook's value into state. Source: src/hooks/internal/useObservableValue.ts, docs/server-rendering.md#react-on-the-server.
+`get()` in render shows the value at that render and never updates when the destination later fails or becomes ready. On the client's hydrating render it can differ from the server's `idle`. The hook subscribes and reads `idle` until hydrated. The same holds for branching markup on `flare.status.get()`, and for copying a hook's value into state. Source: src/hooks/internal/useObservableValue.ts, docs/server-rendering.md#react-on-the-server.
 
 ### HIGH: Watching the hook's value with `useEffect`
 
@@ -372,19 +387,77 @@ export const ReportingNotice = ({ onPaused }: ReportingNoticeProps) => {
 };
 ```
 
-The effect acts a commit after the change, acts on mount for a failure older than the component, twice in Strict Mode, and acts again on every parent render that passes a new `onPaused`. The callback is told about each later change once and always calls the latest `onPaused`. Source: src/hooks/internal/useObservableValue.ts.
+The effect acts a commit after the change, and on mount for a failure older than the component, twice in Strict Mode. It acts again on every parent render that passes a new `onPaused`. The callback is told about each later change once and always calls the latest `onPaused`. Source: src/hooks/internal/useObservableValue.ts.
 
 ### HIGH: Expecting the boundary to catch handler and async errors
 
-A rejected `fetch` in `onClick`, a timer or an effect's promise never reaches `FlareErrorBoundary`, and the error goes unreported. Catch it and call `flare.capture`, or `.catch(flare.capture)`. Source: src/components/FlareErrorBoundary.tsx, docs/react.md#report-from-a-component.
+Wrong:
+
+```tsx
+import { FlareErrorBoundary } from "@priemskiyyy/flare-react";
+
+import { saveDocument } from "src/api";
+
+type SaveButtonProps = { documentId: string };
+
+export const SaveButton = ({ documentId }: SaveButtonProps) => (
+  <FlareErrorBoundary fallback={<p role="alert">Saving failed.</p>}>
+    <button onClick={() => saveDocument(documentId)}>Save</button>
+  </FlareErrorBoundary>
+);
+```
+
+Correct:
+
+```tsx
+import { useFlare } from "@priemskiyyy/flare-react";
+
+import { saveDocument } from "src/api";
+
+type SaveButtonProps = { documentId: string };
+
+export const SaveButton = ({ documentId }: SaveButtonProps) => {
+  const flare = useFlare();
+
+  const handleSaveClick = () => {
+    saveDocument(documentId).catch(flare.capture);
+  };
+
+  return <button onClick={handleSaveClick}>Save</button>;
+};
+```
+
+A rejected `fetch` in `onClick`, a timer or an effect's promise never reaches `FlareErrorBoundary`, and the error goes unreported. Catch it and call `flare.capture`. Source: src/components/FlareErrorBoundary.tsx, docs/react.md#report-from-a-component.
 
 ### HIGH: A second reporter for the same render error
+
+Wrong:
+
+```ts
+import * as Sentry from "@sentry/browser";
+
+Sentry.init({
+  dsn: "https://key@example.ingest.sentry.io/1",
+  integrations: [Sentry.captureConsoleIntegration({ levels: ["error"] })],
+});
+```
+
+Correct:
+
+```ts
+import * as Sentry from "@sentry/browser";
+
+Sentry.init({
+  dsn: "https://key@example.ingest.sentry.io/1",
+  integrations: [Sentry.captureConsoleIntegration({ levels: ["warn"] })],
+});
+```
 
 React 19 logs every error a boundary caught through `console.error`, so Sentry's capture console integration reports it a second time. Turn off console capture for errors. Keep `Sentry.ErrorBoundary` out of trees `FlareErrorBoundary` guards too: the innermost boundary catches the error, so one inside reports it outside Flare instead. Source: docs/react.md#one-thing-to-check-in-your-provider, packages/react/README.md.
 
 ### MEDIUM: Capturing again in `onError`
 
-`onError={({ error }) => flare.capture(error)}` reports what the boundary already reported. The same error object within `dedupe.window`, 1000 ms by default, only adds a receipt whose outcomes are `dropped` as `deduped`; a wrapped error, or a `dedupe.window` of 0, is filed twice. Use `onError` for the `receipt`, such as showing its id. Source: src/components/FlareErrorBoundary.tsx, docs/capture-and-message.md#duplicates.
+`onError={({ error }) => flare.capture(error)}` reports what the boundary already reported. The same error object within `dedupe.window`, 1000 ms by default, only adds a receipt whose outcomes are `dropped` as `deduped`. A wrapped error, or a `dedupe.window` of 0, is filed twice. Use `onError` for the `receipt`, such as showing its id. Source: src/components/FlareErrorBoundary.tsx, docs/capture-and-message.md#duplicates.
 
 ### MEDIUM: A typed schema without the `react` context
 
@@ -392,11 +465,12 @@ With `schema.contexts` declared and no `react` entry, the component stack is lef
 
 ### MEDIUM: Registering on the wrong module
 
-`declare module "@priemskiyyy/flare" { interface Register … }` types nothing: the hooks read `Register` from `@priemskiyyy/flare-react`. Without the right augmentation a misspelled destination name in `useDestinationStatus("sentri")` compiles and throws `INVALID_CONFIGURATION` at runtime. Source: src/types/Register.ts.
+`declare module "@priemskiyyy/flare" { interface Register … }` types nothing, because the hooks read `Register` from `@priemskiyyy/flare-react`. Without the right augmentation a misspelled destination name, as in `useDestinationStatus("sentri")`, compiles and throws `INVALID_CONFIGURATION` at runtime. Source: src/types/Register.ts.
 
 ## Completion
 
-- The Flare is created and started in a module, and no component calls `start()` or `dispose()`.
-- `FlareProvider` wraps the root, with `FlareErrorBoundary` inside it, and `Register` is augmented on `@priemskiyyy/flare-react`.
-- Status shown in the UI comes from `useFlareStatus` and `useDestinationStatus`.
-- Handlers and async code report with `flare.capture`, and nothing else reports the errors the boundary catches.
+- A search for `new Flare(`, `.start()` and `.dispose()` in component files finds nothing. Move each into the module that creates the Flare.
+- `FlareProvider` wraps the root, with `FlareErrorBoundary` inside it. If a boundary throws while rendering, move it inside the provider.
+- `tsc` rejects `useDestinationStatus("sentri")`. If it compiles, augment `Register` on `@priemskiyyy/flare-react`.
+- A search for `useEffect` beside `useFlareStatus` or `useDestinationStatus` finds no effect that watches a status. Move each effect's body into the hook's callback.
+- A test that renders a throwing child under the boundary sees one submission on the mock destination. If the provider shows the error twice, turn off its console capture for errors and remove its own boundary.
