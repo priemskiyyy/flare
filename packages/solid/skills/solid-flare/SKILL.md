@@ -152,9 +152,10 @@ export const ReportingNotice = (props: ReportingNoticeProps) => {
       props.onPaused(status.error);
     }
   });
+  const isPaused = () => sentry().state === "failed";
 
   return (
-    <Show when={sentry().state === "failed"}>
+    <Show when={isPaused()}>
       <p role="status">Error reports are paused.</p>
     </Show>
   );
@@ -261,11 +262,9 @@ Wrong:
 import { useDestinationStatus } from "@priemskiyyy/flare-solid";
 
 export const ReportingNotice = () => {
-  const { state } = useDestinationStatus("sentry")();
+  const isPaused = useDestinationStatus("sentry")().state === "failed";
 
-  return state === "failed" ? (
-    <p role="status">Error reports are paused.</p>
-  ) : null;
+  return isPaused ? <p role="status">Error reports are paused.</p> : null;
 };
 ```
 
@@ -278,9 +277,10 @@ import { Show } from "solid-js";
 
 export const ReportingNotice = () => {
   const sentry = useDestinationStatus("sentry");
+  const isPaused = () => sentry().state === "failed";
 
   return (
-    <Show when={sentry().state === "failed"}>
+    <Show when={isPaused()}>
       <p role="status">Error reports are paused.</p>
     </Show>
   );
