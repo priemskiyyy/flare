@@ -470,7 +470,11 @@ A `flushed` result means the provider's own flush completed; for Sentry in React
 
 ## Completion
 
-- `flare.status.get().state` reads `started`. For each destination, `flare.destination(name).status.get().state` reads `ready`. If one reads `failed`, read its `error`: for a condition the adapter checks, it is a `FlareError` whose `code` says what to fix. Fix the SDK setup and call `flare.start()` again.
+- `flare.status.get().state` reads `started`. For each destination, `flare.destination(name).status.get().state` reads `ready`. If one reads `failed`, its `error` says why the start failed:
+  - `NOT_INITIALIZED`: set the SDK up before `flare.start()`, or call `flare.start()` again after it.
+  - `UNSUPPORTED`: set the SDK up with what the adapter needs, such as PostHog's error tracking, then call `flare.start()` again.
+  - `INVALID_ANSWER`: the adapter's `open` returned no session with a `submit` function. Fix the adapter, because starting again fails the same way.
+  - Any other error is what the adapter's `open` threw. Read it before starting again.
 - A search for `new Flare(` finds one call per application or server, at module scope. Move any call inside a component or a request handler to that module.
 - Every `subscribe(` outside a component keeps the returned function, and its owner calls it. If one is dropped, keep it and call it where the owner ends.
 - Hiding the page runs `flare.flush`, and a server flushes before it exits or freezes. A search for `dispose()` finds calls only in tests, hot module replacement and per-unit server code; remove any other.

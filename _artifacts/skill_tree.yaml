@@ -150,6 +150,7 @@ skills:
     path: skills/write-adapter/SKILL.md
     references:
       - references/ambient-mirror.md
+      - references/awaiting-in-submit.md
     description: "Use when connecting Flare (@priemskiyyy/flare) to an error
       reporting provider that has no adapter yet, or reviewing one: wrapping an
       SDK the application initializes, checking it when Flare starts, mapping

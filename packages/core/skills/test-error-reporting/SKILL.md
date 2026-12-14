@@ -288,7 +288,7 @@ A spy on `capture` runs the real method but asserts only that it was called, and
 
 Wrong:
 
-```ts no-check
+```ts
 const error = new Error("Save failed");
 
 await flare.capture(error).settled;
@@ -324,7 +324,10 @@ test("the destination receives the error's name and message", async () => {
 
 Wrong:
 
-```ts no-check
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { createMockAdapter } from "@priemskiyyy/flare/mock";
+
 const mock = createMockAdapter();
 const flare = new Flare({ destinations: { mock: mock.adapter } });
 
