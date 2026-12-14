@@ -289,11 +289,22 @@ A spy on `capture` runs the real method but asserts only that it was called, and
 Wrong:
 
 ```ts
-const error = new Error("Save failed");
+import { Flare } from "@priemskiyyy/flare";
+import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { expect, onTestFinished, test } from "vitest";
 
-await flare.capture(error).settled;
+test("the destination receives the thrown error", async () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { mock: mock.adapter } });
+  const error = new Error("Save failed");
 
-expect(mock.submissions[0]?.report.exception).toBe(error);
+  onTestFinished(flare.dispose);
+  flare.start();
+
+  await flare.capture(error).settled;
+
+  expect(mock.submissions[0]?.report).toMatchObject({ exception: error });
+});
 ```
 
 Correct:
@@ -318,7 +329,7 @@ test("the destination receives the error's name and message", async () => {
 });
 ```
 
-`expect(report.exception).toBe(error)` fails: a destination never receives the thrown value, only its sanitized fields. Assert on those fields, such as `name` and `message`. Source: src/types/SanitizedReport.ts, docs/capture-and-message.md.
+Matching the report against `error` fails: a destination never receives the thrown value, only its sanitized fields. Assert on those fields, such as `name` and `message`. Source: src/types/SanitizedReport.ts, docs/capture-and-message.md.
 
 ### HIGH: Forgetting `start()`
 
@@ -327,6 +338,7 @@ Wrong:
 ```ts
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { expect } from "vitest";
 
 const mock = createMockAdapter();
 const flare = new Flare({ destinations: { mock: mock.adapter } });

@@ -126,10 +126,8 @@ export const createFlare = (sdk: AcmeLike) =>
 - An adapter is a plain object with a `name` and an `open`. `open` returns a session with the provider handle as `native` and a `submit`. When the provider needs them, the session also has `flush`, `ambient` and `dispose`.
 - The application passes the SDK it already set up, and the adapter package imports nothing from the provider. `ReporterAdapter<TNative>` makes `flare.destination(name).native` typed as that SDK.
 - Creating the adapter does nothing, so it may be created at module scope on a server. All work starts in `open`, which is synchronous and returns the session.
-- `open` checks the SDK first. It throws a `FlareError` with `NOT_INITIALIZED` when the SDK is not set up, or `UNSUPPORTED` when it lacks what you need, before changing anything. The destination's status becomes `failed` with that error, its reports wait in the startup buffer, and the next `flare.start()` calls `open` again.
-- An `open` that returns no object with a `submit` function fails the start with `INVALID_ANSWER`.
-- Undo in `dispose` whatever `open` set up. `dispose` may return a promise, and the runtime observes its failure without waiting.
-- The runtime opens each destination once, calls `dispose` once and calls nothing on a session afterwards, so an adapter needs no lifecycle guards of its own.
+- `open` checks the SDK first. It throws a `FlareError` with `NOT_INITIALIZED` when the SDK is not set up, or `UNSUPPORTED` when it lacks what you need, before changing anything. The destination's status becomes `failed` with that error, its reports wait in the startup buffer, and the next `flare.start()` calls `open` again. An `open` that returns no object with a `submit` function fails the start with `INVALID_ANSWER`.
+- Undo in `dispose` whatever `open` set up. `dispose` may return a promise, and the runtime observes its failure without waiting. The runtime opens each destination once, calls `dispose` once and calls nothing on a session afterwards, so an adapter needs no lifecycle guards of its own.
 - `new SanitizedError(report.exception)` is an `Error` with the sanitized name, message and stack, and the bounded cause chain as `cause`. It is the only `Error` an adapter can build, and it carries nothing the core did not redact and bound. A message report has `report.message` instead of `report.exception`, so check `report.kind`.
 
 ## Core Patterns
@@ -217,10 +215,8 @@ export const callbackTracker = ({
 | `{ status: "failed", error }`                        | The attempt definitely failed                                                |
 | `{ status: "indeterminate", reason: "ambiguous" }`   | You cannot tell whether it went out                                          |
 
-- A skip reason is `unsupported-report-kind`, `identity-mismatch` or `auth-subject-mismatch`.
-- Evidence is `sdk-call-returned` when the SDK call returned, and `sdk-callback-completed` when it called back without an error. It is `backend-acknowledged` only when a backend answered for this exact report.
-- Omit `event` when the provider gives no id and `losses` when nothing was lost; the receipt shows `event: null` and `losses: []`. A thrown or rejected `submit` becomes `failed`, and running past the deadline `indeterminate`, but a returned result says more.
-- When the SDK swallows its own error and leaves you nothing, answer `failed` with a `FlareError` whose code is `SUBMISSION_FAILED`. An unknown status fails the outcome with `INVALID_ANSWER`, and the core copies only the fields each status allows.
+- A skip reason is `unsupported-report-kind`, `identity-mismatch` or `auth-subject-mismatch`. Evidence is `sdk-call-returned` when the SDK call returned, and `sdk-callback-completed` when it called back without an error. It is `backend-acknowledged` only when a backend answered for this exact report.
+- Omit `event` when the provider gives no id and `losses` when nothing was lost; the receipt shows `event: null` and `losses: []`. A thrown or rejected `submit` becomes `failed`, and running past the deadline `indeterminate`, but a returned result says more. When the SDK swallows its own error and leaves you nothing, answer `failed` with a `FlareError` whose code is `SUBMISSION_FAILED`. An unknown status fails the outcome with `INVALID_ANSWER`, and the core copies only the fields each status allows.
 
 ### Run the conformance suite and the tests it cannot replace
 
@@ -294,10 +290,8 @@ test("a message is skipped, not sent as an exception", async () => {
 });
 ```
 
-- `testReporterAdapter` from `@priemskiyyy/flare/testing` registers vitest tests, so call it at the top level of a test file.
-- Its reports, built by a real Flare, belong to the user `conformance-user`. A fake that holds a user of its own should hold that one.
-- It checks a named description, a stable native handle and untouched reports. It checks exceptions answered without failing, and messages sent or honestly skipped. It checks a flush and an ambient integration that answer, disposal that completes and an independent session per `open`.
-- It cannot check that the factory is cold or how each field is mapped. Test those, and that two concurrent reports for different accounts never share state.
+- `testReporterAdapter` from `@priemskiyyy/flare/testing` registers vitest tests, so call it at the top level of a test file. Its reports, built by a real Flare, belong to the user `conformance-user`. A fake that holds a user of its own should hold that one.
+- It checks a named description, a stable native handle and untouched reports. It checks exceptions answered without failing, and messages sent or honestly skipped. It checks a flush and an ambient integration that answer, disposal that completes and an independent session per `open`. It cannot check that the factory is cold or how each field is mapped. Test those, and that two concurrent reports for different accounts never share state.
 
 ## Common Mistakes
 
@@ -305,11 +299,11 @@ test("a message is skipped, not sent as an exception", async () => {
 
 Wrong:
 
-```ts
+```ts no-check
 submit: (report) => {
   sdk.setUser(report.identity.user);
   sdk.setTags(report.tags);
-  const id = sdk.captureException(new SanitizedError(report.exception));
+  const id = sdk.captureError(new SanitizedError(report.exception));
   sdk.setUser(null);
   sdk.setTags({});
 
@@ -328,9 +322,11 @@ const submit: ReporterSession["submit"] = (report) => {
     return { status: "skipped", reason: "unsupported-report-kind" };
   }
 
-  const id = sdk.captureException(new SanitizedError(report.exception), {
+  const id = sdk.captureError(new SanitizedError(report.exception), {
+    level: report.level,
     user: report.identity.user,
     tags: { ...report.tags },
+    extra: { ...report.contexts, operation: report.operation },
   });
 
   return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
@@ -345,6 +341,7 @@ Wrong:
 
 ```ts
 import * as Acme from "@acme/browser";
+import type { ReporterAdapter } from "@priemskiyyy/flare";
 
 export const acme = (): ReporterAdapter<typeof Acme> => ({
   name: "acme",
@@ -375,7 +372,7 @@ An adapter that starts the SDK, imports the provider package or closes the clien
 
 Wrong:
 
-```ts
+```ts no-check
 submit: (report) => {
   const id = sdk.captureError(new SanitizedError(report.exception), event);
 
@@ -398,7 +395,12 @@ const submit: ReporterSession["submit"] = (report) => {
     return { status: "skipped", reason: "unsupported-report-kind" };
   }
 
-  const id = sdk.captureError(new SanitizedError(report.exception), event);
+  const id = sdk.captureError(new SanitizedError(report.exception), {
+    level: report.level,
+    user: report.identity.user,
+    tags: { ...report.tags },
+    extra: { ...report.contexts, operation: report.operation },
+  });
 
   return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
 };
@@ -410,7 +412,7 @@ An SDK whose call returns before anything is sent cannot back `backend-acknowled
 
 Wrong:
 
-```ts
+```ts no-check
 submit: (report) => {
   if (report.kind === "message") {
     sdk.captureError(new Error(report.message), event);
@@ -431,7 +433,12 @@ const submit: ReporterSession["submit"] = (report) => {
     return { status: "skipped", reason: "unsupported-report-kind" };
   }
 
-  const id = sdk.captureError(new SanitizedError(report.exception), event);
+  const id = sdk.captureError(new SanitizedError(report.exception), {
+    level: report.level,
+    user: report.identity.user,
+    tags: { ...report.tags },
+    extra: { ...report.contexts, operation: report.operation },
+  });
 
   return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
 };
@@ -443,7 +450,7 @@ A provider without messages should answer `skipped` with `unsupported-report-kin
 
 Wrong:
 
-```ts
+```ts no-check
 export const acme = ({ sdk }: AcmeOptions): ReporterAdapter<AcmeLike> => {
   if (!sdk.isStarted()) {
     throw new FlareError({ code: "NOT_INITIALIZED", message: "Start Acme." });
