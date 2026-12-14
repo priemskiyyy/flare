@@ -10,13 +10,14 @@ skills:
     package: packages/core
     path: skills/flare-runtime/SKILL.md
     description:
-      "Use when setting up or driving the Flare error reporting runtime
-      (@priemskiyyy/flare): new Flare({ destinations, defaults, timeout, buffer
-      }), start and its retry, flush before a page hides or a process exits,
-      dispose, the status and destination status observables,
-      flare.destination(name) and its native handle, flare.diagnostics, one
-      Flare per application or per server, or reading reporting state outside
-      components."
+      "Use when creating, starting, flushing or disposing the one Flare
+      an application or server reports through with @priemskiyyy/flare:
+      initializing provider SDKs first, retrying a destination that failed to
+      start, flushing before a page hides or a process exits, watching runtime
+      or destination status outside components, calling a provider SDK through
+      its native handle, or reading diagnostics. Not for capturing errors
+      (report-errors) or framework providers (react-flare, vue-flare,
+      solid-flare, svelte-flare)."
     sources:
       - src/utils/Flare.ts
       - src/types/FlareOptions.ts
@@ -39,13 +40,14 @@ skills:
     path: skills/report-errors/SKILL.md
     references:
       - references/outcomes.md
-    description: "Use when reporting errors through Flare (@priemskiyyy/flare):
-      flare.capture and flare.message with tags, contexts, level, operation, to
-      and dedupe, what happens to a thrown non-Error value, receipts and their
-      settled outcomes, duplicates and error storms, scopes for one unit of
-      work, or deciding who reports uncaught errors and native crashes so
-      nothing is reported twice. Not for configuring users and typed metadata
-      (identity-and-metadata) or redaction and routing (privacy-and-routing)."
+    description:
+      "Use when reporting a caught error or an abnormal condition with
+      @priemskiyyy/flare: describing it with tags, contexts, an operation or a
+      level, tying metadata to one unit of work with a scope, finding out from a
+      receipt whether a report arrived, stopping duplicates and error storms, or
+      deciding who reports uncaught errors and native crashes so nothing is
+      reported twice. Not for users and typed metadata (identity-and-metadata)
+      or redaction and routing (privacy-and-routing)."
     sources:
       - src/utils/Flare.ts
       - src/types/CaptureOptions.ts
@@ -59,8 +61,8 @@ skills:
     requires:
       - flare-runtime
     purpose:
-      "Teach how application code reports a failure through one Flare: pass the
-      thrown value as it is, describe it with per-report options or a scope,
+      "Teach how application code reports a failure through one Flare: pass
+      the thrown value as it is, describe it with per-report options or a scope,
       read the receipt only when the outcome matters and believe only what its
       evidence says, and leave uncaught errors to exactly one owner."
   - name: identity-and-metadata
@@ -69,12 +71,13 @@ skills:
     package: packages/core
     path: skills/identity-and-metadata/SKILL.md
     description:
-      "Use when wiring sign-in, sign-out and account switches into Flare
-      (@priemskiyyy/flare) or attaching metadata: flare.user, flare.tag,
-      flare.context, flare.breadcrumb, session versus per-report options,
-      defaults, scopes that go stale after an account change, per-request scopes
-      on a server, or typing tags, contexts and breadcrumbs with a Standard
-      Schema validator such as Zod, Valibot or ArkType."
+      "Use when telling Flare (@priemskiyyy/flare) who is signed in and
+      what to attach to reports: wiring sign-in, sign-out and account switches,
+      setting session tags, contexts and breadcrumbs, choosing session or
+      per-report metadata, scoping work that can outlive an account, scoping
+      each request on a server, or typing metadata names with a Standard Schema
+      validator such as Zod, Valibot or ArkType. Not for capturing errors
+      (report-errors) or redaction (privacy-and-routing)."
     sources:
       - src/utils/Flare.ts
       - src/types/FlareSchema.ts
@@ -96,13 +99,16 @@ skills:
     domain: privacy-routing
     package: packages/core
     path: skills/privacy-and-routing/SKILL.md
+    references:
+      - references/limits-and-failures.md
     description:
       "Use when keeping secrets and personal data out of Flare reports or
-      choosing where reports go (@priemskiyyy/flare): privacy.redact with
-      isSensitiveKey, privacy.scrub for free text, privacy.limits, what a
-      failing redactor or scrubber costs, defaults.to as a list or a per-report
-      function, a report's own to, routing per environment, filtering a report
-      out, and what native SDK calls bypass."
+      choosing where reports go with @priemskiyyy/flare: redacting values by
+      key, scrubbing tokens and emails from messages, bounding report size,
+      sending reports to different destinations per environment or per report,
+      filtering a report out, and knowing what calls through a provider SDK
+      bypass. Not for typed metadata and users (identity-and-metadata) or
+      capturing errors (report-errors)."
     sources:
       - src/types/FlarePrivacy.ts
       - src/utils/isSensitiveKey.ts
@@ -121,13 +127,12 @@ skills:
     domain: testing
     package: packages/core
     path: skills/test-error-reporting/SKILL.md
-    description: "Use when testing code that reports through Flare
-      (@priemskiyyy/flare): createMockAdapter from @priemskiyyy/flare/mock,
-      asserting on the sanitized report a destination received, holding,
-      settling and failing submissions, a destination whose start fails, fake
-      timers with the now option, disposing between tests, and rendering
-      framework bindings over a mock-backed Flare. For testing an adapter you
-      wrote, see write-adapter."
+    description: "Use when testing code that reports errors through Flare
+      (@priemskiyyy/flare): checking what a destination received after redaction
+      and routing, making a provider hold, accept or fail a report, simulating
+      an SDK that fails to start, testing timeouts and buffers with fake timers,
+      keeping tests isolated, and rendering a framework binding over a test
+      Flare. Not for testing an adapter you wrote (write-adapter)."
     sources:
       - src/mock/createMockAdapter.ts
       - priemskiyyy/flare:docs/testing.md
@@ -143,14 +148,16 @@ skills:
     domain: adapters
     package: packages/core
     path: skills/write-adapter/SKILL.md
+    references:
+      - references/ambient-mirror.md
     description: "Use when connecting Flare (@priemskiyyy/flare) to an error
-      reporting provider that has no adapter, or reviewing an adapter:
-      ReporterAdapter with name and open, the session's native, submit, flush,
-      ambient and dispose, SanitizedError, submission results with evidence and
-      losses, FlareError codes NOT_INITIALIZED, UNSUPPORTED and
-      SUBMISSION_FAILED, the abort signal and identity generation, ambient
-      mirrors, and the testReporterAdapter conformance suite from
-      @priemskiyyy/flare/testing."
+      reporting provider that has no adapter yet, or reviewing one: wrapping an
+      SDK the application initializes, checking it when Flare starts, mapping
+      one report onto one provider event, answering honestly about what the
+      provider received, cancelling work at the deadline, mirroring the
+      signed-in user for crashes the SDK captures itself, and running the
+      conformance suite. Not for testing application code that reports
+      (test-error-reporting)."
     sources:
       - src/types/ReporterAdapter.ts
       - src/types/ReporterSession.ts
@@ -225,11 +232,11 @@ skills:
       - "@priemskiyyy/flare#flare-runtime"
       - "@priemskiyyy/flare#report-errors"
     purpose:
-      "Teach the Vue binding as a thin view over one Flare created outside Vue:
-      a provider that owns no lifetime, composables that return live refs to
-      read through .value inside setup, and a boundary built on onErrorCaptured
-      that reports once, stops the error and swaps in its fallback, also for
-      handler and watcher errors."
+      "Teach the Vue binding as a thin view over one Flare created outside
+      Vue: a provider that owns no lifetime, composables that return live refs
+      to read through .value inside setup, and a boundary built on
+      onErrorCaptured that reports once, stops the error and swaps in its
+      fallback, also for handler and watcher errors."
   - name: solid-flare
     slug: solid-flare
     domain: framework-bindings

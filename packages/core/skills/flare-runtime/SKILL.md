@@ -1,11 +1,6 @@
 ---
 name: flare-runtime
-description: "Use when setting up or driving the Flare error reporting runtime
-  (@priemskiyyy/flare): new Flare({ destinations, defaults, timeout, buffer }),
-  start and its retry, flush before a page hides or a process exits, dispose,
-  the status and destination status observables, flare.destination(name) and its
-  native handle, flare.diagnostics, one Flare per application or per server, or
-  reading reporting state outside components."
+description: "Use when creating, starting, flushing or disposing the one Flare an application or server reports through with @priemskiyyy/flare: initializing provider SDKs first, retrying a destination that failed to start, flushing before a page hides or a process exits, watching runtime or destination status outside components, calling a provider SDK through its native handle, or reading diagnostics. Not for capturing errors (report-errors) or framework providers (react-flare, vue-flare, solid-flare, svelte-flare)."
 metadata:
   purpose: "Teach the lifecycle of one Flare: who creates, starts, flushes and disposes it, how code outside components observes runtime and destination status through subscriptions instead of copied values, and what a destination's native handle gives and bypasses."
   type: core
@@ -27,6 +22,15 @@ requires: []
 # The Flare runtime
 
 `new Flare(options)` owns the destinations, the session, each destination's startup buffer and every receipt. The application creates one, starts it, flushes it when the page or process is about to go away, and disposes it only when its owner ends. Components, providers, routers and adapters never start or dispose it.
+
+## Rules
+
+- Create one Flare in a module, initialize each provider SDK, then call `flare.start()` (Setup).
+- Call `start()` again only to retry a destination whose start failed (Start again only to retry a failed destination).
+- Act on a status change with `subscribe`, and read `get()` yourself when the current state matters (Observe status with a subscription, not a copy).
+- Keep the destination handle and read `native` when you call it (Keep the destination handle and read `native` when you use it).
+- Flush when the page is hidden or the process ends, and dispose only where the owner ends (Flush when the page is hidden or the process ends).
+- On a server, pass the user through a scope per request, never through session calls (Share one Flare across server requests).
 
 ## Setup
 
@@ -54,28 +58,38 @@ export const flare = new Flare({
 flare.start();
 ```
 
-Constructing opens nothing, starts no timer and reads no environment, so it is safe at module scope, in a test and during server rendering. `start()` opens every destination; it returns nothing and never throws. A report captured before its destination is ready waits in that destination's buffer and is delivered once it is. Destination names are the keys of `destinations`, and they are typed everywhere: `defaults.to`, a report's `to`, `flare.destination(name)` and the bindings' status readers.
+- Constructing opens nothing, starts no timer and reads no environment, so it is safe at module scope, in a test and during server rendering.
+- `start()` opens every destination. It returns nothing and never throws. A report captured before its destination is ready waits in that destination's buffer and is delivered once it is.
+- Every adapter takes the SDK the application set up and imports none itself. Initialize the SDK before `flare.start()`. Flare never initializes or closes it.
+- Destination names are the keys of `destinations`, and they are typed everywhere: in `defaults.to`, in a report's `to`, in `flare.destination(name)` and in the bindings' status readers.
 
-Every adapter takes the SDK the application set up and imports none itself. Initialize the SDK before `flare.start()`; Flare never initializes or closes it.
+| Option                 | Default           | Meaning                                                                          |
+| ---------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| `destinations`         | Required          | Named adapters                                                                   |
+| `defaults.to`          | Every destination | Where a report goes. See privacy-and-routing                                     |
+| `defaults.tags`        | None              | Tags every report carries, across account changes. See identity-and-metadata     |
+| `defaults.contexts`    | None              | Contexts every report carries, across account changes. See identity-and-metadata |
+| `schema`               | None              | Standard Schema validators for tags, contexts and breadcrumbs                    |
+| `privacy`              | `isSensitiveKey`  | Redaction, scrubbing and limits. See privacy-and-routing                         |
+| `buffer`               | 30 reports, 60 s  | `capacity` and `maxAge` of each destination's startup buffer                     |
+| `timeout`              | 5000              | Milliseconds before a destination's outcome is `indeterminate`                   |
+| `dedupe.window`        | 1000              | How long the same thrown object counts as a repeat. `0` turns it off             |
+| `rateLimits.perMinute` | 120               | Reports admitted per minute. The rest are dropped as `rate-limited`              |
+| `now`                  | `Date.now`        | The clock, for tests                                                             |
 
-| Option                               | Default           | Meaning                                                                          |
-| ------------------------------------ | ----------------- | -------------------------------------------------------------------------------- |
-| `destinations`                       | required          | Named adapters                                                                   |
-| `defaults.to`                        | every destination | Where a report goes. See privacy-and-routing                                     |
-| `defaults.tags`, `defaults.contexts` | none              | Metadata every report carries, across account changes. See identity-and-metadata |
-| `schema`                             | none              | Standard Schema validators for tags, contexts and breadcrumbs                    |
-| `privacy`                            | `isSensitiveKey`  | `redact`, `scrub` and `limits`. See privacy-and-routing                          |
-| `buffer`                             | 30 reports, 60 s  | `{ capacity, maxAge }` of each destination's startup buffer                      |
-| `timeout`                            | 5000              | Milliseconds before a destination's outcome is `indeterminate`                   |
-| `dedupe.window`                      | 1000              | How long the same thrown object counts as a repeat; `0` turns it off             |
-| `rateLimits.perMinute`               | 120               | Reports admitted per minute; the rest are dropped as `rate-limited`              |
-| `now`                                | `Date.now`        | The clock, for tests                                                             |
+An option set to `undefined` keeps its default. The constructor throws a `FlareError` with the code `INVALID_CONFIGURATION` for a configuration that cannot work:
 
-A configuration that cannot work throws a `FlareError` with the code `INVALID_CONFIGURATION` from the constructor: a count that is not a whole number of 0 or more, a duration outside 0 to 2147483647 ms, a `defaults.to` list naming an unknown destination, a `redact` or `scrub` that is not a function, or `defaults` that fail the schema or sanitizing. An option set to `undefined` keeps its default.
+- a count that is not a whole number of 0 or more;
+- a duration outside 0 to 2147483647 ms;
+- a `defaults.to` list that names an unknown destination;
+- a `redact` or `scrub` that is not a function;
+- `defaults` that fail the schema or sanitizing.
 
 ## Core Patterns
 
 ### Start again only to retry a failed destination
+
+Use this when a provider SDK is initialized after the first `start()`, for example after consent.
 
 ```ts
 import * as Sentry from "@sentry/browser";
@@ -88,9 +102,13 @@ export const handleConsentGranted = () => {
 };
 ```
 
-A destination whose SDK is not initialized fails to start with a `FlareError` whose code is `NOT_INITIALIZED`, or `UNSUPPORTED` when the SDK lacks what the adapter needs. Its reports keep waiting in the buffer. Calling `start()` again retries only the destinations whose start failed, and delivers what is still buffered. A start never fails because of the network. Starting a disposed Flare does nothing.
+- A destination whose SDK is not initialized fails to start with a `FlareError` whose code is `NOT_INITIALIZED`, or `UNSUPPORTED` when the SDK lacks what the adapter needs. Its reports keep waiting in the buffer.
+- Calling `start()` again retries only the destinations whose start failed, and delivers what is still buffered.
+- A start never fails because of the network. Starting a disposed Flare does nothing.
 
 ### Observe status with a subscription, not a copy
+
+Use this when code outside a component must act on the runtime's or a destination's status.
 
 ```ts
 import { flare } from "src/flare";
@@ -112,18 +130,21 @@ export const watchSentry = (onFailed: (error: unknown) => void) => {
 };
 ```
 
-Every observable in Flare has `get()` and `subscribe(listener)`. The listener receives no value and is never called for the current state: read `get()` inside it, and call it once yourself when the current state matters. `subscribe` returns the unsubscribe function, and whoever subscribed owns it. In components, use the binding's status reader instead; it subscribes and unsubscribes for you.
-
-| Observable                       | `get()` returns                                                      |
+| Observable                       | What `get()` returns                                                 |
 | -------------------------------- | -------------------------------------------------------------------- |
-| `flare.status`                   | `{ state: "idle" \| "started" \| "disposed" }`                       |
+| `flare.status`                   | `idle`, `started` or `disposed`                                      |
 | `flare.destination(name).status` | `idle`, `ready`, `failed` with the error `open` threw, or `disposed` |
-| `flare.diagnostics`              | a frozen snapshot of statuses and counts, never report content       |
-| `receipt.status`                 | one report's state. See report-errors                                |
+| `flare.diagnostics`              | A frozen snapshot of statuses and counts, never report content       |
+| `receipt.status`                 | One report's state. See report-errors                                |
 
-`ready` means the destination is usable locally, not that the network or the provider accepted anything.
+- Every observable in Flare has `get()` and `subscribe(listener)`. The listener receives no value and is never called for the current state, so read `get()` inside it and call it once yourself when the current state matters.
+- `subscribe` returns the unsubscribe function, and whoever subscribed owns it.
+- A reaction for the whole application, such as logging a failed destination, subscribes once in a module like this. In components, use the binding's status reader and its change callback; they subscribe and unsubscribe for you.
+- `ready` means the destination is usable locally, not that the network or the provider accepted anything.
 
 ### Keep the destination handle and read `native` when you use it
+
+Use this to call a provider feature Flare does not wrap, such as a feedback dialog, replay or performance.
 
 ```ts
 import { flare } from "src/flare";
@@ -135,9 +156,14 @@ export const openFeedbackDialog = () => {
 };
 ```
 
-`native` is the provider handle the adapter exposes, typed: the SDK you passed for most adapters, the instance from `getCrashlytics()` for Crashlytics. It is a getter: `null` until the destination is ready and again after disposal, so read it at the moment of use. Use it for what Flare does not wrap, such as feedback dialogs, replay or performance. A call through `native` bypasses redaction, account isolation, routing and receipts, and what it sets on the SDK's global state stays there across an account switch. Report errors and set the user through Flare. `flare.destination(name)` throws `INVALID_CONFIGURATION` for a name that was never configured, and reading the handle starts nothing.
+- `native` is the typed provider handle the adapter exposes: the SDK you passed for most adapters, and the instance from `getCrashlytics()` for Crashlytics.
+- It is a getter that reads `null` until the destination is ready and again after disposal, so read it at the moment of use.
+- A call through `native` bypasses redaction, account isolation, routing and receipts, and what it sets on the SDK's global state stays there across an account switch. Report errors and set the user through Flare.
+- `flare.destination(name)` throws `INVALID_CONFIGURATION` for a name that was never configured, and reading the handle starts nothing.
 
 ### Flush when the page is hidden or the process ends
+
+Use this so reports accepted before the page or process goes away get out.
 
 ```ts
 import { flare } from "src/flare";
@@ -160,9 +186,21 @@ export const shutDown = async () => {
 };
 ```
 
-`flush` waits for the work accepted before the call, then asks each provider SDK to flush its own queue with what is left of the timeout, 2000 ms by default. It never throws and clamps its timeout into range. The timeout bounds the wait only: it cancels nothing and proves nothing about delivery. A destination's result is `flushed`, `timeout`, `failed`, `unsupported` (the provider has no flush, and Flare's own work for it did drain) or `not-ready`. In React Native, flush when `AppState` changes to `background`. In a serverless or edge function, hand the promise to the platform's `waitUntil` before the response is sent.
+| Destination result | Meaning                                                          |
+| ------------------ | ---------------------------------------------------------------- |
+| `flushed`          | The provider's own flush completed                               |
+| `timeout`          | The timeout passed first                                         |
+| `failed`           | The provider's flush failed                                      |
+| `unsupported`      | The provider has no flush, and Flare's own work for it did drain |
+| `not-ready`        | The destination was not ready                                    |
+
+- `flush` waits for the work accepted before the call, then asks each provider SDK to flush its own queue with what is left of the timeout, 2000 ms by default.
+- It never throws and clamps its timeout into range. The timeout bounds the wait only: it cancels nothing and proves nothing about delivery.
+- In React Native, flush when `AppState` changes to `background`. In a serverless or edge function, hand the promise to the platform's `waitUntil` before the response is sent.
 
 ### Dispose only where the owner ends
+
+Use this in tests, on hot module replacement and in server code that creates a Flare per unit of work. An application that lives as long as the page never needs to dispose.
 
 ```ts
 import { flare } from "src/flare";
@@ -173,13 +211,41 @@ export const handleWorkerShutdown = async () => {
 };
 ```
 
-`dispose()` is synchronous, returns nothing and is safe to call twice. Reports still buffered settle as `dropped` with the reason `disposed`, reports in flight as `indeterminate`, and later captures are dropped as `disposed`. Adapters take back the user, tags and contexts their ambient mirror wrote and leave the SDK running. A disposed Flare cannot be started again: create a new one. An application that lives as long as the page never needs to dispose; tests, hot module replacement and server code that creates a Flare per unit of work do.
+- `dispose()` is synchronous, returns nothing and is safe to call twice.
+- Reports still buffered are dropped as `disposed`, and reports in flight settle as `indeterminate`.
+- Later captures are dropped as `disposed`.
+- Adapters take back the user, tags and contexts their ambient mirror wrote and leave the SDK running.
+- A disposed Flare cannot be started again: create a new one.
 
-### One Flare on a server
+### Share one Flare across server requests
 
-A module-level Flare on a server is shared by every request. `flare.user()`, `flare.tag()`, `flare.context()` and `flare.breadcrumb()` set session state for all of them, so never call them per request. Create a scope per request and pass the user in it, as identity-and-metadata shows. Call `start()` on the server only with destinations that make sense there, such as the HTTP adapter; a server Flare that is never started keeps each capture for `buffer.maxAge` and then drops it as `buffer-expired`.
+Use this when a server process reports through one module-level Flare.
+
+```ts
+// src/server.ts
+import { Flare } from "@priemskiyyy/flare";
+import { http } from "@priemskiyyy/flare-http";
+
+import { sendReport } from "src/api";
+
+export const serverFlare = new Flare({
+  destinations: { backend: http({ request: sendReport }) },
+});
+
+serverFlare.start();
+
+export const reportRequestFailure = (error: unknown, userId: string) => {
+  serverFlare.scope({ user: { id: userId } }).capture(error);
+};
+```
+
+- Every request shares the module-level Flare. Session calls set state for all of them: `flare.user`, `flare.tag` and `flare.context`. `flare.breadcrumb` does too, so never call any of them per request. Pass the user in a scope, as identity-and-metadata shows.
+- Start a server Flare only with destinations that make sense there, such as the HTTP adapter.
+- A server Flare that is never started keeps each capture for `buffer.maxAge` and then drops it as `buffer-expired`.
 
 ### Read diagnostics to explain what happened
+
+Use this to find out why a report did not go out without a devtools panel.
 
 ```ts
 import { flare } from "src/flare";
@@ -195,13 +261,57 @@ console.debug(status.state, pendingReceipts, destinations);
 stop();
 ```
 
-Diagnostics are passive: observing them starts nothing and creates no report, and events are only assembled while someone listens. Events carry ids, reasons and counts, never a report, a thrown value or a provider's error. For an inspector UI over the same data, use `@priemskiyyy/flare-devtools`.
+- Diagnostics are passive: observing them starts nothing and creates no report, and events are only assembled while someone listens.
+- Events carry ids, reasons and counts, never a report, a thrown value or a provider's error.
+- For an inspector UI over the same data, use `@priemskiyyy/flare-devtools`.
 
 ## Common Mistakes
 
 ### CRITICAL: Session calls on a Flare shared by server requests
 
-Calling `flare.user({ id })` or `flare.tag(...)` inside a request handler on a module-level Flare writes that user into the session every concurrent request reports with, and the next request's `flare.user` clears the previous one's metadata mid-flight. One user's reports then carry another user's identity. Use one scope per request with `user` in it. Source: docs/server-rendering.md, docs/scopes.md.
+Wrong:
+
+```ts
+import { flare } from "src/flare";
+
+export const handleRequest = async (
+  userId: string,
+  respond: () => Promise<Response>,
+) => {
+  flare.user({ id: userId });
+
+  try {
+    return await respond();
+  } catch (error) {
+    flare.capture(error);
+
+    return new Response("Internal error", { status: 500 });
+  }
+};
+```
+
+Correct:
+
+```ts
+import { flare } from "src/flare";
+
+export const handleRequest = async (
+  userId: string,
+  respond: () => Promise<Response>,
+) => {
+  const scope = flare.scope({ user: { id: userId } });
+
+  try {
+    return await respond();
+  } catch (error) {
+    scope.capture(error);
+
+    return new Response("Internal error", { status: 500 });
+  }
+};
+```
+
+`flare.user` writes that user into the session every concurrent request reports with, and the next request's call clears the previous one's metadata mid-flight, so one user's reports carry another user's identity. A scope's user applies to its own reports only. Source: docs/server-rendering.md, docs/scopes.md.
 
 ### HIGH: Copying `native` or a status once
 
@@ -229,7 +339,7 @@ export const openFeedbackDialog = () => {
 };
 ```
 
-Destructuring at module scope runs before the destination is ready, so `native` stays `null` forever and the dialog never opens. The same holds for `const state = flare.status.get().state` read once: it never changes. Keep the handle or the observable and read it when the value is needed. Source: src/utils/Flare.ts (`destination`), docs/native-access.md.
+Destructuring at module scope runs before the destination is ready, so `native` stays `null` forever and the dialog never opens. The same holds for `const state = flare.status.get().state` read once: it never changes. Source: src/utils/Flare.ts (`destination`), docs/native-access.md.
 
 ### HIGH: Polling a status or expecting `subscribe` to hand over the value
 
@@ -263,15 +373,92 @@ Polling misses changes between ticks and never stops. The listener takes no argu
 
 ### HIGH: Starting before the SDK is initialized, once
 
-A `flare.start()` that runs before `Sentry.init`, `posthog.init` or `Bugsnag.start` leaves that destination `failed` with `NOT_INITIALIZED`. If nothing calls `start()` again, its reports wait for `buffer.maxAge` and are then `skipped` as `start-failed`. Initialize the SDK first, or call `start()` again after initializing it. Source: docs/flush.md#start, docs/troubleshooting.md.
+Wrong:
 
-### HIGH: Creating, starting or disposing the Flare in a component
+```ts
+import * as Sentry from "@sentry/browser";
 
-`new Flare(...)` in a component body makes a new runtime with empty buffers and no session on every render, and a `dispose()` in an effect cleanup ends the application's reporting at the first unmount, Strict Mode's included. Create and start the Flare in a module or the entry file and hand it to the binding's provider. Source: docs/react.md#set-it-up, docs/flush.md#dispose.
+import { flare } from "src/flare";
+
+flare.start();
+Sentry.init({ dsn: "https://key@example.ingest.sentry.io/1" });
+```
+
+Correct:
+
+```ts
+import * as Sentry from "@sentry/browser";
+
+import { flare } from "src/flare";
+
+Sentry.init({ dsn: "https://key@example.ingest.sentry.io/1" });
+flare.start();
+```
+
+A `flare.start()` that runs before the provider SDK is initialized leaves that destination failed with `NOT_INITIALIZED`. That SDK call is `Sentry.init`, `posthog.init` or `Bugsnag.start`. If nothing calls `start()` again, its reports wait for `buffer.maxAge` and are then skipped as `start-failed`. Source: docs/flush.md#start, docs/troubleshooting.md.
+
+### HIGH: Creating, starting or disposing the Flare where it can run twice
+
+Wrong:
+
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { console } from "@priemskiyyy/flare-console";
+
+export const mountReporting = () => {
+  const flare = new Flare({ destinations: { console: console() } });
+
+  flare.start();
+
+  return () => {
+    flare.dispose();
+  };
+};
+```
+
+Correct:
+
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { console } from "@priemskiyyy/flare-console";
+
+export const flare = new Flare({ destinations: { console: console() } });
+
+flare.start();
+```
+
+Called from a component's mount and unmount, the wrong version makes a new runtime with empty buffers and no session every time, and its `dispose()` ends the application's reporting at the first unmount, Strict Mode's included. Create and start the Flare in a module or the entry file and hand it to the binding's provider. Source: docs/react.md#set-it-up, docs/flush.md#dispose.
 
 ### HIGH: One SDK under two destination names
 
-Sentry and PostHog are one instance per application. Registering the same SDK under two names sends every report to it twice. Use one destination per SDK instance and route with `defaults.to`. Source: docs/provider-limitations.md#sentry, packages/adapters/posthog/README.md.
+Wrong:
+
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { sentry } from "@priemskiyyy/flare-sentry";
+import * as Sentry from "@sentry/browser";
+
+export const flare = new Flare({
+  destinations: {
+    errors: sentry({ sdk: Sentry }),
+    crashes: sentry({ sdk: Sentry }),
+  },
+});
+```
+
+Correct:
+
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { sentry } from "@priemskiyyy/flare-sentry";
+import * as Sentry from "@sentry/browser";
+
+export const flare = new Flare({
+  destinations: { sentry: sentry({ sdk: Sentry }) },
+});
+```
+
+Sentry and PostHog are one instance per application, so the same SDK under two names receives every report twice. Use one destination per SDK instance and route with `defaults.to`. Source: docs/provider-limitations.md#sentry, packages/adapters/posthog/README.md.
 
 ### MEDIUM: Setting tags or the user through `native`
 
@@ -283,7 +470,8 @@ A `flushed` result means the provider's own flush completed; for Sentry in React
 
 ## Completion
 
-- `flare.status.get().state` is `started`, and `flare.destination(name).status.get().state` is `ready` for each destination; a `failed` status holds what `open` threw, which for a condition the adapter checks is a `FlareError` whose `code` says what to fix.
-- Every subscription created outside a component has an owner that calls its unsubscribe function.
-- The page flushes on `visibilitychange` to `hidden`, a server flushes before it exits or freezes, and only tests, hot module replacement and per-unit server code call `dispose()`.
-- Server request handlers use a scope with the user, never session calls.
+- `flare.status.get().state` reads `started`. For each destination, `flare.destination(name).status.get().state` reads `ready`. If one reads `failed`, read its `error`: for a condition the adapter checks, it is a `FlareError` whose `code` says what to fix. Fix the SDK setup and call `flare.start()` again.
+- A search for `new Flare(` finds one call per application or server, at module scope. Move any call inside a component or a request handler to that module.
+- Every `subscribe(` outside a component keeps the returned function, and its owner calls it. If one is dropped, keep it and call it where the owner ends.
+- Hiding the page runs `flare.flush`, and a server flushes before it exits or freezes. A search for `dispose()` finds calls only in tests, hot module replacement and per-unit server code; remove any other.
+- A search for `flare.user(` in server request handlers finds nothing. Replace each with a scope that carries the user.

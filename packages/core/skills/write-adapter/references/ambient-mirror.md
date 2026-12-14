@@ -1,0 +1,49 @@
+# Mirror the session for the SDK's own captures
+
+An SDK that captures crashes and unhandled errors by itself knows only its global state. When users ask for it, an adapter mirrors Flare's session into that state through `ambient`.
+
+```ts
+import type { AmbientReporterContext } from "@priemskiyyy/flare";
+
+type GlobalScope = {
+  setUser: (user: { id: string } | null) => void;
+  addBreadcrumb: (message: string) => void;
+};
+
+export const createMirror = (
+  sdk: GlobalScope,
+  { user = false, breadcrumbs = false },
+) => {
+  let wroteUser = false;
+
+  const ambient: AmbientReporterContext = {
+    session: (snapshot) => {
+      if (!user) {
+        return;
+      }
+
+      sdk.setUser(snapshot.user === null ? null : { id: snapshot.user.id });
+      wroteUser = snapshot.user !== null;
+    },
+    breadcrumb: (breadcrumb) => {
+      if (breadcrumbs) {
+        sdk.addBreadcrumb(breadcrumb.name);
+      }
+    },
+  };
+
+  const clear = () => {
+    if (wroteUser) {
+      sdk.setUser(null);
+    }
+  };
+
+  return { ambient, clear };
+};
+```
+
+- Return the mirror's `ambient` from `open`. Its `clear` becomes the session's `dispose`.
+- Each part of the mirror is opt-in and off by default.
+- `session` is called when the destination opens and whenever the user, tags or contexts change, with the frozen, sanitized session. `breadcrumb` is called for every breadcrumb.
+- Clear what you wrote when the value is removed, when the account changes and on disposal, and nothing you did not write. Say in the README what the provider cannot take back.
+- `submit` never uses this path. When the SDK merges globals into each event, clear from that event whatever the mirror wrote for a different account before writing the report's own.

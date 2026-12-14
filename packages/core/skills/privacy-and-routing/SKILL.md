@@ -1,11 +1,6 @@
 ---
 name: privacy-and-routing
-description: "Use when keeping secrets and personal data out of Flare reports
-  or choosing where reports go (@priemskiyyy/flare): privacy.redact with
-  isSensitiveKey, privacy.scrub for free text, privacy.limits, what a failing
-  redactor or scrubber costs, defaults.to as a list or a per-report function, a
-  report's own to, routing per environment, filtering a report out, and what
-  native SDK calls bypass."
+description: "Use when keeping secrets and personal data out of Flare reports or choosing where reports go with @priemskiyyy/flare: redacting values by key, scrubbing tokens and emails from messages, bounding report size, sending reports to different destinations per environment or per report, filtering a report out, and knowing what calls through a provider SDK bypass. Not for typed metadata and users (identity-and-metadata) or capturing errors (report-errors)."
 metadata:
   purpose: "Teach the two policies the core applies before any destination sees a report: redaction, scrubbing and bounds that fail closed, and typed routing that never widens a report's audience when a rule breaks."
   type: core
@@ -26,7 +21,16 @@ requires:
 
 Read the flare-runtime skill first: both policies are options of the one Flare the application creates.
 
-Sanitizing happens at the door. Session data is redacted, scrubbed and bounded when it is set, and report data when it is captured, so nothing unsanitized is kept in the breadcrumb history, held in a buffer, shown in the devtools or handed to an adapter. Routing then picks destinations by their typed names, and a broken rule drops the report instead of sending it further.
+Sanitizing happens at the door. Session data is redacted, scrubbed and bounded when it is set, and report data when it is captured. Nothing unsanitized is kept in the breadcrumb history, held in a buffer, shown in the devtools or handed to an adapter. Routing then picks destinations by their typed names, and a broken rule drops the report instead of sending it further.
+
+## Rules
+
+- Call `isSensitiveKey` from any `redact` you write (Redact by key, and keep the defaults).
+- Remove secrets and personal data from text with `scrub`, because `redact` never sees text (Scrub free text).
+- Keep `redact` and `scrub` synchronous and unable to throw: a failure drops the report (Scrub free text).
+- Route with `defaults.to`, and give a report its own `to` only when it must go elsewhere (Route with defaults.to and a report's own to).
+- Filter a report out by returning `[]` from a routing function, never by throwing (Decide per report with a function).
+- Send nothing through `native` that Flare should sanitize or route (Common Mistakes: Sending through `native` to get around redaction or routing).
 
 ## Setup
 
@@ -68,38 +72,85 @@ export const flare = new Flare({
 });
 ```
 
-`import.meta.env.PROD` is Vite's, typed by the `vite/client` reference a Vite app already has; use your bundler's equivalent elsewhere.
+`import.meta.env.PROD` is Vite's, typed by the `vite/client` reference a Vite app already has. Use your bundler's equivalent elsewhere.
 
 ## Core Patterns
 
 ### Redact by key, and keep the defaults
 
-`redact(key, path)` decides which values become `[Redacted]`. It is asked about every key in tags, contexts, breadcrumb data and the user, with its dotted path such as `contexts.payment.iban`, and about each context and breadcrumb by its name: a context it names is left out whole, and a breadcrumb it names keeps its name and loses its data.
+Use this to decide which values become `[Redacted]`, and to prove it in a test.
 
-Without configuration, `isSensitiveKey` decides. It matches a key that contains a credential word, in any case: `token`, `authorization`, `password` or `passwd`, `secret`, `cookie`, `credential`, `bearer`, `jwt`, `session_id`, and `api_key`, `access_key` or `private_key`, written with `_`, `-` or nothing between the parts, so `cardToken` and `x-api-key` are redacted too, while `api.key` is not. A `redact` of your own replaces it, so call `isSensitiveKey` from yours. `redact` runs for every key: keep it synchronous and cheap. It never sees text.
+```ts
+import { Flare, isSensitiveKey } from "@priemskiyyy/flare";
+import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { expect, onTestFinished, test } from "vitest";
 
-If `redact` names the user's `id`, the report's user id reads `[Redacted]`, and Flare still tells accounts apart by the real id.
+test("credentials and the IBAN are redacted", async () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({
+    destinations: { mock: mock.adapter },
+    privacy: { redact: (key) => isSensitiveKey(key) || key === "iban" },
+  });
+
+  onTestFinished(flare.dispose);
+  flare.start();
+
+  await flare.capture(new Error("Payment failed"), {
+    tags: { cardToken: "tok_1" },
+    contexts: { payment: { iban: "DE89370400440532013000", amount: 12 } },
+  }).settled;
+
+  expect(mock.submissions[0]?.report).toMatchObject({
+    tags: { cardToken: "[Redacted]" },
+    contexts: { payment: { iban: "[Redacted]", amount: 12 } },
+  });
+});
+```
+
+- `redact(key, path)` is asked about every key in tags, contexts, breadcrumb data and the user, with its dotted path such as `contexts.payment.iban`. It is also asked about each context and breadcrumb by its name: a context it names is left out whole, and a breadcrumb it names keeps its name and loses its data.
+- Without configuration, `isSensitiveKey` decides. A `redact` of your own replaces it, so call `isSensitiveKey` from yours.
+- `redact` runs for every key, so keep it synchronous and cheap. It never sees text.
+- If `redact` names the user's `id`, the report's user id reads `[Redacted]`, and Flare still tells accounts apart by the real id.
+
+`isSensitiveKey` matches a key that contains a credential word, in any case:
+
+- `token`, `secret` and `jwt`;
+- `authorization`, `bearer` and `cookie`;
+- `credential` and `session_id`;
+- `password` or `passwd`;
+- `api_key`, `access_key` and `private_key`, whose parts may be joined by an underscore, a hyphen or nothing.
+
+So `cardToken` and `x-api-key` are redacted too, while `api.key` is not.
 
 ### Scrub free text
 
-`scrub(text, path)` rewrites error messages and stacks, message reports, the operation, breadcrumb names and every string value in tags, contexts and breadcrumb data, and must return a string. It never sees keys, error names, or the user's `id`, `email` and `name`: identity fields are governed by `redact` only. Keys, tag names and context names are sent as given, so never put data in a name.
+Use this for patterns the application puts in messages, such as emails or bearer tokens.
 
-### Know what a failing redactor or scrubber costs
+```ts
+import { Flare, isSensitiveKey } from "@priemskiyyy/flare";
+import { console } from "@priemskiyyy/flare-console";
 
-Privacy outranks delivery. When `redact` or `scrub` throws, or `scrub` returns something that is not a string, Flare cannot know what it would have removed:
+const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;
+const BEARER = /Bearer\s+[\w.-]+/g;
 
-| During                                         | Cost                                                                      |
-| ---------------------------------------------- | ------------------------------------------------------------------------- |
-| `capture()` or `message()`                     | The whole report is dropped as `sanitizer-failed`                         |
-| `tag()`, `context()`, `breadcrumb()`, `user()` | That one piece of session data is refused                                 |
-| `scope()`                                      | The scope contributes nothing, and each of its reports has a `scope` loss |
-| `defaults`                                     | The constructor throws `INVALID_CONFIGURATION` with the failure as cause  |
+export const flare = new Flare({
+  destinations: { console: console() },
+  privacy: {
+    redact: (key) => isSensitiveKey(key),
+    scrub: (text) =>
+      text.replace(EMAIL, "[email]").replace(BEARER, "Bearer [token]"),
+  },
+});
+```
 
-### Bound every report
-
-`privacy.limits` overrides any of `depth` (6), `breadth` (50), `stringLength` (2000), `messageLength` (1000), `stackLength` (8000), `causeDepth` (5), `aggregatedErrors` (5), `breadcrumbs` (50) and `totalSize` (200000 characters). Each must be a whole number of 0 or more. A report over `totalSize` sheds its oldest breadcrumbs, then its most recently added contexts, never the error itself, and lists what was cut as `truncated` in its own `losses`. Values are copied without running them: a getter becomes `[Accessor]`, a cycle `[Circular]`, a `Map` or `Set` `[Map]` or `[Set]`.
+- `scrub(text, path)` rewrites error messages and stacks, message reports, the operation and breadcrumb names. It also rewrites every string value in tags, contexts and breadcrumb data.
+- It must return a string. It never sees keys or error names, nor the user's `id`, `email` and `name`: identity fields are governed by `redact` only.
+- Keys, tag names and context names are sent as given, so never put data in a name.
+- Privacy outranks delivery. When either function throws, or `scrub` returns something that is not a string, a capture is dropped as `sanitizer-failed` and a session call is refused. Read [limits and failures](references/limits-and-failures.md) for every case.
 
 ### Route with `defaults.to` and a report's own `to`
+
+Use this when one report must go to other destinations than the default.
 
 ```ts
 import { flare } from "src/flare";
@@ -109,9 +160,13 @@ export const reportPaymentFailure = (error: unknown) => {
 };
 ```
 
-`defaults.to` is where a report goes unless it says otherwise; omitted, it is every destination. A report's own `to` replaces it for that report and never merges with it, and it is not checked against `defaults.to`. Names are typed: a destination that does not exist is a compile error, and a `defaults.to` list naming one throws `INVALID_CONFIGURATION` from the constructor.
+- `defaults.to` is where a report goes unless it says otherwise. Omitted, it is every destination.
+- A report's own `to` replaces it for that report, never merges with it and is not checked against `defaults.to`.
+- Names are typed: a destination that does not exist is a compile error, and a `defaults.to` list naming one throws `INVALID_CONFIGURATION` from the constructor.
 
 ### Decide per report with a function
+
+Use this when the destination depends on the report itself, or to filter reports out.
 
 ```ts
 import { Flare } from "@priemskiyyy/flare";
@@ -141,11 +196,10 @@ export const flare = new Flare({
 });
 ```
 
-The function receives the finished, sanitized report and returns names. It is not called for a report that has its own `to`. An empty list drops the report as `no-destinations`, which is how a report is filtered out entirely.
-
-### Fail closed
-
-When a `defaults.to` function throws, returns something that is not a list or names an unknown destination, or a report's `to` names one, the report is dropped as `route-failed`. It is sent nowhere else. Each selected destination then gets the same frozen report and its own outcome, and a slow or failing destination never delays the others.
+- The function receives the finished, sanitized report and returns names. It is not called for a report that has its own `to`.
+- An empty list drops the report as `no-destinations`, which is how a report is filtered out entirely.
+- Routing fails closed. A function that throws, returns something that is not a list or names an unknown destination drops the report as `route-failed`, and so does a report's own `to` that names one. The report is sent nowhere else.
+- Each selected destination then gets the same frozen report and its own outcome, and a slow or failing destination never delays the others.
 
 ## Common Mistakes
 
@@ -175,27 +229,120 @@ export const flare = new Flare({
 });
 ```
 
-Your `redact` replaces `isSensitiveKey`, so the wrong version sends `authorization`, `password` and `apiToken` values in clear text. Source: docs/privacy.md#redacting-by-key.
+Your `redact` replaces `isSensitiveKey`. The wrong version sends `authorization`, `password` and `apiToken` values in clear text. Source: docs/privacy.md#redacting-by-key.
 
 ### CRITICAL: Sending through `native` to get around redaction or routing
 
-A call on `flare.destination(name).native`, such as `setContext` or `captureException`, goes straight to the provider: no redaction, no scrubbing, no account isolation, no routing and no receipt. So does whatever the provider's own automatic instrumentation collects; configure that in the SDK, for example with `beforeSend`. Source: docs/privacy.md#what-flare-cannot-protect, docs/native-access.md.
+Wrong:
+
+```ts
+import { flare } from "src/flare";
+
+export const handleCustomerLoaded = (customer: { email: string }) => {
+  flare.destination("sentry").native?.setContext("customer", customer);
+};
+```
+
+Correct:
+
+```ts
+import { flare } from "src/flare";
+
+export const handleCustomerLoaded = (customer: { email: string }) => {
+  flare.context("customer", customer);
+};
+```
+
+A call on `native`, such as `setContext` or `captureException`, goes straight to the provider: no redaction, no scrubbing, no account isolation, no routing and no receipt. So does whatever the provider's own automatic instrumentation collects; configure that in the SDK, for example with `beforeSend`. Source: docs/privacy.md#what-flare-cannot-protect, docs/native-access.md.
 
 ### HIGH: Secrets in free text expected to be redacted
 
-`redact` sees keys only. A token inside an error message, a URL or any string value passes unless `scrub` removes it. Add a `scrub` for the patterns your application produces, such as emails or bearer tokens in messages. Source: docs/privacy.md#scrubbing-text.
+Wrong:
+
+```ts
+import { Flare, isSensitiveKey } from "@priemskiyyy/flare";
+import { console } from "@priemskiyyy/flare-console";
+
+export const flare = new Flare({
+  destinations: { console: console() },
+  privacy: { redact: (key) => isSensitiveKey(key) },
+});
+
+flare.capture(new Error("Request failed with Bearer eyJhbGciOi"));
+```
+
+Correct:
+
+```ts
+import { Flare, isSensitiveKey } from "@priemskiyyy/flare";
+import { console } from "@priemskiyyy/flare-console";
+
+const BEARER = /Bearer\s+[\w.-]+/g;
+
+export const flare = new Flare({
+  destinations: { console: console() },
+  privacy: {
+    redact: (key) => isSensitiveKey(key),
+    scrub: (text) => text.replace(BEARER, "Bearer [token]"),
+  },
+});
+
+flare.capture(new Error("Request failed with Bearer eyJhbGciOi"));
+```
+
+`redact` sees keys only. A token inside an error message, a URL or any string value passes unless `scrub` removes it. Source: docs/privacy.md#scrubbing-text.
 
 ### HIGH: Data in names
 
-A tag named `user-ada@example.com` or a context named after a customer sends the data as a key, and keys are never redacted by value or scrubbed. Put data in values under fixed names. Source: docs/privacy.md#scrubbing-text.
+Wrong:
+
+```ts
+import { flare } from "src/flare";
+
+export const handleCustomerLoaded = (customer: { email: string }) => {
+  flare.tag(`customer-${customer.email}`, true);
+};
+```
+
+Correct:
+
+```ts
+import { flare } from "src/flare";
+
+export const handleCustomerLoaded = (customer: { email: string }) => {
+  flare.context("customer", { email: customer.email });
+};
+```
+
+A tag named `user-ada@example.com`, or a context named after a customer, sends the data as a key, and keys are never redacted by value or scrubbed. Put data in values under fixed names. Source: docs/privacy.md#scrubbing-text.
 
 ### HIGH: Expecting `to` to merge with or be limited by `defaults.to`
 
-`{ to: ["backend"] }` sends to `backend` only, not to `defaults.to` plus `backend`, and a report's `to` can name a destination that `defaults.to` excludes. Keep data that must never reach a destination out of the report with `redact`, which runs before routing. Source: docs/routing.md#choosing-destinations.
+Wrong:
+
+```ts
+import { flare } from "src/flare";
+
+export const reportPaymentFailure = (error: unknown) => {
+  flare.capture(error, { to: ["backend"] });
+};
+```
+
+Correct:
+
+```ts
+import { flare } from "src/flare";
+
+export const reportPaymentFailure = (error: unknown) => {
+  flare.capture(error, { to: ["sentry", "backend"] });
+};
+```
+
+`{ to: ["backend"] }` sends to `backend` only, not to `defaults.to` plus `backend`, so list every destination the report needs. A report's `to` can also name a destination that `defaults.to` excludes; keep data that must never reach a destination out of the report with `redact`, which runs before routing. Source: docs/routing.md#choosing-destinations.
 
 ### MEDIUM: A redactor or scrubber that can throw
 
-A `scrub` that calls `text.replace` on a value it assumes, or a `redact` that parses the path, and throws drops every report it runs on as `sanitizer-failed`. Keep both total over every string. Source: docs/privacy.md#when-redaction-or-scrubbing-fails.
+A `scrub` that calls `text.replace` on a value it assumes, or a `redact` that parses the path, can throw. Then it drops every report it runs on as `sanitizer-failed`. Keep both total over every string. Source: docs/privacy.md#when-redaction-or-scrubbing-fails.
 
 ### MEDIUM: Filtering by throwing from `defaults.to`
 
@@ -203,6 +350,10 @@ Throwing to skip a report works by accident and is reported as `route-failed`, w
 
 ## Completion
 
-- `redact` calls `isSensitiveKey`, and a test that captures a report with an `apiToken` tag sees `[Redacted]` in what the destination received.
-- Strings the application puts in messages are covered by `scrub` where they can hold personal data.
-- Every routing rule returns a list of configured names, and filtered reports show `no-destinations`, never `route-failed`.
+- A test that captures a report with an `apiToken` tag sees `[Redacted]` in what the mock destination received. If it sees the token, call `isSensitiveKey` from `redact`.
+- A test that captures an error whose message holds an email or a token sees it replaced. If not, add the pattern to `scrub`.
+- Receipts of filtered reports show `no-destinations`, never `route-failed` or `sanitizer-failed`. If one does, make the routing rule return a list of configured names, or make the sanitizer total.
+
+## References
+
+- Read [limits and failures](references/limits-and-failures.md) when setting `privacy.limits`, when a report was dropped as `sanitizer-failed`, or when session data or a scope was refused.

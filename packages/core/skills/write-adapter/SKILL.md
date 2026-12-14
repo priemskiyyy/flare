@@ -1,12 +1,6 @@
 ---
 name: write-adapter
-description: "Use when connecting Flare (@priemskiyyy/flare) to an error
-  reporting provider that has no adapter, or reviewing an adapter:
-  ReporterAdapter with name and open, the session's native, submit, flush,
-  ambient and dispose, SanitizedError, submission results with evidence and
-  losses, FlareError codes NOT_INITIALIZED, UNSUPPORTED and SUBMISSION_FAILED,
-  the abort signal and identity generation, ambient mirrors, and the
-  testReporterAdapter conformance suite from @priemskiyyy/flare/testing."
+description: "Use when connecting Flare (@priemskiyyy/flare) to an error reporting provider that has no adapter yet, or reviewing one: wrapping an SDK the application initializes, checking it when Flare starts, mapping one report onto one provider event, answering honestly about what the provider received, cancelling work at the deadline, mirroring the signed-in user for crashes the SDK captures itself, and running the conformance suite. Not for testing application code that reports (test-error-reporting)."
 metadata:
   purpose: "Teach the adapter contract: a cold factory over an SDK the application owns, a session that maps one sanitized report onto one provider event without touching provider globals, honest results with the weakest true evidence and the losses the provider cannot carry, and the conformance suite plus the tests it cannot replace."
   type: core
@@ -29,7 +23,17 @@ requires:
 
 Read the flare-runtime skill first: the runtime opens, calls and disposes every adapter.
 
-An adapter translates one sanitized report for one provider and owns no policy. Routing, redaction, buffering, deadlines, dedupe and account boundaries happen before it is called, and it never sees the thrown value. It is a plain object, a `name` and an `open`; `open` returns a session with the provider handle as `native`, `submit`, and when the provider needs them, `flush`, `ambient` and `dispose`. The runtime opens each destination once, calls `dispose` once and calls nothing on a session afterwards, so an adapter needs no lifecycle guards of its own.
+An adapter translates one sanitized report for one provider and owns no policy. Routing, redaction, buffering, deadlines, dedupe and account boundaries happen before it is called, and it never sees the thrown value.
+
+## Rules
+
+- Take the SDK as an option, import nothing from the provider, and do no work in the factory (Setup).
+- Check the SDK in `open`, and throw `NOT_INITIALIZED` or `UNSUPPORTED` before changing anything (Setup).
+- Map each report onto one provider event through the SDK's per-event mechanism, never through its globals (Common Mistakes: Writing a report to provider globals).
+- Answer with the weakest true evidence and the losses the provider cannot carry (Answer with what you know).
+- Pass the signal on, and compare identity generations after awaiting anything that depends on the account (Respect the signal and the account).
+- Mirror the session into SDK globals only when users ask, through `ambient` (the ambient mirror reference).
+- Run `testReporterAdapter` and your own tests for coldness, field mapping and concurrent accounts (Run the conformance suite and the tests it cannot replace).
 
 ## Setup
 
@@ -121,35 +125,108 @@ export const createFlare = (sdk: AcmeLike) =>
   new Flare({ destinations: { acme: acme({ sdk }) } });
 ```
 
-The application passes the SDK it already set up; the adapter package imports nothing from the provider.
+- An adapter is a plain object with a `name` and an `open`. `open` returns a session with the provider handle as `native` and a `submit`. When the provider needs them, the session also has `flush`, `ambient` and `dispose`.
+- The application passes the SDK it already set up, and the adapter package imports nothing from the provider. `ReporterAdapter<TNative>` makes `flare.destination(name).native` typed as that SDK.
+- Creating the adapter does nothing, so it may be created at module scope on a server. All work starts in `open`, which is synchronous and returns the session.
+- `open` checks the SDK first. It throws a `FlareError` with `NOT_INITIALIZED` when the SDK is not set up, or `UNSUPPORTED` when it lacks what you need, before changing anything. The destination's status becomes `failed` with that error, its reports wait in the startup buffer, and the next `flare.start()` calls `open` again.
+- An `open` that returns no object with a `submit` function fails the start with `INVALID_ANSWER`.
+- Undo in `dispose` whatever `open` set up. `dispose` may return a promise, and the runtime observes its failure without waiting.
+- The runtime opens each destination once, calls `dispose` once and calls nothing on a session afterwards, so an adapter needs no lifecycle guards of its own.
+- `new SanitizedError(report.exception)` is an `Error` with the sanitized name, message and stack, and the bounded cause chain as `cause`. It is the only `Error` an adapter can build, and it carries nothing the core did not redact and bound. A message report has `report.message` instead of `report.exception`, so check `report.kind`.
 
 ## Core Patterns
 
-### Keep the factory cold and `open` all or nothing
+### Pin the SDK's shape with a contract file
 
-Creating the adapter does nothing: it may be created at module scope on a server. All work starts in `open`, which is synchronous and returns the session. Check the SDK first and throw a `FlareError` with `NOT_INITIALIZED` when it is not set up, or `UNSUPPORTED` when it lacks what you need, before changing anything. The destination's status becomes `failed` with that error, its reports wait in the startup buffer, and the next `flare.start()` calls `open` again. An `open` that returns no object with a `submit` function fails the start with `INVALID_ANSWER`. Undo in `dispose` whatever `open` set up; `dispose` may return a promise, and the runtime observes its failure without waiting.
+Use this so an SDK upgrade that changes what the adapter calls fails your build.
 
-### Type the SDK structurally, and pin it with a contract file
+```ts no-check
+// src/acme.contracts.ts
+import * as Acme from "@acme/browser";
 
-Describe only the part of the SDK you call as a type, such as `AcmeLike`, so the package imports no provider and a browser bundle never pulls in a React Native SDK. Add a typecheck-only file (`src/acme.contracts.ts`, never imported) that assigns the real SDK module to that type, so an SDK upgrade that breaks the shape fails your build. `ReporterAdapter<TNative>` makes `flare.destination(name).native` typed as the SDK the application passed.
+import type { AcmeLike } from "src/acme";
 
-### Hand the SDK a sanitized error
+Acme satisfies AcmeLike;
+```
 
-`new SanitizedError(report.exception)` is an `Error` with the sanitized name, message and stack and the bounded cause chain as `cause`. It is the only `Error` an adapter can build, and it carries nothing the core did not redact and bound. A message report has `report.message` instead of `report.exception`; check `report.kind`.
+- Describe only the part of the SDK you call as a type, such as `AcmeLike`, so the package imports no provider and a browser bundle never pulls in a React Native SDK.
+- The contract file is typecheck-only and never imported. Assign each supported version of the real SDK to the type.
 
 ### Answer with what you know
 
-| Result                                               | When                                                                           |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `{ status: "submitted", evidence, event?, losses? }` | The SDK took it. State the weakest true evidence and what could not be carried |
-| `{ status: "skipped", reason }`                      | `unsupported-report-kind`, `identity-mismatch` or `auth-subject-mismatch`      |
-| `{ status: "dropped", reason: "provider-filtered" }` | The SDK told you its own filter discarded it                                   |
-| `{ status: "failed", error }`                        | The attempt definitely failed                                                  |
-| `{ status: "indeterminate", reason: "ambiguous" }`   | You cannot tell whether it went out                                            |
+Use this to turn what the SDK told you into a submission result.
 
-Evidence is `sdk-call-returned` when the SDK call returned, `sdk-callback-completed` when it called back without an error, and `backend-acknowledged` only when a backend answered for this exact report. Omit `event` when the provider gives no id and `losses` when nothing was lost; the receipt shows `event: null` and `losses: []`. A thrown or rejected `submit` becomes `failed`, and running past the deadline `indeterminate`, but a returned result says more. When the SDK swallows its own error and leaves you nothing, answer `failed` with a `FlareError` whose code is `SUBMISSION_FAILED`. An unknown status fails the outcome with `INVALID_ANSWER`, and the core copies only the fields each status allows.
+```ts
+import { SanitizedError } from "@priemskiyyy/flare";
+import type { ReporterAdapter, SubmissionResult } from "@priemskiyyy/flare";
+
+type CallbackSdk = {
+  notify: (
+    error: Error,
+    done: (
+      failure: Error | null,
+      event: { id: string; discarded: boolean },
+    ) => void,
+  ) => void;
+};
+
+export const callbackTracker = ({
+  sdk,
+}: {
+  sdk: CallbackSdk;
+}): ReporterAdapter<CallbackSdk> => ({
+  name: "callback-tracker",
+  open: () => ({
+    native: sdk,
+    submit: (report) => {
+      if (report.kind === "message") {
+        return { status: "skipped", reason: "unsupported-report-kind" };
+      }
+
+      const error = new SanitizedError(report.exception);
+
+      return new Promise<SubmissionResult>((resolve) => {
+        sdk.notify(error, (failure, event) => {
+          if (failure !== null) {
+            resolve({ status: "failed", error: failure });
+
+            return;
+          }
+
+          if (event.discarded) {
+            resolve({ status: "dropped", reason: "provider-filtered" });
+
+            return;
+          }
+
+          resolve({
+            status: "submitted",
+            evidence: "sdk-callback-completed",
+            event: { id: event.id },
+          });
+        });
+      });
+    },
+  }),
+});
+```
+
+| Result                                               | When                                                                         |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `{ status: "submitted", evidence, event?, losses? }` | The SDK took it. State the weakest true evidence and what it could not carry |
+| `{ status: "skipped", reason }`                      | The report does not fit this provider or this account                        |
+| `{ status: "dropped", reason: "provider-filtered" }` | The SDK told you its own filter discarded it                                 |
+| `{ status: "failed", error }`                        | The attempt definitely failed                                                |
+| `{ status: "indeterminate", reason: "ambiguous" }`   | You cannot tell whether it went out                                          |
+
+- A skip reason is `unsupported-report-kind`, `identity-mismatch` or `auth-subject-mismatch`.
+- Evidence is `sdk-call-returned` when the SDK call returned, and `sdk-callback-completed` when it called back without an error. It is `backend-acknowledged` only when a backend answered for this exact report.
+- Omit `event` when the provider gives no id and `losses` when nothing was lost; the receipt shows `event: null` and `losses: []`. A thrown or rejected `submit` becomes `failed`, and running past the deadline `indeterminate`, but a returned result says more.
+- When the SDK swallows its own error and leaves you nothing, answer `failed` with a `FlareError` whose code is `SUBMISSION_FAILED`. An unknown status fails the outcome with `INVALID_ANSWER`, and the core copies only the fields each status allows.
 
 ### Respect the signal and the account
+
+Use this when `submit` awaits something, such as a token or a network call.
 
 ```ts
 import type { ReporterAdapter } from "@priemskiyyy/flare";
@@ -188,53 +265,13 @@ export const transport = ({
 });
 ```
 
-`submit` receives an `AbortSignal` that fires at the deadline and on disposal: pass it to whatever can be cancelled. A report carries the identity generation it was captured under; when `submit` awaits something that depends on who is signed in, such as a token, compare `context.currentGeneration()` with `report.identity.generation` afterwards. `flush` receives what is left of the caller's timeout and a signal that fires when it passes.
-
-### Mirror the session only on request
-
-```ts
-import type { AmbientReporterContext } from "@priemskiyyy/flare";
-
-type GlobalScope = {
-  setUser: (user: { id: string } | null) => void;
-  addBreadcrumb: (message: string) => void;
-};
-
-export const createMirror = (
-  sdk: GlobalScope,
-  { user = false, breadcrumbs = false },
-) => {
-  let wroteUser = false;
-
-  const ambient: AmbientReporterContext = {
-    session: (snapshot) => {
-      if (!user) {
-        return;
-      }
-
-      sdk.setUser(snapshot.user === null ? null : { id: snapshot.user.id });
-      wroteUser = snapshot.user !== null;
-    },
-    breadcrumb: (breadcrumb) => {
-      if (breadcrumbs) {
-        sdk.addBreadcrumb(breadcrumb.name);
-      }
-    },
-  };
-
-  const clear = () => {
-    if (wroteUser) {
-      sdk.setUser(null);
-    }
-  };
-
-  return { ambient, clear };
-};
-```
-
-An SDK that captures crashes by itself only knows its global state. Return the mirror's `ambient` from `open` and its `clear` as `dispose`. `session` is called when the destination opens and whenever the user, tags or contexts change, with the frozen, sanitized session; `breadcrumb` for every breadcrumb. Each part is opt-in and off by default. Clear what you wrote when the value is removed, when the account changes and on disposal, and nothing you did not write; say in the README what the provider cannot take back. `submit` never uses this path, and when the SDK merges globals into each event, clear from that event whatever the mirror wrote for a different account before writing the report's own.
+- `submit` receives an `AbortSignal` that fires at the deadline and on disposal. Pass it to whatever can be cancelled.
+- A report carries the identity generation it was captured under. When `submit` awaits something that depends on who is signed in, such as a token, compare `context.currentGeneration()` with `report.identity.generation` afterwards.
+- `flush` receives what is left of the caller's timeout and a signal that fires when it passes.
 
 ### Run the conformance suite and the tests it cannot replace
+
+Use this for every adapter, beside tests of your own.
 
 ```ts
 // src/fakeAcme.fixture.ts
@@ -304,7 +341,10 @@ test("a message is skipped, not sent as an exception", async () => {
 });
 ```
 
-`testReporterAdapter` from `@priemskiyyy/flare/testing` registers vitest tests, so call it at the top level of a test file. Its reports, built by a real Flare, belong to the user `conformance-user`; a fake that holds a user of its own should hold that one. It checks a named description, a stable native handle, untouched reports, exceptions answered without failing, messages sent or honestly skipped, a flush and an ambient integration that answer, disposal that completes and an independent session per `open`. It cannot check that the factory is cold or how each field is mapped: test those, and that two concurrent reports for different accounts never share state.
+- `testReporterAdapter` from `@priemskiyyy/flare/testing` registers vitest tests, so call it at the top level of a test file.
+- Its reports, built by a real Flare, belong to the user `conformance-user`. A fake that holds a user of its own should hold that one.
+- It checks a named description, a stable native handle and untouched reports. It checks exceptions answered without failing, and messages sent or honestly skipped. It checks a flush and an ambient integration that answer, disposal that completes and an independent session per `open`.
+- It cannot check that the factory is cold or how each field is mapped. Test those, and that two concurrent reports for different accounts never share state.
 
 ## Common Mistakes
 
@@ -324,23 +364,121 @@ submit: (report) => {
 };
 ```
 
+Correct:
+
+```ts no-check
+submit: (report) => {
+  const id = sdk.captureException(new SanitizedError(report.exception), {
+    user: report.identity.user,
+    tags: { ...report.tags },
+  });
+
+  return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
+};
+```
+
 Setting a global and unsetting it around the call is how one report's user and tags land on another event, including the crashes and unhandled errors the SDK captures on its own between the two calls. Use the SDK's per-event mechanism, such as a forked scope or a per-event callback; if there is none, send the error and list the rest as `unsupported` losses. Source: docs/writing-an-adapter.md#the-rules, src/types/ReporterSession.ts.
 
 ### HIGH: Initializing, importing or closing the provider SDK
+
+Wrong:
+
+```ts no-check
+import * as Acme from "@acme/browser";
+
+export const acme = (): ReporterAdapter<typeof Acme> => ({
+  name: "acme",
+  open: () => {
+    Acme.init({ key: "public-key" });
+
+    return { native: Acme, submit, dispose: () => Acme.close() };
+  },
+});
+```
+
+Correct:
+
+```ts no-check
+export const acme = ({ sdk }: AcmeOptions): ReporterAdapter<AcmeLike> => ({
+  name: "acme",
+  open: () => ({ native: sdk, submit }),
+});
+```
 
 An adapter that calls `init`, imports the provider package or closes the client on `dispose` fights the application, which owns the SDK, and bundles a provider it may not use. Take the SDK as an option, check it in `open`, and on `dispose` take back only what the session set up. Source: docs/writing-an-adapter.md#the-rules, CONTRIBUTING.md#adapters.
 
 ### HIGH: Claiming more than the provider proves
 
-Answering `backend-acknowledged` for an SDK whose call returns before anything is sent, or `submitted` for an event the SDK's filter reported as discarded, makes receipts lie. Use `sdk-call-returned` for a returning call, `dropped` with `provider-filtered` when the SDK says it filtered the event, and `indeterminate` with `ambiguous` when you cannot tell. Source: src/types/SubmissionEvidence.ts, docs/receipts.md#evidence.
+Wrong:
+
+```ts no-check
+const id = sdk.captureError(new SanitizedError(report.exception), event);
+
+return { status: "submitted", evidence: "backend-acknowledged", event: { id } };
+```
+
+Correct:
+
+```ts no-check
+const id = sdk.captureError(new SanitizedError(report.exception), event);
+
+return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
+```
+
+An SDK whose call returns before anything is sent cannot back `backend-acknowledged`. An event the SDK's filter reported as discarded is not `submitted` either. Answer `dropped` with `provider-filtered` when the SDK says it filtered the event. Answer `indeterminate` with `ambiguous` when you cannot tell. Receipts that claim more lie. Source: src/types/SubmissionEvidence.ts, docs/receipts.md#evidence.
 
 ### HIGH: Sending a message as a fake exception
 
-A provider without messages should answer `skipped` with `unsupported-report-kind` rather than wrap `report.message` in an `Error`. Offer an explicit option when users want it, as Bugsnag's `messages: "as-error"` does, and record the loss. Source: docs/writing-an-adapter.md#the-rules.
+Wrong:
+
+```ts no-check
+if (report.kind === "message") {
+  sdk.captureError(new Error(report.message), event);
+
+  return { status: "submitted", evidence: "sdk-call-returned" };
+}
+```
+
+Correct:
+
+```ts no-check
+if (report.kind === "message") {
+  return { status: "skipped", reason: "unsupported-report-kind" };
+}
+```
+
+A provider without messages should answer `skipped` with `unsupported-report-kind`. It should not wrap `report.message` in an `Error`. Offer an explicit option when users want it, as Bugsnag's `messages: "as-error"` does, and record the loss. Source: docs/writing-an-adapter.md#the-rules.
 
 ### HIGH: Work in the factory
 
-Reading the SDK, subscribing to it or checking initialization when the adapter is created breaks on a server, where the factory runs at import time, and makes a failed check unrecoverable: only `open` is retried by `flare.start()`. Source: docs/writing-an-adapter.md#the-rules.
+Wrong:
+
+```ts no-check
+export const acme = ({ sdk }: AcmeOptions): ReporterAdapter<AcmeLike> => {
+  if (!sdk.isStarted()) {
+    throw new FlareError({ code: "NOT_INITIALIZED", message: "Start Acme." });
+  }
+
+  return { name: "acme", open: () => ({ native: sdk, submit }) };
+};
+```
+
+Correct:
+
+```ts no-check
+export const acme = ({ sdk }: AcmeOptions): ReporterAdapter<AcmeLike> => ({
+  name: "acme",
+  open: () => {
+    if (!sdk.isStarted()) {
+      throw new FlareError({ code: "NOT_INITIALIZED", message: "Start Acme." });
+    }
+
+    return { native: sdk, submit };
+  },
+});
+```
+
+Reading the SDK, subscribing to it or checking initialization when the adapter is created breaks on a server, where the factory runs at import time. It also makes a failed check unrecoverable, because only `open` is retried by `flare.start()`. Source: docs/writing-an-adapter.md#the-rules.
 
 ### MEDIUM: Dropping the signal
 
@@ -348,7 +486,11 @@ A `submit` that awaits a network call without passing `signal` keeps running aft
 
 ## Completion
 
-- `src/conformance.test.ts` runs `testReporterAdapter` and passes, beside tests for coldness, the field mapping and two concurrent reports for different accounts.
-- A typecheck-only contract file assigns each supported real SDK to the structural type.
-- `open` throws `NOT_INITIALIZED` or `UNSUPPORTED` before changing anything, and `flare.start()` after the SDK is set up makes the destination `ready`.
-- `submit` writes nothing to provider globals and answers with the weakest true evidence and its losses.
+- `src/conformance.test.ts` runs `testReporterAdapter` and passes, beside tests for coldness, the field mapping and two concurrent reports for different accounts. Fix each failing check before adding features.
+- `tsc` passes over a typecheck-only contract file that assigns each supported real SDK to the structural type. If it fails after an SDK upgrade, update the type and the mapping together.
+- A test shows `open` throwing `NOT_INITIALIZED` or `UNSUPPORTED` before changing anything. Another shows `flare.start()`, called once the SDK is set up, making the destination ready. If either fails, move the check into `open`.
+- A search of `submit` finds no call that sets provider globals, and each result names the weakest true evidence and its losses.
+
+## References
+
+- Read [the ambient mirror](references/ambient-mirror.md) when the SDK captures crashes or unhandled errors by itself and users want Flare's user, tags or breadcrumbs on them.

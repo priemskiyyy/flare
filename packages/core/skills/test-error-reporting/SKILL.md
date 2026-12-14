@@ -1,12 +1,6 @@
 ---
 name: test-error-reporting
-description: "Use when testing code that reports through Flare
-  (@priemskiyyy/flare): createMockAdapter from @priemskiyyy/flare/mock,
-  asserting on the sanitized report a destination received, holding, settling
-  and failing submissions, a destination whose start fails, fake timers with
-  the now option, disposing between tests, and rendering framework bindings
-  over a mock-backed Flare. For testing an adapter you wrote, see
-  write-adapter."
+description: "Use when testing code that reports errors through Flare (@priemskiyyy/flare): checking what a destination received after redaction and routing, making a provider hold, accept or fail a report, simulating an SDK that fails to start, testing timeouts and buffers with fake timers, keeping tests isolated, and rendering a framework binding over a test Flare. Not for testing an adapter you wrote (write-adapter)."
 metadata:
   purpose: "Teach tests that keep the real Flare and replace only the destination: the mock adapter records the frozen, sanitized report exactly as a provider would receive it and lets the test decide when and how each provider answers, so schema, privacy and routing stay under test."
   type: core
@@ -24,6 +18,14 @@ requires:
 Read the flare-runtime skill first: tests start and dispose a real Flare.
 
 Keep the real `Flare` in tests and replace only its destinations with `createMockAdapter()` from `@priemskiyyy/flare/mock`. The mock records every call and hands over the frozen report exactly as a provider would have received it, after validation, redaction, bounds and routing. Nothing needs to be mocked at module level.
+
+## Rules
+
+- Build the application's Flare from a function that takes the destinations, and pass the mock in tests (Setup).
+- Start each test's own Flare, and dispose it with `onTestFinished` (Dispose between tests).
+- Decide when and how the provider answers with `hold`, `settle()` and `fail()` (Drive a provider's answer).
+- Drive deadlines, buffers and windows with fake timers, never real sleeps (Use fake timers for deadlines, buffers and windows).
+- Assert on `mock.submissions[n].report`, never on a spy or the thrown object (Common Mistakes).
 
 ## Setup
 
@@ -71,7 +73,12 @@ test("a failed save is reported with its area and without the token", async () =
 });
 ```
 
-Build the application's Flare from a function that takes the destinations. Production passes the real adapters, tests pass the mock, and the schema, privacy options and routing are the code under test. `onTestFinished(flare.dispose)` disposes the test's Flare even when an assertion fails. `report.exception` is normalized data (`name`, `message`, `stack`, `origin`, `causes`, `aggregated`), never the thrown object.
+- Production passes the real adapters and tests pass the mock, so the schema, privacy options and routing are the code under test.
+- `onTestFinished(flare.dispose)` disposes the test's Flare even when an assertion fails.
+- `report.exception` is normalized data, never the thrown object:
+  - the error's `name`, `message` and `stack`;
+  - its `origin`;
+  - the `causes` and `aggregated` errors.
 
 | `createMockAdapter` option | What it simulates                                                      |
 | -------------------------- | ---------------------------------------------------------------------- |
@@ -82,11 +89,18 @@ Build the application's Flare from a function that takes the destinations. Produ
 | `onSubmit`                 | Runs inside `submit`. Throw, or return a result to answer at once      |
 | `name`                     | The adapter's diagnostic name, `mock` by default                       |
 
-It returns `{ adapter, submissions, sessions }`. Each submission has the `report`, its `context` (`signal`, `currentGeneration`), `settle(result?)` and `fail(error)`. Each session records its `submissions`, `flushes`, `ambient.sessions`, `ambient.breadcrumbs` and `disposeCount`, and is the destination's `native`.
+It returns `{ adapter, submissions, sessions }`:
+
+- Each submission has the `report` and its `context`. The context holds `signal` and `currentGeneration`.
+- Each submission also has `settle(result?)` and `fail(error)`.
+- Each session records its `submissions`, `flushes` and `disposeCount`. It also records what its ambient integration was given, in `ambient.sessions` and `ambient.breadcrumbs`.
+- A session is the destination's `native`.
 
 ## Core Patterns
 
 ### Drive a provider's answer
+
+Use this to test what the application does when a provider accepts, skips or fails a report.
 
 ```ts
 import { Flare } from "@priemskiyyy/flare";
@@ -113,9 +127,12 @@ test("a provider failure is an outcome, not an exception", async () => {
 });
 ```
 
-`settle()` answers `submitted` with `sdk-call-returned`; `settle(result)` answers with any submission result, such as `{ status: "skipped", reason: "identity-mismatch" }`.
+- `settle()` answers `submitted` with `sdk-call-returned`.
+- `settle(result)` answers with any submission result, such as `{ status: "skipped", reason: "identity-mismatch" }`.
 
 ### Use fake timers for deadlines, buffers and windows
+
+Use this for anything that waits: the `timeout`, `buffer.maxAge` and `dedupe.window`.
 
 ```ts
 import { Flare } from "@priemskiyyy/flare";
@@ -179,9 +196,12 @@ test("a destination whose start failed skips what waited for it", async () => {
 });
 ```
 
-Never sleep for real. Fake timers drive the `timeout`, `buffer.maxAge` and `dedupe.window`; pass `now` to the Flare when the test needs a clock of its own.
+- Never sleep for real.
+- Pass `now` to the Flare when the test needs a clock of its own.
 
 ### Dispose between tests
+
+Use this whenever a test file has more than one test, so no test inherits another's Flare.
 
 ```ts
 import { Flare } from "@priemskiyyy/flare";
@@ -214,11 +234,10 @@ test("signing out clears the session", async () => {
 });
 ```
 
-A Flare that is not disposed keeps its timers and whatever its adapters mirrored into provider SDKs. A new Flare per test also gives each test a fresh session, buffers and dedupe history, and no test reads a Flare another test left behind.
-
-### Render bindings over a mock-backed Flare
-
-Pass the mock-backed Flare to the binding's `FlareProvider` in the test, exactly as the application passes its own. The bindings take the Flare as a prop, so no module needs mocking, and `mock.submissions` shows what a boundary or a handler reported. When the application registers its Flare type, the provider accepts only a Flare with the same destination names, so name the mock destination as the application names its real one. The framework skills show each binding.
+- A Flare that is not disposed keeps its timers and whatever its adapters mirrored into provider SDKs.
+- A new Flare per test gives each test a fresh session, buffers and dedupe history, and no test reads a Flare another test left behind.
+- To test a framework binding, pass the mock-backed Flare to its `FlareProvider` as the application passes its own. No module needs mocking, and `mock.submissions` shows what a boundary or a handler reported. The framework skills show each binding.
+- When the application registers its Flare type, the provider accepts only a Flare with the same destination names, so name the mock destination as the application names its real one.
 
 ## Common Mistakes
 
@@ -267,11 +286,74 @@ A spy on `capture` runs the real method but asserts only that it was called, and
 
 ### HIGH: Asserting on the thrown object
 
-`expect(report.exception).toBe(error)` fails: a destination never receives the thrown value, only its sanitized `name`, `message`, `stack`, `causes` and `aggregated`. Assert on those fields. Source: src/types/SanitizedReport.ts, docs/capture-and-message.md.
+Wrong:
+
+```ts no-check
+const error = new Error("Save failed");
+
+await flare.capture(error).settled;
+
+expect(mock.submissions[0]?.report.exception).toBe(error);
+```
+
+Correct:
+
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { expect, onTestFinished, test } from "vitest";
+
+test("the destination receives the error's name and message", async () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { mock: mock.adapter } });
+
+  onTestFinished(flare.dispose);
+  flare.start();
+
+  await flare.capture(new Error("Save failed")).settled;
+
+  expect(mock.submissions[0]?.report).toMatchObject({
+    exception: { name: "Error", message: "Save failed" },
+  });
+});
+```
+
+`expect(report.exception).toBe(error)` fails: a destination never receives the thrown value, only its sanitized fields. Assert on those fields, such as `name` and `message`. Source: src/types/SanitizedReport.ts, docs/capture-and-message.md.
 
 ### HIGH: Forgetting `start()`
 
-Without `flare.start()` the mock is never opened, every capture waits in the buffer, and `mock.submissions` stays empty until the buffer expires. Start the Flare in the test or in `beforeEach`. Source: docs/flush.md#start.
+Wrong:
+
+```ts no-check
+const mock = createMockAdapter();
+const flare = new Flare({ destinations: { mock: mock.adapter } });
+
+flare.capture(new Error("Save failed"));
+
+expect(mock.submissions).toHaveLength(1);
+```
+
+Correct:
+
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { expect, onTestFinished, test } from "vitest";
+
+test("a started Flare hands the report to the destination", async () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { mock: mock.adapter } });
+
+  onTestFinished(flare.dispose);
+  flare.start();
+
+  await flare.capture(new Error("Save failed")).settled;
+
+  expect(mock.submissions).toHaveLength(1);
+});
+```
+
+Without `flare.start()` the mock is never opened, every capture waits in the buffer, and `mock.submissions` stays empty until the buffer expires. Start the Flare in the test or in its setup function. Source: docs/flush.md#start.
 
 ### MEDIUM: Sleeping for timeouts and buffers
 
@@ -283,7 +365,7 @@ A shared Flare carries the session, the dedupe history and the rate limit from o
 
 ## Completion
 
-- Tests import `createMockAdapter` from `@priemskiyyy/flare/mock` and assert on `mock.submissions[n].report`, not on spies.
-- Each test starts its own Flare and disposes it with `onTestFinished`.
-- Timing-dependent tests use fake timers, and none waits for real time.
+- A search for `vi.spyOn(flare` and `vi.mock("@priemskiyyy/flare")` finds nothing. Replace each with `createMockAdapter` from `@priemskiyyy/flare/mock` and assertions on `mock.submissions[n].report`.
+- Every test that creates a Flare calls `start()` and `onTestFinished(flare.dispose)`. If a test hangs on `settled`, check that its Flare was started.
+- A search for `setTimeout` and `sleep` in the tests finds no real wait. Use fake timers and `vi.advanceTimersByTimeAsync` instead.
 - For an adapter of your own, also run the conformance suite: see write-adapter.
