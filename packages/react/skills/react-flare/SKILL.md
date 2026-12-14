@@ -178,7 +178,7 @@ Use this when one part of the page needs its own fallback, tags or level.
 ```tsx
 import { FlareErrorBoundary } from "@priemskiyyy/flare-react";
 
-import { Cart } from "src/Application";
+import { Cart } from "src/Cart";
 
 export const CartSection = () => (
   <FlareErrorBoundary
