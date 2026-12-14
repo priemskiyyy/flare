@@ -102,7 +102,9 @@ import { useFlare } from "@priemskiyyy/flare-solid";
 
 import { saveDocument } from "src/api";
 
-export const SaveButton = (props: { documentId: string }) => {
+type SaveButtonProps = { documentId: string };
+
+export const SaveButton = (props: SaveButtonProps) => {
   const flare = useFlare();
 
   const handleSaveClick = async () => {
@@ -122,17 +124,19 @@ export const SaveButton = (props: { documentId: string }) => {
 
 `useFlare()` returns an accessor of the provider's Flare, so a Flare the provider swaps is followed. Call `useFlare()` in the component body and `flare()` in the handler. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`.
 
-### Read status in JSX or an effect
+### Read status, or react to its changes
 
 ```tsx
 /** @jsxImportSource solid-js */
 import { useDestinationStatus } from "@priemskiyyy/flare-solid";
 import { Show } from "solid-js";
 
-export const ReportingNotice = () => {
+type ReportingNoticeProps = { onPaused: (error: unknown) => void };
+
+export const ReportingNotice = (props: ReportingNoticeProps) => {
   const sentry = useDestinationStatus("sentry", (status) => {
     if (status.state === "failed") {
-      globalThis.console.warn("Sentry did not start", status.error);
+      props.onPaused(status.error);
     }
   });
 
@@ -144,7 +148,20 @@ export const ReportingNotice = () => {
 };
 ```
 
-`useFlareStatus()` and `useDestinationStatus(name)` return accessors that follow every change; call them inside JSX, `createMemo` or `createEffect`. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string or an accessor such as `() => props.destination`, and follows a name that changes. The optional callback is told about later changes only.
+`useFlareStatus()` and `useDestinationStatus(name)` return accessors that follow every change; call them inside JSX or `createMemo`. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string or an accessor such as `() => props.destination`, and follows a name that changes. Both primitives have a read form and a react form, and one call can use both, as here:
+
+| Form       | Call                                                      | What it does                                  |
+| ---------- | --------------------------------------------------------- | --------------------------------------------- |
+| Read form  | `const sentry = useDestinationStatus("sentry")`           | Returns an accessor that follows every change |
+| React form | `useDestinationStatus("sentry", onChange)`                | Calls `onChange` with each later status       |
+| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both                                     |
+
+- `onChange` is attached when the component mounts and runs for each change after that, never for the status at mount. Call the accessor when the current status matters.
+- It receives the status current when it runs, so it can skip an intermediate status but never the latest one. Reading `props` inside it gives their current values.
+- An accessor name that changes moves it to the new destination without a call for that destination's current status.
+- It may return a promise. A throw or a rejection surfaces as an uncaught error without disturbing the accessor or other listeners.
+
+A reaction that belongs to the whole application, such as logging a failed destination, subscribes once next to `flare.start()` instead, as flare-runtime shows.
 
 ### Give a section its own boundary
 
@@ -186,7 +203,7 @@ import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { FlareErrorBoundary, FlareProvider } from "@priemskiyyy/flare-solid";
 import { cleanup, render, screen } from "@solidjs/testing-library";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, onTestFinished, test } from "vitest";
 
 afterEach(() => {
   cleanup();
@@ -200,12 +217,13 @@ test("the boundary reports a render error once", async () => {
   const mock = createMockAdapter();
   const flare = new Flare({ destinations: { sentry: mock.adapter } });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   render(() => (
     <FlareProvider flare={flare}>
       <FlareErrorBoundary
-        fallback={<p>Something went wrong.</p>}
+        fallback={<p role="alert">Something went wrong.</p>}
         capture={{ tags: { area: "cart" } }}
       >
         <Broken />
@@ -213,11 +231,9 @@ test("the boundary reports a render error once", async () => {
     </FlareProvider>
   ));
 
-  expect(screen.getByText("Something went wrong.")).toBeTruthy();
+  expect(screen.getByRole("alert").textContent).toBe("Something went wrong.");
   expect(mock.submissions).toHaveLength(1);
   expect(mock.submissions[0]?.report.tags).toEqual({ area: "cart" });
-
-  flare.dispose();
 });
 ```
 
@@ -260,7 +276,54 @@ export const ReportingNotice = () => {
 };
 ```
 
-A Solid component body runs once, and before mount the accessor reads `idle`. Calling it there, in a `return` outside JSX, or destructuring its value copies `idle` forever. Call the accessor inside JSX, `createMemo` or `createEffect`. Source: src/primitives/internal/useObservableValue.ts, docs/solid.md#primitives.
+A Solid component body runs once, and before mount the accessor reads `idle`. Calling it there, in a `return` outside JSX, or destructuring its value copies `idle` forever. Call the accessor inside JSX or `createMemo`. Source: src/primitives/internal/useObservableValue.ts, docs/solid.md#primitives.
+
+### HIGH: Watching the accessor with `createEffect`
+
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useDestinationStatus } from "@priemskiyyy/flare-solid";
+import { createEffect } from "solid-js";
+
+type ReportingNoticeProps = { onPaused: (error: unknown) => void };
+
+export const ReportingNotice = (props: ReportingNoticeProps) => {
+  const sentry = useDestinationStatus("sentry");
+
+  createEffect(() => {
+    const status = sentry();
+
+    if (status.state === "failed") {
+      props.onPaused(status.error);
+    }
+  });
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useDestinationStatus } from "@priemskiyyy/flare-solid";
+
+type ReportingNoticeProps = { onPaused: (error: unknown) => void };
+
+export const ReportingNotice = (props: ReportingNoticeProps) => {
+  useDestinationStatus("sentry", (status) => {
+    if (status.state === "failed") {
+      props.onPaused(status.error);
+    }
+  });
+
+  return null;
+};
+```
+
+The effect runs at mount and calls `onPaused` for a failure older than the component, once per mounted copy. The callback is attached at mount and told only about later changes. Source: src/primitives/internal/useObservableValue.ts.
 
 ### HIGH: Creating, starting or disposing the Flare in a component
 
@@ -286,5 +349,5 @@ A rejected fetch in `onClick` or a failing timer callback never reaches `FlareEr
 
 - The Flare is created and started in a module, and no component calls `start()` or `dispose()`.
 - `FlareProvider` wraps the root, boundaries sit inside it, and `Register` is augmented on `@priemskiyyy/flare-solid`.
-- Accessors are called inside JSX, memos or effects, never copied in a component body.
+- Accessors are called inside JSX or memos, never copied in a component body, and reactions to a status use the primitive's callback.
 - Handlers and async code report with `flare().capture`.
