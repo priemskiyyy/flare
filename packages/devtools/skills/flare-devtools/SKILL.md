@@ -159,11 +159,15 @@ export const Devtools = () => (
 Use this when a report you expected never reached a provider.
 
 1. Press the Errors chip. Each `report dropped` row names its reason:
-   - `stale-scope`, `rate-limited` or `sanitizer-failed`;
-   - `route-failed`, `no-destinations` or `disposed`.
+   - `stale-scope`, `rate-limited` or `reentrant`;
+   - `sanitizer-failed` or `route-failed`;
+   - `no-destinations` or `disposed`.
 2. If the report was accepted, switch to All or Reports, which show what Errors hides. Expand `report accepted` and check that the destination you expected is in its `destinations`. If not, check `defaults.to` or the report's own `to`.
-3. Select the destination and find its `destination outcome`. A skipped or dropped outcome names its reason, and `indeterminate` with `timeout` does not prove the report was lost.
-4. A `submitted` outcome means Flare handed the report over. What happened next is in the provider's own tools.
+3. Select the destination and find its `destination outcome`. Each status needs its own next step:
+   - `skipped` or `dropped` names its reason, which says what to change.
+   - `failed` shows no error, because diagnostics never carry one. Read `error` on the receipt's outcome.
+   - `indeterminate` names its reason, and with every reason the report may have arrived, so do not send it again.
+   - `submitted` means Flare handed the report over. What happened next is in the provider's own tools.
 
 The same data is available without the panel:
 
