@@ -100,7 +100,9 @@ import { useFlare } from "@priemskiyyy/flare-react";
 
 import { saveDocument } from "src/api";
 
-export const SaveButton = ({ documentId }: { documentId: string }) => {
+type SaveButtonProps = { documentId: string };
+
+export const SaveButton = ({ documentId }: SaveButtonProps) => {
   const flare = useFlare();
 
   const handleSaveClick = async () => {
@@ -120,13 +122,19 @@ export const SaveButton = ({ documentId }: { documentId: string }) => {
 
 `useFlare` returns the provider's Flare and throws a `FlareError` with the code `INVALID_CONFIGURATION` outside a provider. Reading it starts nothing. Its methods are bound, so `promise.catch(flare.capture)` works.
 
-### Render status through the hooks
+### Read status, or react to its changes
 
 ```tsx
 import { useDestinationStatus } from "@priemskiyyy/flare-react";
 
-export const ReportingNotice = () => {
-  const sentry = useDestinationStatus("sentry");
+type ReportingNoticeProps = { onPaused: (error: unknown) => void };
+
+export const ReportingNotice = ({ onPaused }: ReportingNoticeProps) => {
+  const sentry = useDestinationStatus("sentry", (status) => {
+    if (status.state === "failed") {
+      onPaused(status.error);
+    }
+  });
 
   if (sentry.state !== "failed") {
     return null;
@@ -136,24 +144,20 @@ export const ReportingNotice = () => {
 };
 ```
 
-`useFlareStatus()` reads `idle`, `started` or `disposed`; `useDestinationStatus(name)` reads `idle`, `ready`, `failed` with its `error`, or `disposed`. Both subscribe, so the component renders again on every change, and neither starts or opens anything. `ready` means locally usable, not that the provider is reachable.
+`useFlareStatus()` reads `idle`, `started` or `disposed`; `useDestinationStatus(name)` reads `idle`, `ready`, `failed` with its `error`, or `disposed`. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. Both hooks have a read form and a react form, and one call can use both, as here:
 
-### Run a side effect on a change with `onChange`
+| Form       | Call                                                      | What it does                                       |
+| ---------- | --------------------------------------------------------- | -------------------------------------------------- |
+| Read form  | `const sentry = useDestinationStatus("sentry")`           | Reads the status and renders again on every change |
+| React form | `useDestinationStatus("sentry", onChange)`                | Calls `onChange` with each later status            |
+| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both                                          |
 
-```tsx
-import { useDestinationStatus } from "@priemskiyyy/flare-react";
-import type { DestinationStatus } from "@priemskiyyy/flare";
+- `onChange` runs for each change after the component mounted, never for the status the first render read. Read the returned status when the current one matters.
+- It receives the status current when it runs, so it can skip an intermediate status but never the latest one.
+- It always sees the latest props, so it needs no `useCallback`, and a new function on every render does not subscribe again.
+- It may return a promise. A throw or a rejection surfaces as an uncaught error without disturbing rendering or other listeners, and the component renders again either way.
 
-export const useWarnWhenSentryFails = () => {
-  useDestinationStatus("sentry", (status: DestinationStatus) => {
-    if (status.state === "failed") {
-      globalThis.console.warn("Sentry did not start", status.error);
-    }
-  });
-};
-```
-
-The callback is told about later changes only, never the value at mount. It always sees the latest callback and gets a listener of its own, so a callback that throws cannot break rendering.
+A reaction that belongs to the whole application, such as logging a failed destination, subscribes once next to `flare.start()` instead, as flare-runtime shows.
 
 ### Give a section its own boundary
 
@@ -197,7 +201,7 @@ import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { FlareErrorBoundary, FlareProvider } from "@priemskiyyy/flare-react";
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 import { z } from "zod";
 
 afterEach(() => {
@@ -218,29 +222,28 @@ test("the boundary reports a render error once, with the component stack", async
     schema: { contexts: { react: z.object({ componentStack: z.string() }) } },
   });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   render(
     <FlareProvider flare={flare}>
-      <FlareErrorBoundary fallback={<p>Something went wrong.</p>}>
+      <FlareErrorBoundary fallback={<p role="alert">Something went wrong.</p>}>
         <Broken />
       </FlareErrorBoundary>
     </FlareProvider>,
   );
 
-  expect(screen.getByText("Something went wrong.")).toBeTruthy();
+  expect(screen.getByRole("alert").textContent).toBe("Something went wrong.");
   await vi.waitFor(() => {
     expect(mock.submissions).toHaveLength(1);
   });
   expect(mock.submissions[0]?.report.contexts.react).toMatchObject({
     componentStack: expect.stringContaining("Broken"),
   });
-
-  flare.dispose();
 });
 ```
 
-Pass the test's Flare to `FlareProvider` as the application passes its own; nothing needs module mocking. With `Register` augmented, give the test's destinations the application's names, here `sentry`, so the provider accepts it.
+Pass the test's Flare to `FlareProvider` as the application passes its own; nothing needs module mocking. React logs every error a boundary catches through `console.error`, so the test silences that one expected log. With `Register` augmented, give the test's destinations the application's names, here `sentry`, so the provider accepts it.
 
 ## Common Mistakes
 
@@ -327,6 +330,49 @@ export const ReportingNotice = () => {
 ```
 
 `get()` in render shows the value at that render and never updates when the destination later fails or becomes ready, and on the client's hydrating render it can differ from the server's `idle`. The hook subscribes and reads `idle` until hydrated. The same holds for copying a hook's value into state. Source: src/hooks/internal/useObservableValue.ts, docs/server-rendering.md#react-on-the-server.
+
+### HIGH: Watching the hook's value with `useEffect`
+
+Wrong:
+
+```tsx
+import { useDestinationStatus } from "@priemskiyyy/flare-react";
+import { useEffect } from "react";
+
+type ReportingNoticeProps = { onPaused: (error: unknown) => void };
+
+export const ReportingNotice = ({ onPaused }: ReportingNoticeProps) => {
+  const sentry = useDestinationStatus("sentry");
+
+  useEffect(() => {
+    if (sentry.state === "failed") {
+      onPaused(sentry.error);
+    }
+  }, [sentry, onPaused]);
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+import { useDestinationStatus } from "@priemskiyyy/flare-react";
+
+type ReportingNoticeProps = { onPaused: (error: unknown) => void };
+
+export const ReportingNotice = ({ onPaused }: ReportingNoticeProps) => {
+  useDestinationStatus("sentry", (status) => {
+    if (status.state === "failed") {
+      onPaused(status.error);
+    }
+  });
+
+  return null;
+};
+```
+
+The effect acts a commit after the change, acts on mount for a failure older than the component, twice in Strict Mode, and acts again on every parent render that passes a new `onPaused`. The callback is told about each later change once and always calls the latest `onPaused`. Source: src/hooks/internal/useObservableValue.ts.
 
 ### HIGH: Expecting the boundary to catch handler and async errors
 
