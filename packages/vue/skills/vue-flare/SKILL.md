@@ -142,6 +142,7 @@ Use this to show reporting status, or to act when a destination fails or recover
 <!-- src/ReportingNotice.vue -->
 <script setup lang="ts">
 import { useDestinationStatus } from "@priemskiyyy/flare-vue";
+import { computed } from "vue";
 
 const emit = defineEmits<{ paused: [error: unknown] }>();
 
@@ -150,12 +151,11 @@ const sentry = useDestinationStatus("sentry", (status) => {
     emit("paused", status.error);
   }
 });
+const isPaused = computed(() => sentry.value.state === "failed");
 </script>
 
 <template>
-  <p v-if="sentry.state === 'failed'" role="status">
-    Error reports are paused.
-  </p>
+  <p v-if="isPaused" role="status">Error reports are paused.</p>
 </template>
 ```
 
