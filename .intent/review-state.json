@@ -514,6 +514,18 @@
       "outcome": "no-change",
       "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
       "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "1607e508a1459c22cfcc2038fde119a8384f2ca4e523f737d2565010dad53603",
+      "snapshot": {
+        "vitest.config.ts": "62d067d33d01cec7a41286d5ad4139bcd2d66dffba23c68e1c7477a286fc6b40"
+      },
+      "head": "307e67b24833c767fcaad029912f9716226f6d02",
+      "outcome": "no-change",
+      "reason": "Test configuration only: the devtools project inlines the TanStack shell so it renders with the deduplicated React",
+      "evidence": [
+        "Changed: vitest.config.ts at 307e67b24833c767fcaad029912f9716226f6d02"
+      ]
     }
   }
 }
