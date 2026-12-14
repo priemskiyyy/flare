@@ -148,8 +148,9 @@ export const ReportingNotice = ({ onPaused }: ReportingNoticeProps) => {
       onPaused(status.error);
     }
   });
+  const isPaused = sentry.state === "failed";
 
-  if (sentry.state !== "failed") {
+  if (!isPaused) {
     return null;
   }
 
@@ -322,11 +323,9 @@ import { useFlare } from "@priemskiyyy/flare-react";
 
 export const ReportingNotice = () => {
   const flare = useFlare();
-  const sentry = flare.destination("sentry").status.get();
+  const isPaused = flare.destination("sentry").status.get().state === "failed";
 
-  return sentry.state === "failed" ? (
-    <p role="status">Error reports are paused.</p>
-  ) : null;
+  return isPaused ? <p role="status">Error reports are paused.</p> : null;
 };
 ```
 
@@ -336,11 +335,9 @@ Correct:
 import { useDestinationStatus } from "@priemskiyyy/flare-react";
 
 export const ReportingNotice = () => {
-  const sentry = useDestinationStatus("sentry");
+  const isPaused = useDestinationStatus("sentry").state === "failed";
 
-  return sentry.state === "failed" ? (
-    <p role="status">Error reports are paused.</p>
-  ) : null;
+  return isPaused ? <p role="status">Error reports are paused.</p> : null;
 };
 ```
 
