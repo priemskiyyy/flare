@@ -3,47 +3,49 @@
   "baseline": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "04f886f0e2562ad6bae5ecc6d4135c2ec1ab261f0de6a4417ff64dfefa553673",
+      "fingerprint": "1d35785d93f2062872720077ac2d88ce17b3a612be9109bc2b43579c8da58762",
       "snapshot": {
-        "docs/http-backend.md": "e5574718b50756f637f427b7dfc8dc349eafb362dfb37b4de40da9812b65f2e4",
+        "docs/http-backend.md": "f3011415084fcba1afabfdb7c3014746adbab6a74f93616dc36127ed9256bed6",
         "packages/adapters/http/README.md": "7be34794e68241d2f3a219c6daaee9c37d3c6ebf7d0ee69c384724a6b17c01be",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "b3d4869fa227d20aa48bac80a025f515ea3c2abefce4abdfb51a01445aa2a7cd",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "94f5e2e9f6d55bf05ce58064cc9bcf32caddbf9aeb6d3751d48a6337423870ae",
         "packages/adapters/http/src/http.ts": "1e41bbfa211646d7cb727f68766dea61c30939dacb89299dfc18bcd76858d83a",
         "packages/adapters/http/src/types/HttpAcknowledgement.ts": "0808761296e931aa63b99f29e888dd75dcba9078bc471330fab2d7ce1fa95f53",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "940db04951b84d014f095530bf4596a469befea6a49d4f04c556743608279adc",
         "packages/adapters/http/src/types/HttpRequest.ts": "c9a66173856c11339c3291535e471e916314b17c7ea2543a9d9c4bad50c3ae58"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: docs/http-backend.md, packages/adapters/http/skills/http-adapter/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "b973611ecf14db64a6516e5ad7009c8960f3246a2cdd7cbfe27a9c0bcd014209",
+      "fingerprint": "d30430bace932ff9bd5f192865783f4d45b71ea5a3d7f13c04113c394d01acaf",
       "snapshot": {
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "packages/adapters/posthog/README.md": "2f9fcb53b0c397a3d2af7a18113ed3e30e003f51e898c335d65c2e8d58a72a5f",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "3dbe72cb8be13506a3910d42fcd6bfa24681bf2e0fb985fdc22565daff0b9251",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "8d6ecdf78d095d65975190c5ab06acd61ab0505b2fac7941fd8f3484beed2a24",
+        "packages/adapters/posthog/skills/posthog-adapter/references/event-mapping.md": "f5c6506d4d62144c0ad447da420414f56d795a9788dedcf7d1001fd26876b747",
         "packages/adapters/posthog/src/posthog.ts": "3412f619c46ee231bc9abcf27f6bb57b463fbcb4fed4a0dd2dcfc065b9cb5fa5",
         "packages/adapters/posthog/src/types/PostHogAdapterOptions.ts": "b470d0e217758e36f9fe932deaa555950a45c7439f88d8e10a36c92de6175c35",
         "packages/adapters/posthog/src/types/PostHogLike.ts": "68b7d06ede1f2ebe8346819f246143c06010b485af4ce3b72cef4ff519545ce8",
         "packages/adapters/posthog/src/utils/constants/properties.ts": "0d423fc77dbf5f0b56bf68c959d483efedd440f1d77eb79c6a5d1c4147e2e7b3"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/adapters/posthog/skills/posthog-adapter/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/adapters/posthog/skills/posthog-adapter/SKILL.md, packages/adapters/posthog/skills/posthog-adapter/references/event-mapping.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/adapters/sentry/skills/sentry-adapter/SKILL.md": {
-      "fingerprint": "ccdbd37263c0c69e412a7fb94fdc40cab1192156057f6e55f850355ffa773ab7",
+      "fingerprint": "5b695cbb2aa70f7e993311c321ca4c4791f9303543bbc42e8f02c0f51032097e",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "packages/adapters/sentry/README.md": "3f8383419e7f53009e5433d2206d6598d2a4fabb0fef6957673eb0efc1f25b9a",
-        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "b2de11cc6619166eba1ec5cb0c44db0b8d1ec6c2f36d3b5f73ae745ea71acb24",
+        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "dc34a826cd4804e8d52c876073550dee00b5fb5bb90d4dbcde2ac1dfb27c3b5b",
+        "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "5605e39bfb3d43a46d033af57668d1c2164f3eaf65962eaf6737fa4e198d12f6",
         "packages/adapters/sentry/src/sentry.ts": "b78f7cb39b10ed40588e00d8686d6dcdf0574677014d16f55bf730280d1dff38",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
         "packages/adapters/sentry/src/utils/applyReportToEvent.ts": "2ea8bea14bdb51fac1d21fba5ad4be9d7da4a6a7115a71685c0f5961f8d7dfb4",
@@ -51,113 +53,115 @@
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "625d096972c13851cda2bf6f7c89e8d895311a21d7defd3af08b1459577b38f0"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/adapters/sentry/skills/sentry-adapter/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/adapters/sentry/skills/sentry-adapter/SKILL.md, packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
-      "fingerprint": "ebe1626d2aa897a796058d6eae59ad2732a54a0be08f3dd51c0cf0e922708833",
+      "fingerprint": "b77584b3851b0ac82ba19ca0c4708a90894303b32040b260a84ae89278a1ad3c",
       "snapshot": {
         "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
         "docs/flush.md": "46cc0d1d6323983d59444e9073af52c586a3b5e8f41c7117bf2935551cdcdff8",
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
         "docs/native-access.md": "2549c5ce4db16f41d541c5604a5400d7fb3d26115055d024431d682f2cca36e8",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
-        "packages/core/skills/flare-runtime/SKILL.md": "4d6e6ccb06cb071b79fbbec4c7484cc649b095983fadb8712837360034ff4b84",
+        "packages/core/skills/flare-runtime/SKILL.md": "b3bcc0519f8d89d30bc703a611053e27539ead9461ab3a731cb37f87eaa7ffcb",
         "packages/core/src/types/DestinationHandle.ts": "daed898b61c56372f51db4011f0cb112cd68c53fe2299386f91459e0efe0dd9a",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
         "packages/core/src/utils/Flare.ts": "cba89db9cad2f0d7f7982fbfb838ec6405dd7d2ade3824372414b908e4192d28"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: docs/native-access.md, packages/core/skills/flare-runtime/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/core/skills/flare-runtime/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/core/skills/identity-and-metadata/SKILL.md": {
-      "fingerprint": "5fd5acd7f632ac7f4e31ba0b8e941b164d9bbe0cc47d71a8e4428cb3c34a757f",
+      "fingerprint": "74b45e7f05f4ea7ab0eae149d7e522ca761e7345fdce564b06ecc144460f2e9b",
       "snapshot": {
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
         "docs/scopes.md": "547e89357b3f378a412f62b868c83354091757b9b80d8a02530aa2ea45615f6b",
-        "packages/core/skills/identity-and-metadata/SKILL.md": "fe4724c67cae6229822db4e8438323c79cbd7c7eac54170d3991f567780c2a1c",
+        "packages/core/skills/identity-and-metadata/SKILL.md": "5e37ad21549a7fd82366ece2feacca5cafeeb1b2a1d61eda2d4112e944170e70",
         "packages/core/src/types/FlareSchema.ts": "f4aab3288e5bbe612b2c9e0b80dae24d8f6185b533c70645807baa1db308d719",
         "packages/core/src/types/FlareScope.ts": "4dcbcd0abd60c7db82c677f542c6335cec3a299abe864bf6ba440f4af3656cb2",
         "packages/core/src/types/FlareUser.ts": "f1177ff0fe146bdb0e7f72c3a59a4372e58ab33cf95445d1d284effe9b43d860",
         "packages/core/src/types/ReportOptions.ts": "5347f49c9dc548f538a246ca3c59b2f789944c3b451b029c1f9b08e26c532c93",
         "packages/core/src/utils/Flare.ts": "cba89db9cad2f0d7f7982fbfb838ec6405dd7d2ade3824372414b908e4192d28"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/core/skills/identity-and-metadata/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/core/skills/identity-and-metadata/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/core/skills/privacy-and-routing/SKILL.md": {
-      "fingerprint": "97ad88ca63b720104acd410abd54537df0150ccb89d44494287325266023bf0e",
+      "fingerprint": "9e78fade38bb4964c364732d401f36cb499e6044b488fe48e82d75478cd68d90",
       "snapshot": {
         "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
         "docs/privacy.md": "d18334b2d7140353615fbd3d3f91d6d874ebe91d5a9b8b6551fe3f7c8c058620",
         "docs/routing.md": "4907fff0fe250981cb317eadba9801ceab73874d23bcca92c0a1681c96599f1c",
-        "packages/core/skills/privacy-and-routing/SKILL.md": "5272f4079a878bf8546135d9280d4bd7ce811e88cca28765f6236717055e9339",
+        "packages/core/skills/privacy-and-routing/SKILL.md": "0919a87228bdb72700bdd78ad22ecc333596b484ab083098e7759f046b2dece8",
+        "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "180aae77d4d6df36b3047c794fd534ad42a08323f31c626d3a60041fd6de7eb8",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/FlarePrivacy.ts": "88d664f3965163cd4b35923379dab0391d1e7075e898cb2a122087df8cb0facf",
         "packages/core/src/utils/isSensitiveKey.ts": "0626e4d1f91c8cb88bf223747aa47365968445d25853225e261ec4f533e727ec"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: docs/privacy.md, packages/core/skills/privacy-and-routing/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/core/skills/privacy-and-routing/SKILL.md, packages/core/skills/privacy-and-routing/references/limits-and-failures.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/core/skills/report-errors/SKILL.md": {
-      "fingerprint": "a6b720b052f36fa7cf4f5027cef09ecc3c80cfba2afe0ce2137f74ac943a63a9",
+      "fingerprint": "1c694c9b514b2cc280271ceaba0cd6c440a6295130252df4aab058fb46f5bae8",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "7a54ba6712bdff1508215c330825ef5668dae71ac5f8122a9cde8994138499c2",
         "docs/receipts.md": "7912ff1e9a69e9f30627c599952b406dbf692dd80377e2eb5b0b641796d40df1",
         "docs/scopes.md": "547e89357b3f378a412f62b868c83354091757b9b80d8a02530aa2ea45615f6b",
         "docs/troubleshooting.md": "4abd956ca9cd7b0af7cf69dbff3efc7d86da08124121216e68f68be21a6d3776",
-        "packages/core/skills/report-errors/SKILL.md": "a2a47a8609d365e938397cf85d5bef84cfe54a6b1d0c22a66bac72b0bfbce9fe",
-        "packages/core/skills/report-errors/references/outcomes.md": "afbf9cb949cd242891b4cc235a1a28a989be860f2173ff7d6a9b7cb1be0a3a53",
+        "packages/core/skills/report-errors/SKILL.md": "fef7f15afff661bd42c9e04a402005bdeba8bdebd537f65cf8ffc81d956fd86f",
+        "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
         "packages/core/src/types/CaptureOptions.ts": "3f0e2a663fab79f6431c15546139aaacfde542510b0d36d4c767f57f8e638bc4",
         "packages/core/src/types/DestinationOutcome.ts": "1c015763daea67b2a55e68834c5d157cc03be0c461b6983881d243c3f780aa7b",
         "packages/core/src/types/Receipt.ts": "af8d994d200bdb06e693323f892b2bdece326e3ab56241484fac91766837bb65",
         "packages/core/src/utils/Flare.ts": "cba89db9cad2f0d7f7982fbfb838ec6405dd7d2ade3824372414b908e4192d28"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: docs/troubleshooting.md, packages/core/skills/report-errors/SKILL.md, packages/core/skills/report-errors/references/outcomes.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/core/skills/report-errors/SKILL.md, packages/core/skills/report-errors/references/outcomes.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/core/skills/test-error-reporting/SKILL.md": {
-      "fingerprint": "29dc3609e32c07fc1e3be6b4af5a610465ff6307990c35262a51d3e72acac6a8",
+      "fingerprint": "62216327c06b6ae9e9bf847b57e4c5149ec8462362da7c724c05a64115d2decb",
       "snapshot": {
-        "docs/testing.md": "578d7752ff5a95aa6717db17141f9728df06f00ac38acdc48f123f9520afbab2",
-        "packages/core/skills/test-error-reporting/SKILL.md": "c6714e4266eb65f5ba1a6c90120d1a109e98c927888c6670bfa464afa60eccf0",
+        "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
+        "packages/core/skills/test-error-reporting/SKILL.md": "74530e3a4ea884dc661fecd4b98f65d008a9e8d8628aca5d8a035f30791eb893",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/core/skills/test-error-reporting/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: docs/testing.md, packages/core/skills/test-error-reporting/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "d92d2addee415f78094eaea750b6f6b473da28d7d6e0f53182b10fbaf6b595ea",
+      "fingerprint": "eb53780807c1407bb579966358616782cf5761595c96747ab068de596330dc89",
       "snapshot": {
         "docs/writing-an-adapter.md": "fe8df170efe531308b3ecdb5741d2b68069a2d52681a76da446e640e81751d80",
-        "packages/core/skills/write-adapter/SKILL.md": "101199dadf853fb1ef603695c455c80f6c2fc9c7979631cf466390bbf6a83671",
+        "packages/core/skills/write-adapter/SKILL.md": "94639f434af5a45bff15943350bf543f8538aa702210a24a07999b179a4c43e9",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "6c17efd92f5ae4af55cbf65e532fb6c662d46bc58405a6388c7729f7942fdeae",
         "packages/core/src/testing/testReporterAdapter.ts": "f4f44aca61bf9c8092e1f1c49741e055e0944afbbe7b55599ca9b1f68ebe6a94",
         "packages/core/src/types/AmbientReporterContext.ts": "013fbe20b427205878d7a5a849bedf3120643d77d7c9c5d5bb07ead7cf55c471",
         "packages/core/src/types/ReporterAdapter.ts": "3fb301686adf2a32238ddd11d17940f6111b1435366e45a51b2c5175239759f2",
@@ -166,19 +170,19 @@
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/ambient-mirror.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
-      "fingerprint": "6a709de26caebdffaa25dcb47203b702d769e8bd76f5926bf6999ac4651ad80e",
+      "fingerprint": "0ee15a386a1070f93b15d5bb3da1b87514dc0df9ac68e16639aea38e3cffb6e0",
       "snapshot": {
         "docs/devtools.md": "5e04a08106b3ea0d3bcec93c4d331ca394a59e5b122b6348a5086c04c20f2886",
         "packages/devtools/README.md": "d24c794cb06f605285f2acbf6348c55f4682a8d31c935b2f8d1e9283ba8212b2",
-        "packages/devtools/skills/flare-devtools/SKILL.md": "39b48ba18570fccc5a5eca76148bc6ef5518bb8a0c277067d171188893ca8acd",
+        "packages/devtools/skills/flare-devtools/SKILL.md": "399407262bdd178ed565421306b0af40923f2957948b939a255afc38310c9ebd",
         "packages/devtools/src/FlareDevtools.ts": "ca2847c35d96becb16d9653221a82855df11691035aefa669508f0228d94ffae",
         "packages/devtools/src/FlareDevtoolsPanel.ts": "89cbf1814de01872ef3ed7d057dadf378827f8eb689bb42d930f18a6cec0cb57",
         "packages/devtools/src/flareDevtoolsPlugin.ts": "7288e04ce11797dbbc5b6cec0a3fe8f717bf5dd11fadaf06d8b474c8073d9903",
@@ -188,19 +192,19 @@
         "packages/devtools/src/svelte.ts": "d37214c11c33c8a4931d5a4c35c69fee4f115eb961bb19f649053e9817611276",
         "packages/devtools/src/vue.ts": "1caf2cc766d7a7d4af4e6a95e6a1f0c6a6631c633386bb94295214fef90ceed1"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/devtools/README.md, packages/devtools/skills/flare-devtools/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/devtools/skills/flare-devtools/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/react/skills/react-flare/SKILL.md": {
-      "fingerprint": "d260292b94067059a446428703428746d950b891f613e5120fb73fcef593e29f",
+      "fingerprint": "229a5f69706645414b0f4ef60163908758e20a0bd4ffb673a688504675aa84c2",
       "snapshot": {
         "docs/react.md": "46f6f0cf8a2da73dd6f06e156aaec8df42095b1d4d55854aa4e8cfad5ca7d5c6",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
-        "packages/react/skills/react-flare/SKILL.md": "5035d3347b18ddf5b7c13437dd1b63c58f67db8851fb4f294ee7b4e65c9b558b",
+        "packages/react/skills/react-flare/SKILL.md": "73e1622d778c4ad180ff350efa9e067035357da3938fe97cb69313910bbae2e2",
         "packages/react/src/components/FlareErrorBoundary.tsx": "1f111397a7a12190a223d25aa6cca80aaa7793dae533694b6c02ac3cb91a3f69",
         "packages/react/src/context/FlareProvider.tsx": "01b4ff26b1e2e2e4690bff730ab8b9d68c2cebb2c3efd581e87c41f7c1cc22fc",
         "packages/react/src/hooks/internal/useObservableValue.ts": "cb70fa5e0e62a423e85c4a31ab8642ad24ea4259ca46dc7beb89c9d43826bce8",
@@ -208,19 +212,19 @@
         "packages/react/src/hooks/useFlare.ts": "1e81c5cbb57a86c792cf61a9d1d77dd4332338c12d9d75441676a4ea611e3128",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/react/skills/react-flare/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/react/skills/react-flare/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/solid/skills/solid-flare/SKILL.md": {
-      "fingerprint": "4d1288fb26a9b659afdbde275ae24f92ab32d8cc6b47629bdc0629409c98ce70",
+      "fingerprint": "5e308f6821975d81ea07ad243c0f4f9be0a5a64b86ee7056f9540d0065de60d9",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/solid.md": "06eeef1ec62ec0b2b17fd615a98a7152075e6ee75f28ed49051c3f7cae6cdcef",
-        "packages/solid/skills/solid-flare/SKILL.md": "144045861a750ae00b083391fc04f17c4d629fc5db007d0a78e59a06e45d41c8",
+        "packages/solid/skills/solid-flare/SKILL.md": "be4f3fbb1edef00f0145c58ef2da2451df43f6d3d97f272c09adfabba9ee4c5f",
         "packages/solid/src/components/FlareErrorBoundary.ts": "e52a9e03471260da45095d9ecf162b2541a063f603165f198f5203b0b88bc0e3",
         "packages/solid/src/context/FlareProvider.ts": "5ab5b3bc98eba6918a2b02bfa69468e1b59a6f73b14cd277aba239ba5cd36dbc",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
@@ -228,19 +232,19 @@
         "packages/solid/src/primitives/useFlare.ts": "07fe501e854f13028b8f401d3d632fb10d99991462f998989d203fef31206a76",
         "packages/solid/src/types/Register.ts": "cf3e1fd77c590651626e7614a996d1440fdd608a25a831190b333015f4d2e861"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/solid/skills/solid-flare/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/solid/skills/solid-flare/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/svelte/skills/svelte-flare/SKILL.md": {
-      "fingerprint": "450b3e8bb81b12f269667f99f298995d89708a68436b34a6061a2b9204725e2c",
+      "fingerprint": "924197df5c13ef61df7a2a663fe3da69cd8b0e84f48de6d54ab28378ef03d33e",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/svelte.md": "17859e58eeb7c0a22050e98ce940bd1d4bc352665f35f91fc965e058b18e2264",
-        "packages/svelte/skills/svelte-flare/SKILL.md": "e6ae0025480804fcb7b53a490686173632b0110765abd32c335ed3dc4103b58c",
+        "packages/svelte/skills/svelte-flare/SKILL.md": "c0b09a85a4ed206b23a17c563040bb0c4aa739e811ac3f832ca02afcb54de9ba",
         "packages/svelte/src/components/FlareErrorBoundary.svelte": "0a0496a13271020c25a539500bd667d6bb488659cf026689935807b0880453af",
         "packages/svelte/src/context/FlareProvider.svelte": "885e11f7751d48720ab05c7a6a1ed58ad35c414d425dbd9e4438562681e9d620",
         "packages/svelte/src/types/FlareErrorBoundaryProps.ts": "ba9c2167b764cd5808b5e7c9d0a6ad6bcbef6d2d0518ae01420249f339852e35",
@@ -250,19 +254,19 @@
         "packages/svelte/src/utilities/useDestinationStatus.ts": "70d13a4083c75b519bd836f5e30f205366d4a4cd4c284e9ff99cedd918405f31",
         "packages/svelte/src/utilities/useFlare.ts": "e74bc666e59ea4188fa0a9f49d980cfd11844fad470cf6a5433c87f24fdb3ed3"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-flare/SKILL.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/svelte/skills/svelte-flare/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "skill:packages/vue/skills/vue-flare/SKILL.md": {
-      "fingerprint": "35472ac9de7dca29ec2f7c6b09a9a4f46e71c3d34c3812c10b9fa421b981c1eb",
+      "fingerprint": "e952fe5f31bbe5ffd1eaa7231553c4bef02d36003e439ccd5673a4320f019fb0",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
-        "packages/vue/skills/vue-flare/SKILL.md": "8e3b811b07c5bf5b3b68b378c153297884464213b6b2e4a023b2c587816c3673",
+        "packages/vue/skills/vue-flare/SKILL.md": "c00b8e62cc3cba2e4437f074fe66bd074f97f8decf473af2d60b787ba7d4b690",
         "packages/vue/src/components/FlareErrorBoundary.ts": "3276ddaa028b8aa64e0ad90dbde367b1a59eb9af96a4c13b9a65d10f2f53a521",
         "packages/vue/src/composables/internal/useFlareContext.ts": "9e7504751a5618453cdb6d845fafc50ed2b4e67a3596af3d071b313ba4ee8eb5",
         "packages/vue/src/composables/internal/useObservableValue.ts": "ba90619178c3808aeb890ca293e13614214a8ba78a4606c710bc4de16ff4f50a",
@@ -271,25 +275,25 @@
         "packages/vue/src/context/FlareProvider.ts": "51be059468ebbbacb12c6e90efc4a29541429756d96748ca1eebdd3cf6dd5d2b",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: packages/vue/skills/vue-flare/SKILL.md, packages/vue/src/components/FlareErrorBoundary.ts at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: packages/vue/skills/vue-flare/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "67835ef13012fc712e755d7b4f950c1e373336727313d3e085d09e038dfeebd9",
+      "fingerprint": "5159c43b211e7a8fe39abf5d50f8d97b8373e48984c131b9ed00a8b0c6d06d77",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "fd411dcec380ff0781ea898273b9e0dfa55307a66dbe8a9c05d1574b8f0790d5",
+        "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
         "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
-        "_artifacts/skill_tree.yaml": "15c4c6770d04f025a7477c52d4406302c99d9bf5d4a1df424108f04daca5f5be",
+        "_artifacts/skill_tree.yaml": "d49ccd6ef9c5d6a59a82f626983ce00748dbe8a3a35433a5d948df35ed6bfbac",
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "7a54ba6712bdff1508215c330825ef5668dae71ac5f8122a9cde8994138499c2",
         "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
         "docs/devtools.md": "5e04a08106b3ea0d3bcec93c4d331ca394a59e5b122b6348a5086c04c20f2886",
         "docs/flush.md": "46cc0d1d6323983d59444e9073af52c586a3b5e8f41c7117bf2935551cdcdff8",
-        "docs/http-backend.md": "e5574718b50756f637f427b7dfc8dc349eafb362dfb37b4de40da9812b65f2e4",
+        "docs/http-backend.md": "f3011415084fcba1afabfdb7c3014746adbab6a74f93616dc36127ed9256bed6",
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
@@ -302,37 +306,41 @@
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/solid.md": "06eeef1ec62ec0b2b17fd615a98a7152075e6ee75f28ed49051c3f7cae6cdcef",
         "docs/svelte.md": "17859e58eeb7c0a22050e98ce940bd1d4bc352665f35f91fc965e058b18e2264",
-        "docs/testing.md": "578d7752ff5a95aa6717db17141f9728df06f00ac38acdc48f123f9520afbab2",
+        "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
         "docs/troubleshooting.md": "4abd956ca9cd7b0af7cf69dbff3efc7d86da08124121216e68f68be21a6d3776",
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
         "docs/writing-an-adapter.md": "fe8df170efe531308b3ecdb5741d2b68069a2d52681a76da446e640e81751d80",
         "packages/adapters/http/README.md": "7be34794e68241d2f3a219c6daaee9c37d3c6ebf7d0ee69c384724a6b17c01be",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "b3d4869fa227d20aa48bac80a025f515ea3c2abefce4abdfb51a01445aa2a7cd",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "94f5e2e9f6d55bf05ce58064cc9bcf32caddbf9aeb6d3751d48a6337423870ae",
         "packages/adapters/http/src/http.ts": "1e41bbfa211646d7cb727f68766dea61c30939dacb89299dfc18bcd76858d83a",
         "packages/adapters/http/src/types/HttpAcknowledgement.ts": "0808761296e931aa63b99f29e888dd75dcba9078bc471330fab2d7ce1fa95f53",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "940db04951b84d014f095530bf4596a469befea6a49d4f04c556743608279adc",
         "packages/adapters/http/src/types/HttpRequest.ts": "c9a66173856c11339c3291535e471e916314b17c7ea2543a9d9c4bad50c3ae58",
         "packages/adapters/posthog/README.md": "2f9fcb53b0c397a3d2af7a18113ed3e30e003f51e898c335d65c2e8d58a72a5f",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "3dbe72cb8be13506a3910d42fcd6bfa24681bf2e0fb985fdc22565daff0b9251",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "8d6ecdf78d095d65975190c5ab06acd61ab0505b2fac7941fd8f3484beed2a24",
+        "packages/adapters/posthog/skills/posthog-adapter/references/event-mapping.md": "f5c6506d4d62144c0ad447da420414f56d795a9788dedcf7d1001fd26876b747",
         "packages/adapters/posthog/src/posthog.ts": "3412f619c46ee231bc9abcf27f6bb57b463fbcb4fed4a0dd2dcfc065b9cb5fa5",
         "packages/adapters/posthog/src/types/PostHogAdapterOptions.ts": "b470d0e217758e36f9fe932deaa555950a45c7439f88d8e10a36c92de6175c35",
         "packages/adapters/posthog/src/types/PostHogLike.ts": "68b7d06ede1f2ebe8346819f246143c06010b485af4ce3b72cef4ff519545ce8",
         "packages/adapters/posthog/src/utils/constants/properties.ts": "0d423fc77dbf5f0b56bf68c959d483efedd440f1d77eb79c6a5d1c4147e2e7b3",
         "packages/adapters/sentry/README.md": "3f8383419e7f53009e5433d2206d6598d2a4fabb0fef6957673eb0efc1f25b9a",
-        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "b2de11cc6619166eba1ec5cb0c44db0b8d1ec6c2f36d3b5f73ae745ea71acb24",
+        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "dc34a826cd4804e8d52c876073550dee00b5fb5bb90d4dbcde2ac1dfb27c3b5b",
+        "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "5605e39bfb3d43a46d033af57668d1c2164f3eaf65962eaf6737fa4e198d12f6",
         "packages/adapters/sentry/src/sentry.ts": "b78f7cb39b10ed40588e00d8686d6dcdf0574677014d16f55bf730280d1dff38",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
         "packages/adapters/sentry/src/utils/applyReportToEvent.ts": "2ea8bea14bdb51fac1d21fba5ad4be9d7da4a6a7115a71685c0f5961f8d7dfb4",
         "packages/adapters/sentry/src/utils/constants/event.ts": "f4f62dbd9312637fcdcb25efa4a59b513a372c1ce8b757a5d6466f493e6db0e0",
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "625d096972c13851cda2bf6f7c89e8d895311a21d7defd3af08b1459577b38f0",
-        "packages/core/skills/flare-runtime/SKILL.md": "4d6e6ccb06cb071b79fbbec4c7484cc649b095983fadb8712837360034ff4b84",
-        "packages/core/skills/identity-and-metadata/SKILL.md": "fe4724c67cae6229822db4e8438323c79cbd7c7eac54170d3991f567780c2a1c",
-        "packages/core/skills/privacy-and-routing/SKILL.md": "5272f4079a878bf8546135d9280d4bd7ce811e88cca28765f6236717055e9339",
-        "packages/core/skills/report-errors/SKILL.md": "a2a47a8609d365e938397cf85d5bef84cfe54a6b1d0c22a66bac72b0bfbce9fe",
-        "packages/core/skills/report-errors/references/outcomes.md": "afbf9cb949cd242891b4cc235a1a28a989be860f2173ff7d6a9b7cb1be0a3a53",
-        "packages/core/skills/test-error-reporting/SKILL.md": "c6714e4266eb65f5ba1a6c90120d1a109e98c927888c6670bfa464afa60eccf0",
-        "packages/core/skills/write-adapter/SKILL.md": "101199dadf853fb1ef603695c455c80f6c2fc9c7979631cf466390bbf6a83671",
+        "packages/core/skills/flare-runtime/SKILL.md": "b3bcc0519f8d89d30bc703a611053e27539ead9461ab3a731cb37f87eaa7ffcb",
+        "packages/core/skills/identity-and-metadata/SKILL.md": "5e37ad21549a7fd82366ece2feacca5cafeeb1b2a1d61eda2d4112e944170e70",
+        "packages/core/skills/privacy-and-routing/SKILL.md": "0919a87228bdb72700bdd78ad22ecc333596b484ab083098e7759f046b2dece8",
+        "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "180aae77d4d6df36b3047c794fd534ad42a08323f31c626d3a60041fd6de7eb8",
+        "packages/core/skills/report-errors/SKILL.md": "fef7f15afff661bd42c9e04a402005bdeba8bdebd537f65cf8ffc81d956fd86f",
+        "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
+        "packages/core/skills/test-error-reporting/SKILL.md": "74530e3a4ea884dc661fecd4b98f65d008a9e8d8628aca5d8a035f30791eb893",
+        "packages/core/skills/write-adapter/SKILL.md": "94639f434af5a45bff15943350bf543f8538aa702210a24a07999b179a4c43e9",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "6c17efd92f5ae4af55cbf65e532fb6c662d46bc58405a6388c7729f7942fdeae",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6",
         "packages/core/src/testing/testReporterAdapter.ts": "f4f44aca61bf9c8092e1f1c49741e055e0944afbbe7b55599ca9b1f68ebe6a94",
         "packages/core/src/types/AmbientReporterContext.ts": "013fbe20b427205878d7a5a849bedf3120643d77d7c9c5d5bb07ead7cf55c471",
@@ -355,7 +363,7 @@
         "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f",
         "packages/core/src/utils/isSensitiveKey.ts": "0626e4d1f91c8cb88bf223747aa47365968445d25853225e261ec4f533e727ec",
         "packages/devtools/README.md": "d24c794cb06f605285f2acbf6348c55f4682a8d31c935b2f8d1e9283ba8212b2",
-        "packages/devtools/skills/flare-devtools/SKILL.md": "39b48ba18570fccc5a5eca76148bc6ef5518bb8a0c277067d171188893ca8acd",
+        "packages/devtools/skills/flare-devtools/SKILL.md": "399407262bdd178ed565421306b0af40923f2957948b939a255afc38310c9ebd",
         "packages/devtools/src/FlareDevtools.ts": "ca2847c35d96becb16d9653221a82855df11691035aefa669508f0228d94ffae",
         "packages/devtools/src/FlareDevtoolsPanel.ts": "89cbf1814de01872ef3ed7d057dadf378827f8eb689bb42d930f18a6cec0cb57",
         "packages/devtools/src/flareDevtoolsPlugin.ts": "7288e04ce11797dbbc5b6cec0a3fe8f717bf5dd11fadaf06d8b474c8073d9903",
@@ -364,21 +372,21 @@
         "packages/devtools/src/solid.ts": "efde8ee187e0d7829b61c2dc134fd6cdac980d1f4e625e140b6c95c8ef13d341",
         "packages/devtools/src/svelte.ts": "d37214c11c33c8a4931d5a4c35c69fee4f115eb961bb19f649053e9817611276",
         "packages/devtools/src/vue.ts": "1caf2cc766d7a7d4af4e6a95e6a1f0c6a6631c633386bb94295214fef90ceed1",
-        "packages/react/skills/react-flare/SKILL.md": "5035d3347b18ddf5b7c13437dd1b63c58f67db8851fb4f294ee7b4e65c9b558b",
+        "packages/react/skills/react-flare/SKILL.md": "73e1622d778c4ad180ff350efa9e067035357da3938fe97cb69313910bbae2e2",
         "packages/react/src/components/FlareErrorBoundary.tsx": "1f111397a7a12190a223d25aa6cca80aaa7793dae533694b6c02ac3cb91a3f69",
         "packages/react/src/context/FlareProvider.tsx": "01b4ff26b1e2e2e4690bff730ab8b9d68c2cebb2c3efd581e87c41f7c1cc22fc",
         "packages/react/src/hooks/internal/useObservableValue.ts": "cb70fa5e0e62a423e85c4a31ab8642ad24ea4259ca46dc7beb89c9d43826bce8",
         "packages/react/src/hooks/useDestinationStatus.ts": "51497ddcd5f36f1333a773f8284fcbf5d259a8aaf2f92c6f23233c5f7135609b",
         "packages/react/src/hooks/useFlare.ts": "1e81c5cbb57a86c792cf61a9d1d77dd4332338c12d9d75441676a4ea611e3128",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52",
-        "packages/solid/skills/solid-flare/SKILL.md": "144045861a750ae00b083391fc04f17c4d629fc5db007d0a78e59a06e45d41c8",
+        "packages/solid/skills/solid-flare/SKILL.md": "be4f3fbb1edef00f0145c58ef2da2451df43f6d3d97f272c09adfabba9ee4c5f",
         "packages/solid/src/components/FlareErrorBoundary.ts": "e52a9e03471260da45095d9ecf162b2541a063f603165f198f5203b0b88bc0e3",
         "packages/solid/src/context/FlareProvider.ts": "5ab5b3bc98eba6918a2b02bfa69468e1b59a6f73b14cd277aba239ba5cd36dbc",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
         "packages/solid/src/primitives/useDestinationStatus.ts": "1207ad04752f9b2be7d2b4fe01108a2f565bf296d555493d26e818c750234cc9",
         "packages/solid/src/primitives/useFlare.ts": "07fe501e854f13028b8f401d3d632fb10d99991462f998989d203fef31206a76",
         "packages/solid/src/types/Register.ts": "cf3e1fd77c590651626e7614a996d1440fdd608a25a831190b333015f4d2e861",
-        "packages/svelte/skills/svelte-flare/SKILL.md": "e6ae0025480804fcb7b53a490686173632b0110765abd32c335ed3dc4103b58c",
+        "packages/svelte/skills/svelte-flare/SKILL.md": "c0b09a85a4ed206b23a17c563040bb0c4aa739e811ac3f832ca02afcb54de9ba",
         "packages/svelte/src/components/FlareErrorBoundary.svelte": "0a0496a13271020c25a539500bd667d6bb488659cf026689935807b0880453af",
         "packages/svelte/src/context/FlareProvider.svelte": "885e11f7751d48720ab05c7a6a1ed58ad35c414d425dbd9e4438562681e9d620",
         "packages/svelte/src/types/FlareErrorBoundaryProps.ts": "ba9c2167b764cd5808b5e7c9d0a6ad6bcbef6d2d0518ae01420249f339852e35",
@@ -387,7 +395,7 @@
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "438a412dfd11a6c39fffa10aa8ba9810a1c1fe4e934e6cc415329142c4623e27",
         "packages/svelte/src/utilities/useDestinationStatus.ts": "70d13a4083c75b519bd836f5e30f205366d4a4cd4c284e9ff99cedd918405f31",
         "packages/svelte/src/utilities/useFlare.ts": "e74bc666e59ea4188fa0a9f49d980cfd11844fad470cf6a5433c87f24fdb3ed3",
-        "packages/vue/skills/vue-flare/SKILL.md": "8e3b811b07c5bf5b3b68b378c153297884464213b6b2e4a023b2c587816c3673",
+        "packages/vue/skills/vue-flare/SKILL.md": "c00b8e62cc3cba2e4437f074fe66bd074f97f8decf473af2d60b787ba7d4b690",
         "packages/vue/src/components/FlareErrorBoundary.ts": "3276ddaa028b8aa64e0ad90dbde367b1a59eb9af96a4c13b9a65d10f2f53a521",
         "packages/vue/src/composables/internal/useFlareContext.ts": "9e7504751a5618453cdb6d845fafc50ed2b4e67a3596af3d071b313ba4ee8eb5",
         "packages/vue/src/composables/internal/useObservableValue.ts": "ba90619178c3808aeb890ca293e13614214a8ba78a4606c710bc4de16ff4f50a",
@@ -396,11 +404,11 @@
         "packages/vue/src/context/FlareProvider.ts": "51be059468ebbbacb12c6e90efc4a29541429756d96748ca1eebdd3cf6dd5d2b",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+      "head": "788ee86590215393cd3eecdc2f2f33efe768acf2",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Style fixes and a format rewrite of every skill: task-language descriptions, rules, patterns with code, Wrong and Correct blocks for each high mistake, runnable completion checks, and lookup tables moved to references",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md at 6641201a6f7f979fb80318d4f0838ae7997fbd46"
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_tree.yaml, docs/http-backend.md, docs/testing.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/posthog/skills/posthog-adapter/SKILL.md, packages/adapters/posthog/skills/posthog-adapter/references/event-mapping.md, packages/adapters/sentry/skills/sentry-adapter/SKILL.md, packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md, packages/core/skills/flare-runtime/SKILL.md, packages/core/skills/identity-and-metadata/SKILL.md, packages/core/skills/privacy-and-routing/SKILL.md, packages/core/skills/privacy-and-routing/references/limits-and-failures.md, packages/core/skills/report-errors/SKILL.md, packages/core/skills/report-errors/references/outcomes.md, packages/core/skills/test-error-reporting/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/ambient-mirror.md, packages/devtools/skills/flare-devtools/SKILL.md, packages/react/skills/react-flare/SKILL.md, packages/solid/skills/solid-flare/SKILL.md, packages/svelte/skills/svelte-flare/SKILL.md, packages/vue/skills/vue-flare/SKILL.md at 788ee86590215393cd3eecdc2f2f33efe768acf2"
       ]
     },
     "source:packages/vue/README.md": {

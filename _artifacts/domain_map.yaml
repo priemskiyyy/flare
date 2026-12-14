@@ -622,7 +622,7 @@ skills:
   - name: flare-devtools
     slug: flare-devtools
     domain: tooling
-    description: "Use when adding the Flare inspector (@priemskiyyy/flare-devtools) to an application or using it to find a missing report: FlareDevtools for React, Vue and Solid, createDevtools as a Svelte attachment, the framework-free FlareDevtools class with mount, unmount, setFlare and setMaxEvents, FlareDevtoolsPanel, flareDevtoolsPlugin for TanStack Devtools, keeping it out of production builds, and reading the timeline of drops, routing and destination outcomes."
+    description: "Use when adding the Flare inspector (@priemskiyyy/flare-devtools) to an application or using it to find a missing report: mounting it in React, Vue, Solid or Svelte or without a framework, adding it to TanStack Devtools, keeping it out of production builds, and following a report through drops, routing and destination outcomes in its timeline. Not for reading diagnostics in code (flare-runtime) or testing what a destination received (test-error-reporting)."
     packages:
       - "@priemskiyyy/flare-devtools"
     tasks:

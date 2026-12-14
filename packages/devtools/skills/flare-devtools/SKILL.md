@@ -1,12 +1,6 @@
 ---
 name: flare-devtools
-description: "Use when adding the Flare inspector (@priemskiyyy/flare-devtools)
-  to an application or using it to find a missing report: FlareDevtools for
-  React, Vue and Solid, createDevtools as a Svelte attachment, the
-  framework-free FlareDevtools class with mount, unmount, setFlare and
-  setMaxEvents, FlareDevtoolsPanel, flareDevtoolsPlugin for TanStack
-  Devtools, keeping it out of production builds, and reading the timeline
-  of drops, routing and destination outcomes."
+description: "Use when adding the Flare inspector (@priemskiyyy/flare-devtools) to an application or using it to find a missing report: mounting it in React, Vue, Solid or Svelte or without a framework, adding it to TanStack Devtools, keeping it out of production builds, and following a report through drops, routing and destination outcomes in its timeline. Not for reading diagnostics in code (flare-runtime) or testing what a destination received (test-error-reporting)."
 metadata:
   purpose: "Teach the inspector as a development-only reader of flare.diagnostics: mounted once per page from the binding's wrapper or the class, inside the provider or given the Flare explicitly, removed from production builds, and used to follow a report from capture to its outcome without ever showing report content."
   type: core
@@ -31,7 +25,14 @@ requires:
 
 Read the flare-runtime skill of `@priemskiyyy/flare` first: the inspector observes the diagnostics of the one Flare the application created.
 
-The inspector shows each destination's status, buffered and in-flight counts, pending receipts and a searchable timeline of every diagnostic event. It reads `flare.diagnostics` and nothing else: it never starts Flare, opens a destination or creates a report, and it shows no report content, because diagnostics carry ids, reasons, counts and the names of what was lost. It renders in a shadow root with its own small UI runtime, so the application needs nothing else installed.
+The inspector shows each destination's status, buffered and in-flight counts, pending receipts and a searchable timeline of every diagnostic event. It reads `flare.diagnostics` and nothing else: it never starts Flare, opens a destination or creates a report.
+
+## Rules
+
+- Install the inspector as a dev dependency, and render it behind a condition the bundler removes from production (Setup).
+- Render a binding's wrapper inside `FlareProvider`, or give the Flare explicitly (Use the wrapper for your binding).
+- Mount it with the root, because the timeline records only while it is mounted (Mount the class without a binding).
+- Follow a missing report from its drop or its destination outcome, not from report content (Find a missing report).
 
 ## Setup
 
@@ -56,17 +57,21 @@ export const Root = () => (
 );
 ```
 
-`import.meta.env.DEV` is Vite's, typed by the `vite/client` reference a Vite app already has; use your bundler's equivalent elsewhere.
-
 | Option          | Default | Meaning                                                                 |
 | --------------- | ------- | ----------------------------------------------------------------------- |
-| `flare`         | -       | The Flare to inspect; the binding wrappers read it from the provider    |
-| `initialIsOpen` | `false` | Opens the panel on the first visit; later visits restore the last state |
+| `flare`         | None    | The Flare to inspect. The binding wrappers read it from the provider    |
+| `initialIsOpen` | `false` | Opens the panel on the first visit. Later visits restore the last state |
 | `maxEvents`     | `200`   | Events kept in memory, clamped to 1 to 1000                             |
+
+- `import.meta.env.DEV` is Vite's, typed by the `vite/client` reference a Vite app already has. Use your bundler's equivalent elsewhere.
+- It shows no report content, because diagnostics carry ids, reasons, counts and the names of what was lost.
+- It renders in a shadow root with its own small UI runtime, so the application needs nothing else installed.
 
 ## Core Patterns
 
 ### Use the wrapper for your binding
+
+Use this in a React, Vue, Solid or Svelte application.
 
 | Binding | Import                               | Use                                                             |
 | ------- | ------------------------------------ | --------------------------------------------------------------- |
@@ -104,9 +109,13 @@ const isDevelopment = import.meta.env.DEV;
 <div {@attach devtools}></div>
 ```
 
-Each wrapper reads the Flare from its provider, follows a provider that is given another Flare, removes the inspector when it unmounts, and renders at most an empty host element on the server. `createDevtools` reads the provider, so call it during component initialization of a component inside `FlareProvider`, and render that component only in development.
+- Each wrapper reads the Flare from its provider and follows a provider that is given another Flare.
+- It removes the inspector when it unmounts, and renders at most an empty host element on the server.
+- `createDevtools` reads the provider, so call it during component initialization of a component inside `FlareProvider`. Render that component only in development.
 
 ### Mount the class without a binding
+
+Use this in an application without a framework binding.
 
 ```ts
 import { FlareDevtools } from "@priemskiyyy/flare-devtools";
@@ -122,9 +131,13 @@ export const mountDevtools = () => {
 };
 ```
 
-`mount` throws a `FlareError` with the code `INVALID_CONFIGURATION` when the instance is already mounted; `unmount` twice does nothing, and recorded events survive an unmount. `setFlare(flare)` points it at another Flare and `setMaxEvents(count)` changes the history size. The timeline records only while the inspector is mounted, so mount it at startup to see startup failures.
+- `mount` throws a `FlareError` with the code `INVALID_CONFIGURATION` when the instance is already mounted. `unmount` twice does nothing, and recorded events survive an unmount.
+- `setFlare(flare)` points it at another Flare, and `setMaxEvents(count)` changes the history size.
+- The timeline records only while the inspector is mounted, so mount it at startup to see startup failures.
 
 ### Add Flare to TanStack Devtools
+
+Use this when the application already renders the TanStack Devtools shell.
 
 ```tsx
 import { flareDevtoolsPlugin } from "@priemskiyyy/flare-devtools/react";
@@ -137,16 +150,38 @@ export const Devtools = () => (
 );
 ```
 
-The plugin takes the Flare explicitly, because the shell usually renders outside `FlareProvider`, and keeps one panel per Flare, so a shell that recreates its plugins on every render keeps the timeline. Its id is `flare`. Without React, pass `flareDevtoolsPlugin({ flare })` from the main entry to `TanStackDevtoolsCore`. `FlareDevtoolsPanel` mounts the inspector into an element of your own with `mount(element, { theme })`, without a launcher, docking or resizing.
+- The plugin takes the Flare explicitly, because the shell usually renders outside `FlareProvider`. It keeps one panel per Flare, so a shell that recreates its plugins on every render keeps the timeline.
+- Its id is `flare`. Without React, pass `flareDevtoolsPlugin({ flare })` from the main entry to `TanStackDevtoolsCore`.
+- `FlareDevtoolsPanel` mounts the inspector into an element of your own with `mount(element, { theme })`, without a launcher, docking or resizing.
 
 ### Find a missing report
 
-1. Press the Errors chip. A `report dropped` row names its reason, such as `stale-scope`, `rate-limited`, `sanitizer-failed`, `route-failed`, `no-destinations` or `disposed`.
-2. If the report was accepted, switch to All or Reports, which show what Errors hides, then expand `report accepted` and check that the destination you expected is in its `destinations`; if not, check `defaults.to` or the report's own `to`.
-3. Select the destination and find its `destination outcome`. `skipped` and `dropped` name their reason; `indeterminate` with `timeout` does not prove the report was lost.
+Use this when a report you expected never reached a provider.
+
+1. Press the Errors chip. Each `report dropped` row names its reason:
+   - `stale-scope`, `rate-limited` or `sanitizer-failed`;
+   - `route-failed`, `no-destinations` or `disposed`.
+2. If the report was accepted, switch to All or Reports, which show what Errors hides. Expand `report accepted` and check that the destination you expected is in its `destinations`. If not, check `defaults.to` or the report's own `to`.
+3. Select the destination and find its `destination outcome`. A skipped or dropped outcome names its reason, and `indeterminate` with `timeout` does not prove the report was lost.
 4. A `submitted` outcome means Flare handed the report over. What happened next is in the provider's own tools.
 
-The same data is available without the panel through `flare.diagnostics.get()` and `flare.diagnostics.events.subscribe`.
+The same data is available without the panel:
+
+```ts
+import { flare } from "src/flare";
+
+export const logReportFates = () =>
+  flare.diagnostics.events.subscribe((event) => {
+    if (
+      event.type === "report dropped" ||
+      event.type === "destination outcome"
+    ) {
+      console.debug(event.type, event.destination, event.context);
+    }
+  });
+```
+
+- `flare.diagnostics.get()` reads the current snapshot, and `flare.diagnostics.events.subscribe` reports each event as it happens.
 
 ## Common Mistakes
 
@@ -191,7 +226,45 @@ Without a condition the bundler can remove, every user downloads the inspector a
 
 ### HIGH: A wrapper outside `FlareProvider`
 
-`<FlareDevtools />` from a binding entry, and `createDevtools()`, read the Flare from the provider and throw `INVALID_CONFIGURATION` outside it. Render them inside `FlareProvider`; for a TanStack shell rendered elsewhere, use `flareDevtoolsPlugin({ flare })`. Source: src/react.ts, src/svelte.ts.
+Wrong:
+
+```tsx
+/// <reference types="vite/client" />
+import { FlareDevtools } from "@priemskiyyy/flare-devtools/react";
+import { FlareProvider } from "@priemskiyyy/flare-react";
+
+import { Application } from "src/Application";
+import { flare } from "src/flare";
+
+export const Root = () => (
+  <>
+    <FlareProvider flare={flare}>
+      <Application />
+    </FlareProvider>
+    {import.meta.env.DEV ? <FlareDevtools /> : null}
+  </>
+);
+```
+
+Correct:
+
+```tsx
+/// <reference types="vite/client" />
+import { FlareDevtools } from "@priemskiyyy/flare-devtools/react";
+import { FlareProvider } from "@priemskiyyy/flare-react";
+
+import { Application } from "src/Application";
+import { flare } from "src/flare";
+
+export const Root = () => (
+  <FlareProvider flare={flare}>
+    <Application />
+    {import.meta.env.DEV ? <FlareDevtools /> : null}
+  </FlareProvider>
+);
+```
+
+`<FlareDevtools />` from a binding entry, and `createDevtools()`, read the Flare from the provider and throw `INVALID_CONFIGURATION` outside it. For a TanStack shell rendered elsewhere, use `flareDevtoolsPlugin({ flare })`. Source: src/react.ts, src/svelte.ts.
 
 ### MEDIUM: Mounting one instance twice
 
@@ -203,9 +276,10 @@ The inspector never shows tags, contexts, messages or a destination's provider e
 
 ### MEDIUM: Expecting events from before it mounted
 
-The timeline starts when the inspector mounts. An inspector rendered only after a route change shows the current destination statuses but not the drops and failures that happened earlier. Mount it with the root. Source: packages/devtools/README.md#what-it-shows.
+The timeline starts when the inspector mounts. An inspector rendered only after a route change shows the current destination statuses, but not the drops and failures that happened earlier. Mount it with the root. Source: packages/devtools/README.md#what-it-shows.
 
 ## Completion
 
-- The inspector is mounted once, inside `FlareProvider` or given the Flare explicitly, behind a development-only condition.
-- The panel lists every destination with its status, and a test capture appears in the timeline with its outcome.
+- A production build's bundle contains no `flare-devtools` code. If it does, gate the inspector on `import.meta.env.DEV` or your bundler's equivalent.
+- In development the panel lists every destination with its status. If the page throws `INVALID_CONFIGURATION` instead, move the wrapper inside `FlareProvider`.
+- A test capture appears in the timeline with its outcome. If the timeline is empty, mount the inspector with the root.
