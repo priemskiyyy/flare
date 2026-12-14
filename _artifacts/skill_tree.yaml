@@ -303,13 +303,15 @@ skills:
     domain: adapters
     package: packages/adapters/sentry
     path: skills/sentry-adapter/SKILL.md
+    references:
+      - references/event-mapping.md
     description: "Use when sending Flare (@priemskiyyy/flare-sentry) reports to
-      Sentry with @sentry/browser, @sentry/react or @sentry/react-native: the
-      sentry({ sdk, ambient }) destination, initializing Sentry before
-      flare.start(), NOT_INITIALIZED and SUBMISSION_FAILED, what an event id
-      proves, the flare.report_id tag, tag length losses, the ambient mirror
-      into Sentry's global scope, who owns unhandled errors, and calling the SDK
-      through native."
+      Sentry from @sentry/browser, @sentry/react or @sentry/react-native:
+      initializing Sentry before Flare starts or after consent, finding the
+      Sentry event a report produced, deciding who reports unhandled errors and
+      crashes, giving Sentry's own events the signed-in user and tags, flushing
+      before exit, and calling the SDK directly. Not for setting up the Flare
+      (flare-runtime) or capturing errors (report-errors)."
     sources:
       - src/sentry.ts
       - src/types/SentryAdapterOptions.ts
