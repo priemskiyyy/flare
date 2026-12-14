@@ -256,42 +256,8 @@ testReporterAdapter({
 });
 ```
 
-```ts
-// src/acme.test.ts
-import { Flare } from "@priemskiyyy/flare";
-import { expect, onTestFinished, test } from "vitest";
-
-import { acme } from "src/acme";
-import { createFakeAcme } from "src/fakeAcme.fixture";
-
-test("creating the adapter touches nothing", () => {
-  const fake = createFakeAcme();
-
-  acme({ sdk: fake.sdk });
-
-  expect(fake.calls).toEqual([]);
-});
-
-test("a message is skipped, not sent as an exception", async () => {
-  const fake = createFakeAcme();
-  const flare = new Flare({ destinations: { acme: acme({ sdk: fake.sdk }) } });
-
-  onTestFinished(flare.dispose);
-  flare.start();
-
-  const status = await flare.message("Unknown payment state").settled;
-
-  expect(status).toMatchObject({
-    outcomes: {
-      acme: { status: "skipped", reason: "unsupported-report-kind" },
-    },
-  });
-  expect(fake.calls).toEqual([]);
-});
-```
-
 - `testReporterAdapter` from `@priemskiyyy/flare/testing` registers vitest tests, so call it at the top level of a test file. Its reports, built by a real Flare, belong to the user `conformance-user`. A fake that holds a user of its own should hold that one.
-- It checks a named description, a stable native handle and untouched reports. It checks exceptions answered without failing, and messages sent or honestly skipped. It checks a flush and an ambient integration that answer, disposal that completes and an independent session per `open`. It cannot check that the factory is cold or how each field is mapped. Test those, and that two concurrent reports for different accounts never share state.
+- It checks a named description, a stable native handle and untouched reports. It checks exceptions answered without failing, and messages sent or honestly skipped. It checks a flush and an ambient integration that answer, disposal that completes and an independent session per `open`. It cannot check that the factory is cold or how each field is mapped. Test those, and that two concurrent reports for different accounts never share state. Read [adapter tests](references/adapter-tests.md) when writing the coldness, mapping and concurrency tests.
 
 ## Common Mistakes
 
@@ -299,11 +265,20 @@ test("a message is skipped, not sent as an exception", async () => {
 
 Wrong:
 
-```ts no-check
-submit: (report) => {
+```ts
+import { SanitizedError } from "@priemskiyyy/flare";
+import type { ReporterSession } from "@priemskiyyy/flare";
+
+const submit: ReporterSession["submit"] = (report) => {
+  if (report.kind === "message") {
+    return { status: "skipped", reason: "unsupported-report-kind" };
+  }
+
   sdk.setUser(report.identity.user);
   sdk.setTags(report.tags);
+
   const id = sdk.captureError(new SanitizedError(report.exception));
+
   sdk.setUser(null);
   sdk.setTags({});
 
@@ -372,9 +347,16 @@ An adapter that starts the SDK, imports the provider package or closes the clien
 
 Wrong:
 
-```ts no-check
-submit: (report) => {
-  const id = sdk.captureError(new SanitizedError(report.exception), event);
+```ts
+import { SanitizedError } from "@priemskiyyy/flare";
+import type { ReporterSession } from "@priemskiyyy/flare";
+
+const submit: ReporterSession["submit"] = (report) => {
+  if (report.kind === "message") {
+    return { status: "skipped", reason: "unsupported-report-kind" };
+  }
+
+  const id = sdk.captureError(new SanitizedError(report.exception), acmeEvent);
 
   return {
     status: "submitted",
@@ -395,12 +377,7 @@ const submit: ReporterSession["submit"] = (report) => {
     return { status: "skipped", reason: "unsupported-report-kind" };
   }
 
-  const id = sdk.captureError(new SanitizedError(report.exception), {
-    level: report.level,
-    user: report.identity.user,
-    tags: { ...report.tags },
-    extra: { ...report.contexts, operation: report.operation },
-  });
+  const id = sdk.captureError(new SanitizedError(report.exception), acmeEvent);
 
   return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
 };
@@ -412,13 +389,20 @@ An SDK whose call returns before anything is sent cannot back `backend-acknowled
 
 Wrong:
 
-```ts no-check
-submit: (report) => {
+```ts
+import { SanitizedError } from "@priemskiyyy/flare";
+import type { ReporterSession } from "@priemskiyyy/flare";
+
+const submit: ReporterSession["submit"] = (report) => {
   if (report.kind === "message") {
-    sdk.captureError(new Error(report.message), event);
+    sdk.captureError(new Error(report.message), acmeEvent);
 
     return { status: "submitted", evidence: "sdk-call-returned" };
   }
+
+  const id = sdk.captureError(new SanitizedError(report.exception), acmeEvent);
+
+  return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
 };
 ```
 
@@ -433,12 +417,7 @@ const submit: ReporterSession["submit"] = (report) => {
     return { status: "skipped", reason: "unsupported-report-kind" };
   }
 
-  const id = sdk.captureError(new SanitizedError(report.exception), {
-    level: report.level,
-    user: report.identity.user,
-    tags: { ...report.tags },
-    extra: { ...report.contexts, operation: report.operation },
-  });
+  const id = sdk.captureError(new SanitizedError(report.exception), acmeEvent);
 
   return { status: "submitted", evidence: "sdk-call-returned", event: { id } };
 };
@@ -450,7 +429,12 @@ A provider without messages should answer `skipped` with `unsupported-report-kin
 
 Wrong:
 
-```ts no-check
+```ts
+import { FlareError } from "@priemskiyyy/flare";
+import type { ReporterAdapter } from "@priemskiyyy/flare";
+
+import type { AcmeLike, AcmeOptions } from "src/acme";
+
 export const acme = ({ sdk }: AcmeOptions): ReporterAdapter<AcmeLike> => {
   if (!sdk.isStarted()) {
     throw new FlareError({ code: "NOT_INITIALIZED", message: "Start Acme." });
@@ -497,3 +481,4 @@ A `submit` that awaits a network call without passing `signal` keeps running aft
 
 - Read [awaiting in submit](references/awaiting-in-submit.md) when `submit` awaits something, such as a token or a network call.
 - Read [the ambient mirror](references/ambient-mirror.md) when the SDK captures crashes or unhandled errors by itself and users want Flare's user, tags or breadcrumbs on them.
+- Read [adapter tests](references/adapter-tests.md) when writing the coldness, mapping and concurrency tests that `testReporterAdapter` cannot replace.

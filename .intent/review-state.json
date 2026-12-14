@@ -157,10 +157,11 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "41abd8339d13352ada2b381e70814f22e8bd8bb436cfb58c283b46ab9e2ad1c3",
+      "fingerprint": "bd0cbb20000cf8056fb4f0c785989ec44e0ece69fd1e247e109edb303980665b",
       "snapshot": {
         "docs/writing-an-adapter.md": "fe8df170efe531308b3ecdb5741d2b68069a2d52681a76da446e640e81751d80",
-        "packages/core/skills/write-adapter/SKILL.md": "efdcf1aa1d69b38a294fb18ba39e667241c06b2cdb521168a906c255e246205e",
+        "packages/core/skills/write-adapter/SKILL.md": "81b9cf65cf1c77355d8177a1085c69a5b06aad6a92d82086f8a836d94423d09e",
+        "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
         "packages/core/skills/write-adapter/references/ambient-mirror.md": "6c17efd92f5ae4af55cbf65e532fb6c662d46bc58405a6388c7729f7942fdeae",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/testing/testReporterAdapter.ts": "f4f44aca61bf9c8092e1f1c49741e055e0944afbbe7b55599ca9b1f68ebe6a94",
@@ -171,11 +172,11 @@
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f"
       },
-      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "head": "3491638345084d8e86224f925e04da531c4986cf",
       "outcome": "updated",
-      "reason": "Fix the examples the snippet verifier rejected: component imports from their own modules, complete test-error-reporting mistakes, and write-adapter examples that use the Acme SDK and the event Setup builds.",
+      "reason": "Type-check the write-adapter wrong examples and move the adapter tests to a reference.",
       "evidence": [
-        "pnpm verify:snippets compiles every skill fence; intent maintainer validate passes."
+        "pnpm verify:snippets compiles the four former no-check fences; intent maintainer validate passes with SKILL.md at 484 lines."
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
@@ -284,11 +285,11 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ced4b846c54ca4af31cfe714803c62f90ea86c13cc683811f5041179f8a48093",
+      "fingerprint": "6146247ac8d1057a6740b4175bbda5c98fc0b392f0d3278b5d0dbef80ccd14b3",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
         "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
-        "_artifacts/skill_tree.yaml": "d7c3768890870333ae06926475349f5c9b0789f7f9f1bf6b032c8d1f7a79ab91",
+        "_artifacts/skill_tree.yaml": "3991e4ea74b2c4de352fc340b86f7f061c92290cdc3085c5bbccb3b66ce7a95e",
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "7a54ba6712bdff1508215c330825ef5668dae71ac5f8122a9cde8994138499c2",
         "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
@@ -340,7 +341,8 @@
         "packages/core/skills/report-errors/SKILL.md": "fef7f15afff661bd42c9e04a402005bdeba8bdebd537f65cf8ffc81d956fd86f",
         "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
         "packages/core/skills/test-error-reporting/SKILL.md": "037e843f56227f103b5d83f88f8a0fa1fd75996db6c0e8d9c62da6e9df8960f9",
-        "packages/core/skills/write-adapter/SKILL.md": "efdcf1aa1d69b38a294fb18ba39e667241c06b2cdb521168a906c255e246205e",
+        "packages/core/skills/write-adapter/SKILL.md": "81b9cf65cf1c77355d8177a1085c69a5b06aad6a92d82086f8a836d94423d09e",
+        "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
         "packages/core/skills/write-adapter/references/ambient-mirror.md": "6c17efd92f5ae4af55cbf65e532fb6c662d46bc58405a6388c7729f7942fdeae",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6",
@@ -406,11 +408,11 @@
         "packages/vue/src/context/FlareProvider.ts": "51be059468ebbbacb12c6e90efc4a29541429756d96748ca1eebdd3cf6dd5d2b",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "head": "3491638345084d8e86224f925e04da531c4986cf",
       "outcome": "updated",
-      "reason": "Fix the examples the snippet verifier rejected: component imports from their own modules, complete test-error-reporting mistakes, and write-adapter examples that use the Acme SDK and the event Setup builds.",
+      "reason": "Type-check the write-adapter wrong examples and move the adapter tests to a reference.",
       "evidence": [
-        "pnpm verify:snippets compiles every skill fence; intent maintainer validate passes."
+        "pnpm verify:snippets compiles the four former no-check fences; intent maintainer validate passes with SKILL.md at 484 lines."
       ]
     },
     "source:packages/vue/README.md": {
@@ -496,14 +498,16 @@
       "evidence": ["pnpm verify:snippets and pnpm check pass."]
     },
     "source:scripts/snippets/write-adapter.d.ts": {
-      "fingerprint": "37ef99c24a6e96b5a51af006be857d3aedcf0fdf10ea9e7cc7939e158fd88cfb",
+      "fingerprint": "25783ea702992ec9f630ca7aeb81deb9d2cc355b2b2e374fcef244dc6a588b0d",
       "snapshot": {
-        "scripts/snippets/write-adapter.d.ts": "8dd3f84ba665e644bef59900ada9378fa09fe8349721c6242650bb0a0027d3fa"
+        "scripts/snippets/write-adapter.d.ts": "6f2d624fcd0e98923816b4231ac2689ca7358cfd9b38160d13e52a66257e03ed"
       },
-      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "head": "3491638345084d8e86224f925e04da531c4986cf",
       "outcome": "no-change",
-      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
-      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+      "reason": "Snippet stand-ins: the SDK global setters and the event Setup builds, which only the write-adapter examples use, and no skill guidance describes them.",
+      "evidence": [
+        "pnpm verify:snippets compiles the four former no-check fences; intent maintainer validate passes with SKILL.md at 484 lines."
+      ]
     },
     "source:scripts/verify-snippets.mjs": {
       "fingerprint": "079e0299f1fec45e23719e11a1a1c8cba113ef64a60575f73719077ba07334cf",

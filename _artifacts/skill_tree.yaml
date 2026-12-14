@@ -149,6 +149,7 @@ skills:
     package: packages/core
     path: skills/write-adapter/SKILL.md
     references:
+      - references/adapter-tests.md
       - references/ambient-mirror.md
       - references/awaiting-in-submit.md
     description: "Use when connecting Flare (@priemskiyyy/flare) to an error
