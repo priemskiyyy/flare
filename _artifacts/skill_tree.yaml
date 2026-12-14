@@ -243,12 +243,11 @@ skills:
     path: skills/solid-flare/SKILL.md
     description:
       "Use when adding Flare (@priemskiyyy/flare-solid) to a Solid 1.9+
-      or SolidStart application: FlareProvider, useFlare as an accessor,
-      useFlareStatus and useDestinationStatus as accessors with a name accessor
-      and an onChange callback, FlareErrorBoundary over Solid's ErrorBoundary
-      with fallback, reset, capture and onError, what it does not catch, reading
-      accessors inside tracked scopes, server rendering with the hydration
-      replay, and typing with the Register interface."
+      or SolidStart application: handing the one Flare to components, reporting
+      from event handlers, showing reporting status or reacting when it changes,
+      catching render errors with a boundary, rendering on the server and
+      hydrating, and typing destination names. Not for creating the Flare
+      (flare-runtime) or reporting outside components (report-errors)."
     sources:
       - src/context/FlareProvider.ts
       - src/components/FlareErrorBoundary.ts
