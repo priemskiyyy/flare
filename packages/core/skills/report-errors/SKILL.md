@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how application code reports a failure through one Flare: pass the thrown value as it is, describe it with per-report options or a scope, read the receipt only when the outcome matters and believe only what its evidence says, and leave uncaught errors to exactly one owner."
   type: core
   library: "@priemskiyyy/flare"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Flare.ts
   - src/types/CaptureOptions.ts

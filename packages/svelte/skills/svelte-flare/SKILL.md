@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Svelte binding as a thin view over one Flare created outside Svelte: a provider that owns no lifetime, utilities that return live { current } objects read during component initialization, and a boundary that reports what svelte:boundary catches once, with flare.current.capture for handlers, async code and server render errors."
   type: framework
   library: "@priemskiyyy/flare-svelte"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: svelte
 sources:
   - src/context/FlareProvider.svelte

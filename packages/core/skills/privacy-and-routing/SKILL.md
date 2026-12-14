@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the two policies the core applies before any destination sees a report: redaction, scrubbing and bounds that fail closed, and typed routing that never widens a report's audience when a rule breaks."
   type: core
   library: "@priemskiyyy/flare"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/FlarePrivacy.ts
   - src/utils/isSensitiveKey.ts

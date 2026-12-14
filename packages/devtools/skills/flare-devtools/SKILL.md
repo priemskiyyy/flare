@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the inspector as a development-only reader of flare.diagnostics: mounted once per page from the binding's wrapper or the class, inside the provider or given the Flare explicitly, removed from production builds, and used to follow a report from capture to its outcome without ever showing report content."
   type: core
   library: "@priemskiyyy/flare-devtools"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/FlareDevtools.ts
   - src/FlareDevtoolsPanel.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach tests that keep the real Flare and replace only the destination: the mock adapter records the frozen, sanitized report exactly as a provider would receive it and lets the test decide when and how each provider answers, so schema, privacy and routing stay under test."
   type: core
   library: "@priemskiyyy/flare"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/mock/createMockAdapter.ts
   - priemskiyyy/flare:docs/testing.md

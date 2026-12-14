@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how Flare ties metadata to an account: one user id per identity, session metadata that an id change clears, per-report options and scopes that never touch the session, and a schema that makes metadata names and shapes a typed contract checked at the call and at runtime."
   type: core
   library: "@priemskiyyy/flare"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Flare.ts
   - src/types/FlareSchema.ts

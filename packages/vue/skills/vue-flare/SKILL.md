@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Vue binding as a thin view over one Flare created outside Vue: a provider that owns no lifetime, composables that return live refs to read through .value inside setup, and a boundary built on onErrorCaptured that reports once, stops the error and swaps in its fallback, also for handler and watcher errors."
   type: framework
   library: "@priemskiyyy/flare-vue"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
   framework: vue
 sources:
   - src/context/FlareProvider.ts
