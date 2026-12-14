@@ -146,9 +146,10 @@ Use this to show reporting status, or to act when a destination fails or recover
       onpaused(status.error);
     }
   });
+  const isPaused = $derived(sentry.current.state === "failed");
 </script>
 
-{#if sentry.current.state === "failed"}
+{#if isPaused}
   <p role="status">Error reports are paused.</p>
 {/if}
 ```
@@ -264,9 +265,10 @@ Wrong:
   import { useDestinationStatus } from "@priemskiyyy/flare-svelte";
 
   const { current: sentry } = useDestinationStatus("sentry");
+  const isPaused = $derived(sentry.state === "failed");
 </script>
 
-{#if sentry.state === "failed"}
+{#if isPaused}
   <p role="status">Error reports are paused.</p>
 {/if}
 ```
@@ -278,9 +280,10 @@ Correct:
   import { useDestinationStatus } from "@priemskiyyy/flare-svelte";
 
   const sentry = useDestinationStatus("sentry");
+  const isPaused = $derived(sentry.current.state === "failed");
 </script>
 
-{#if sentry.current.state === "failed"}
+{#if isPaused}
   <p role="status">Error reports are paused.</p>
 {/if}
 ```
