@@ -75,23 +75,22 @@ Time is injectable too. Pass `now` to the Flare and use your test runner's fake 
 
 ## Dispose between tests
 
-A Flare that is not disposed keeps its timers and what its adapters mirrored into provider SDKs:
+A Flare that is not disposed keeps its timers and what its adapters mirrored into provider SDKs. Give each test its own Flare, and dispose it when the test finishes, even when an assertion fails:
 
 ```ts
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { afterEach, beforeEach } from "vitest";
+import { onTestFinished } from "vitest";
 
-let flare: Flare<{ mock: ReturnType<typeof createMockAdapter>["adapter"] }>;
+export const startTestFlare = () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { mock: mock.adapter } });
 
-beforeEach(() => {
-  flare = new Flare({ destinations: { mock: createMockAdapter().adapter } });
   flare.start();
-});
+  onTestFinished(flare.dispose);
 
-afterEach(() => {
-  flare.dispose();
-});
+  return { flare, mock };
+};
 ```
 
 ## React

@@ -11,24 +11,20 @@ The HTTP adapter sends each report through a `request` function you write over y
 ```ts
 import { Flare } from "@priemskiyyy/flare";
 import { http } from "@priemskiyyy/flare-http";
+import { z } from "zod";
 
-// An acknowledgement needs no body, and a body need not be JSON.
+const acknowledgement = z.object({ id: z.string() });
+
 const readAcknowledgement = async (response: Response) => {
-  try {
-    const body: unknown = await response.json();
+  // An acknowledgement needs no body, and a body need not be JSON.
+  const body: unknown = await response.json().catch(() => undefined);
+  const answer = acknowledgement.safeParse(body);
 
-    if (typeof body !== "object" || body === null || !("id" in body)) {
-      return undefined;
-    }
-
-    if (typeof body.id !== "string") {
-      return undefined;
-    }
-
-    return { id: body.id };
-  } catch {
+  if (!answer.success) {
     return undefined;
   }
+
+  return { id: answer.data.id };
 };
 
 const flare = new Flare({
