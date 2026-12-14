@@ -332,7 +332,9 @@ A request without `signal` keeps running past the `timeout` and after `flare.dis
 
 Wrong:
 
-```ts no-check
+```ts
+import type { HttpRequest } from "@priemskiyyy/flare-http";
+
 const send = ({ report, signal }: HttpRequest) =>
   fetch("/api/error-reports", {
     method: "POST",
@@ -343,7 +345,9 @@ const send = ({ report, signal }: HttpRequest) =>
 
 Correct:
 
-```ts no-check
+```ts
+import type { HttpRequest } from "@priemskiyyy/flare-http";
+
 const send = ({ report, signal }: HttpRequest) =>
   fetch("/api/error-reports", {
     method: "POST",
