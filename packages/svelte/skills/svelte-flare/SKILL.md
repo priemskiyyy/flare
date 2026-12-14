@@ -97,7 +97,9 @@ Registering the Flare types every utility and the boundary with its destination 
 
   import { saveDocument } from "src/api";
 
-  const { documentId }: { documentId: string } = $props();
+  type SaveButtonProps = { documentId: string };
+
+  const { documentId }: SaveButtonProps = $props();
   const flare = useFlare();
 
   const handleSaveClick = async () => {
@@ -117,16 +119,20 @@ Registering the Flare types every utility and the boundary with its destination 
 
 `useFlare()` returns `{ current }`, a getter for the provider's Flare, so a Flare the provider swaps is followed. Like `getContext`, every utility must be called while the component is being created, at the top of its `<script>`. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`.
 
-### Render status through `current`
+### Read status, or react to its changes
 
 ```svelte
 <!-- src/ReportingNotice.svelte -->
 <script lang="ts">
   import { useDestinationStatus } from "@priemskiyyy/flare-svelte";
 
+  type ReportingNoticeProps = { onpaused: (error: unknown) => void };
+
+  const { onpaused }: ReportingNoticeProps = $props();
+
   const sentry = useDestinationStatus("sentry", (status) => {
     if (status.state === "failed") {
-      globalThis.console.warn("Sentry did not start", status.error);
+      onpaused(status.error);
     }
   });
 </script>
@@ -136,7 +142,20 @@ Registering the Flare types every utility and the boundary with its destination 
 {/if}
 ```
 
-`useFlareStatus()` and `useDestinationStatus(name)` return objects whose `current` is reactive: read it in markup, `$derived` or `$effect`. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string or a getter such as `() => destination`, and follows a name that changes. The optional callback is told about later changes only.
+`useFlareStatus()` and `useDestinationStatus(name)` return objects whose `current` is reactive: read it in markup or `$derived`. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string or a getter such as `() => destination`, and follows a name that changes. Both utilities have a read form and a react form, and one call can use both, as here:
+
+| Form       | Call                                                      | What it does                                      |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------- |
+| Read form  | `const sentry = useDestinationStatus("sentry")`           | Returns `{ current }`, which follows every change |
+| React form | `useDestinationStatus("sentry", onChange)`                | Calls `onChange` with each later status           |
+| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both                                         |
+
+- `onChange` is attached when the component mounts and runs for each change after that, never for the status at mount. Read `current` when the current status matters.
+- It receives the status current when it runs, so it can skip an intermediate status but never the latest one. Props read inside it have their current values.
+- A getter name that changes moves it to the new destination without a call for that destination's current status.
+- It may return a promise. A throw or a rejection surfaces as an uncaught error without disturbing `current` or other listeners.
+
+A reaction that belongs to the whole application, such as logging a failed destination, subscribes once next to `flare.start()` instead, as flare-runtime shows.
 
 To share a derived status, return a getter from a utility of your own, called during component initialization like the utilities it uses, never a copy:
 
@@ -205,6 +224,47 @@ Correct:
 
 `current` is a getter. Destructuring it, or assigning `status.current` to a plain variable, copies the value read during initialization, which is always `idle`, and never updates. Keep the object and read `current` where you need it, or derive with `$derived(sentry.current.state)`. Source: src/utilities/internal/useObservableValue.svelte.ts.
 
+### HIGH: Watching `current` with `$effect`
+
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { useDestinationStatus } from "@priemskiyyy/flare-svelte";
+
+  type ReportingNoticeProps = { onpaused: (error: unknown) => void };
+
+  const { onpaused }: ReportingNoticeProps = $props();
+  const sentry = useDestinationStatus("sentry");
+
+  $effect(() => {
+    if (sentry.current.state === "failed") {
+      onpaused(sentry.current.error);
+    }
+  });
+</script>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useDestinationStatus } from "@priemskiyyy/flare-svelte";
+
+  type ReportingNoticeProps = { onpaused: (error: unknown) => void };
+
+  const { onpaused }: ReportingNoticeProps = $props();
+
+  useDestinationStatus("sentry", (status) => {
+    if (status.state === "failed") {
+      onpaused(status.error);
+    }
+  });
+</script>
+```
+
+The effect runs at mount and calls `onpaused` for a failure older than the component, once per mounted copy. The callback is attached at mount and told only about later changes. Source: src/utilities/internal/useObservableValue.svelte.ts.
+
 ### HIGH: Calling a utility in a handler or after `await`
 
 `useFlare()` called from `onclick` or after an `await` runs outside component initialization, so Svelte's `getContext` throws its `lifecycle_outside_component` error and nothing is reported. Call it at the top of `<script>` and use `flare.current` in the handler. Source: src/utilities/internal/useFlareContext.ts, docs/svelte.md#utilities.
@@ -229,5 +289,5 @@ A rejected fetch in `onclick`, a timer, or a render error during server renderin
 
 - The Flare is created and started in a module, and no component calls `start()` or `dispose()`.
 - `FlareProvider` wraps the root layout, boundaries sit inside it, and `Register` is augmented on `@priemskiyyy/flare-svelte`.
-- Utilities are called at the top of `<script>`, and `current` is read where it is used, never destructured.
+- Utilities are called at the top of `<script>`, `current` is read where it is used, never destructured, and reactions to a status use the utility's callback.
 - Handlers, async code and server render errors report with `flare.current.capture` or the server's error hook.
