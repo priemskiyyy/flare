@@ -17,6 +17,7 @@ on:
       - "scripts/verify-docs.mjs"
       - "scripts/verify-snippets.mjs"
       - "scripts/snippets.*.d.ts"
+      - "scripts/snippets/**"
 
 permissions:
   contents: read

@@ -143,24 +143,24 @@
       ]
     },
     "skill:packages/core/skills/test-error-reporting/SKILL.md": {
-      "fingerprint": "e61e9da6bfd75d6a3c8801c83528850fcbf11a4c0a1c98118e02a917cb2c72f1",
+      "fingerprint": "f51b70cca49f5f4d28b982503d5d2b4ad03d70a460875bd04422c37bdabf4809",
       "snapshot": {
         "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
-        "packages/core/skills/test-error-reporting/SKILL.md": "b650fe38a470d584d6c886507420a852e3356e0e736f17aa2e1823f23a3d8cce",
+        "packages/core/skills/test-error-reporting/SKILL.md": "037e843f56227f103b5d83f88f8a0fa1fd75996db6c0e8d9c62da6e9df8960f9",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6"
       },
-      "head": "96b425f2572c37887403ba4ecb60e97d83df9a4c",
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "updated",
-      "reason": "Type-check the write-adapter, HTTP and test examples, move awaiting in submit to a reference, and cover every destination status, drop reason and start failure",
+      "reason": "Fix the examples the snippet verifier rejected: component imports from their own modules, complete test-error-reporting mistakes, and write-adapter examples that use the Acme SDK and the event Setup builds.",
       "evidence": [
-        "Changed: packages/core/skills/test-error-reporting/SKILL.md at 96b425f2572c37887403ba4ecb60e97d83df9a4c"
+        "pnpm verify:snippets compiles every skill fence; intent maintainer validate passes."
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "bba090bd3d142ecb5b41809357211336fdda0df57e561aa709e9fb19ee8139ee",
+      "fingerprint": "41abd8339d13352ada2b381e70814f22e8bd8bb436cfb58c283b46ab9e2ad1c3",
       "snapshot": {
         "docs/writing-an-adapter.md": "fe8df170efe531308b3ecdb5741d2b68069a2d52681a76da446e640e81751d80",
-        "packages/core/skills/write-adapter/SKILL.md": "986a2d85310709beb230b99167ce1769d3ccd0b459bc850c268778938b4cbe82",
+        "packages/core/skills/write-adapter/SKILL.md": "efdcf1aa1d69b38a294fb18ba39e667241c06b2cdb521168a906c255e246205e",
         "packages/core/skills/write-adapter/references/ambient-mirror.md": "6c17efd92f5ae4af55cbf65e532fb6c662d46bc58405a6388c7729f7942fdeae",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/testing/testReporterAdapter.ts": "f4f44aca61bf9c8092e1f1c49741e055e0944afbbe7b55599ca9b1f68ebe6a94",
@@ -171,11 +171,11 @@
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f"
       },
-      "head": "96b425f2572c37887403ba4ecb60e97d83df9a4c",
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "updated",
-      "reason": "Type-check the write-adapter, HTTP and test examples, move awaiting in submit to a reference, and cover every destination status, drop reason and start failure",
+      "reason": "Fix the examples the snippet verifier rejected: component imports from their own modules, complete test-error-reporting mistakes, and write-adapter examples that use the Acme SDK and the event Setup builds.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/awaiting-in-submit.md at 96b425f2572c37887403ba4ecb60e97d83df9a4c"
+        "pnpm verify:snippets compiles every skill fence; intent maintainer validate passes."
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
@@ -201,11 +201,11 @@
       ]
     },
     "skill:packages/react/skills/react-flare/SKILL.md": {
-      "fingerprint": "72c577b21c259ca61e0844d1a5caa778cf88b121ba30ebee18bc05a71d501fd9",
+      "fingerprint": "e4f1fcebd53ca6e2009851cda200abb1d22b7541b888f1aaa50b47840bc9f54c",
       "snapshot": {
         "docs/react.md": "46f6f0cf8a2da73dd6f06e156aaec8df42095b1d4d55854aa4e8cfad5ca7d5c6",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
-        "packages/react/skills/react-flare/SKILL.md": "27fccbe8933a7c2cf4764d5bfd02abfd6613bceb4724abe90ca886cf0f5c1039",
+        "packages/react/skills/react-flare/SKILL.md": "5fcf0f180369ab8e3ab144450f7e94580b45bc52842e5f60119d818a3a47355e",
         "packages/react/src/components/FlareErrorBoundary.tsx": "1f111397a7a12190a223d25aa6cca80aaa7793dae533694b6c02ac3cb91a3f69",
         "packages/react/src/context/FlareProvider.tsx": "01b4ff26b1e2e2e4690bff730ab8b9d68c2cebb2c3efd581e87c41f7c1cc22fc",
         "packages/react/src/hooks/internal/useObservableValue.ts": "cb70fa5e0e62a423e85c4a31ab8642ad24ea4259ca46dc7beb89c9d43826bce8",
@@ -213,19 +213,19 @@
         "packages/react/src/hooks/useFlare.ts": "1e81c5cbb57a86c792cf61a9d1d77dd4332338c12d9d75441676a4ea611e3128",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52"
       },
-      "head": "96b425f2572c37887403ba4ecb60e97d83df9a4c",
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "updated",
-      "reason": "Type-check the write-adapter, HTTP and test examples, move awaiting in submit to a reference, and cover every destination status, drop reason and start failure",
+      "reason": "Fix the examples the snippet verifier rejected: component imports from their own modules, complete test-error-reporting mistakes, and write-adapter examples that use the Acme SDK and the event Setup builds.",
       "evidence": [
-        "Changed: packages/react/skills/react-flare/SKILL.md at 96b425f2572c37887403ba4ecb60e97d83df9a4c"
+        "pnpm verify:snippets compiles every skill fence; intent maintainer validate passes."
       ]
     },
     "skill:packages/solid/skills/solid-flare/SKILL.md": {
-      "fingerprint": "6448096e07e094e1e660a18c821ebe4a05ac6d5da5b398224c92972ba097711c",
+      "fingerprint": "7bd6ac7f82a95833dab3f0aaff4e8491a6e294560666a32c7e8be4dcd343d0a0",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/solid.md": "06eeef1ec62ec0b2b17fd615a98a7152075e6ee75f28ed49051c3f7cae6cdcef",
-        "packages/solid/skills/solid-flare/SKILL.md": "1bf06913749df589cdc2e6d1ac6df75f43c27e93dc110405539785b3710095ea",
+        "packages/solid/skills/solid-flare/SKILL.md": "7d2b5189aec4a93d42c14ec1acbee5d7f8a91af86d6274894325c775c4c1977f",
         "packages/solid/src/components/FlareErrorBoundary.ts": "e52a9e03471260da45095d9ecf162b2541a063f603165f198f5203b0b88bc0e3",
         "packages/solid/src/context/FlareProvider.ts": "5ab5b3bc98eba6918a2b02bfa69468e1b59a6f73b14cd277aba239ba5cd36dbc",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
@@ -233,11 +233,11 @@
         "packages/solid/src/primitives/useFlare.ts": "07fe501e854f13028b8f401d3d632fb10d99991462f998989d203fef31206a76",
         "packages/solid/src/types/Register.ts": "cf3e1fd77c590651626e7614a996d1440fdd608a25a831190b333015f4d2e861"
       },
-      "head": "96b425f2572c37887403ba4ecb60e97d83df9a4c",
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "updated",
-      "reason": "Type-check the write-adapter, HTTP and test examples, move awaiting in submit to a reference, and cover every destination status, drop reason and start failure",
+      "reason": "Fix the examples the snippet verifier rejected: component imports from their own modules, complete test-error-reporting mistakes, and write-adapter examples that use the Acme SDK and the event Setup builds.",
       "evidence": [
-        "Changed: packages/solid/skills/solid-flare/SKILL.md at 96b425f2572c37887403ba4ecb60e97d83df9a4c"
+        "pnpm verify:snippets compiles every skill fence; intent maintainer validate passes."
       ]
     },
     "skill:packages/svelte/skills/svelte-flare/SKILL.md": {
@@ -284,7 +284,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "919ff4e8b044c29105bea022c11e6fe0d24375967cabc3f51645fdc4f34e4c94",
+      "fingerprint": "ced4b846c54ca4af31cfe714803c62f90ea86c13cc683811f5041179f8a48093",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
         "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
@@ -339,8 +339,8 @@
         "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "180aae77d4d6df36b3047c794fd534ad42a08323f31c626d3a60041fd6de7eb8",
         "packages/core/skills/report-errors/SKILL.md": "fef7f15afff661bd42c9e04a402005bdeba8bdebd537f65cf8ffc81d956fd86f",
         "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
-        "packages/core/skills/test-error-reporting/SKILL.md": "b650fe38a470d584d6c886507420a852e3356e0e736f17aa2e1823f23a3d8cce",
-        "packages/core/skills/write-adapter/SKILL.md": "986a2d85310709beb230b99167ce1769d3ccd0b459bc850c268778938b4cbe82",
+        "packages/core/skills/test-error-reporting/SKILL.md": "037e843f56227f103b5d83f88f8a0fa1fd75996db6c0e8d9c62da6e9df8960f9",
+        "packages/core/skills/write-adapter/SKILL.md": "efdcf1aa1d69b38a294fb18ba39e667241c06b2cdb521168a906c255e246205e",
         "packages/core/skills/write-adapter/references/ambient-mirror.md": "6c17efd92f5ae4af55cbf65e532fb6c662d46bc58405a6388c7729f7942fdeae",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6",
@@ -374,14 +374,14 @@
         "packages/devtools/src/solid.ts": "efde8ee187e0d7829b61c2dc134fd6cdac980d1f4e625e140b6c95c8ef13d341",
         "packages/devtools/src/svelte.ts": "d37214c11c33c8a4931d5a4c35c69fee4f115eb961bb19f649053e9817611276",
         "packages/devtools/src/vue.ts": "1caf2cc766d7a7d4af4e6a95e6a1f0c6a6631c633386bb94295214fef90ceed1",
-        "packages/react/skills/react-flare/SKILL.md": "27fccbe8933a7c2cf4764d5bfd02abfd6613bceb4724abe90ca886cf0f5c1039",
+        "packages/react/skills/react-flare/SKILL.md": "5fcf0f180369ab8e3ab144450f7e94580b45bc52842e5f60119d818a3a47355e",
         "packages/react/src/components/FlareErrorBoundary.tsx": "1f111397a7a12190a223d25aa6cca80aaa7793dae533694b6c02ac3cb91a3f69",
         "packages/react/src/context/FlareProvider.tsx": "01b4ff26b1e2e2e4690bff730ab8b9d68c2cebb2c3efd581e87c41f7c1cc22fc",
         "packages/react/src/hooks/internal/useObservableValue.ts": "cb70fa5e0e62a423e85c4a31ab8642ad24ea4259ca46dc7beb89c9d43826bce8",
         "packages/react/src/hooks/useDestinationStatus.ts": "51497ddcd5f36f1333a773f8284fcbf5d259a8aaf2f92c6f23233c5f7135609b",
         "packages/react/src/hooks/useFlare.ts": "1e81c5cbb57a86c792cf61a9d1d77dd4332338c12d9d75441676a4ea611e3128",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52",
-        "packages/solid/skills/solid-flare/SKILL.md": "1bf06913749df589cdc2e6d1ac6df75f43c27e93dc110405539785b3710095ea",
+        "packages/solid/skills/solid-flare/SKILL.md": "7d2b5189aec4a93d42c14ec1acbee5d7f8a91af86d6274894325c775c4c1977f",
         "packages/solid/src/components/FlareErrorBoundary.ts": "e52a9e03471260da45095d9ecf162b2541a063f603165f198f5203b0b88bc0e3",
         "packages/solid/src/context/FlareProvider.ts": "5ab5b3bc98eba6918a2b02bfa69468e1b59a6f73b14cd277aba239ba5cd36dbc",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
@@ -406,11 +406,11 @@
         "packages/vue/src/context/FlareProvider.ts": "51be059468ebbbacb12c6e90efc4a29541429756d96748ca1eebdd3cf6dd5d2b",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "96b425f2572c37887403ba4ecb60e97d83df9a4c",
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "updated",
-      "reason": "Type-check the write-adapter, HTTP and test examples, move awaiting in submit to a reference, and cover every destination status, drop reason and start failure",
+      "reason": "Fix the examples the snippet verifier rejected: component imports from their own modules, complete test-error-reporting mistakes, and write-adapter examples that use the Acme SDK and the event Setup builds.",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml, packages/adapters/http/skills/http-adapter/SKILL.md, packages/core/skills/flare-runtime/SKILL.md, packages/core/skills/test-error-reporting/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/awaiting-in-submit.md, packages/devtools/skills/flare-devtools/SKILL.md, packages/react/skills/react-flare/SKILL.md, packages/solid/skills/solid-flare/SKILL.md, packages/svelte/skills/svelte-flare/SKILL.md, packages/vue/skills/vue-flare/SKILL.md at 96b425f2572c37887403ba4ecb60e97d83df9a4c"
+        "pnpm verify:snippets compiles every skill fence; intent maintainer validate passes."
       ]
     },
     "source:packages/vue/README.md": {
@@ -426,16 +426,94 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "f3e33c822db75b92862a2df2852527f9aecad5d748d25f4e89653dfb9d3062ae",
+      "fingerprint": "cb194776f120a0eb09d5f04ae30b371e219f179be67a97682ba8e78c34f4bc8c",
       "snapshot": {
-        "CONTRIBUTING.md": "af4bc63f6a127b96c9d74775f00c34b912ef87335bc882eff604bffe37bc6e2c"
+        "CONTRIBUTING.md": "bdcb835ab656d785d3ceaa2b032f998fb9960a6e8bfe50de3c7da7f54bb7d4d5"
       },
-      "head": "fb70c8870531227930f8c3a24d89640f27cd50da",
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
-      "evidence": [
-        "Changed: CONTRIBUTING.md at fb70c8870531227930f8c3a24d89640f27cd50da"
-      ]
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:.github/workflows/docs.test.yml": {
+      "fingerprint": "c993e6eeed822d6e535b216d460961c1954d87cce409477085cb62230e251050",
+      "snapshot": {
+        ".github/workflows/docs.test.yml": "67f37c0ace6d2f5f7bda487fc37560bd6ad9c3aa3c870695533b328e290bb0e4"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:scripts/snippets.modules.d.ts": {
+      "fingerprint": "4c5986e165be5264e484e0c8d90165153a4b07633d30a18bc1a34c0ea51108cd",
+      "snapshot": {
+        "scripts/snippets.modules.d.ts": "f2f5638db87c74649ab5441fe7ee281d129611e26a0ef31e0664295cad04c6fb"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:scripts/snippets/src/Application.d.ts": {
+      "fingerprint": "e03f43729b254cacf87f5f6c8ab80dcebb1194bd94e5f99556b0ced437e46a4d",
+      "snapshot": {
+        "scripts/snippets/src/Application.d.ts": "549c2659aef5064643a9a0aef27c3791d912d23f5424fa0378a7fcb1dfd17b09"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:scripts/snippets/src/Cart.d.ts": {
+      "fingerprint": "95f4b6ca7d7f70ce783901aa1b0cfbad20dee19519924dc934e4ae892822b534",
+      "snapshot": {
+        "scripts/snippets/src/Cart.d.ts": "f404d433080b5173e022df1b37c0ae6a2c1cedec3ff5358d4e5bcaf5e9219545"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:scripts/snippets/src/api.d.ts": {
+      "fingerprint": "05a30f7f2604d086b04f9058bd58a3d73eed1bccd78961273c1935ffc4b088a6",
+      "snapshot": {
+        "scripts/snippets/src/api.d.ts": "cd2abcea1dc6ebf5a4315ac3048ffb4459cb32ff6a1670e5d4d9e87d76c4d2bb"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:scripts/snippets/src/flare.d.ts": {
+      "fingerprint": "03f9b95a93e0587296dec308a053b646c797cca1b5f59a924a0543f7f7487559",
+      "snapshot": {
+        "scripts/snippets/src/flare.d.ts": "9e635bab685fe95ebbf8cfa1cd8bcc85a900fe3f5726d6140c1746ad4422cf46"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:scripts/snippets/write-adapter.d.ts": {
+      "fingerprint": "37ef99c24a6e96b5a51af006be857d3aedcf0fdf10ea9e7cc7939e158fd88cfb",
+      "snapshot": {
+        "scripts/snippets/write-adapter.d.ts": "8dd3f84ba665e644bef59900ada9378fa09fe8349721c6242650bb0a0027d3fa"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "079e0299f1fec45e23719e11a1a1c8cba113ef64a60575f73719077ba07334cf",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "f8d8303433fd42fe153e943f82396b6d4d14554ef7cecc44b3b5ed2e1c604b36"
+      },
+      "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
     }
   }
 }

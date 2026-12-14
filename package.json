@@ -17,7 +17,7 @@
     "test:unit:watch": "vitest",
     "test:providers": "pnpm --filter test-providers test",
     "test:services": "pnpm --filter test-services services:up && pnpm --filter test-services test; status=$?; pnpm --filter test-services services:down; exit $status",
-    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm lint:prettier && pnpm lint:skills && pnpm test:unit && pnpm test:providers",
+    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm lint:prettier && pnpm lint:skills && pnpm verify:snippets && pnpm test:unit && pnpm test:providers",
     "test:package": "node scripts/verify-packages.mjs",
     "test:examples": "pnpm build && playwright test -c examples/playwright.config.ts",
     "dev:server": "pnpm --filter example-server dev",
@@ -27,7 +27,7 @@
     "lint:docs": "tsc --noEmit -p docs/tsconfig.json",
     "verify:docs": "node scripts/verify-docs.mjs",
     "verify:snippets": "node scripts/verify-snippets.mjs",
-    "check:release": "pnpm check && pnpm lint:docs && pnpm verify:snippets && pnpm build:docs && pnpm verify:docs && pnpm test:package && pnpm verify:release && pnpm --filter example-expo build && pnpm --filter example-expo build:native"
+    "check:release": "pnpm check && pnpm lint:docs && pnpm build:docs && pnpm verify:docs && pnpm test:package && pnpm verify:release && pnpm --filter example-expo build && pnpm --filter example-expo build:native"
   },
   "devDependencies": {
     "@bugsnag/js": "8.10.0",

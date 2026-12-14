@@ -51,3 +51,20 @@ declare module "@tanstack/react-devtools" {
     plugins?: TanStackDevtoolsReactPlugin[];
   }) => JSX.Element | null;
 }
+
+// The made-up provider SDK the write-adapter skill wraps.
+declare module "@acme/browser" {
+  export const start: (options: { key: string }) => void;
+  export const isStarted: () => boolean;
+  export const captureError: (
+    error: Error,
+    event: {
+      level: string;
+      user: { id: string } | null;
+      tags: Record<string, string | number | boolean>;
+      extra: Record<string, unknown>;
+    },
+  ) => string;
+  export const flush: (timeout: number) => Promise<boolean>;
+  export const close: () => Promise<void>;
+}
