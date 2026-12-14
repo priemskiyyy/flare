@@ -71,7 +71,7 @@ declare module "@priemskiyyy/flare-solid" {
 import { FlareErrorBoundary, FlareProvider } from "@priemskiyyy/flare-solid";
 import { render } from "solid-js/web";
 
-import { Application } from "src/Cart";
+import { Application } from "src/Application";
 import { flare } from "src/flare";
 
 const root = document.getElementById("root");
@@ -348,7 +348,7 @@ import { sentry } from "@priemskiyyy/flare-sentry";
 import * as Sentry from "@sentry/browser";
 import { onCleanup, onMount } from "solid-js";
 
-import { Application } from "src/Cart";
+import { Application } from "src/Application";
 
 export const Root = () => {
   const flare = new Flare({
@@ -377,7 +377,7 @@ Correct:
 /** @jsxImportSource solid-js */
 import { FlareProvider } from "@priemskiyyy/flare-solid";
 
-import { Application } from "src/Cart";
+import { Application } from "src/Application";
 import { flare } from "src/flare";
 
 export const Root = () => (
