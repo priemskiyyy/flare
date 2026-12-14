@@ -44,7 +44,7 @@ export const createFlare = <TDestinations extends Destinations>(
 ```ts
 // src/createFlare.test.ts
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
 import { createFlare } from "src/createFlare";
 
@@ -52,6 +52,7 @@ test("a failed save is reported with its area and without the token", async () =
   const mock = createMockAdapter();
   const flare = createFlare({ mock: mock.adapter });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   const receipt = flare.capture(new Error("Save failed"), {
@@ -67,12 +68,10 @@ test("a failed save is reported with its area and without the token", async () =
     kind: "exception",
     exception: { name: "Error", message: "Save failed" },
   });
-
-  flare.dispose();
 });
 ```
 
-Build the application's Flare from a function that takes the destinations. Production passes the real adapters, tests pass the mock, and the schema, privacy options and routing are the code under test. `report.exception` is normalized data (`name`, `message`, `stack`, `origin`, `causes`, `aggregated`), never the thrown object.
+Build the application's Flare from a function that takes the destinations. Production passes the real adapters, tests pass the mock, and the schema, privacy options and routing are the code under test. `onTestFinished(flare.dispose)` disposes the test's Flare even when an assertion fails. `report.exception` is normalized data (`name`, `message`, `stack`, `origin`, `causes`, `aggregated`), never the thrown object.
 
 | `createMockAdapter` option | What it simulates                                                      |
 | -------------------------- | ---------------------------------------------------------------------- |
@@ -92,12 +91,13 @@ It returns `{ adapter, submissions, sessions }`. Each submission has the `report
 ```ts
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
 test("a provider failure is an outcome, not an exception", async () => {
   const mock = createMockAdapter({ hold: true });
   const flare = new Flare({ destinations: { mock: mock.adapter } });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   const receipt = flare.capture(new Error("boom"));
@@ -110,8 +110,6 @@ test("a provider failure is an outcome, not an exception", async () => {
     state: "settled",
     outcomes: { mock: { status: "failed" } },
   });
-
-  flare.dispose();
 });
 ```
 
@@ -122,7 +120,14 @@ test("a provider failure is an outcome, not an exception", async () => {
 ```ts
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  expect,
+  onTestFinished,
+  test,
+  vi,
+} from "vitest";
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -139,6 +144,7 @@ test("a provider that never answers settles as indeterminate", async () => {
     timeout: 3000,
   });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   const receipt = flare.capture(new Error("slow"));
@@ -148,8 +154,6 @@ test("a provider that never answers settles as indeterminate", async () => {
   await expect(receipt.settled).resolves.toMatchObject({
     outcomes: { mock: { status: "indeterminate", reason: "timeout" } },
   });
-
-  flare.dispose();
 });
 
 test("a destination whose start failed skips what waited for it", async () => {
@@ -160,6 +164,7 @@ test("a destination whose start failed skips what waited for it", async () => {
   });
   const flare = new Flare({ destinations: { mock: mock.adapter } });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   expect(flare.destination("mock").status.get().state).toBe("failed");
@@ -171,8 +176,6 @@ test("a destination whose start failed skips what waited for it", async () => {
   await expect(receipt.settled).resolves.toMatchObject({
     outcomes: { mock: { status: "skipped", reason: "start-failed" } },
   });
-
-  flare.dispose();
 });
 ```
 
@@ -183,22 +186,21 @@ Never sleep for real. Fake timers drive the `timeout`, `buffer.maxAge` and `dedu
 ```ts
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
-let mock = createMockAdapter();
-let flare = new Flare({ destinations: { mock: mock.adapter } });
+const startTestFlare = () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { mock: mock.adapter } });
 
-beforeEach(() => {
-  mock = createMockAdapter();
-  flare = new Flare({ destinations: { mock: mock.adapter } });
   flare.start();
-});
+  onTestFinished(flare.dispose);
 
-afterEach(() => {
-  flare.dispose();
-});
+  return { flare, mock };
+};
 
 test("signing out clears the session", async () => {
+  const { flare, mock } = startTestFlare();
+
   flare.user({ id: "user_1" });
   flare.tag("plan", "pro");
   flare.user(null);
@@ -212,7 +214,7 @@ test("signing out clears the session", async () => {
 });
 ```
 
-A Flare that is not disposed keeps its timers and whatever its adapters mirrored into provider SDKs. A new Flare per test also gives each test a fresh session, buffers and dedupe history.
+A Flare that is not disposed keeps its timers and whatever its adapters mirrored into provider SDKs. A new Flare per test also gives each test a fresh session, buffers and dedupe history, and no test reads a Flare another test left behind.
 
 ### Render bindings over a mock-backed Flare
 
@@ -243,7 +245,7 @@ Correct:
 
 ```ts
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
 import { createFlare } from "src/createFlare";
 
@@ -251,14 +253,13 @@ test("reports the failure without the token", async () => {
   const mock = createMockAdapter();
   const flare = createFlare({ mock: mock.adapter });
 
+  onTestFinished(flare.dispose);
   flare.start();
   await flare.capture(new Error("Save failed"), {
     tags: { apiToken: "secret" },
   }).settled;
 
   expect(mock.submissions[0]?.report.tags).toEqual({ apiToken: "[Redacted]" });
-
-  flare.dispose();
 });
 ```
 
@@ -283,6 +284,6 @@ A shared Flare carries the session, the dedupe history and the rate limit from o
 ## Completion
 
 - Tests import `createMockAdapter` from `@priemskiyyy/flare/mock` and assert on `mock.submissions[n].report`, not on spies.
-- Each test starts its Flare and disposes it afterwards.
+- Each test starts its own Flare and disposes it with `onTestFinished`.
 - Timing-dependent tests use fake timers, and none waits for real time.
 - For an adapter of your own, also run the conformance suite: see write-adapter.

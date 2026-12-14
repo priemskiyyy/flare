@@ -155,7 +155,7 @@ import { flare } from "src/flare";
 export const shutDown = async () => {
   const { drained, destinations } = await flare.flush({ timeout: 2000 });
 
-  console.info("flare flushed", drained, destinations.sentry?.status);
+  console.info("flare flushed", drained, destinations.sentry.status);
   flare.dispose();
 };
 ```

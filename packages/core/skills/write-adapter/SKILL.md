@@ -243,7 +243,7 @@ import type { AcmeLike } from "src/acme";
 export const createFakeAcme = () => {
   const calls: string[] = [];
 
-  const sdk: AcmeLike = {
+  const sdk = {
     isStarted: () => true,
     captureError: (error) => {
       calls.push(`captureError ${error.message}`);
@@ -251,7 +251,7 @@ export const createFakeAcme = () => {
       return `evt_${calls.length}`;
     },
     flush: async () => true,
-  };
+  } satisfies AcmeLike;
 
   return { sdk, calls };
 };
@@ -273,7 +273,7 @@ testReporterAdapter({
 ```ts
 // src/acme.test.ts
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 
 import { acme } from "src/acme";
 import { createFakeAcme } from "src/fakeAcme.fixture";
@@ -290,6 +290,7 @@ test("a message is skipped, not sent as an exception", async () => {
   const fake = createFakeAcme();
   const flare = new Flare({ destinations: { acme: acme({ sdk: fake.sdk }) } });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   const status = await flare.message("Unknown payment state").settled;
@@ -300,8 +301,6 @@ test("a message is skipped, not sent as an exception", async () => {
     },
   });
   expect(fake.calls).toEqual([]);
-
-  flare.dispose();
 });
 ```
 
