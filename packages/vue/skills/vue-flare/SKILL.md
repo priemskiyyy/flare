@@ -101,7 +101,9 @@ import { useFlare } from "@priemskiyyy/flare-vue";
 
 import { saveDocument } from "src/api";
 
-const props = defineProps<{ documentId: string }>();
+type SaveButtonProps = { documentId: string };
+
+const props = defineProps<SaveButtonProps>();
 const flare = useFlare();
 
 const handleSaveClick = async () => {
@@ -123,16 +125,18 @@ const handleSaveClick = async () => {
 
 `useFlare()` returns a computed ref of the provider's Flare, so a Flare the provider swaps is followed. Call it during `setup`, like every composable, and read `flare.value` when you use it. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`.
 
-### Render status through the composables
+### Read status, or react to its changes
 
 ```vue
 <!-- src/ReportingNotice.vue -->
 <script setup lang="ts">
 import { useDestinationStatus } from "@priemskiyyy/flare-vue";
 
+const emit = defineEmits<{ paused: [error: unknown] }>();
+
 const sentry = useDestinationStatus("sentry", (status) => {
   if (status.state === "failed") {
-    globalThis.console.warn("Sentry did not start", status.error);
+    emit("paused", status.error);
   }
 });
 </script>
@@ -144,7 +148,20 @@ const sentry = useDestinationStatus("sentry", (status) => {
 </template>
 ```
 
-`useFlareStatus()` and `useDestinationStatus(name)` return read-only computed refs that follow every change; templates unwrap them. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string, a ref or a getter such as `() => props.destination`, and follows a name that changes. The optional callback is told about later changes only, never the value at mount.
+`useFlareStatus()` and `useDestinationStatus(name)` return read-only computed refs that follow every change; templates unwrap them. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string, a ref or a getter such as `() => props.destination`, and follows a name that changes. Both composables have a read form and a react form, and one call can use both, as here:
+
+| Form       | Call                                                      | What it does                            |
+| ---------- | --------------------------------------------------------- | --------------------------------------- |
+| Read form  | `const sentry = useDestinationStatus("sentry")`           | Returns a ref that follows every change |
+| React form | `useDestinationStatus("sentry", onChange)`                | Calls `onChange` with each later status |
+| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both                               |
+
+- `onChange` is attached when the component mounts and runs for each change after that, never for the status at mount. Read the ref when the current status matters.
+- It receives the status current when it runs, so it can skip an intermediate status but never the latest one. Reading `props` inside it gives their current values.
+- A name that changes moves it to the new destination without a call for that destination's current status.
+- It may return a promise. A throw or a rejection surfaces as an uncaught error without disturbing the ref or other listeners.
+
+A reaction that belongs to the whole application, such as logging a failed destination, subscribes once next to `flare.start()` instead, as flare-runtime shows.
 
 ### Know what the boundary reaches
 
@@ -179,7 +196,7 @@ import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { FlareErrorBoundary, FlareProvider } from "@priemskiyyy/flare-vue";
 import { mount } from "@vue/test-utils";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { defineComponent, h } from "vue";
 import { z } from "zod";
 
@@ -199,6 +216,7 @@ test("a handler error is reported once and shows the fallback", async () => {
     schema: { contexts: { vue: z.object({ info: z.string() }) } },
   });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   const wrapper = mount(() =>
@@ -210,6 +228,10 @@ test("a handler error is reported once and shows the fallback", async () => {
     ),
   );
 
+  onTestFinished(() => {
+    wrapper.unmount();
+  });
+
   await wrapper.get("button").trigger("click");
 
   expect(wrapper.text()).toBe("Something went wrong.");
@@ -217,9 +239,6 @@ test("a handler error is reported once and shows the fallback", async () => {
   expect(mock.submissions[0]?.report.contexts.vue).toEqual({
     info: "native event handler",
   });
-
-  wrapper.unmount();
-  flare.dispose();
 });
 ```
 
@@ -279,27 +298,73 @@ Every mount builds a new runtime with an empty session and buffers, nothing repo
 
 Wrong:
 
-```ts
+```vue
+<script setup lang="ts">
 import { useDestinationStatus } from "@priemskiyyy/flare-vue";
 
-export const useIsSentryFailed = () =>
-  useDestinationStatus("sentry").value.state === "failed";
+const isPaused = useDestinationStatus("sentry").value.state === "failed";
+</script>
+
+<template>
+  <p v-if="isPaused" role="status">Error reports are paused.</p>
+</template>
 ```
 
 Correct:
 
-```ts
+```vue
+<script setup lang="ts">
 import { useDestinationStatus } from "@priemskiyyy/flare-vue";
 import { computed } from "vue";
 
-export const useIsSentryFailed = () => {
-  const sentry = useDestinationStatus("sentry");
+const sentry = useDestinationStatus("sentry");
+const isPaused = computed(() => sentry.value.state === "failed");
+</script>
 
-  return computed(() => sentry.value.state === "failed");
-};
+<template>
+  <p v-if="isPaused" role="status">Error reports are paused.</p>
+</template>
 ```
 
 Reading `.value` once in `setup` copies `idle`, the value before mount, and never updates. Keep the ref and derive with `computed`. Source: src/composables/internal/useObservableValue.ts.
+
+### HIGH: Watching the composable's value with `watch`
+
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { useDestinationStatus } from "@priemskiyyy/flare-vue";
+import { watch } from "vue";
+
+const emit = defineEmits<{ paused: [error: unknown] }>();
+const sentry = useDestinationStatus("sentry");
+
+watch(sentry, (status) => {
+  if (status.state === "failed") {
+    emit("paused", status.error);
+  }
+});
+</script>
+```
+
+Correct:
+
+```vue
+<script setup lang="ts">
+import { useDestinationStatus } from "@priemskiyyy/flare-vue";
+
+const emit = defineEmits<{ paused: [error: unknown] }>();
+
+useDestinationStatus("sentry", (status) => {
+  if (status.state === "failed") {
+    emit("paused", status.error);
+  }
+});
+</script>
+```
+
+The ref reads `idle` until the component mounts, so the watcher takes the switch to the real status at mount for a change and emits for a failure older than the component, once per mounted copy. The callback is attached at mount and told only about later changes. Source: src/composables/internal/useObservableValue.ts.
 
 ### HIGH: Calling a composable inside a handler
 
