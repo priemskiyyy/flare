@@ -36,23 +36,19 @@ Read the flare-runtime skill of `@priemskiyyy/flare` first: this destination is 
 import { Flare } from "@priemskiyyy/flare";
 import { http } from "@priemskiyyy/flare-http";
 import type { HttpRequest } from "@priemskiyyy/flare-http";
+import { z } from "zod";
+
+const acknowledgement = z.object({ id: z.string() });
 
 const readAcknowledgement = async (response: Response) => {
-  try {
-    const body: unknown = await response.json();
+  const body: unknown = await response.json().catch(() => undefined);
+  const answer = acknowledgement.safeParse(body);
 
-    if (typeof body !== "object" || body === null || !("id" in body)) {
-      return undefined;
-    }
-
-    if (typeof body.id !== "string") {
-      return undefined;
-    }
-
-    return { id: body.id };
-  } catch {
+  if (!answer.success) {
     return undefined;
   }
+
+  return { id: answer.data.id };
 };
 
 export const sendReport = async ({ report, signal }: HttpRequest) => {
@@ -81,7 +77,7 @@ export const flare = new Flare({
 flare.start();
 ```
 
-`keepalive` lets a report sent while the page is being hidden outlive the page. `native` on this destination is the `request` you passed.
+The answer comes from outside, so it is parsed with a schema. An accepted report needs no body, and a body need not be JSON, so a body that does not parse resolves with nothing instead of failing the report. `keepalive` lets a report sent while the page is being hidden outlive the page. `native` on this destination is the `request` you passed.
 
 ## Core Patterns
 
@@ -129,7 +125,7 @@ With only HTTP, console or OpenTelemetry destinations, nothing captures uncaught
 ```ts
 import { Flare } from "@priemskiyyy/flare";
 import { http } from "@priemskiyyy/flare-http";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, onTestFinished, test, vi } from "vitest";
 
 import { sendReport } from "src/flare";
 
@@ -144,6 +140,7 @@ test("an accepted report carries the backend's id", async () => {
     destinations: { backend: http({ request: sendReport }) },
   });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   await expect(flare.capture(new Error("boom")).settled).resolves.toMatchObject(
@@ -157,8 +154,6 @@ test("an accepted report carries the backend's id", async () => {
       },
     },
   );
-
-  flare.dispose();
 });
 
 test("a refused report is failed, not submitted", async () => {
@@ -168,6 +163,7 @@ test("a refused report is failed, not submitted", async () => {
     destinations: { backend: http({ request: sendReport }) },
   });
 
+  onTestFinished(flare.dispose);
   flare.start();
 
   await expect(flare.capture(new Error("boom")).settled).resolves.toMatchObject(
@@ -175,8 +171,6 @@ test("a refused report is failed, not submitted", async () => {
       outcomes: { backend: { status: "failed" } },
     },
   );
-
-  flare.dispose();
 });
 ```
 
