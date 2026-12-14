@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue bindings for flare: a provider, status composables that observe without starting anything, and an error boundary that reports what it captures.",
   "type": "module",
   "license": "MIT",

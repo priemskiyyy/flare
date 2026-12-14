@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-devtools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Devtools for flare: a framework-independent inspector for destination statuses, buffers, pending receipts and a payload-free timeline, with React, Vue, Solid and Svelte wrappers and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",

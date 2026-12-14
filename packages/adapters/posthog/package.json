@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-posthog",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PostHog error tracking destination for flare in the browser: each report is one $exception event with its own properties and exception steps, sent only while PostHog identifies the report's user, over the posthog-js instance you inject.",
   "type": "module",
   "license": "MIT",

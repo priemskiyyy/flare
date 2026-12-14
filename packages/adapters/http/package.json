@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-http",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTTP destination for flare: sends each sanitized error report through your own client, with backend acknowledgement as evidence and reports that never cross accounts.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-solid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Solid bindings for flare: a provider, status primitives that observe without starting anything, and an error boundary that reports what it catches.",
   "type": "module",
   "license": "MIT",

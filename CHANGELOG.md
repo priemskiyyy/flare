@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/flare 0.1.1 - 2026-12-14
+
+- Ships the `flare-runtime`, `report-errors`, `identity-and-metadata`, `privacy-and-routing`, `test-error-reporting` and `write-adapter` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+
 ## @priemskiyyy/flare 0.1.0 - 2026-09-25
 
 - First release. `Flare` builds, isolates, sanitizes and routes error reports, and hands each one to the destinations it was routed to.
@@ -14,11 +18,20 @@
 - Flare's own errors are `FlareError`s with a `code`: `INVALID_CONFIGURATION`, `NOT_INITIALIZED`, `UNSUPPORTED`, `SUBMISSION_FAILED` or `INVALID_ANSWER`. Only misconfiguration throws.
 - Passive, payload-free diagnostics: a snapshot and an event stream that cost nothing while nobody observes them.
 
+## @priemskiyyy/flare-react 0.1.1 - 2026-12-14
+
+- Ships the `react-flare` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/flare-react 0.1.0 - 2026-09-25
 
 - First release. `FlareProvider`, `useFlare`, `useFlareStatus`, `useDestinationStatus` and `FlareErrorBoundary`.
 - The provider owns no lifetime: it never starts, stops or disposes anything. The status hooks observe only, and read `idle` on the server.
 - Requires `@priemskiyyy/flare` 0.1.
+
+## @priemskiyyy/flare-vue 0.1.1 - 2026-12-14
+
+- Ships the `vue-flare` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `FlareErrorBoundary`'s doc comment no longer says the boundary misses all asynchronous code. It misses asynchronous work Vue is not handed, such as a timer.
 
 ## @priemskiyyy/flare-vue 0.1.0 - 2026-09-25
 
@@ -26,17 +39,33 @@
 - The provider owns no lifetime. The status composables observe only, and read `idle` on the server and until mounted, so hydration never mismatches.
 - Requires `@priemskiyyy/flare` 0.1 and Vue 3.5.
 
+## @priemskiyyy/flare-solid 0.1.1 - 2026-12-14
+
+- Ships the `solid-flare` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/flare-solid 0.1.0 - 2026-09-25
 
 - First release. `FlareProvider`, `useFlare`, `useFlareStatus`, `useDestinationStatus` and `FlareErrorBoundary`, over Solid's own `ErrorBoundary`.
 - The provider owns no lifetime. The status primitives observe only, and read `idle` on the server and until mounted.
 - Requires `@priemskiyyy/flare` 0.1 and Solid 1.9.
 
+## @priemskiyyy/flare-svelte 0.1.1 - 2026-12-14
+
+- Ships the `svelte-flare` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/flare-svelte 0.1.0 - 2026-09-25
 
 - First release. `FlareProvider`, `useFlare`, `useFlareStatus`, `useDestinationStatus` and `FlareErrorBoundary`, over `svelte:boundary`. Ships Svelte sources for the application's compiler.
 - The provider owns no lifetime. The status utilities observe only, and read `idle` on the server and until mounted.
 - Requires `@priemskiyyy/flare` 0.1 and Svelte 5.7.
+
+## @priemskiyyy/flare-devtools 0.1.1 - 2026-12-14
+
+- Ships the `flare-devtools` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `flareDevtoolsPlugin({ flare, maxEvents })` is a TanStack Devtools plugin, with the id `flare` and the name `Flare`, that renders the inspector in its own pane without the launcher and follows the shell's theme. The main entry's plugin is for `TanStackDevtoolsCore` in any framework, and the one under `./react` for `@tanstack/react-devtools`. Closing the pane unmounts the inspector and keeps its timeline for when it opens again.
+- `FlareDevtoolsPanel` mounts the inspector into an element of your own and fills it, with no launcher, close button, docking or resizing. `mount(element, { theme })` takes `"light"`, `"dark"` or no theme to follow the system; mounting into the same element again only applies the theme, and another element moves the panel there. It takes `flare` and `maxEvents` and has `unmount()`, `setFlare(flare)` and `setMaxEvents(count)`. The `FlareDevtoolsPanelOptions` and `FlareDevtoolsTheme` types are exported.
+- `./react` adds a `FlareDevtoolsPanel` component, typed by `FlareDevtoolsPanelProps`, that reads the Flare from its provider, takes `maxEvents` and `theme`, and renders an empty element on the server.
+- A plugin created again for the same Flare, as TanStack Devtools does on every render or configuration change, reuses that Flare's panel and timeline, so each inspected Flare has one panel. A plugin for another Flare rendered into the same pane replaces the inspector there instead of mounting a second one.
 
 ## @priemskiyyy/flare-devtools 0.1.0 - 2026-09-25
 
@@ -54,10 +83,18 @@
 - First release. `console()` prints each report through the console or an injected writer.
 - Requires `@priemskiyyy/flare` 0.1.
 
+## @priemskiyyy/flare-http 0.1.1 - 2026-12-14
+
+- Ships the `http-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/flare-http 0.1.0 - 2026-09-25
 
 - First release. `http({ request })` sends each report once through your own client, and a resolved request is `backend-acknowledged` evidence, with the backend's id on the receipt when it gives one. A report whose account has changed since it was captured is skipped as `auth-subject-mismatch`, so it is never sent with another account's credentials.
 - Requires `@priemskiyyy/flare` 0.1.
+
+## @priemskiyyy/flare-sentry 0.1.1 - 2026-12-14
+
+- Ships the `sentry-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/flare-sentry 0.1.0 - 2026-09-25
 
@@ -73,6 +110,10 @@
 
 - First release, for React Native. Non-fatal errors through `recordError`, with everything beyond the error listed as a loss, and an opt-in ambient integration for the user id, keys and logs.
 - Requires `@priemskiyyy/flare` 0.1.
+
+## @priemskiyyy/flare-posthog 0.1.1 - 2026-12-14
+
+- Ships the `posthog-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/flare-posthog 0.1.0 - 2026-09-25
 

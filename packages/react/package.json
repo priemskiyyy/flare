@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React bindings for flare: a provider, status hooks that observe without starting anything, and an error boundary that reports what it catches.",
   "type": "module",
   "license": "MIT",

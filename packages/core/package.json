@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Provider-independent error reporting runtime: immutable per-report context, account boundaries, redaction, typed routing, fan-out with honest receipts, and a small reporter adapter contract.",
   "type": "module",
   "license": "MIT",
