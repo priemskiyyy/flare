@@ -1,12 +1,6 @@
 ---
 name: vue-flare
-description: "Use when adding Flare (@priemskiyyy/flare-vue) to a Vue 3.5+ or
-  Nuxt application: FlareProvider, useFlare as a computed ref, useFlareStatus
-  and useDestinationStatus as read-only refs with a name ref or getter and an
-  onChange callback, FlareErrorBoundary with its fallback slot, capture and
-  onError, the vue context, what Vue's error capture reaches including event
-  handlers, watchers and lifecycle hooks, app.config.errorHandler, server
-  rendering and hydration, and typing with the Register interface."
+description: "Use when adding Flare (@priemskiyyy/flare-vue) to a Vue 3.5+ or Nuxt application: handing the one Flare to components, reporting from event handlers, showing reporting status or reacting when it changes, catching render, handler, watcher and lifecycle errors with a boundary, deciding who handles errors outside boundaries, rendering on the server, and typing destination names. Not for creating the Flare (flare-runtime) or reporting outside components (report-errors)."
 metadata:
   purpose: "Teach the Vue binding as a thin view over one Flare created outside Vue: a provider that owns no lifetime, composables that return live refs to read through .value inside setup, and a boundary built on onErrorCaptured that reports once, stops the error and swaps in its fallback, also for handler and watcher errors."
   type: framework
@@ -32,7 +26,15 @@ requires:
 
 Read the flare-runtime and report-errors skills first: this binding publishes a Flare those skills create and report with.
 
-The binding is a provider, three composables and an error boundary. It never starts, stops or disposes anything, and reporting is still `flare.capture`. Create and start the Flare in a module, outside Vue, so unmounting the app or a hot update cannot touch it.
+The binding is a provider, three composables and an error boundary. It never starts, stops or disposes anything, and reporting is still `flare.capture`.
+
+## Rules
+
+- Create and start the Flare in a module, outside Vue, and hand it to `FlareProvider` (Setup).
+- Call composables once at the top of `setup`, keep their refs, and read `.value` when you use them (Read the Flare through .value).
+- Read status through its ref, and react to its changes with the composable's callback, never with `watch` (Read status, or react to its changes).
+- Catch an error in the handler when the section should stay, and let the boundary take the rest (Know what the boundary reaches).
+- Give errors outside every boundary exactly one owner in `app.config.errorHandler` (Let one owner report errors outside boundaries).
 
 ## Setup
 
@@ -88,11 +90,16 @@ import { flare } from "src/flare";
 </template>
 ```
 
-Registering the Flare types every composable and the boundary with its destination names and schema; without it names are plain strings. The boundary adds where Vue caught the error as the `vue` context, `{ info }`, such as `{ info: "render function" }`, or in a production build a link into Vue's error reference. A schema that declares `contexts` must declare `vue`, or it is left out as an `invalid` loss.
+- A module outside Vue creates and starts the Flare, so unmounting the app or a hot update cannot touch it.
+- Registering the Flare types every composable and the boundary with its destination names and schema. Without it, names are plain strings.
+- The boundary adds where Vue caught the error as the `vue` context, `{ info }`, such as `{ info: "render function" }`. In a production build `info` is a link into Vue's error reference. A schema that declares `contexts` must declare `vue`, or it is left out as an `invalid` loss.
+- The provider and the composables render on the server without effect. The status refs read `idle` on the server and until the component is mounted, even when the client started Flare first, so hydration matches. On the server the boundary reports a render error through the server's Flare and stops it, but renders nothing in its place, because server rendering is a single pass. The client then renders the tree itself.
 
 ## Core Patterns
 
 ### Read the Flare through `.value`
+
+Use this to report from a component's handlers.
 
 ```vue
 <!-- src/SaveButton.vue -->
@@ -123,9 +130,13 @@ const handleSaveClick = async () => {
 </template>
 ```
 
-`useFlare()` returns a computed ref of the provider's Flare, so a Flare the provider swaps is followed. Call it during `setup`, like every composable, and read `flare.value` when you use it. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`.
+- `useFlare()` returns a computed ref of the provider's Flare, so a Flare the provider swaps is followed.
+- Call it during `setup`, like every composable, and read `flare.value` when you use it. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`.
+- A handler error reaches the boundary and swaps the whole section for the fallback. When the section should stay, as for a failed save the user can retry, catch the error in the handler and capture it there, as here.
 
 ### Read status, or react to its changes
+
+Use this to show reporting status, or to act when a destination fails or recovers.
 
 ```vue
 <!-- src/ReportingNotice.vue -->
@@ -148,22 +159,49 @@ const sentry = useDestinationStatus("sentry", (status) => {
 </template>
 ```
 
-`useFlareStatus()` and `useDestinationStatus(name)` return read-only computed refs that follow every change; templates unwrap them. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string, a ref or a getter such as `() => props.destination`, and follows a name that changes. Both composables have a read form and a react form, and one call can use both, as here:
-
 | Form       | Call                                                      | What it does                            |
 | ---------- | --------------------------------------------------------- | --------------------------------------- |
 | Read form  | `const sentry = useDestinationStatus("sentry")`           | Returns a ref that follows every change |
 | React form | `useDestinationStatus("sentry", onChange)`                | Calls `onChange` with each later status |
-| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both                               |
+| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both, as above                     |
 
-- `onChange` is attached when the component mounts and runs for each change after that, never for the status at mount. Read the ref when the current status matters.
-- It receives the status current when it runs, so it can skip an intermediate status but never the latest one. Reading `props` inside it gives their current values.
-- A name that changes moves it to the new destination without a call for that destination's current status.
+- `useFlareStatus()` and `useDestinationStatus(name)` return read-only computed refs that follow every change, and templates unwrap them. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable.
+- `useDestinationStatus` takes a string, a ref or a getter such as `() => props.destination`. A name that changes moves `onChange` to the new destination without a call for that destination's current status.
+- `onChange` is attached when the component mounts and runs for each change after that, never for the status at mount. It receives the status current when it runs, so it can skip an intermediate status but never the latest one. Reading `props` inside it gives their current values.
 - It may return a promise. A throw or a rejection surfaces as an uncaught error without disturbing the ref or other listeners.
 
 A reaction that belongs to the whole application, such as logging a failed destination, subscribes once next to `flare.start()` instead, as flare-runtime shows.
 
 ### Know what the boundary reaches
+
+Use this to decide where a section needs its own boundary, and what it can show for the report.
+
+```vue
+<!-- src/CartSection.vue -->
+<script setup lang="ts">
+import type { Receipt } from "@priemskiyyy/flare";
+import { FlareErrorBoundary } from "@priemskiyyy/flare-vue";
+import { shallowRef } from "vue";
+
+import Cart from "src/Cart.vue";
+
+const reportId = shallowRef<string | null>(null);
+
+const handleError = ({ receipt }: { receipt: Receipt }) => {
+  reportId.value = receipt.id;
+};
+</script>
+
+<template>
+  <FlareErrorBoundary :capture="{ level: 'fatal' }" :on-error="handleError">
+    <Cart />
+    <template #fallback="{ reset }">
+      <p role="alert">The cart failed to load. Report {{ reportId }}.</p>
+      <button type="button" @click="reset">Reload the cart</button>
+    </template>
+  </FlareErrorBoundary>
+</template>
+```
 
 The boundary is `onErrorCaptured`, so it sees everything Vue's error handling sees in the tree below it:
 
@@ -174,21 +212,32 @@ The boundary is `onErrorCaptured`, so it sees everything Vue's error handling se
 | Watcher callbacks                                         | An error in its own fallback, which goes to the parent      |
 | Lifecycle hooks, including an `async` hook that rejects   | Anything outside the boundary                               |
 
-It reports each captured error once, sets the fallback slot in place of the default slot, calls `onError` with the `error` and the report's `receipt`, and stops the error there: it does not reach `app.config.errorHandler`. `reset` in the fallback slot renders the default slot again.
-
-### Keep the section for a handler error you can recover from
-
-Because a handler error reaches the boundary, an error thrown by a button swaps the whole section for the fallback. When the section should stay, as for a failed save the user can retry, catch the error in the handler and capture it there, as `SaveButton` does.
+- It reports each captured error once, sets the fallback slot in place of the default slot and calls `onError` with the `error` and the report's `receipt`.
+- It stops the error there, so the error never reaches `app.config.errorHandler`. `reset` in the fallback slot renders the default slot again.
 
 ### Let one owner report errors outside boundaries
 
-Errors outside every boundary reach `app.config.errorHandler`. A provider SDK's Vue integration, such as Sentry's, installs that handler and reports them, and errors a `FlareErrorBoundary` captured never reach it, so nothing is reported twice. Install a handler that calls `flare.capture` only when no provider SDK owns it.
+Use this when no provider SDK's Vue integration handles errors outside boundaries.
 
-### Render on the server without a mismatch
+```ts
+// src/reportVueErrors.ts
+import type { App } from "vue";
 
-The provider and the composables render on the server without effect. The status refs read `idle` on the server and until the component is mounted, even when the client started Flare first, so hydration matches. On the server the boundary reports a render error through the server's Flare and stops it, but renders nothing in its place, because server rendering is a single pass; the client then renders the tree itself.
+import { flare } from "src/flare";
+
+export const reportVueErrors = (app: App) => {
+  app.config.errorHandler = (error) => {
+    flare.capture(error);
+  };
+};
+```
+
+- Errors outside every boundary reach `app.config.errorHandler`. Call `reportVueErrors(app)` before `app.mount`.
+- A provider SDK's Vue integration, such as Sentry's, installs that handler and reports them, so then install nothing. Errors a `FlareErrorBoundary` captured never reach the handler, so nothing is reported twice.
 
 ### Test a component over a mock-backed Flare
+
+Use this to check what a boundary or a handler reported.
 
 ```ts
 // @vitest-environment jsdom
@@ -242,7 +291,7 @@ test("a handler error is reported once and shows the fallback", async () => {
 });
 ```
 
-Pass the test's Flare to `FlareProvider` as the application passes its own; nothing needs module mocking. With `Register` augmented, give the test's destinations the application's names, here `sentry`, so the provider accepts it.
+- Pass the test's Flare to `FlareProvider` as the application passes its own, so nothing needs module mocking. With `Register` augmented, give the test's destinations the application's names, here `sentry`, so the provider accepts it.
 
 ## Common Mistakes
 
@@ -288,11 +337,39 @@ import { flare } from "src/flare";
 </template>
 ```
 
-Every mount builds a new runtime with an empty session and buffers, nothing reports until `onMounted`, and errors outside that component have no Flare to report through. `dispose()` on unmount or a hot update then takes back what its adapters set up in the provider SDK. Source: docs/vue.md#set-it-up, docs/flush.md#dispose.
+Every mount builds a new runtime with an empty session and buffers, and nothing reports until `onMounted`. Errors outside that component have no Flare to report through. `dispose()` on unmount or a hot update then takes back what its adapters set up in the provider SDK. Source: docs/vue.md#set-it-up, docs/flush.md#dispose.
 
 ### HIGH: Treating `useFlare()` as the Flare
 
-`useFlare()` returns a computed ref, not the Flare. In a template it unwraps, but in `setup` code `flare.capture` is `undefined`: TypeScript rejects it, and in plain JavaScript the handler throws a `TypeError` instead of reporting. Read `flare.value.capture`, as `SaveButton` does, and never cast the ref to a `Flare`. Source: src/composables/useFlare.ts, packages/vue/README.md#composables.
+Wrong:
+
+```vue no-check
+<script setup lang="ts">
+import { useFlare } from "@priemskiyyy/flare-vue";
+
+const flare = useFlare();
+
+const handleCheckoutError = (error: unknown) => {
+  flare.capture(error);
+};
+</script>
+```
+
+Correct:
+
+```vue
+<script setup lang="ts">
+import { useFlare } from "@priemskiyyy/flare-vue";
+
+const flare = useFlare();
+
+const handleCheckoutError = (error: unknown) => {
+  flare.value.capture(error);
+};
+</script>
+```
+
+`useFlare()` returns a computed ref, not the Flare. In a template it unwraps, but in `setup` code `flare.capture` is `undefined`. TypeScript rejects it, and in plain JavaScript the handler throws a `TypeError` instead of reporting. Read `flare.value.capture`, and never cast the ref to a `Flare`. Source: src/composables/useFlare.ts, packages/vue/README.md#composables.
 
 ### HIGH: Copying a status out of its ref
 
@@ -364,11 +441,43 @@ useDestinationStatus("sentry", (status) => {
 </script>
 ```
 
-The ref reads `idle` until the component mounts, so the watcher takes the switch to the real status at mount for a change and emits for a failure older than the component, once per mounted copy. The callback is attached at mount and told only about later changes. Source: src/composables/internal/useObservableValue.ts.
+The ref reads `idle` until the component mounts, so the watcher takes the switch to the real status at mount for a change. It emits for a failure older than the component, once per mounted copy. The callback is attached at mount and told only about later changes. Source: src/composables/internal/useObservableValue.ts.
 
 ### HIGH: Calling a composable inside a handler
 
-`useFlare()` called from a click handler or after an `await` runs outside `setup`, where `inject` finds no provider, so it throws `INVALID_CONFIGURATION`. Call it once at the top of `setup` and use the ref in handlers. Source: src/composables/internal/useFlareContext.ts.
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { useFlare } from "@priemskiyyy/flare-vue";
+
+import { saveDocument } from "src/api";
+
+const handleSaveClick = () => {
+  saveDocument("doc_1").catch((error: unknown) => {
+    useFlare().value.capture(error);
+  });
+};
+</script>
+```
+
+Correct:
+
+```vue
+<script setup lang="ts">
+import { useFlare } from "@priemskiyyy/flare-vue";
+
+import { saveDocument } from "src/api";
+
+const flare = useFlare();
+
+const handleSaveClick = () => {
+  saveDocument("doc_1").catch(flare.value.capture);
+};
+</script>
+```
+
+`useFlare()` called from a click handler or after an `await` runs outside `setup`. There `inject` finds no provider, so it throws `INVALID_CONFIGURATION`. Call it once at the top of `setup` and use the ref in handlers. Source: src/composables/internal/useFlareContext.ts.
 
 ### MEDIUM: An `app.config.errorHandler` next to the provider SDK's
 
@@ -384,7 +493,7 @@ With `schema.contexts` declared and no `vue` entry, where Vue caught the error i
 
 ## Completion
 
-- The Flare is created and started in a module, and no component calls `start()` or `dispose()`.
-- `FlareProvider` wraps the app, boundaries sit inside it, and `Register` is augmented on `@priemskiyyy/flare-vue`.
-- Composables are called in `setup`, their refs are kept, and `flare.value.capture` reports what a handler recovers from.
-- Errors outside boundaries have exactly one owner in `app.config.errorHandler`.
+- A search for `new Flare(`, `.start()` and `.dispose()` in components finds nothing. Move each into the module that creates the Flare.
+- `vue-tsc` rejects `useDestinationStatus("sentri")`. If it compiles, augment `Register` on `@priemskiyyy/flare-vue`.
+- A search for composable calls inside handlers, and for `watch` on a status ref, finds nothing. Move each composable call to the top of `setup`, and each watcher's body into the composable's callback.
+- A search for `app.config.errorHandler` finds one handler when no provider SDK's Vue integration is installed, and none when one is. Add or remove it to match.

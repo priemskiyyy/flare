@@ -367,7 +367,7 @@ skills:
   - name: vue-flare
     slug: vue-flare
     domain: framework-bindings
-    description: "Use when adding Flare (@priemskiyyy/flare-vue) to a Vue 3.5+ or Nuxt application: FlareProvider, useFlare as a computed ref, useFlareStatus and useDestinationStatus as read-only refs with a name ref or getter and an onChange callback, FlareErrorBoundary with its fallback slot, capture and onError, the vue context, what Vue's error capture reaches including event handlers, watchers and lifecycle hooks, app.config.errorHandler, server rendering and hydration, and typing with the Register interface."
+    description: "Use when adding Flare (@priemskiyyy/flare-vue) to a Vue 3.5+ or Nuxt application: handing the one Flare to components, reporting from event handlers, showing reporting status or reacting when it changes, catching render, handler, watcher and lifecycle errors with a boundary, deciding who handles errors outside boundaries, rendering on the server, and typing destination names. Not for creating the Flare (flare-runtime) or reporting outside components (report-errors)."
     packages:
       - "@priemskiyyy/flare-vue"
     tasks:
