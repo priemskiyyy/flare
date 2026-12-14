@@ -545,7 +545,7 @@ skills:
   - name: http-adapter
     slug: http-adapter
     domain: adapters
-    description: "Use when sending Flare (@priemskiyyy/flare-http) reports to your own backend: the http({ request }) destination over fetch or your API client, resolving only once the backend accepted the report, returning { id }, the abort signal, report.id as the idempotency key, the JSON body and the endpoint contract, auth-subject-mismatch after an account change, retries in your client, flush reporting unsupported, and uncaught errors when no provider SDK owns them."
+    description: "Use when sending Flare (@priemskiyyy/flare-http) reports to your own backend: writing the request function over fetch or your API client, resolving only once the backend accepted a report, cancelling at the deadline, making retries safe with an idempotency key, implementing the endpoint, testing the contract, and forwarding uncaught errors when no provider SDK owns them. Not for setting up the Flare (flare-runtime) or capturing errors (report-errors)."
     packages:
       - "@priemskiyyy/flare-http"
     tasks:
