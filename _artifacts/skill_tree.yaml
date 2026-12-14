@@ -273,12 +273,11 @@ skills:
     path: skills/svelte-flare/SKILL.md
     description:
       "Use when adding Flare (@priemskiyyy/flare-svelte) to a Svelte 5.7+
-      or SvelteKit application: FlareProvider, useFlare, useFlareStatus and
-      useDestinationStatus as objects read through current, a name getter and an
-      onChange callback, calling them during component initialization,
-      FlareErrorBoundary over svelte:boundary with the fallback snippet, capture
-      and onError, what it does not catch, server rendering where a boundary
-      catches nothing, and typing with the Register interface."
+      or SvelteKit application: handing the one Flare to components, reporting
+      from event handlers, showing reporting status or reacting when it changes,
+      catching render and effect errors with a boundary, reporting server render
+      errors, and typing destination names. Not for creating the Flare
+      (flare-runtime) or reporting outside components (report-errors)."
     sources:
       - src/context/FlareProvider.svelte
       - src/components/FlareErrorBoundary.svelte

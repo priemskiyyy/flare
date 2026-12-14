@@ -1,12 +1,6 @@
 ---
 name: svelte-flare
-description: "Use when adding Flare (@priemskiyyy/flare-svelte) to a Svelte 5.7+
-  or SvelteKit application: FlareProvider, useFlare, useFlareStatus and
-  useDestinationStatus as objects read through current, a name getter and an
-  onChange callback, calling them during component initialization,
-  FlareErrorBoundary over svelte:boundary with the fallback snippet, capture
-  and onError, what it does not catch, server rendering where a boundary
-  catches nothing, and typing with the Register interface."
+description: "Use when adding Flare (@priemskiyyy/flare-svelte) to a Svelte 5.7+ or SvelteKit application: handing the one Flare to components, reporting from event handlers, showing reporting status or reacting when it changes, catching render and effect errors with a boundary, reporting server render errors, and typing destination names. Not for creating the Flare (flare-runtime) or reporting outside components (report-errors)."
 metadata:
   purpose: "Teach the Svelte binding as a thin view over one Flare created outside Svelte: a provider that owns no lifetime, utilities that return live { current } objects read during component initialization, and a boundary that reports what svelte:boundary catches once, with flare.current.capture for handlers, async code and server render errors."
   type: framework
@@ -33,7 +27,15 @@ requires:
 
 Read the flare-runtime and report-errors skills first: this binding publishes a Flare those skills create and report with.
 
-The binding is a provider, three utilities and an error boundary, shipped as Svelte sources that your application's Svelte compiles. It never starts, stops or disposes anything, and reporting is still `flare.capture`. Create and start the Flare in a module, outside Svelte.
+The binding is a provider, three utilities and an error boundary, shipped as Svelte sources that your application's Svelte compiles. It never starts, stops or disposes anything, and reporting is still `flare.capture`.
+
+## Rules
+
+- Create and start the Flare in a module, outside Svelte, and hand it to `FlareProvider` (Setup).
+- Call utilities at the top of `<script>`, and read `current` where you use it, never a copy (Read the Flare through current).
+- Read status through `current` in markup or `$derived`, and react to its changes with the utility's callback, never with `$effect` (Read status, or react to its changes).
+- Report handler and async errors yourself, because the boundary sees only rendering and effects (Read the Flare through current).
+- Report server render errors in the server's error hook, because a boundary catches nothing on the server (Report server render errors yourself).
 
 ## Setup
 
@@ -84,11 +86,15 @@ declare module "@priemskiyyy/flare-svelte" {
 </FlareProvider>
 ```
 
-Registering the Flare types every utility and the boundary with its destination names and schema; without it names are plain strings.
+- A module outside Svelte creates and starts the Flare.
+- Registering the Flare types every utility and the boundary with its destination names and schema. Without it, names are plain strings.
+- The status utilities read `idle` on the server and until mounted, so hydration matches even when the client started Flare first.
 
 ## Core Patterns
 
 ### Read the Flare through `current`
+
+Use this to report from a component's handlers and async code.
 
 ```svelte
 <!-- src/SaveButton.svelte -->
@@ -117,9 +123,14 @@ Registering the Flare types every utility and the boundary with its destination 
 <button type="button" onclick={handleSaveClick}>Save</button>
 ```
 
-`useFlare()` returns `{ current }`, a getter for the provider's Flare, so a Flare the provider swaps is followed. Like `getContext`, every utility must be called while the component is being created, at the top of its `<script>`. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`.
+- `useFlare()` returns `{ current }`, a getter for the provider's Flare, so a Flare the provider swaps is followed.
+- Like `getContext`, every utility must be called while the component is being created, at the top of its `<script>`. Outside a provider it throws a `FlareError` with the code `INVALID_CONFIGURATION`.
+- `svelte:boundary` sees errors thrown while rendering and inside effects below it.
+- It does not see errors in event handlers or in asynchronous code, such as an awaited fetch in `onclick`. Report those with `flare.current.capture`, as here.
 
 ### Read status, or react to its changes
+
+Use this to show reporting status, or to act when a destination fails or recovers.
 
 ```svelte
 <!-- src/ReportingNotice.svelte -->
@@ -142,22 +153,22 @@ Registering the Flare types every utility and the boundary with its destination 
 {/if}
 ```
 
-`useFlareStatus()` and `useDestinationStatus(name)` return objects whose `current` is reactive: read it in markup or `$derived`. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable. `useDestinationStatus` takes a string or a getter such as `() => destination`, and follows a name that changes. Both utilities have a read form and a react form, and one call can use both, as here:
-
 | Form       | Call                                                      | What it does                                      |
 | ---------- | --------------------------------------------------------- | ------------------------------------------------- |
 | Read form  | `const sentry = useDestinationStatus("sentry")`           | Returns `{ current }`, which follows every change |
 | React form | `useDestinationStatus("sentry", onChange)`                | Calls `onChange` with each later status           |
-| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both                                         |
+| Both       | `const sentry = useDestinationStatus("sentry", onChange)` | Does both, as above                               |
 
-- `onChange` is attached when the component mounts and runs for each change after that, never for the status at mount. Read `current` when the current status matters.
-- It receives the status current when it runs, so it can skip an intermediate status but never the latest one. Props read inside it have their current values.
-- A getter name that changes moves it to the new destination without a call for that destination's current status.
+- `useFlareStatus()` and `useDestinationStatus(name)` return objects whose `current` is reactive. Neither starts or opens anything, and `ready` means locally usable, not that the provider is reachable.
+- `useDestinationStatus` takes a string or a getter such as `() => destination`. A getter name that changes moves `onChange` to the new destination without a call for that destination's current status.
+- `onChange` is attached when the component mounts and runs for each change after that, never for the status at mount. It receives the status current when it runs, so it can skip an intermediate status but never the latest one. Props read inside it have their current values.
 - It may return a promise. A throw or a rejection surfaces as an uncaught error without disturbing `current` or other listeners.
 
 A reaction that belongs to the whole application, such as logging a failed destination, subscribes once next to `flare.start()` instead, as flare-runtime shows.
 
-To share a derived status, return a getter from a utility of your own, called during component initialization like the utilities it uses, never a copy:
+### Share a derived status through a getter
+
+Use this when several components need the same status derived the same way.
 
 ```ts
 // src/lib/reporting.svelte.ts
@@ -174,21 +185,73 @@ export const useIsReportingPaused = () => {
 };
 ```
 
+- Call it during component initialization, like the utilities it uses.
+- Return a getter, never a copy: a copy is read once, during initialization, and stays `idle`.
+
 ### Give a section its own boundary
 
-The boundary wraps `svelte:boundary` and reports each error it catches once; an error after `reset` is a new report. The `fallback` snippet receives `{ error, reset }` and is optional: without it the failed tree renders nothing. `capture` takes the options of `flare.capture` and is passed unchanged, because Svelte has no component stack. `onError` is told after the report, with the `error` and its `receipt`. Every prop also accepts `undefined`, so a wrapper component can forward its own optional props.
+Use this when one part of the page needs its own fallback, tags or level.
 
-### Report what the boundary cannot see
+```svelte
+<!-- src/CartSection.svelte -->
+<script lang="ts">
+  import type { Receipt } from "@priemskiyyy/flare";
+  import { FlareErrorBoundary } from "@priemskiyyy/flare-svelte";
 
-`svelte:boundary` sees errors thrown while rendering and inside effects below it. It does not see errors in event handlers or in asynchronous code, such as an awaited fetch in `onclick`. Report those with `flare.current.capture`, as `SaveButton` does.
+  import Cart from "src/Cart.svelte";
+
+  let reportId = $state<string | null>(null);
+
+  const handleError = ({ receipt }: { receipt: Receipt }) => {
+    reportId = receipt.id;
+  };
+</script>
+
+<FlareErrorBoundary capture={{ level: "fatal" }} onError={handleError}>
+  <Cart />
+  {#snippet fallback({ reset })}
+    <p role="alert">The cart failed to load. Report {reportId}.</p>
+    <button type="button" onclick={reset}>Reload the cart</button>
+  {/snippet}
+</FlareErrorBoundary>
+```
+
+- The boundary wraps `svelte:boundary` and reports each error it catches once. An error after `reset` is a new report.
+- The `fallback` snippet receives `{ error, reset }` and is optional: without it the failed tree renders nothing.
+- `capture` takes the options of `flare.capture` and is passed unchanged, because Svelte has no component stack. `onError` is told after the report, with the `error` and its `receipt`.
+- Every prop also accepts `undefined`, so a wrapper component can forward its own optional props.
 
 ### Report server render errors yourself
 
-On the server a Svelte boundary catches nothing: the error leaves `render()` when the markup is read, and Flare reports nothing. In SvelteKit, capture it in the server `handleError` hook through a per-request scope, as the identity-and-metadata skill shows for servers. The status utilities read `idle` on the server and until mounted, so hydration matches even when the client started Flare first.
+Use this in a SvelteKit application, or any server that renders Svelte.
 
-### Test a component over a mock-backed Flare
+```ts
+// src/hooks.server.ts
+import { Flare } from "@priemskiyyy/flare";
+import { http } from "@priemskiyyy/flare-http";
 
-Render the component under test inside `FlareProvider` with `@testing-library/svelte`, passing a Flare whose destinations are `createMockAdapter()` adapters, and assert on `mock.submissions`. With `Register` augmented, give the test's destinations the application's names so the provider accepts it. Nothing needs module mocking.
+import { sendReport } from "src/api";
+
+const serverFlare = new Flare({
+  destinations: { backend: http({ request: sendReport }) },
+});
+
+serverFlare.start();
+
+type ServerError = {
+  error: unknown;
+  event: { url: URL; locals: { user: { id: string } | null } };
+};
+
+export const handleError = ({ error, event }: ServerError) => {
+  serverFlare
+    .scope({ operation: event.url.pathname, user: event.locals.user })
+    .capture(error);
+};
+```
+
+- On the server a Svelte boundary catches nothing: the error leaves `render()` when the markup is read, and Flare reports nothing.
+- In SvelteKit, capture it in the server `handleError` hook through a per-request scope, as the identity-and-metadata skill shows for servers.
 
 ## Common Mistakes
 
@@ -267,19 +330,131 @@ The effect runs at mount and calls `onpaused` for a failure older than the compo
 
 ### HIGH: Calling a utility in a handler or after `await`
 
-`useFlare()` called from `onclick` or after an `await` runs outside component initialization, so Svelte's `getContext` throws its `lifecycle_outside_component` error and nothing is reported. Call it at the top of `<script>` and use `flare.current` in the handler. Source: src/utilities/internal/useFlareContext.ts, docs/svelte.md#utilities.
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { useFlare } from "@priemskiyyy/flare-svelte";
+
+  import { saveDocument } from "src/api";
+
+  const handleSaveClick = () => {
+    saveDocument("doc_1").catch((error: unknown) => {
+      useFlare().current.capture(error);
+    });
+  };
+</script>
+
+<button type="button" onclick={handleSaveClick}>Save</button>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useFlare } from "@priemskiyyy/flare-svelte";
+
+  import { saveDocument } from "src/api";
+
+  const flare = useFlare();
+
+  const handleSaveClick = () => {
+    saveDocument("doc_1").catch(flare.current.capture);
+  };
+</script>
+
+<button type="button" onclick={handleSaveClick}>Save</button>
+```
+
+`useFlare()` called from `onclick` or after an `await` runs outside component initialization. Svelte's `getContext` then throws its `lifecycle_outside_component` error, and nothing is reported. Call it at the top of `<script>` and use `flare.current` in the handler. Source: src/utilities/internal/useFlareContext.ts, docs/svelte.md#utilities.
 
 ### HIGH: Creating, starting or disposing the Flare in a component
 
-`new Flare` in a component's `<script>` builds a new runtime on every mount, with an empty session and buffers, and leaves errors raised before mount or outside that component with no Flare to report through. Disposing it in `onDestroy` or an `$effect` cleanup then takes back what its adapters set up in the provider SDK. Create and start it in a module and pass it to `FlareProvider`. Source: docs/svelte.md#set-it-up, docs/flush.md#dispose.
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { Flare } from "@priemskiyyy/flare";
+  import { sentry } from "@priemskiyyy/flare-sentry";
+  import { FlareProvider } from "@priemskiyyy/flare-svelte";
+  import * as Sentry from "@sentry/browser";
+  import type { Snippet } from "svelte";
+  import { onDestroy, onMount } from "svelte";
+
+  const { children }: { children: Snippet } = $props();
+  const flare = new Flare({
+    destinations: { sentry: sentry({ sdk: Sentry }) },
+  });
+
+  onMount(() => {
+    flare.start();
+  });
+
+  onDestroy(() => {
+    flare.dispose();
+  });
+</script>
+
+<FlareProvider {flare}>{@render children()}</FlareProvider>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { FlareProvider } from "@priemskiyyy/flare-svelte";
+  import type { Snippet } from "svelte";
+
+  import { flare } from "src/lib/flare";
+
+  const { children }: { children: Snippet } = $props();
+</script>
+
+<FlareProvider {flare}>{@render children()}</FlareProvider>
+```
+
+`new Flare` in a component's `<script>` builds a new runtime on every mount, with an empty session and buffers. Errors raised before mount or outside that component have no Flare to report through. Disposing it in `onDestroy` or an `$effect` cleanup then takes back what its adapters set up in the provider SDK. Source: docs/svelte.md#set-it-up, docs/flush.md#dispose.
 
 ### HIGH: Expecting the boundary to catch handler, async or server errors
+
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { FlareErrorBoundary } from "@priemskiyyy/flare-svelte";
+
+  import { saveDocument } from "src/api";
+</script>
+
+<FlareErrorBoundary>
+  <button type="button" onclick={() => saveDocument("doc_1")}>Save</button>
+</FlareErrorBoundary>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useFlare } from "@priemskiyyy/flare-svelte";
+
+  import { saveDocument } from "src/api";
+
+  const flare = useFlare();
+</script>
+
+<button
+  type="button"
+  onclick={() => saveDocument("doc_1").catch(flare.current.capture)}
+>
+  Save
+</button>
+```
 
 A rejected fetch in `onclick`, a timer, or a render error during server rendering never reaches `FlareErrorBoundary`, and goes unreported. Capture handler and async errors with `flare.current.capture`, and server render errors in the server's error hook. Source: src/components/FlareErrorBoundary.svelte, docs/server-rendering.md#bindings-on-the-server.
 
 ### MEDIUM: Capturing again in `onError`
 
-`onError={({ error }) => flare.current.capture(error)}` reports what the boundary already reported. The same error object within `dedupe.window`, 1000 ms by default, only adds a receipt whose outcomes are `dropped` as `deduped`; a wrapped error, or a `dedupe.window` of 0, is filed twice. Use `onError` for the `receipt`, such as showing its id. Source: src/components/FlareErrorBoundary.svelte, docs/capture-and-message.md#duplicates.
+`onError={({ error }) => flare.current.capture(error)}` reports what the boundary already reported. The same error object within `dedupe.window`, 1000 ms by default, only adds a receipt whose outcomes are `dropped` as `deduped`. A wrapped error, or a `dedupe.window` of 0, is filed twice. Use `onError` for the `receipt`, such as showing its id. Source: src/components/FlareErrorBoundary.svelte, docs/capture-and-message.md#duplicates.
 
 ### MEDIUM: Registering on the wrong module
 
@@ -287,7 +462,8 @@ A rejected fetch in `onclick`, a timer, or a render error during server renderin
 
 ## Completion
 
-- The Flare is created and started in a module, and no component calls `start()` or `dispose()`.
-- `FlareProvider` wraps the root layout, boundaries sit inside it, and `Register` is augmented on `@priemskiyyy/flare-svelte`.
-- Utilities are called at the top of `<script>`, `current` is read where it is used, never destructured, and reactions to a status use the utility's callback.
-- Handlers, async code and server render errors report with `flare.current.capture` or the server's error hook.
+- A search for `new Flare(`, `.start()` and `.dispose()` in components finds nothing. Move each into the module that creates the Flare.
+- `svelte-check` rejects `useDestinationStatus("sentri")`. If it passes, augment `Register` on `@priemskiyyy/flare-svelte`.
+- A search for utility calls inside handlers, destructured `current` and `$effect` blocks that read a status finds nothing. Move each call to the top of `<script>`, keep the object, and move each effect's body into the utility's callback.
+- A component test renders the component inside `FlareProvider` with `@testing-library/svelte`. Its Flare's destinations are `createMockAdapter()` adapters, and it asserts on `mock.submissions`. With `Register` augmented, name the test's destinations as the application does so the provider accepts it; nothing needs module mocking.
+- The server's `handleError` hook captures render errors through a per-request scope. If server render errors never appear, add the hook.
