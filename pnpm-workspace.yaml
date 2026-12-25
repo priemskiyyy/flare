@@ -14,3 +14,12 @@ allowBuilds:
   core-js: false
   esbuild: true
   protobufjs: false
+
+# Known holes in what the examples and the tools bring along.
+overrides:
+  cross-spawn@7: ^7.1.1
+  seroval@1: ^1.6.8
+  shell-quote@1: ^1.11.0
+  vite@8: ^8.3.7
+  vitepress>vite: 6.4.6
+  websocket-driver@0.7: ^0.8.3
