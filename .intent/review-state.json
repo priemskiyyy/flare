@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "6641201a6f7f979fb80318d4f0838ae7997fbd46",
+  "baseline": "75c2280d49b8c3d2a9e154b701d95d1dd1b565a0",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
       "fingerprint": "5175a8af6d224661e87568d1b83ec7d026f294f1343053d6d375a1bffb48e03c",
@@ -554,6 +554,16 @@
       "evidence": [
         "Changed: scripts/verify-release.mjs at 8c8d31dda4011044c671b13129ebc4fbeeefdc96"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "10f38eb277731848c732823124cc89527dd66100786fb049273827dd1d9fe142",
+      "snapshot": {
+        "pnpm-workspace.yaml": "a1ad44cf34a013075b608a1777873168d5892ab3608b9fda76381ad0065c7cec"
+      },
+      "head": "6001ef868f4a5501dbe45936c441d881c6675b57",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": ["intent maintainer validate passes; verify-snippets passes"]
     }
   }
 }
