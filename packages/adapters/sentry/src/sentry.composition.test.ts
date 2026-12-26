@@ -76,16 +76,14 @@ test("a context named __proto__ arrives or is a loss on the receipt", async () =
   flare.dispose();
 });
 
-test("starting without a Flare user keeps the user the application set itself", () => {
+test("a user Sentry still holds is gone once Flare starts without one", () => {
   const flare = create({ user: true });
 
-  Sentry.setUser({ id: "application-user" });
+  // On React Native the native scope outlives a reload of the JavaScript, and may hold an account Flare wrote.
+  Sentry.setUser({ id: "ada" });
   flare.start();
 
-  // writing-an-adapter.md: "it clears nothing it did not write".
-  expect(Sentry.getIsolationScope().getScopeData().user).toMatchObject({
-    id: "application-user",
-  });
+  expect(Sentry.getIsolationScope().getScopeData().user.id).toBeUndefined();
   flare.dispose();
 });
 
