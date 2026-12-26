@@ -540,15 +540,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "23e9c7568ce8caebbd7735fa745e1192bc8b95d84757465126a2e45534789264",
+      "fingerprint": "b0ab2e89b4295703d5a20ad57120539a9fa343e8c5edc2aeef2d177bd908b455",
       "snapshot": {
-        "CHANGELOG.md": "c7e5f3f4a07e80aea59b1c814890b07f5a6af20f33ae55c2c743deb124450d4f"
+        "CHANGELOG.md": "710e2794b5b4542a2c4bdf2b04ca0ae4e643cb2138c16652ad00b1dca71ad19e"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "head": "f3628a4b99bb9a28bbc04fc25aea18f7d044ab0d",
       "outcome": "no-change",
-      "reason": "only the library version",
+      "reason": "changelog only",
       "evidence": [
-        "Changed: CHANGELOG.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: CHANGELOG.md at f3628a4b99bb9a28bbc04fc25aea18f7d044ab0d"
       ]
     },
     "source:scripts/verify-release.mjs": {

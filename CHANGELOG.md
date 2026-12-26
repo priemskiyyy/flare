@@ -7,7 +7,7 @@
 - An error thrown again and again is reported once per `dedupe.window`, and no longer once for as long as it goes on. A `dedupe.key` is free again when its report was dropped before it left the startup buffer.
 - An adapter that answers `submitted` without `evidence` has `failed`, with the code `INVALID_ANSWER`.
 - `flare.user(undefined)` from JavaScript signs out. It kept the previous account.
-- Tags count for `limits.totalSize` and are shed last, the longest first. The losses of a hostile object are bounded as well, and a `URL` is bounded like any string.
+- Tags count for `privacy.limits.totalSize` and are shed last, the longest first. The losses of a hostile object are bounded as well, and a `URL` is bounded like any string.
 - A getter among tags or contexts is never called. It is left out with an `unsupported` loss, and so is a context that is a date, a URL or unreadable, which used to vanish.
 - A `Date` of another realm, such as an iframe, keeps its time. A symbol's text goes through `scrub`.
 - A report outlives what surrounds it: a revoked proxy no longer costs the whole report, a clock that steps back no longer keeps it waiting or gives a flush more time, and a capture from the ready notification no longer pushes a buffered one out.
@@ -16,7 +16,7 @@
 - A breadcrumb older than the current account is refused also during the switch, and diagnostics never carry a breadcrumb's name before it was scrubbed.
 - A rejected promise from `scrub`, `redact`, `defaults.to` or `open` is observed instead of ending the process.
 - `SanitizedError` gives an error with an empty stack a header, as it does without a stack.
-- `testReporterAdapter` fails an adapter with an unknown status, without evidence or with sessions that share state.
+- `testReporterAdapter` fails an adapter that answers with an unknown status, or whose sessions share state.
 
 ## @priemskiyyy/flare 0.1.1 - 2026-12-14
 
