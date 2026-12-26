@@ -174,6 +174,11 @@ export default tseslint.config(
     rules: { "no-restricted-syntax": ["error", ...bannedSyntax] },
   },
   {
+    // The eval is an application of its own, which has none of our aliases.
+    files: ["evals/**/*.ts"],
+    rules: { "no-restricted-syntax": ["error", ...bannedSyntax] },
+  },
+  {
     files: ["**/*.{js,mjs}"],
     languageOptions: {
       globals: {

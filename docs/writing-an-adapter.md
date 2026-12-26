@@ -150,4 +150,4 @@ testReporterAdapter({
 });
 ```
 
-The suite checks what is provider independent: a named description, a stable native handle, an untouched report, reports answered without failing and messages sent or honestly skipped, a flush and an ambient integration that answer, disposal that completes, and an independent session per `open`. It cannot check how you map each field or that the factory is cold. Those belong in your own tests, along with one that proves two concurrent reports for different accounts never share state.
+The suite checks what is provider independent: a named description, a stable native handle, an untouched report, reports answered without failing and messages sent or honestly skipped, a flush and an ambient integration that answer, disposal that completes, and an independent session per `open`, also while another one is open. It cannot check how you map each field or that the factory is cold. Those belong in your own tests, along with one that proves two concurrent reports for different accounts never share state.

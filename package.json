@@ -23,6 +23,7 @@
     "test:any": "node scripts/verify-no-any.mjs",
     "test:stories": "vitest run --project core --testTimeout=300000 oracle.property",
     "test:orders": "vitest run --project core laws/orders",
+    "test:evals": "node evals/run.mjs prove",
     "test:tear": "node scripts/tear.mjs",
     "attack": "node scripts/attack.mjs",
     "test:mutation": "node scripts/mutate.mjs",

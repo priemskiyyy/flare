@@ -55,7 +55,7 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["{scripts,evals}/**/*.mjs", "*.config.js"] }),
     formatting,
     {
       // The ESLint of the repository owns these comments: AGENTS.md names each of them, and Canon has other rules for the same places.
@@ -64,7 +64,7 @@ const eslint = new ESLint({
     },
     {
       // They print what they found.
-      files: ["scripts/**/*.mjs", "examples/server/src/main.ts"],
+      files: ["{scripts,evals}/**/*.mjs", "examples/server/src/main.ts"],
       rules: { "no-console": "off" },
     },
     {

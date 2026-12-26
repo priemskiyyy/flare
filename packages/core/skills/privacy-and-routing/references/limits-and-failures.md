@@ -37,5 +37,5 @@ export const flare = new Flare({
 });
 ```
 
-- A report over `totalSize` sheds its oldest breadcrumbs first, then its most recently added contexts, never the error itself. It lists what was cut as `truncated` in its own `losses`.
+- A report over `totalSize` sheds its oldest breadcrumbs first, then its most recently added contexts, and at last the end of an endless list of losses, never the error itself. It lists what was cut as `truncated` in its own `losses`.
 - Values are copied without running them. A getter becomes `[Accessor]` and a cycle `[Circular]`. A `Map` becomes `[Map]` and a `Set` becomes `[Set]`.
