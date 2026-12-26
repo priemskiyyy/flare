@@ -19,13 +19,40 @@ test.each([
   "jwt",
   "sessionId",
   "session_id",
+  "iban",
+  "customerIBANNumber",
+  "cvv2",
+  "card_cvc",
+  "otpCode",
+  "ssn",
+  "dbPwd",
+  "passphrase",
+  "cardNumber",
+  "creditCard",
+  "credit-card-number",
+  "mnemonic",
+  "seedPhrase",
+  "connectionString",
 ])("%s names a credential", (key) => {
   expect(isSensitiveKey(key)).toBe(true);
 });
 
-test.each(["plan", "amount", "author", "path", "email", "session"])(
-  "%s does not",
-  (key) => {
-    expect(isSensitiveKey(key)).toBe(false);
-  },
-);
+test.each([
+  "plan",
+  "amount",
+  "author",
+  "path",
+  "email",
+  "session",
+  "pin",
+  "auth",
+  "signature",
+  "caliban",
+  "photoType",
+  "potpourri",
+  "crossnumber",
+  "creditCardType",
+  "cardNumberFormatter",
+])("%s does not", (key) => {
+  expect(isSensitiveKey(key)).toBe(false);
+});
