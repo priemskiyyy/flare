@@ -182,3 +182,31 @@ test("a user Bugsnag remembered from the last launch is gone once Flare starts w
   ).toBeUndefined();
   flare.dispose();
 });
+
+test("a field of a context named __proto__ is a loss, and one that is deeper arrives", async () => {
+  const { flare, sent } = create();
+  const deeper = Object.fromEntries([["__proto__", { plan: "deeper-plan" }]]);
+
+  flare.start();
+
+  const status = await flare.capture(new Error("boom"), {
+    contexts: {
+      payload: Object.fromEntries([
+        ["__proto__", { plan: "pro-plan" }],
+        ["nested", deeper],
+      ]),
+    },
+  }).settled;
+
+  expect(JSON.stringify(sent)).not.toContain("pro-plan");
+  expect(JSON.stringify(sent)).toContain("deeper-plan");
+  expect(status).toMatchObject({
+    outcomes: {
+      bugsnag: {
+        status: "submitted",
+        losses: [{ path: "contexts.payload.__proto__", reason: "unsupported" }],
+      },
+    },
+  });
+  flare.dispose();
+});

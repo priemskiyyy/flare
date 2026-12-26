@@ -40,24 +40,24 @@
       ]
     },
     "skill:packages/adapters/sentry/skills/sentry-adapter/SKILL.md": {
-      "fingerprint": "f6d8c14693b889c46f6311bc3757f791fd83cdfdcdf664f8da44d178e2618fc6",
+      "fingerprint": "1f8459ec8e10e47fe122ce23c8add0b346cfca250f1694884d8ee9297831d71d",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
-        "packages/adapters/sentry/README.md": "6b2f0d87030d668fa3da0079644c4925123339432fbe1cd72a9d0235460d0807",
+        "packages/adapters/sentry/README.md": "063a9f44425920556ae0537cfbde40c0b22cc07ba7cc7174aa726dff7075f9d4",
         "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "257affae0cfddb97ea5c5d3641670830e6317f68306e9aea68b5c526a6f1aef5",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
-        "packages/adapters/sentry/src/sentry.ts": "35fd3043dc4697a1a8f1044da515ae9e8ba5baddd580e8fe690ddb8440d70caa",
+        "packages/adapters/sentry/src/sentry.ts": "3884fd32d285a5e90f9af35875c99acd68f71188444cde8886edda1e1e0fef19",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
         "packages/adapters/sentry/src/utils/applyReportToEvent.ts": "66283e56f38f08043336373d0d4ae09a486fbbfeb4f294d107e8d3804e193cd7",
         "packages/adapters/sentry/src/utils/constants/event.ts": "f4f62dbd9312637fcdcb25efa4a59b513a372c1ce8b757a5d6466f493e6db0e0",
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "b2a134c258aa08056690904a029bd04dfb1b468ce14d8305408902a872c89a29"
       },
-      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
-      "outcome": "updated",
-      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: packages/adapters/sentry/README.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+        "Changed: packages/adapters/sentry/README.md, packages/adapters/sentry/src/sentry.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
@@ -285,7 +285,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "a4726e17f695b0bafb03a40b2578ac08f9499bba8c8587f8259909979b2f8d25",
+      "fingerprint": "f3d1e41d01d22f28592a00a087f6e08c6c58ed8c885d57da58ddaa114f189985",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
         "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
@@ -325,10 +325,10 @@
         "packages/adapters/posthog/src/types/PostHogAdapterOptions.ts": "b470d0e217758e36f9fe932deaa555950a45c7439f88d8e10a36c92de6175c35",
         "packages/adapters/posthog/src/types/PostHogLike.ts": "68b7d06ede1f2ebe8346819f246143c06010b485af4ce3b72cef4ff519545ce8",
         "packages/adapters/posthog/src/utils/constants/properties.ts": "0d423fc77dbf5f0b56bf68c959d483efedd440f1d77eb79c6a5d1c4147e2e7b3",
-        "packages/adapters/sentry/README.md": "6b2f0d87030d668fa3da0079644c4925123339432fbe1cd72a9d0235460d0807",
+        "packages/adapters/sentry/README.md": "063a9f44425920556ae0537cfbde40c0b22cc07ba7cc7174aa726dff7075f9d4",
         "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "257affae0cfddb97ea5c5d3641670830e6317f68306e9aea68b5c526a6f1aef5",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
-        "packages/adapters/sentry/src/sentry.ts": "35fd3043dc4697a1a8f1044da515ae9e8ba5baddd580e8fe690ddb8440d70caa",
+        "packages/adapters/sentry/src/sentry.ts": "3884fd32d285a5e90f9af35875c99acd68f71188444cde8886edda1e1e0fef19",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
         "packages/adapters/sentry/src/utils/applyReportToEvent.ts": "66283e56f38f08043336373d0d4ae09a486fbbfeb4f294d107e8d3804e193cd7",
         "packages/adapters/sentry/src/utils/constants/event.ts": "f4f62dbd9312637fcdcb25efa4a59b513a372c1ce8b757a5d6466f493e6db0e0",
@@ -408,11 +408,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
-      "outcome": "updated",
-      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: docs/privacy.md, packages/adapters/sentry/README.md, packages/core/skills/privacy-and-routing/references/limits-and-failures.md, packages/core/src/utils/SanitizedError.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+        "Changed: packages/adapters/sentry/README.md, packages/adapters/sentry/src/sentry.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "source:packages/vue/README.md": {
@@ -610,15 +610,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "d6f1dd5560ab2c160e4e27a13e239acd12e299cbb6f5809cb07a5e3756b0f067",
+      "fingerprint": "92bc5b8b3c79c42ad8e3637f51f0f67e4f4ee7f420df8e11b0d23e7703d5a6a8",
       "snapshot": {
-        "docs/verification.md": "8a7d7106bee2f66ede81f66bd05c58bfc0f5189eb57f3763e98dc280167d27cd"
+        "docs/verification.md": "f0c4f79f7610f23bdc4bd689670cb8a1acbe7813399c382ce5c8da6036108216"
       },
-      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
-      "outcome": "updated",
-      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: docs/verification.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+        "Changed: docs/verification.md at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -2542,15 +2542,15 @@
       ]
     },
     "source:packages/adapters/bugsnag/README.md": {
-      "fingerprint": "cfb4c11e528b118109bf74e94231268c620799439c700bd7ad1c7b07c5cb76bd",
+      "fingerprint": "9533e262857315583db92becb06eb90229d6c82c5b15745b5bc117ececf56b6e",
       "snapshot": {
-        "packages/adapters/bugsnag/README.md": "0b713f328225d2338609f02d7a5d2167cf728834d3c05e62382c9c08aaf6ab3e"
+        "packages/adapters/bugsnag/README.md": "aebf9f8e05876aabd06bc742e41b55cdda7dfe0a1a2be58aa998d051c9bc8dcb"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: packages/adapters/bugsnag/README.md at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: packages/adapters/bugsnag/README.md at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "source:packages/adapters/bugsnag/src/ambient.test.ts": {
@@ -2566,15 +2566,15 @@
       ]
     },
     "source:packages/adapters/bugsnag/src/bugsnag.client.test.ts": {
-      "fingerprint": "85433cc8c9a37e6abe20d14c0bbbe7eecac568339e7dfbf95a84c1ca468dbda7",
+      "fingerprint": "016d57ce40ff584e121b1a601ae6ef49e3b70f18272882d05345d5f5a9905021",
       "snapshot": {
-        "packages/adapters/bugsnag/src/bugsnag.client.test.ts": "fb6067cd069eb22ba89ff5f26c9e3c1268e35737586c7a6f131967bafd53be75"
+        "packages/adapters/bugsnag/src/bugsnag.client.test.ts": "16c7cebc6f1047c6be7a31b111aa769a204d82aa4bc7a9f461d1950df35bc0f0"
       },
-      "head": "84f563173be82222542a9af4944fb56b04ce0746",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: packages/adapters/bugsnag/src/bugsnag.client.test.ts at 84f563173be82222542a9af4944fb56b04ce0746"
+        "Changed: packages/adapters/bugsnag/src/bugsnag.client.test.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "source:packages/adapters/bugsnag/src/bugsnag.test.ts": {
@@ -2590,15 +2590,15 @@
       ]
     },
     "source:packages/adapters/bugsnag/src/bugsnag.ts": {
-      "fingerprint": "b3c15cdecf13b12f1f331c96f9fdff26878e679288b9e4bdc8ae3ed34ff9cd9c",
+      "fingerprint": "71ee7da135e80ebaf251bc0dea568a4460439692a54e1a154c9226572899ca4e",
       "snapshot": {
-        "packages/adapters/bugsnag/src/bugsnag.ts": "4f1428dff3a2531e6d4cb0d7835262ea9fbb5fa0ce45ffaf600629e9bb7c2dff"
+        "packages/adapters/bugsnag/src/bugsnag.ts": "fcce4816c99199c9e63546a0b1bbaea07f6f9ab942639d01b2eb7862881a9eb1"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: packages/adapters/bugsnag/src/bugsnag.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/bugsnag/src/bugsnag.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "source:packages/adapters/bugsnag/src/conformance.test.ts": {
@@ -3322,15 +3322,15 @@
       ]
     },
     "source:packages/adapters/sentry/src/sentry.composition.test.ts": {
-      "fingerprint": "cb2972fd103ed2f914225b4fc669f3ec946039a9906ac9d1bb2b63d09bca5825",
+      "fingerprint": "6c3cbc3736ca30fd42d9171f98466e044b9cf783275d7cbaabb23dd2677ce3f2",
       "snapshot": {
-        "packages/adapters/sentry/src/sentry.composition.test.ts": "6d95010b38b3f6ab66e4e780cc6c779f5de36f30ccd78fedc46bd373fe6fffea"
+        "packages/adapters/sentry/src/sentry.composition.test.ts": "e6bb1ce5a6e2a411d1d2859b628772c8b787709699aff6c515bd1bb0c6e7bcbb"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: packages/adapters/sentry/src/sentry.composition.test.ts at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: packages/adapters/sentry/src/sentry.composition.test.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "source:packages/adapters/sentry/src/sentry.sdk.test.ts": {
@@ -5026,15 +5026,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "a9745f8d37962a601312e4a484c72b4891be24ffd6b3e893fbb41d5f4682b8bd",
+      "fingerprint": "4cbeb430d37226b2a2bc4ea712f8b0d21d85aaff3eacbac6379a6ccc52477901",
       "snapshot": {
-        "scripts/mutants.mjs": "a2137f2fef6b06d435427d21e98d90c56f13a2a3ee9cc1038f10d697d743491c"
+        "scripts/mutants.mjs": "f3bb46c68e7f602ef91a61cb578a01f73154fbdb1a740874260e1bc20c35adc6"
       },
-      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
-      "outcome": "updated",
-      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+        "Changed: scripts/mutants.mjs at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5479,6 +5479,18 @@
       "reason": "the new helper only got a type annotation",
       "evidence": [
         "Changed: packages/adapters/datadog/src/utils/getPrototypeLosses.ts at 3fde462e735f86d48363124ccfcf2305feea9a6d"
+      ]
+    },
+    "source:packages/adapters/sentry/src/utils/getPrototypeLosses.ts": {
+      "fingerprint": "32de02ef1f9c12832455e85172a3813ca3e5464e4f7e2e3974ac478192eccba6",
+      "snapshot": {
+        "packages/adapters/sentry/src/utils/getPrototypeLosses.ts": "485182aa82c405f087474321175dd54a38138dcf8f4e78d8f0883d6a2fc01343"
+      },
+      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
+      "outcome": "no-change",
+      "reason": "the skills do not list what a provider SDK drops",
+      "evidence": [
+        "Changed: packages/adapters/sentry/src/utils/getPrototypeLosses.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
       ]
     }
   }

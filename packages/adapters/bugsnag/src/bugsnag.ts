@@ -29,6 +29,9 @@ const getReportError = (report: SanitizedReport) => {
   return assertUnreachable(report);
 };
 
+const isRefused = (name: string) =>
+  RESERVED_SECTIONS.includes(name) || REFUSED_NAMES.includes(name);
+
 const getReportLosses = (report: SanitizedReport): MappingLoss[] => {
   const losses: MappingLoss[] = [];
 
@@ -49,6 +52,16 @@ const getReportLosses = (report: SanitizedReport): MappingLoss[] => {
   for (const name of [...RESERVED_SECTIONS, ...REFUSED_NAMES]) {
     if (Object.hasOwn(report.contexts, name)) {
       losses.push({ path: `contexts.${name}`, reason: "unsupported" });
+    }
+  }
+
+  // Of a context's own fields, Bugsnag drops only this one. Deeper down it arrives.
+  for (const [name, context] of Object.entries(report.contexts)) {
+    if (!isRefused(name) && Object.hasOwn(context, "__proto__")) {
+      losses.push({
+        path: `contexts.${name}.__proto__`,
+        reason: "unsupported",
+      });
     }
   }
 
