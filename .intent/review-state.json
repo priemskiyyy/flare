@@ -40,10 +40,10 @@
       ]
     },
     "skill:packages/adapters/sentry/skills/sentry-adapter/SKILL.md": {
-      "fingerprint": "0418f30937e5f42eb2a588c6e11161940e2ff7a487fa0fe61c3a6520671eb35b",
+      "fingerprint": "f6d8c14693b889c46f6311bc3757f791fd83cdfdcdf664f8da44d178e2618fc6",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
-        "packages/adapters/sentry/README.md": "31f8303c082a483b0114dae8cb458ed06e9bdea6fb5ba68e82e43be825fbf4a3",
+        "packages/adapters/sentry/README.md": "6b2f0d87030d668fa3da0079644c4925123339432fbe1cd72a9d0235460d0807",
         "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "257affae0cfddb97ea5c5d3641670830e6317f68306e9aea68b5c526a6f1aef5",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
         "packages/adapters/sentry/src/sentry.ts": "35fd3043dc4697a1a8f1044da515ae9e8ba5baddd580e8fe690ddb8440d70caa",
@@ -53,11 +53,11 @@
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "b2a134c258aa08056690904a029bd04dfb1b468ce14d8305408902a872c89a29"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/adapters/sentry/README.md, packages/adapters/sentry/src/utils/createAmbientMirror.ts at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: packages/adapters/sentry/README.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
@@ -102,22 +102,22 @@
       ]
     },
     "skill:packages/core/skills/privacy-and-routing/SKILL.md": {
-      "fingerprint": "3d845220155dc6ee73f2e8af8242b98c57abf4dd9acbd7fc71f38c32345a15ea",
+      "fingerprint": "5eb1fab6d893d8345ab86e6a401a29e56f888e3ad0f94ee7e865028ce3fd224a",
       "snapshot": {
         "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
-        "docs/privacy.md": "ba72fee94372f8f70e07a1496210a9425723f1b476c25b227ec092ba6a154915",
+        "docs/privacy.md": "bdb18988bad9d376364f9f518d328ec969f62ce0e9fb0d7b441b603b4929e5ff",
         "docs/routing.md": "4907fff0fe250981cb317eadba9801ceab73874d23bcca92c0a1681c96599f1c",
         "packages/core/skills/privacy-and-routing/SKILL.md": "d4cffb8e8c6c82c8409d3a4eea834e9bc18277f83649d02a6f7b257e90a53ec5",
-        "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "0f0260e1f5458f6b1fbbc222ed8ece6d565271b217bd18cd125c07454ecfc66f",
+        "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "98c09f003c64b9c2a7d6be05a7a905ea2087ef1f6e6269f2ce88af0381996ab1",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/FlarePrivacy.ts": "88d664f3965163cd4b35923379dab0391d1e7075e898cb2a122087df8cb0facf",
         "packages/core/src/utils/isSensitiveKey.ts": "0626e4d1f91c8cb88bf223747aa47365968445d25853225e261ec4f533e727ec"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: docs/privacy.md, packages/core/skills/privacy-and-routing/references/limits-and-failures.md at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: docs/privacy.md, packages/core/skills/privacy-and-routing/references/limits-and-failures.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "skill:packages/core/skills/report-errors/SKILL.md": {
@@ -157,7 +157,7 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "1df6b909ffd2821edf3fd163f8daf8ac670881a45a6e7537de855cfa0cf0fe37",
+      "fingerprint": "f775ff7459d36b0f9d9191a1aa55a65c259bd89425af0ab3e1bbfff1c003d558",
       "snapshot": {
         "docs/writing-an-adapter.md": "b1e525332336c50be0436a10a8e39e84fbf42ce041fb8d7533ba9fcd0d1a12d1",
         "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
@@ -170,13 +170,13 @@
         "packages/core/src/types/ReporterSession.ts": "a4949a78bab3a01328de945c0fc7387d92391b4efcd3ebc3c6ae5083569a5104",
         "packages/core/src/types/SubmissionContext.ts": "22aacc99618ac600c091eaece2f5f735c9cd11a5fd38d38e56c80f9a88b28a99",
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
-        "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f"
+        "packages/core/src/utils/SanitizedError.ts": "6017c57c9a10d0738b0eb714333fab6ee0230abeb722a76f469cc4578d349372"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: packages/core/src/utils/SanitizedError.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
@@ -285,7 +285,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4f9ca441c84bdba7383a137c70fb9b0d7fb6ecdb0922523686b965e649757819",
+      "fingerprint": "a4726e17f695b0bafb03a40b2578ac08f9499bba8c8587f8259909979b2f8d25",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
         "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
@@ -300,7 +300,7 @@
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
         "docs/native-access.md": "2549c5ce4db16f41d541c5604a5400d7fb3d26115055d024431d682f2cca36e8",
-        "docs/privacy.md": "ba72fee94372f8f70e07a1496210a9425723f1b476c25b227ec092ba6a154915",
+        "docs/privacy.md": "bdb18988bad9d376364f9f518d328ec969f62ce0e9fb0d7b441b603b4929e5ff",
         "docs/react.md": "46f6f0cf8a2da73dd6f06e156aaec8df42095b1d4d55854aa4e8cfad5ca7d5c6",
         "docs/receipts.md": "7912ff1e9a69e9f30627c599952b406dbf692dd80377e2eb5b0b641796d40df1",
         "docs/routing.md": "4907fff0fe250981cb317eadba9801ceab73874d23bcca92c0a1681c96599f1c",
@@ -325,7 +325,7 @@
         "packages/adapters/posthog/src/types/PostHogAdapterOptions.ts": "b470d0e217758e36f9fe932deaa555950a45c7439f88d8e10a36c92de6175c35",
         "packages/adapters/posthog/src/types/PostHogLike.ts": "68b7d06ede1f2ebe8346819f246143c06010b485af4ce3b72cef4ff519545ce8",
         "packages/adapters/posthog/src/utils/constants/properties.ts": "0d423fc77dbf5f0b56bf68c959d483efedd440f1d77eb79c6a5d1c4147e2e7b3",
-        "packages/adapters/sentry/README.md": "31f8303c082a483b0114dae8cb458ed06e9bdea6fb5ba68e82e43be825fbf4a3",
+        "packages/adapters/sentry/README.md": "6b2f0d87030d668fa3da0079644c4925123339432fbe1cd72a9d0235460d0807",
         "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "257affae0cfddb97ea5c5d3641670830e6317f68306e9aea68b5c526a6f1aef5",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
         "packages/adapters/sentry/src/sentry.ts": "35fd3043dc4697a1a8f1044da515ae9e8ba5baddd580e8fe690ddb8440d70caa",
@@ -337,7 +337,7 @@
         "packages/core/skills/flare-runtime/SKILL.md": "f68e4786de3cc8a7ca27c65d03741dae75825656311cc127659f031cf90c10dd",
         "packages/core/skills/identity-and-metadata/SKILL.md": "38928ef0b464c8b47132c5683ac22c43a7d0d829b3bcf2c97e2cddd438ca1ab0",
         "packages/core/skills/privacy-and-routing/SKILL.md": "d4cffb8e8c6c82c8409d3a4eea834e9bc18277f83649d02a6f7b257e90a53ec5",
-        "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "0f0260e1f5458f6b1fbbc222ed8ece6d565271b217bd18cd125c07454ecfc66f",
+        "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "98c09f003c64b9c2a7d6be05a7a905ea2087ef1f6e6269f2ce88af0381996ab1",
         "packages/core/skills/report-errors/SKILL.md": "34b6f7007f60a9288ae0c9c8757c64453f5de44c9d6e1c054a3e5c8135da4178",
         "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
         "packages/core/skills/test-error-reporting/SKILL.md": "69efae1051e2bc36cbf46bf2fe5e71824c2c09f5ad7fc9b6f4da5c4e44ae9bbb",
@@ -364,7 +364,7 @@
         "packages/core/src/types/SubmissionContext.ts": "22aacc99618ac600c091eaece2f5f735c9cd11a5fd38d38e56c80f9a88b28a99",
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/Flare.ts": "15ea4e3d2661edda32370d5f7829e9e32b3b3f3b822379ee5a38e0c1caa3f6b2",
-        "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f",
+        "packages/core/src/utils/SanitizedError.ts": "6017c57c9a10d0738b0eb714333fab6ee0230abeb722a76f469cc4578d349372",
         "packages/core/src/utils/isSensitiveKey.ts": "0626e4d1f91c8cb88bf223747aa47365968445d25853225e261ec4f533e727ec",
         "packages/devtools/README.md": "d24c794cb06f605285f2acbf6348c55f4682a8d31c935b2f8d1e9283ba8212b2",
         "packages/devtools/skills/flare-devtools/SKILL.md": "b6db3833336fd2470e206bc38a25c44351e12767cdbba91717e30505e395b3c9",
@@ -408,11 +408,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/adapters/sentry/README.md, packages/adapters/sentry/src/utils/createAmbientMirror.ts, packages/core/skills/write-adapter/references/ambient-mirror.md at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: docs/privacy.md, packages/adapters/sentry/README.md, packages/core/skills/privacy-and-routing/references/limits-and-failures.md, packages/core/src/utils/SanitizedError.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/vue/README.md": {
@@ -610,15 +610,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "be984a089ff0baa296762b45d810c721ea114bf573259feb888676cc05bc889a",
+      "fingerprint": "d6f1dd5560ab2c160e4e27a13e239acd12e299cbb6f5809cb07a5e3756b0f067",
       "snapshot": {
-        "docs/verification.md": "18cfdec5797f35fc76602b771b00920887cbda4808d7023e9f9f5f9f219c13dd"
+        "docs/verification.md": "8a7d7106bee2f66ede81f66bd05c58bfc0f5189eb57f3763e98dc280167d27cd"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: docs/verification.md at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: docs/verification.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -1114,15 +1114,15 @@
       ]
     },
     "source:docs/provider-limitations.md": {
-      "fingerprint": "ef903ba965592a97c67eb897308a5b869bae6f543204d927647187a3fb6b3254",
+      "fingerprint": "0d2d431566180a1dcea32ab61dbc71945ab386bf0296a1bd085818cc8b2ec551",
       "snapshot": {
-        "docs/provider-limitations.md": "e51f7879bf9fc401929fb2aedf6c9a8ba7cd8b393b9fb61ec61019ca2c66ac92"
+        "docs/provider-limitations.md": "32597195ad17d16293063721f05daf2f86b8c0aa0f4d91f2d85562e22f71b74c"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: docs/provider-limitations.md at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: docs/provider-limitations.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:eslint.config.js": {
@@ -1246,15 +1246,15 @@
       ]
     },
     "source:evals/run.mjs": {
-      "fingerprint": "09e5980d3f473f717467ec1cfa0ca992af4c25f6f665515f61210141e3ba0666",
+      "fingerprint": "6e18e2e359914f4c0ac56a8b5240fc779b3d947fba508947ec3de968e1288000",
       "snapshot": {
-        "evals/run.mjs": "562a5cf910bff7d287b88cce500efcdc0161bb63396c53e243e9b75f9d980bde"
+        "evals/run.mjs": "07d7381a9df56b31a1ea40f0a2f8ebdb717242a67826e1a448bb97c9a8110f15"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: evals/run.mjs at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: evals/run.mjs at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:evals/solution/src/createReporter.ts": {
@@ -2770,15 +2770,15 @@
       ]
     },
     "source:packages/adapters/crashlytics/src/crashlytics.native.test.ts": {
-      "fingerprint": "d7c650ef1a08a03ac53389a884e1f462ccdce8e5f2616d7fa415f1640c7305d1",
+      "fingerprint": "dff312bde614554d1b37e09f980b6a753d4eb40bceff104956d7c965ec06de10",
       "snapshot": {
-        "packages/adapters/crashlytics/src/crashlytics.native.test.ts": "b4c479ba0f332330287c5d52bc24e97e526acd8695d8ceeec9c93681dd72bae7"
+        "packages/adapters/crashlytics/src/crashlytics.native.test.ts": "bc691c33454ff1179d178412fb545bd390be56843abe29c56fa619d97fd9c4c3"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/adapters/crashlytics/src/crashlytics.native.test.ts at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: packages/adapters/crashlytics/src/crashlytics.native.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/adapters/crashlytics/src/crashlytics.test.ts": {
@@ -2842,27 +2842,27 @@
       ]
     },
     "source:packages/adapters/datadog-logs/src/datadogLogs.test.ts": {
-      "fingerprint": "7f74280d21774c9f47fd0484615a472fcf5b142e10d656996294c56fe613ec0e",
+      "fingerprint": "b812e2ae404b3f521ac18495bf63203f14e526ee20315a87dde312db7b3ce956",
       "snapshot": {
-        "packages/adapters/datadog-logs/src/datadogLogs.test.ts": "7db06a4a4d42c258273d909143660bc0df5849b16c055e91f6bae4333c9ee3f9"
+        "packages/adapters/datadog-logs/src/datadogLogs.test.ts": "7ae66392ec8ca7b64078bb2593e9cb18e3ce56d5ea8ad25baafc904c60ded2d5"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/adapters/datadog-logs/src/datadogLogs.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/datadog-logs/src/datadogLogs.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/adapters/datadog-logs/src/datadogLogs.ts": {
-      "fingerprint": "1d08ce53c2d0c2828d048d7ca28303d036eef1dcb68350155da71db3faef83ae",
+      "fingerprint": "2e7876af13eda08afaf5e0e173d637dfc3773b8d4924c4e82dba8470c2b37b93",
       "snapshot": {
-        "packages/adapters/datadog-logs/src/datadogLogs.ts": "b7eba6b04dbf7b4d1a18c803771c6ae1aeb38c97eff92e2f76cee6cbafc13357"
+        "packages/adapters/datadog-logs/src/datadogLogs.ts": "0b6a9599f0bc3f2a0d40092d5068dcd1630732491fe5bd73a67d60d774827ef1"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/adapters/datadog-logs/src/datadogLogs.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/datadog-logs/src/datadogLogs.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/adapters/datadog-logs/src/index.test.ts": {
@@ -2998,27 +2998,27 @@
       ]
     },
     "source:packages/adapters/datadog/src/datadog.test.ts": {
-      "fingerprint": "fe42a9dc7200f42c42ef71d18c0681629d582fbfc057f371928b6f3366682919",
+      "fingerprint": "947729048153129b894b3e0757b09677d934a2ca62665b178633b4d956dd75e8",
       "snapshot": {
-        "packages/adapters/datadog/src/datadog.test.ts": "63f87fd577737694e1c07bb7f144bcda5b82efe030dcab5c1385a4539dfdb084"
+        "packages/adapters/datadog/src/datadog.test.ts": "8f5c2c5e4bcddd7eb464d5d5c7dd98c959561ee152783b15a7a7b8367e376af8"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/adapters/datadog/src/datadog.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/datadog/src/datadog.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/adapters/datadog/src/datadog.ts": {
-      "fingerprint": "438799254808aaa95b2f56445c349b5ebfdc21d128d92295a3bba2df32ed2db6",
+      "fingerprint": "8e6344bd20ba216e2e9670421e7d27f75311fc5968410dfb6224c225a48cfb88",
       "snapshot": {
-        "packages/adapters/datadog/src/datadog.ts": "80267c1050b6bd1e373af83d840f5331f76f63ddec18931b3d28dc54b5afa6c7"
+        "packages/adapters/datadog/src/datadog.ts": "ee8cf3e5453355cf60629f2a0374a128864e42a54c97564d186f4006d013b10d"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/adapters/datadog/src/datadog.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/datadog/src/datadog.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/adapters/datadog/src/index.test.ts": {
@@ -3598,15 +3598,15 @@
       ]
     },
     "source:packages/core/src/utils/SanitizedError.test.ts": {
-      "fingerprint": "86b9d5389eb27745e2f2128bced8d14814ae1f6edb1079e1ca16fad0cdd4db4a",
+      "fingerprint": "890ae2fba82adfddaaa3628c1847b87f0ce8726e66b17dedc21b615da8a535ac",
       "snapshot": {
-        "packages/core/src/utils/SanitizedError.test.ts": "dd078aa637f2f240baa9b9d27728a7433285c966fc1c2d59177b82057c3e26e9"
+        "packages/core/src/utils/SanitizedError.test.ts": "29213d28029ef73656fb6da527d52af9d3089b3a914ef4679162cd8c7574480a"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/core/src/utils/SanitizedError.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/SanitizedError.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/core/src/utils/ambient.test.ts": {
@@ -4018,27 +4018,27 @@
       ]
     },
     "source:packages/core/src/utils/internal/report/fitReport.test.ts": {
-      "fingerprint": "6dce2ee3c7c14366fc0f0ae114019507297842b77b3e0e83cab9fb41d0c5e04b",
+      "fingerprint": "f4527b2a9e9f2f9bc57001fabf95064578b0c002e59e10e9eb363f9a55b7483b",
       "snapshot": {
-        "packages/core/src/utils/internal/report/fitReport.test.ts": "a492c3f3e8a97500322bceb74a84a040c4b60c2e6dde8e7240ff05843ce15dc8"
+        "packages/core/src/utils/internal/report/fitReport.test.ts": "649ad0754192579e3f577f12a317b97f403bad4bac9b656131125f421591b682"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/report/fitReport.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/internal/report/fitReport.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/core/src/utils/internal/report/fitReport.ts": {
-      "fingerprint": "219f21bbc4d3392e6ebb1076783200842c1fb0263f5560a6f702c8f8c380b80a",
+      "fingerprint": "644df4ca5023a3957005a5dce51777e725d3c564a257ff43232b4fbe17b40d30",
       "snapshot": {
-        "packages/core/src/utils/internal/report/fitReport.ts": "23ca35bea4029089e8880db51e32035e0923e56df2e2d293d156207eaeb212c0"
+        "packages/core/src/utils/internal/report/fitReport.ts": "458e2bc328314532c7326cefc3f7e9a0413e5f3d3d6f55444a3df5bf08bcda4e"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/report/fitReport.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/internal/report/fitReport.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/core/src/utils/internal/report/normalizeException.test.ts": {
@@ -4150,15 +4150,15 @@
       ]
     },
     "source:packages/core/src/utils/privacy.test.ts": {
-      "fingerprint": "137dd1c11a22a0426a70fb82f7e6446c3ef2669bd515d884de1eedfb12c95919",
+      "fingerprint": "c1bbb124afd8edad797230cca9b0f0320d4974a9e859355550ab689de2e7cf05",
       "snapshot": {
-        "packages/core/src/utils/privacy.test.ts": "47562752636eff7e0b6f9f74b28c58fb918348c772622747e5bf50e68aab3c9b"
+        "packages/core/src/utils/privacy.test.ts": "201cc052afb1fc846e5aa36f996030987fbe3dfa4ae0ea4036940eb2e6765b6c"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: packages/core/src/utils/privacy.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/privacy.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:packages/core/src/utils/routing.test.ts": {
@@ -5026,15 +5026,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "798f8713fd236157c10d08231f83beda510ea1cdd2e0fae2416f0e877f09188a",
+      "fingerprint": "a9745f8d37962a601312e4a484c72b4891be24ffd6b3e893fbb41d5f4682b8bd",
       "snapshot": {
-        "scripts/mutants.mjs": "55171005da4ceeb8047df5e8a374b206fa19cc2da1e50e08ab82198af8c64273"
+        "scripts/mutants.mjs": "a2137f2fef6b06d435427d21e98d90c56f13a2a3ee9cc1038f10d697d743491c"
       },
-      "head": "75eb0d34a8aab9d868746c0b62d91ab112a49aba",
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter has one rule for every SDK: Flare owns the user from the start on. The Sentry skill was read beside it and stays right.",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 75eb0d34a8aab9d868746c0b62d91ab112a49aba"
+        "Changed: scripts/mutants.mjs at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5155,6 +5155,330 @@
       "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
       "evidence": [
         "Changed: tests/services/src/opentelemetry.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "93c3a8e1ac163eaba7a7a3fb7ab29daf2a014f62147e9a0c5292bb8aef8fec3e",
+      "snapshot": {
+        "evals/README.md": "7bcd5c626671a0ca2114c6d15763c364c4c854565face546b656cbeea02eaa4d"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/README.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/app/AGENTS.md": {
+      "fingerprint": "095d9fdcae70cfda7d0e0fb925d4caef38a760757658b2ee66af92b77e9ac4d0",
+      "snapshot": {
+        "evals/crash-log/app/AGENTS.md": "bf256b22463dc59bfcda648ddef5f82f31e713ea1eb7b92a8f787fb9fab32596"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/app/AGENTS.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/app/TICKET.md": {
+      "fingerprint": "1d18a44fd8c91cbce0438d3e6e4019a54776aee62e4a64711c5af8f940be9d98",
+      "snapshot": {
+        "evals/crash-log/app/TICKET.md": "4357b14ccd03814b4c06b0c279024005c5133b7f929a43fe377243a61f745854"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/app/TICKET.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/app/src/crashLog.test.ts": {
+      "fingerprint": "5a27f07705b8b3007660ceedc3577734028198af718a7aeba9b80598817f6b91",
+      "snapshot": {
+        "evals/crash-log/app/src/crashLog.test.ts": "da67303d6b4d2e7c91b8808337277462f8f76fa46cdbc624c8e2c56f7b6af122"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/app/src/crashLog.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/app/src/crashLog.ts": {
+      "fingerprint": "9b1691380bf705436deb4ed79a1ed41a87eed31eb7b9f7ab707d21bed3a50b43",
+      "snapshot": {
+        "evals/crash-log/app/src/crashLog.ts": "72f6d56a5c22cdcbb45a9dcc5d103027433b1093ba59de01531bfb6d5ba5a8be"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/app/src/crashLog.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/app/tsconfig.json": {
+      "fingerprint": "25893e2f75e1b8136eadf0ffbaacdacb32e60355eb3ca5ae7b9c241f2a4f700b",
+      "snapshot": {
+        "evals/crash-log/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/app/tsconfig.json at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/app/vitest.config.ts": {
+      "fingerprint": "1103a27a5013de3b83d081819242bd867ba6c91188784e76bc138c6220f0703b",
+      "snapshot": {
+        "evals/crash-log/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/app/vitest.config.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/hidden/crashLog.test.ts": {
+      "fingerprint": "4a4e1889ecb6768249dc913d5cf8221faa0ac6ba350777f53691392ba2fe267a",
+      "snapshot": {
+        "evals/crash-log/hidden/crashLog.test.ts": "c3fdaaf356548e8a48057c62fbf6f28822a9f5c4cce443a01311d284193795cb"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/hidden/crashLog.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/hidden/createCrashLog.ts": {
+      "fingerprint": "0496d0634c3b743b1917e01f4dac899e73dc62cec83012984ba92570fdf13423",
+      "snapshot": {
+        "evals/crash-log/hidden/createCrashLog.ts": "a104f3e554632bd4a2622763d4dae283a91fe4127b8082662e9f266ec994b34d"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/hidden/createCrashLog.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/solution/src/createReporter.ts": {
+      "fingerprint": "edaa7c5cb1ed4d414ec2695f1bd8e79aaeade953beb8d8f06c7fbc27bc5d313a",
+      "snapshot": {
+        "evals/crash-log/solution/src/createReporter.ts": "107152e67614ff71def726039a0966c8e8b33ce09910457ea076f2a4cc385585"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/solution/src/createReporter.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/crash-log/solution/src/fromCrashLog.ts": {
+      "fingerprint": "bf8f5daa15da11ac0a2e07498c20cb598e27f007efba1995ddc12bff2ce529a3",
+      "snapshot": {
+        "evals/crash-log/solution/src/fromCrashLog.ts": "52fc326a4ec84100cedefe7bf56843495c376745f42b980da24d76adc7a4ddc4"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/crash-log/solution/src/fromCrashLog.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/app/AGENTS.md": {
+      "fingerprint": "42340c5a777e7a88800eb43b0bc8ddb7ea0a033693e8be51bbf4040f54b47e08",
+      "snapshot": {
+        "evals/pager/app/AGENTS.md": "bf256b22463dc59bfcda648ddef5f82f31e713ea1eb7b92a8f787fb9fab32596"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/app/AGENTS.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/app/TICKET.md": {
+      "fingerprint": "d6111cd487bc67a5a50cc02a858472ecb4448901df9394eb29e3ea0d21e43feb",
+      "snapshot": {
+        "evals/pager/app/TICKET.md": "0f7ee4b9db8e764074f8ca9b7cba60b995d7384417d512539eda6b54cbfc5949"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/app/TICKET.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/app/src/pager.test.ts": {
+      "fingerprint": "898a7bc12cc4999cee3debd05b0c2e87e4bdaba4a60ddcd74cc4b4a02fddf946",
+      "snapshot": {
+        "evals/pager/app/src/pager.test.ts": "21fb74cc613c86c8ed7506a69b1a3f5f9d333d50d57640454517ad7f941c11b3"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/app/src/pager.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/app/src/pager.ts": {
+      "fingerprint": "fb79b1da623b73e7a2a058996d61380b0aac70c0a416f58435d6c21ee69bb29c",
+      "snapshot": {
+        "evals/pager/app/src/pager.ts": "a4f617eacc419c5d6e711527fce0913199eaf81d4b4ef7ca40a16b754b169e65"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/app/src/pager.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/app/tsconfig.json": {
+      "fingerprint": "63d66a1f3461d3d3a6988e153d911591be869afbcca95d59bf4acf149d0f53d8",
+      "snapshot": {
+        "evals/pager/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/app/tsconfig.json at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/app/vitest.config.ts": {
+      "fingerprint": "38c68bfcb3a6b050ecb7149352e4bb79f28cbd50e5e427d2e8b1beee8caaaccd",
+      "snapshot": {
+        "evals/pager/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/app/vitest.config.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/hidden/createPager.ts": {
+      "fingerprint": "17aae11e1eeb7063fe169c355fdba05e0e84fc848995e4b7ed7fa8cf6c118984",
+      "snapshot": {
+        "evals/pager/hidden/createPager.ts": "8c24a1cedb6d9b4efa6f553de910c914f10cfba0e7394d7a75e9885d8d145c1a"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/hidden/createPager.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/hidden/pager.test.ts": {
+      "fingerprint": "f74e5408290e19dd8376cbecdd92eac396b9cbf3143786c25d6968cf3d15291b",
+      "snapshot": {
+        "evals/pager/hidden/pager.test.ts": "b81acccf841aea72d0c40666ac142d051b10821272a34700c9455ef5063bf671"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/hidden/pager.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/hidden/upload.test.ts": {
+      "fingerprint": "8a19070331876f40a344ab420947878ab4602587462f5a266f524371b71ca005",
+      "snapshot": {
+        "evals/pager/hidden/upload.test.ts": "45c55f2acaa11db0ebe26695153d8f57c58cb8e90c81e52a6ee458c9edac1399"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/hidden/upload.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/solution/src/createReporter.ts": {
+      "fingerprint": "632c885d32fce8a9987481b8aa28e875fc1d139d6f9b2a256115f96d5d5a1db0",
+      "snapshot": {
+        "evals/pager/solution/src/createReporter.ts": "b10aadeb61e4f72cc942d19d61100a60ffb5567b4eb54418608f81b1f8ca46f3"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/solution/src/createReporter.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/solution/src/fromPager.ts": {
+      "fingerprint": "06abe0e6fc19b74b488de9e683c5aad4bb38e37e2317d3e773dc5968f4af1d00",
+      "snapshot": {
+        "evals/pager/solution/src/fromPager.ts": "c90790552ceeea51f86abaaf135f55f9eca9fce9a5fb65a96ff2f50263af024f"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/solution/src/fromPager.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:evals/pager/solution/src/uploadPhoto.ts": {
+      "fingerprint": "9efb4e21ac33cec9764340a52a45f1000628444164cd73b2558b8655ab44c3e2",
+      "snapshot": {
+        "evals/pager/solution/src/uploadPhoto.ts": "6385bc14e636b5bd3a57582face5006423212134076fb12c107b467434f606a3"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: evals/pager/solution/src/uploadPhoto.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:packages/adapters/datadog-logs/README.md": {
+      "fingerprint": "9e20020fc1dfa7e0c8e699f8121c2bcbfdc93d03532d437fba58e922994147e0",
+      "snapshot": {
+        "packages/adapters/datadog-logs/README.md": "cc8437196edf5595f347d50483189b42e4ce10fcd39df8d91cfbf7379417d3a3"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: packages/adapters/datadog-logs/README.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:packages/adapters/datadog-logs/src/utils/getPrototypeLosses.ts": {
+      "fingerprint": "bdc095540c1a3fcdfd207bf677248cef1923dd49a54088b73b444d4d7e7a40e6",
+      "snapshot": {
+        "packages/adapters/datadog-logs/src/utils/getPrototypeLosses.ts": "f3c5d797e98b46adef96e96af048494b44d8c4f063efd1990dad04d3fb33caf0"
+      },
+      "head": "3fde462e735f86d48363124ccfcf2305feea9a6d",
+      "outcome": "no-change",
+      "reason": "the new helper only got a type annotation",
+      "evidence": [
+        "Changed: packages/adapters/datadog-logs/src/utils/getPrototypeLosses.ts at 3fde462e735f86d48363124ccfcf2305feea9a6d"
+      ]
+    },
+    "source:packages/adapters/datadog/README.md": {
+      "fingerprint": "6f2cd29175695282d4afde9c2156ffb337453374885955d0e85d4a8550cd38d6",
+      "snapshot": {
+        "packages/adapters/datadog/README.md": "d4d642ec6b7122d089bb4f5cfa8e80caa5cf47f8b129a247cdbe2436786bbc3b"
+      },
+      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "outcome": "updated",
+      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "evidence": [
+        "Changed: packages/adapters/datadog/README.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+      ]
+    },
+    "source:packages/adapters/datadog/src/utils/getPrototypeLosses.ts": {
+      "fingerprint": "f83823197913d1f3b113b7e03faa85b0c8b3dba13c191c824785c03f1e46238f",
+      "snapshot": {
+        "packages/adapters/datadog/src/utils/getPrototypeLosses.ts": "f3c5d797e98b46adef96e96af048494b44d8c4f063efd1990dad04d3fb33caf0"
+      },
+      "head": "3fde462e735f86d48363124ccfcf2305feea9a6d",
+      "outcome": "no-change",
+      "reason": "the new helper only got a type annotation",
+      "evidence": [
+        "Changed: packages/adapters/datadog/src/utils/getPrototypeLosses.ts at 3fde462e735f86d48363124ccfcf2305feea9a6d"
       ]
     }
   }

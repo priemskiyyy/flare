@@ -40,6 +40,7 @@ export class SanitizedError extends Error {
     this.name = name;
     // Without a stack of its own, the constructor would leave frames that
     // point at the adapter. A header alone gives a provider a type and a value.
-    this.stack = stack ?? `${name}: ${message}`;
+    // An empty stack is none either, and a provider's parser may refuse it.
+    this.stack = stack === null || stack === "" ? `${name}: ${message}` : stack;
   }
 }

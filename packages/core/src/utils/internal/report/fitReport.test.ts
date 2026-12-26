@@ -9,7 +9,9 @@ const crumb = (name: string) => ({
 });
 
 const report = (
-  overrides: Partial<Pick<SanitizedReport, "breadcrumbs" | "contexts">> = {},
+  overrides: Partial<
+    Pick<SanitizedReport, "breadcrumbs" | "contexts" | "tags">
+  > = {},
 ): SanitizedReport => ({
   id: "report-1",
   timestamp: 1_000,
@@ -123,4 +125,50 @@ test("losses added while fitting a report cannot be rewritten", () => {
   expect(fitted.losses).toEqual([
     { path: "contexts.request", reason: "truncated" },
   ]);
+});
+
+test("a report sheds its longest tag last, as a loss of its own, and keeps the others", () => {
+  const original = report({
+    contexts: { upload: { attempt: 1 } },
+    tags: { area: "upload", note: "n".repeat(500), plan: "pro" },
+  });
+
+  const fitted = fitReport(original, sizeOf(original) - 100);
+
+  expect(fitted.tags).toEqual({ area: "upload", plan: "pro" });
+  expect(fitted.losses).toEqual([
+    { path: "contexts.upload", reason: "truncated" },
+    { path: "tags.note", reason: "truncated" },
+  ]);
+  expect(sizeOf(fitted)).toBeLessThanOrEqual(sizeOf(original) - 100);
+});
+
+test("a few short tags stay, because their losses would be longer than they are", () => {
+  const original = report({ tags: { area: "upload" } });
+
+  expect(fitReport(original, 10).tags).toEqual({ area: "upload" });
+});
+
+test("ordinary tags are shed after every breadcrumb and context, and only while the report is too long", () => {
+  const original = report({
+    breadcrumbs: [crumb("only")],
+    contexts: { upload: { note: "n".repeat(300) } },
+    tags: { area: "upload", note: "n".repeat(500) },
+  });
+
+  const fitted = fitReport(original, sizeOf(original) - 300);
+
+  expect(fitted.tags).toEqual(original.tags);
+  expect(sizeOf(fitted)).toBeLessThanOrEqual(sizeOf(original) - 300);
+});
+
+test("endless short tags are bounded too, and their losses with them", () => {
+  const tags = Object.fromEntries(
+    Array.from({ length: 5_000 }, (_value, index) => [`tag-${index}`, "on"]),
+  );
+
+  const fitted = fitReport(report({ tags }), 5_000);
+
+  expect(sizeOf(fitted)).toBeLessThanOrEqual(5_000);
+  expect(fitted.losses).toContainEqual({ path: "losses", reason: "truncated" });
 });

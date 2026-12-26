@@ -33,6 +33,7 @@ A destination whose SDK is not set up fails to start with a `FlareError` whose c
 - **Evidence is `sdk-call-returned`.** Sentry returns an event id before anything is sent.
 - **On React Native, a swallowed error is a failure.** Sentry's `withScope` logs an error thrown inside it and answers nothing, so the outcome is `failed`, with a `FlareError` whose code is `SUBMISSION_FAILED`.
 - **The browser SDK queues in memory.** Events that have not left when the page closes are gone. [Flush](flush.md) when the page is hidden.
+- **In React Native, a tag you remove reads `undefined` in a native crash.** This applies with `ambient.tags` only. The SDK cannot take a tag back from its native side and writes that text instead. Events from JavaScript do not carry the tag.
 - **In React Native, a flush is a handoff.** It reaches the native SDK, which persists events and sends them on its own schedule.
 - **One SDK, one destination.** Sentry is one process-wide instance. Register it under one destination name: two destinations over the same SDK report every event twice.
 
@@ -75,7 +76,7 @@ Crashlytics has the most limited client API of these providers, and the adapter 
 
 - **The user is Datadog's own.** RUM attaches the user it was given to every event. In the browser, a report whose user is not that user is skipped as `identity-mismatch`. On React Native the SDK does not reveal its user, so the adapter skips a report whose account changed since it was captured, and lists the user as a loss on every other report that has one.
 - **No messages and no levels.** RUM records errors, so a `message()` is skipped, and the level travels as the attribute `flare.level`.
-- **Everything else is one attribute.** A report's tags, contexts, breadcrumbs and more travel under `flare` in the error's context, because Datadog merges its global context over an error's own attributes. Keep the name `flare` out of your global context. In the browser that merge skips `__proto__`, so a tag or context of that name is an `unsupported` loss.
+- **Everything else is one attribute.** A report's tags, contexts, breadcrumbs and more travel under `flare` in the error's context, because Datadog merges its global context over an error's own attributes. Keep the name `flare` out of your global context. In the browser that merge skips `__proto__`, so a tag, a context or a nested field of that name is an `unsupported` loss.
 - **In the browser, start after `datadogRum.init`.** Before it, the start fails with `NOT_INITIALIZED`. On React Native, a call made before the SDK initializes waits in the SDK's own bounded buffer.
 - **Filtering is invisible.** Sampling, `beforeSend`, rate limits and the React Native error event mapper discard an error without saying so, and there is no event id.
 - **No flush.** RUM and the native SDKs send batches on their own schedule.
@@ -84,7 +85,7 @@ Crashlytics has the most limited client API of these providers, and the adapter 
 
 - **The user is Datadog's own.** Datadog attaches the user set with `setUser` to every log. A report whose user is not that user is skipped as `identity-mismatch`.
 - **Messages are logs.** Every report is sent, messages included, with its level as the log's status: `critical` for `fatal`, then `error`, `warn` and `info`.
-- **`__proto__` is lost.** Datadog's merge skips it, so a tag or context of that name is an `unsupported` loss.
+- **`__proto__` is lost.** Datadog's merge skips it, so a tag, a context or a nested field of that name is an `unsupported` loss.
 - **Start after `init`.** Before it, the start fails with `NOT_INITIALIZED`.
 - **Filtering is invisible.** The logger's level and handler, tracking consent, sampling, `beforeSend` and rate limits can drop a log without saying so, and there is no event id.
 - **No flush.** The SDK sends its batches on its own schedule, and when the page is hidden.

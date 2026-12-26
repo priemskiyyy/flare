@@ -72,3 +72,9 @@ test("a name, a message and a stack are enough, as for a message sent as an erro
     stack: "Message: Unexpected payment state",
   });
 });
+
+test("an empty stack counts as none, since a provider's parser may refuse it", () => {
+  const error = new SanitizedError(exception({ stack: "" }));
+
+  expect(error.stack).toBe("UploadError: upload failed");
+});

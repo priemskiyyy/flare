@@ -299,3 +299,36 @@ test("the native handle is datadogRum, and disposing leaves its user and global 
   expect(fake.state.user).toEqual({ id: "ada" });
   expect(fake.state.globalContext).toEqual({ release: "1.2.0" });
 });
+
+test("a field named __proto__ is a loss wherever it stands, since Datadog's merge skips it at any depth", async () => {
+  const fake = fakeDatadogRum();
+  const flare = new Flare({ destinations: { datadog: datadog(fake) } });
+  const skipped = Object.fromEntries([["__proto__", { plan: "pro-plan" }]]);
+
+  flare.start();
+  flare.breadcrumb("opened", { screen: skipped });
+
+  const status = await flare.capture(new Error("boom"), {
+    contexts: { payload: { items: [{ id: 1 }, skipped] } },
+  }).settled;
+
+  expect(JSON.stringify(fake.errors)).not.toContain("pro-plan");
+  expect(status).toMatchObject({
+    outcomes: {
+      datadog: {
+        status: "submitted",
+        losses: [
+          {
+            path: "contexts.payload.items.1.__proto__",
+            reason: "unsupported",
+          },
+          {
+            path: "breadcrumbs.0.data.screen.__proto__",
+            reason: "unsupported",
+          },
+        ],
+      },
+    },
+  });
+  flare.dispose();
+});

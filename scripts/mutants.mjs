@@ -261,7 +261,7 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/report/fitReport.ts",
-    find: '    kept.push({ path: "losses", reason: "truncated" });',
+    find: "    kept.push(LOSSES_LOSS);",
     replace: "",
     describes: "losses cut without a word",
   },
@@ -473,5 +473,35 @@ export const mutants = [
     find: "    snapshot = current.get();\n\n    return",
     replace: "    return",
     describes: "a Svelte status that misses what came before the mount",
+  },
+  {
+    file: "packages/core/src/utils/internal/report/fitReport.ts",
+    find: "      delete tags[key];\n      losses.push(loss);",
+    replace: "      delete tags[key];",
+    describes: "a tag shed without a loss",
+  },
+  {
+    file: "packages/core/src/utils/internal/report/fitReport.ts",
+    find: "    excess += unpaid + getLossSize(LOSSES_LOSS);\n    unpaid = 0;\n",
+    replace: "    excess = 0;\n",
+    describes: "tags that do not count for the size of a report",
+  },
+  {
+    file: "packages/core/src/utils/SanitizedError.ts",
+    find: 'stack === null || stack === ""',
+    replace: "stack === null",
+    describes: "an error with an empty stack",
+  },
+  {
+    file: "packages/adapters/datadog/src/utils/getPrototypeLosses.ts",
+    find: "    return getPrototypeLosses(nested, `${path}.${key}`);",
+    replace: "    return [];",
+    describes: "a nested __proto__ that Datadog RUM drops without a loss",
+  },
+  {
+    file: "packages/adapters/datadog-logs/src/utils/getPrototypeLosses.ts",
+    find: "    return getPrototypeLosses(nested, `${path}.${key}`);",
+    replace: "    return [];",
+    describes: "a nested __proto__ that Datadog Logs drops without a loss",
   },
 ];

@@ -13,14 +13,17 @@ import path from "node:path";
 import ts from "typescript";
 
 // Do the skills help? An agent that has never seen this repository gets a small app and one ticket, once with the skills of
-// the package and once without. Tests that it does not know grade the work.
+// the package and once without. Tests that it does not know grade the work. What came out so far stands in evals/README.md.
 //
-// node evals/run.mjs prepare <folder> [--without-skills]   the app, with the package of today installed as from npm
-// node evals/run.mjs grade <folder>                        what the tests say about what somebody did there
-// node evals/run.mjs prove                                 the ticket can be solved, and the app does not solve it by itself
+// A ticket is a folder beside this file: pager or crash-log.
+//
+// node evals/run.mjs prepare <ticket> <folder> [--without-skills]   the app, with the package of today installed as from npm
+// node evals/run.mjs grade <ticket> <folder>                        what the tests say about what somebody did there
+// node evals/run.mjs prove                                          each ticket can be solved, and no app solves it by itself
 
 const here = import.meta.dirname;
 const workspace = path.dirname(here);
+const tickets = ["pager", "crash-log"];
 
 const run = (command, given, cwd) => {
   const { status, stdout, stderr } = spawnSync(command, given, {
@@ -43,7 +46,7 @@ const demand = (command, given, cwd) => {
   return stdout;
 };
 
-const prepare = (folder, { hasSkills }) => {
+const prepare = (ticket, folder, { hasSkills }) => {
   mkdirSync(folder, { recursive: true });
 
   if (readdirSync(folder).length > 0) {
@@ -53,7 +56,7 @@ const prepare = (folder, { hasSkills }) => {
   const core = path.join(workspace, "packages/core");
 
   demand("pnpm", ["build"], core);
-  cpSync(path.join(here, "app"), folder, { recursive: true });
+  cpSync(path.join(here, ticket, "app"), folder, { recursive: true });
 
   const [{ filename }] = JSON.parse(
     demand(
@@ -116,17 +119,17 @@ const findExcuses = (folder) => {
 };
 
 // A file that cannot be loaded has no results, and then all of its tests count as failed.
-const countTests = () =>
-  readdirSync(path.join(here, "hidden"))
+const countTests = (ticket) =>
+  readdirSync(path.join(here, ticket, "hidden"))
     .filter((name) => name.endsWith(".test.ts"))
     .flatMap(
       (name) =>
-        readFileSync(path.join(here, "hidden", name), "utf8").match(
+        readFileSync(path.join(here, ticket, "hidden", name), "utf8").match(
           /^test\(/gm,
         ) ?? [],
     ).length;
 
-const grade = (folder) => {
+const grade = (ticket, folder) => {
   const copy = mkdtempSync(path.join(tmpdir(), "flare-graded-"));
 
   try {
@@ -138,7 +141,7 @@ const grade = (folder) => {
       path.join(folder, "node_modules"),
       path.join(copy, "node_modules"),
     );
-    cpSync(path.join(here, "hidden"), path.join(copy, "hidden"), {
+    cpSync(path.join(here, ticket, "hidden"), path.join(copy, "hidden"), {
       recursive: true,
     });
 
@@ -159,7 +162,7 @@ const grade = (folder) => {
 
     return {
       passed: tests.filter(({ status }) => status === "passed").length,
-      of: countTests(),
+      of: countTests(ticket),
       failed: tests
         .filter(({ status }) => status !== "passed")
         .map(({ title, failureMessages }) => ({
@@ -178,13 +181,13 @@ const grade = (folder) => {
 const isPassed = ({ passed, of, types, own, excuses }) =>
   passed === of && types === "fine" && own === "fine" && excuses.length === 0;
 
-const prove = () => {
+const prove = (ticket) => {
   const folder = mkdtempSync(path.join(tmpdir(), "flare-ticket-"));
 
   try {
-    prepare(folder, { hasSkills: true });
+    prepare(ticket, folder, { hasSkills: true });
 
-    const nothing = grade(folder);
+    const nothing = grade(ticket, folder);
 
     if (nothing.passed > 0) {
       throw new Error(
@@ -192,9 +195,9 @@ const prove = () => {
       );
     }
 
-    cpSync(path.join(here, "solution"), folder, { recursive: true });
+    cpSync(path.join(here, ticket, "solution"), folder, { recursive: true });
 
-    const graded = grade(folder);
+    const graded = grade(ticket, folder);
 
     if (!isPassed(graded)) {
       throw new Error(
@@ -203,29 +206,33 @@ const prove = () => {
     }
 
     process.stdout.write(
-      `${graded.of} tests: the app alone passes none, and the solution all.\n`,
+      `${ticket}, ${graded.of} tests: the app alone passes none, and the solution all.\n`,
     );
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
 };
 
-const [command, given = "", ...flags] = process.argv.slice(2);
+const USAGE =
+  "node evals/run.mjs prepare <ticket> <folder> [--without-skills] | grade <ticket> <folder> | prove";
 
-if (command === "prepare") {
-  prepare(path.resolve(given), {
+const [command, ticket = "", given = "", ...flags] = process.argv.slice(2);
+const isKnown = tickets.includes(ticket) && given !== "";
+
+if (command === "prepare" && isKnown) {
+  prepare(ticket, path.resolve(given), {
     hasSkills: !flags.includes("--without-skills"),
   });
-} else if (command === "grade") {
-  const graded = grade(path.resolve(given));
+} else if (command === "grade" && isKnown) {
+  const graded = grade(ticket, path.resolve(given));
 
   process.stdout.write(`${JSON.stringify(graded, null, 2)}\n`);
   process.exitCode = isPassed(graded) ? 0 : 1;
 } else if (command === "prove") {
-  prove();
+  for (const each of tickets) {
+    prove(each);
+  }
 } else {
-  console.error(
-    "node evals/run.mjs prepare <folder> [--without-skills] | grade <folder> | prove",
-  );
+  console.error(USAGE);
   process.exitCode = 2;
 }
