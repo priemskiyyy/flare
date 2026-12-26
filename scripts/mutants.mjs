@@ -614,4 +614,22 @@ export const mutants = [
     replace: "",
     describes: "a React callback told twice in Strict Mode",
   },
+  {
+    file: "packages/adapters/sentry/src/sentry.ts",
+    find: "      ...getDepthLosses(data, path, depth),\n",
+    replace: "",
+    describes: "breadcrumb data that Sentry cuts without a loss",
+  },
+  {
+    file: "packages/adapters/sentry/src/sentry.ts",
+    find: "depth - 1));",
+    replace: "depth));",
+    describes: "a context cut one level earlier than its loss says",
+  },
+  {
+    file: "packages/adapters/sentry/src/utils/getNormalizeDepth.ts",
+    find: "  if (options.normalizeDepth <= 0) {\n    return Number.POSITIVE_INFINITY;\n  }\n",
+    replace: "",
+    describes: "a loss where Sentry has no limit",
+  },
 ];

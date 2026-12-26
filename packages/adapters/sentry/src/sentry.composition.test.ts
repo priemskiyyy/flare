@@ -16,12 +16,14 @@ afterEach(async () => {
 const create = (
   ambient: NonNullable<SentryAdapterOptions<typeof Sentry>["ambient"]> = {},
   integrations: Sentry.BrowserOptions["integrations"] = [],
+  options: Pick<Sentry.BrowserOptions, "normalizeDepth"> = {},
 ) => {
   Sentry.init({
     dsn: "https://key@example.test/1",
     defaultIntegrations: [],
     integrations,
     sendClientReports: false,
+    ...options,
     beforeSend: (event) => {
       events.push(event);
 
@@ -152,7 +154,7 @@ test("a field named __proto__ is a loss wherever it stands, since Sentry drops i
   flare.breadcrumb("opened", { screen: skipped });
 
   const status = await flare.capture(new Error("boom"), {
-    contexts: { payload: { items: [skipped] } },
+    contexts: { payload: { item: skipped } },
   }).settled;
 
   await Sentry.flush(1_000);
@@ -165,7 +167,7 @@ test("a field named __proto__ is a loss wherever it stands, since Sentry drops i
         status: "submitted",
         losses: [
           {
-            path: "contexts.payload.items.0.__proto__",
+            path: "contexts.payload.item.__proto__",
             reason: "unsupported",
           },
           {
@@ -178,3 +180,59 @@ test("a field named __proto__ is a loss wherever it stands, since Sentry drops i
   });
   flare.dispose();
 });
+
+const DEEP = { a: { b: { c: { d: "deep-value" } } }, list: [[{ e: 1 }]] };
+
+test("what Sentry cuts for its depth is a truncated loss, at the very place it cuts", async () => {
+  const flare = create();
+
+  flare.start();
+  flare.breadcrumb("opened", DEEP);
+
+  const status = await flare.capture(new Error("boom"), {
+    contexts: { payload: DEEP },
+  }).settled;
+
+  await Sentry.flush(1_000);
+
+  expect(events[0]?.contexts?.payload).toEqual({
+    a: { b: "[Object]" },
+    list: ["[Array]"],
+  });
+  expect(events[0]?.breadcrumbs?.[0]?.data).toEqual({
+    a: { b: { c: "[Object]" } },
+    list: [["[Object]"]],
+  });
+  expect(status).toMatchObject({
+    outcomes: {
+      sentry: {
+        losses: [
+          { path: "contexts.payload.a.b", reason: "truncated" },
+          { path: "contexts.payload.list.0", reason: "truncated" },
+          { path: "breadcrumbs.0.data.a.b.c", reason: "truncated" },
+          { path: "breadcrumbs.0.data.list.0.0", reason: "truncated" },
+        ],
+      },
+    },
+  });
+  flare.dispose();
+});
+
+test.each([0, 10])(
+  "nothing is a loss for its depth where the application lets it through, normalizeDepth %d",
+  async (normalizeDepth) => {
+    const flare = create({}, [], { normalizeDepth });
+
+    flare.start();
+
+    const status = await flare.capture(new Error("boom"), {
+      contexts: { payload: DEEP },
+    }).settled;
+
+    await Sentry.flush(1_000);
+
+    expect(events[0]?.contexts?.payload).toEqual(DEEP);
+    expect(status).toMatchObject({ outcomes: { sentry: { losses: [] } } });
+    flare.dispose();
+  },
+);

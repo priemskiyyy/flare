@@ -29,6 +29,7 @@ A destination whose SDK is not set up fails to start with a `FlareError` whose c
 
 - **Start after `Sentry.init`.** Before it, the start fails with `NOT_INITIALIZED`.
 - **Tags are limited by Sentry.** A tag key over 32 characters or a value over 200 is cut by Sentry. The adapter records it as a `truncated` loss.
+- **Nested data is cut at three levels.** Sentry writes `[Object]` in place of what is deeper, and the adapter lists each place as a `truncated` loss. `normalizeDepth` in `Sentry.init` raises it.
 - **Some names are the adapter's.** A tag named `flare.report_id` is replaced by the report id, and for an `AggregateError` a context named `flare.aggregated` is replaced by its errors. Each is an `unsupported` loss.
 - **Evidence is `sdk-call-returned`.** Sentry returns an event id before anything is sent.
 - **On React Native, a swallowed error is a failure.** Sentry's `withScope` logs an error thrown inside it and answers nothing, so the outcome is `failed`, with a `FlareError` whose code is `SUBMISSION_FAILED`.
@@ -56,7 +57,8 @@ Crashlytics has the most limited client API of these providers, and the adapter 
 - **No messages and no levels.** A `message()` is skipped. Everything recorded is a non-fatal.
 - **Metadata only through the ambient mirror.** Turn on `ambient` and the session's user, tags, contexts and breadcrumbs are written to Crashlytics' global state, where native crashes pick them up too. Custom keys are limited to 64, values are cut at 1024 characters, and breadcrumbs become log lines.
 - **Account safety costs reports.** With `ambient.user` on, a report whose user differs from the mirrored user is skipped as `identity-mismatch`. Without it, a report whose account changed since it was captured is skipped the same way. Filing it under the wrong account would be worse than not filing it.
-- **Stack traces are rebuilt.** The adapter never holds your error object, so it rebuilds an `Error` from the sanitized name, message and stack. The SDK hands the native side one message and its frames, so a `cause` chain is a loss, `exception.causes`.
+- **Stack traces are rebuilt.** The adapter never holds your error object, so it rebuilds an `Error` from the sanitized name, message and stack. The SDK hands the native side one message and its frames, so a `cause` chain is a loss, `exception.causes`. It has no field for the name of an error, so put what tells two errors apart into the message.
+- **It records a moment later.** The SDK reads the stack first and calls the native side afterwards, which attaches whoever is signed in by then. An account that signs in in the same tick as an error of the previous one may get it. This was read in the source and not seen on a phone.
 
 ## PostHog
 
