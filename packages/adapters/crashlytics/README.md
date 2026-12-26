@@ -84,7 +84,7 @@ With `user` on, Crashlytics attaches the mirrored user id to every non-fatal nat
 
 ## Behavior
 
-- Platforms and versions: React Native on iOS and Android, with `@react-native-firebase/crashlytics` 22 to 26. There is no web SDK. The module is an optional peer dependency and is typed structurally through `CrashlyticsLike`.
+- Platforms and versions: React Native on iOS and Android, with `@react-native-firebase/crashlytics` 22 to 27. There is no web SDK. The module is an optional peer dependency and is typed structurally through `CrashlyticsLike`.
 - The name of an error is not sent. Crashlytics has no field for it, and the optional argument of `recordError` puts the name into a first stack frame that does not exist, which can change how Crashlytics groups your issues. Call `recordError` on the module yourself if you want that.
 - `recordError` reads the stack first and calls the native side a moment later, which attaches the user id of that moment. With `ambient.user` on, an account that signs in in the same tick may get an error of the previous one. The receipt settles before the native call, so awaiting it does not help. This was read in the source and not seen on a phone.
 - Evidence is `sdk-call-returned`: `recordError` returned. There is no event id and no callback.

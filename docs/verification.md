@@ -34,19 +34,19 @@ The contract files typecheck against exactly these versions:
 
 | SDK                                  | Package                      | Version checked | Declared peer range |
 | ------------------------------------ | ---------------------------- | --------------- | ------------------- |
-| `@sentry/browser`                    | `flare-sentry`               | 10.75.0         | 8 to 10             |
+| `@sentry/browser`                    | `flare-sentry`               | 11.29.0         | 8 to 11             |
 | `@sentry/react-native`               | `flare-sentry`               | 8.27.0          | 6 to 8              |
-| `@bugsnag/js`                        | `flare-bugsnag`              | 8.10.0          | 7.20 to 8           |
-| `@bugsnag/react-native`              | `flare-bugsnag`              | 8.10.0          | 7.20 to 8           |
-| `@react-native-firebase/crashlytics` | `flare-crashlytics`          | 26.4.0          | 22 to 26            |
+| `@bugsnag/js`                        | `flare-bugsnag`              | 9.1.0           | 7.20 to 9           |
+| `@bugsnag/react-native`              | `flare-bugsnag`              | 9.1.0           | 7.20 to 9           |
+| `@react-native-firebase/crashlytics` | `flare-crashlytics`          | 27.2.0          | 22 to 27            |
 | `posthog-js`                         | `flare-posthog`              | 1.434.2         | 1.434 to 1.x        |
-| `posthog-react-native`               | `flare-posthog-react-native` | 4.75.0          | 4.75 to 4.x         |
+| `posthog-react-native`               | `flare-posthog-react-native` | 5.6.2           | 4.75 to 5           |
 | `@datadog/browser-rum`               | `flare-datadog`              | 7.13.0          | 7                   |
 | `@datadog/mobile-react-native`       | `flare-datadog-react-native` | 3.7.0           | 3                   |
 | `@datadog/browser-logs`              | `flare-datadog-logs`         | 7.13.0          | 7                   |
 | `@opentelemetry/api-logs`            | `flare-opentelemetry`        | 0.222.0         | 0.200 to 0.x        |
 
-The older versions inside each range have not been typechecked or run here. The range is a statement of intent. If you use one of them and an adapter misbehaves, that is a bug worth reporting.
+Sentry 10.75, Bugsnag 8.10, Crashlytics 26.4 and PostHog 4.75 for React Native were checked the same way before. The versions older than that have not been typechecked or run here. The range is a statement of intent. If you use one of them and an adapter misbehaves, that is a bug worth reporting.
 
 ## SDK behavior the adapters rely on
 
@@ -56,7 +56,8 @@ These were confirmed by reading the installed SDK source:
 - Bugsnag builds each event from a copy of the client state, and runs the `notify` completion callback with no error even when an `onError` callback discarded the event.
 - Bugsnag's `clearMetadata` leaves an emptied section behind.
 - On iOS and Android, Bugsnag stores the user on the phone and starts the next launch with it, unless `persistUser` is off. It does not do so with metadata. Sentry reads its stored scope only for an event about the launch before, and Crashlytics keeps the user id and keys for one session. A reload of the JavaScript ends no session, so the native state of all three stays.
-- React Native Firebase 26 exposes the modular API that the Crashlytics adapter calls.
+- React Native Firebase 26 and 27 expose the modular API that the Crashlytics adapter calls. Their JavaScript is the same but for the version. What 27 changed on the native side was not read.
+- posthog-react-native 5 settles `flush` also when it could not deliver and the events stay in its queue. It leaves `null` properties off, and PostHog drops an event whose distinct id is longer than 200 bytes. This was read in its migration guide.
 - `@sentry/react-native` 8 has no `isInitialized`, and its `flush` takes no timeout. Its `withScope` logs an error thrown inside the callback and answers `undefined`, which the adapter reports as `failed`.
 - On React Native, Sentry's scope hands each tag to the native SDK as text, and a value of `undefined` as the text `undefined`. No call removes a native tag, so that is what a native crash shows for a tag that Flare's mirror removed.
 - React Native Firebase gives each error to `stacktrace-js`, which refuses one with an empty stack, and drops what it refuses without a word. A rebuilt error therefore always has a stack, and a test runs the installed parser.

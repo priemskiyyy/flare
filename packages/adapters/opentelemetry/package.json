@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-opentelemetry",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenTelemetry Logs destination for flare: each report is one log record with its own user, severity, exception and attributes, through the Logger you inject, to any OTLP backend.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "test:unit": "vitest run --root ../../.. --project opentelemetry"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
     "@opentelemetry/api-logs": ">=0.200.0 <1"
   },
   "devDependencies": {

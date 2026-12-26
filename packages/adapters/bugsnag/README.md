@@ -77,7 +77,7 @@ The `tags` and `flare` sections belong to Flare on the events it submits: a sect
 
 ## Behavior
 
-- Platforms and versions: the browser with `@bugsnag/js` 7.20 to 8, and React Native with `@bugsnag/react-native` 7.20 to 8. The SDK is an optional peer dependency and is typed structurally through `BugsnagLike`.
+- Platforms and versions: the browser with `@bugsnag/js` 7.20 to 9, and React Native with `@bugsnag/react-native` 7.20 to 9. The SDK is an optional peer dependency and is typed structurally through `BugsnagLike`.
 - Starting is yours. Flare never starts Bugsnag, and Bugsnag cannot be stopped. `Bugsnag.notify` only logs when Bugsnag has not been started, and never calls back, so an SDK that is not started yet fails the destination's start with a `FlareError` whose code is `NOT_INITIALIZED`. Call `flare.start()` again after `Bugsnag.start` and it succeeds, and the reports captured meanwhile are delivered while they are still in Flare's buffer.
 - Evidence is `sdk-callback-completed`. The post-report callback fires without an error for an event that was delivered, for one queued for later delivery, and also for one that an `onError` callback of your own discarded or that your release stage disabled. It cannot tell these apart, and neither can Flare. A callback with an error is a `failed` outcome. There is no event id.
 - Messages: Bugsnag has no message events, so the default is to skip them rather than send a fake error silently. `messages: "as-error"` is an explicit opt-in to that lossy mapping.

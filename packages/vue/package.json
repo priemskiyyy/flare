@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-vue",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Vue bindings for flare: a provider, status composables that observe without starting anything, and an error boundary that reports what it captures.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../.. --project vue --project vue-ssr"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
     "vue": ">=3.5.0 <4"
   },
   "devDependencies": {

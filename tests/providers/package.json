@@ -7,13 +7,13 @@
     "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "devDependencies": {
-    "@bugsnag/js": "8.10.0",
+    "@bugsnag/js": "9.1.0",
     "@priemskiyyy/flare": "workspace:*",
     "@priemskiyyy/flare-bugsnag": "workspace:*",
     "@priemskiyyy/flare-http": "workspace:*",
     "@priemskiyyy/flare-posthog": "workspace:*",
     "@priemskiyyy/flare-sentry": "workspace:*",
-    "@sentry/browser": "10.75.0",
+    "@sentry/browser": "11.29.0",
     "posthog-js": "1.434.2"
   }
 }

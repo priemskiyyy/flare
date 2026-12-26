@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-solid",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Solid bindings for flare: a provider, status primitives that observe without starting anything, and an error boundary that reports what it catches.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../.. --project solid --project solid-ssr"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
     "solid-js": ">=1.9.0 <2"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-crashlytics",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Firebase Crashlytics destination for flare on React Native: non-fatal errors through recordError, with an honest capability surface and an opt-in ambient integration for keys, user and logs.",
   "type": "module",
   "license": "MIT",
@@ -36,8 +36,8 @@
     "test:unit": "vitest run --root ../../.. --project crashlytics"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
-    "@react-native-firebase/crashlytics": ">=22.0.0 <27"
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
+    "@react-native-firebase/crashlytics": ">=22.0.0 <28"
   },
   "peerDependenciesMeta": {
     "@react-native-firebase/crashlytics": {

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-datadog-react-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Datadog RUM destination for flare on React Native: each exception is one RUM error recorded at its capture time, carrying the report's own attributes under flare, over the DdRum you inject.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "test:unit": "vitest run --root ../../.. --project datadog-react-native"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
     "@datadog/mobile-react-native": ">=3.0.0 <4"
   },
   "peerDependenciesMeta": {

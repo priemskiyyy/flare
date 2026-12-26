@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-console",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Console destination for flare: prints sanitized error reports during development, through the console or a writer you inject.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "test:unit": "vitest run --root ../../.. --project console"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2"
+    "@priemskiyyy/flare": ">=0.2.0 <0.3"
   },
   "devDependencies": {
     "@priemskiyyy/flare": "workspace:*"

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the HTTP destination as a contract the application's request function must keep: its resolution is backend-acknowledged evidence, so it resolves only after the backend accepted this exact report, passes the signal, sends the idempotency key, and leaves retry and queueing to the client."
   type: core
   library: "@priemskiyyy/flare-http"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/http.ts
   - src/types/HttpAdapterOptions.ts

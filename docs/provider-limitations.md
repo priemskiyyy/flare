@@ -31,6 +31,7 @@ A destination whose SDK is not set up fails to start with a `FlareError` whose c
 - **Tags are limited by Sentry.** A tag key over 32 characters or a value over 200 is cut by Sentry. The adapter records it as a `truncated` loss.
 - **Nested data is cut at three levels.** Sentry writes `[Object]` in place of what is deeper, and the adapter lists each place as a `truncated` loss. `normalizeDepth` in `Sentry.init` raises it.
 - **Some names are the adapter's.** A tag named `flare.report_id` is replaced by the report id, and for an `AggregateError` a context named `flare.aggregated` is replaced by its errors. Each is an `unsupported` loss.
+- **Sentry 11 collects more by itself.** User info with the IP address, cookies, headers and bodies are on by default, and `sendDefaultPii: false` has no effect any more. Turn them off with `dataCollection` in `Sentry.init`. Flare does not see this data.
 - **Evidence is `sdk-call-returned`.** Sentry returns an event id before anything is sent.
 - **On React Native, a swallowed error is a failure.** Sentry's `withScope` logs an error thrown inside it and answers nothing, so the outcome is `failed`, with a `FlareError` whose code is `SUBMISSION_FAILED`.
 - **The browser SDK queues in memory.** Events that have not left when the page closes are gone. [Flush](flush.md) when the page is hidden.
