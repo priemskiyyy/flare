@@ -39,8 +39,9 @@ const merge = (destination: unknown, source: unknown): unknown => {
 
   if (Array.isArray(source)) {
     const merged = copyArray(destination);
+    const items: unknown[] = source;
 
-    for (const [index, item] of source.entries()) {
+    for (const [index, item] of items.entries()) {
       merged[index] = merge(merged[index], item);
     }
 

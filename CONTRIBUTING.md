@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change. `pnpm check:release` adds the documentation checks and the packed consumer, and is what a release must pass.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change. It builds the packages, runs the unit tests alone, because they take every core, then everything else side by side, and ends with one line that says whether all of it passed. `pnpm check:release` adds the built documentation and the packed consumer, and is what a release must pass.
 
 ## Layout
 
@@ -11,7 +11,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `packages/trace`: the Trace breadcrumb bridge.
 - `examples/`: Ledger, one runnable application in React, Vue, Solid, Svelte and Expo, over the domain in `examples/shared` and, for Expo, the fixture API in `examples/server`. The web examples are tested through their buttons as their `example-<name>` vitest projects, and in Chromium by `pnpm test:examples`, which is not part of `pnpm check`. The Expo app is typechecked and bundled, not run. `examples/README.md` lists them.
 - `docs/`: the VitePress site. The sidebar in `docs/.vitepress/config.ts` is the one list of pages.
-- `scripts/`: the release gates. Each has been probed with a deliberately broken input, so keep that habit when changing one.
+- `scripts/`: the gates. Each has been probed with a deliberately broken input, so keep that habit when changing one. `pnpm test:lint` writes a wrong line for every ESLint rule and expects the rule to say so, and `pnpm test:any` fails on an `any` that TypeScript inferred and nobody wrote.
+- `tools/typescript-7`: TypeScript 7, beside the TypeScript 6 of the workspace. `pnpm lint:typescript` runs both, except for the Vue and Svelte examples, whose checkers run on 6. The packed consumer is checked on 5.8, 6 and 7.
 - `docs/internals/architecture.md`: the owners, the path of a report, the principles, and the test that guards each invariant.
 
 Runtime owners and helpers live in `utils/`, shared helpers in `utils/common/`, constants in `utils/constants/`, and shared contracts in `types/`, one type per file. The mock adapter lives in `mock/` and the conformance suite in `testing/`. Internal contracts belong in each folder's `internal/` directory, so `utils/internal/` holds the helpers no consumer may import. Package roots export the supported public API explicitly, one export per file, and no other file is a barrel. An adapter keeps its factory, and the helpers only the factory calls, in `src/<name>.ts`; `utils/` holds what several files share and the units with a contract of their own, such as an event mapping or an ambient mirror; `utils/constants/` holds the provider's names and limits.

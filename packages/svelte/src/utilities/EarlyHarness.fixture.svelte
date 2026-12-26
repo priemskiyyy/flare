@@ -8,6 +8,6 @@
   const props: Props = $props();
 </script>
 
-<FlareProvider flare={props.flare}
-  ><Early beforeMount={props.beforeMount} /></FlareProvider
->
+<FlareProvider flare={props.flare}>
+  <Early beforeMount={props.beforeMount} />
+</FlareProvider>

@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - packages/adapters/*
+  - tools/*
   - examples/*
   - tests/providers
   - tests/services
@@ -21,6 +22,6 @@ overrides:
   node-forge@1: ^1.4.1
   seroval@1: ^1.6.8
   shell-quote@1: ^1.11.0
-  vite@8: ^8.3.7
+  vite@8: ~8.3.8
   vitepress>vite: 6.4.6
   websocket-driver@0.7: ^0.8.3

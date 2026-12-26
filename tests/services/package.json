@@ -6,7 +6,7 @@
     "test": "vitest run --config vitest.config.ts",
     "services:up": "mkdir -p .output && FLARE_UID=$(id -u) docker compose up --wait --wait-timeout 120",
     "services:down": "docker compose down --volumes --remove-orphans && rm -rf .output",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "devDependencies": {
     "@opentelemetry/api": "1.9.1",

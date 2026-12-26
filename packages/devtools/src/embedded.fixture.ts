@@ -43,6 +43,9 @@ export const stubResizeObserver = () => {
   );
 };
 
+// Rendering the shell takes jsdom seconds, and longer on a busy machine.
+const PANE_TIMEOUT = 15_000;
+
 /** The shell loads its UI asynchronously, so a plugin's pane appears after a few turns. */
 export const waitForPluginPane = (pluginId: string) =>
   vi.waitFor(() => {
@@ -55,4 +58,4 @@ export const waitForPluginPane = (pluginId: string) =>
     }
 
     return { pane, ...getDevtoolsHost(pane) };
-  });
+  }, PANE_TIMEOUT);

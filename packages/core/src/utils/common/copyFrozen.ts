@@ -3,7 +3,7 @@ import { isRecord } from "src/utils/common/isRecord";
 /** A frozen copy of plain data, so whoever receives it cannot change what anyone else sees. */
 export const copyFrozen = (value: unknown): unknown => {
   if (Array.isArray(value)) {
-    return Object.freeze(value.map((item) => copyFrozen(item)));
+    return Object.freeze(value.map((item: unknown) => copyFrozen(item)));
   }
 
   if (!isRecord(value)) {
