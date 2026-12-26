@@ -610,15 +610,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "63206bea225039846c08cd9cdc3f354a0391ba5062583d78c4785bb3015a2296",
+      "fingerprint": "76e0ba8516b088b9ac2acc2843c301e6adf81d2dc32313d679d7c9fd33ba2314",
       "snapshot": {
-        "docs/verification.md": "65daeabaa601b0125b3df43cd3f37b043862c9167797b82c8799e469e52ced2b"
+        "docs/verification.md": "f053707966d55f3573a9e07d78e6c90bb65f99984d72c29d4424cb3ada2b4ed4"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
+      "outcome": "no-change",
+      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
       "evidence": [
-        "Changed: docs/verification.md at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: docs/verification.md at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -2770,15 +2770,15 @@
       ]
     },
     "source:packages/adapters/crashlytics/src/crashlytics.native.test.ts": {
-      "fingerprint": "e0478caa17ce68bdedf3ad2ec9a01e3e48816cecd1ff28990a520056a4f7dea8",
+      "fingerprint": "ede9565e1fb48d4f3d728ddcfcd1da7dbbcd0fb3fbcd2934ac9f86d4cd26bce5",
       "snapshot": {
-        "packages/adapters/crashlytics/src/crashlytics.native.test.ts": "fbdf9773668b361bbfecdd1d444a3b9c7607eb03878265bfbaa386ae935b6e4d"
+        "packages/adapters/crashlytics/src/crashlytics.native.test.ts": "10d562ee8501abb945dfec9c530898d6bdfb64a49a211392e296676e3592d013"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
+      "outcome": "no-change",
+      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/crashlytics/src/crashlytics.native.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/crashlytics/src/crashlytics.native.test.ts at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
       ]
     },
     "source:packages/adapters/crashlytics/src/crashlytics.test.ts": {
@@ -3454,27 +3454,27 @@
       ]
     },
     "source:packages/core/src/laws/playStory.ts": {
-      "fingerprint": "931195f965537a6f8771215b8572e25ababa69659d0b2a6659813cb23f6c009c",
+      "fingerprint": "a8da9cb94d04d752c55a70715b45b6d69bb58b245c111db1bf410381b2785c83",
       "snapshot": {
-        "packages/core/src/laws/playStory.ts": "8cde90925e565e86dfdfb81be0324c1dff6be2503cc41eb2725d4ea50ec41be7"
+        "packages/core/src/laws/playStory.ts": "27c8c067a3c8a090da78f7e39de3699fae0b11e4e563e5fd3a2a98e410f666e6"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
+      "outcome": "no-change",
+      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/playStory.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/laws/playStory.ts at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
       ]
     },
     "source:packages/core/src/laws/races.tear.ts": {
-      "fingerprint": "147676874974fdefb8edcd498a604acd0e760eceb71a82fb5f9323143a02d30d",
+      "fingerprint": "da89f72c6d815bc8c42035dff231e15897edb0924bdc6269a02e0d6c0a1a3cc4",
       "snapshot": {
-        "packages/core/src/laws/races.tear.ts": "2b0781d1d5c11e4b972fd763f585fd6fd45e1fec6b5736b28149ccbdb4c30103"
+        "packages/core/src/laws/races.tear.ts": "b5718d006728d7db4e534fd47a2058e85d1f883b7f65f9439bf2cf60bb5acf18"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
+      "outcome": "no-change",
+      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/races.tear.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/laws/races.tear.ts at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
       ]
     },
     "source:packages/core/src/laws/secrets.oracle.property.test.ts": {
@@ -3490,15 +3490,15 @@
       ]
     },
     "source:packages/core/src/laws/truth/foldStory.ts": {
-      "fingerprint": "918a3203f3af699e0417aae9bf3e140d1ebaadd544b03d9708e7b9473f2e9400",
+      "fingerprint": "dbfbeba34365f1330329e944e9af91812abf50a20d7b63a09ba6eef59f896dab",
       "snapshot": {
-        "packages/core/src/laws/truth/foldStory.ts": "5c3a5e3b37d388041c7f5de849126755f7c0131b343cffac60480718661fe8f0"
+        "packages/core/src/laws/truth/foldStory.ts": "f6d58c797da364da9998582df165f4b6b24b2238efa21a7fb1165e982b433a68"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
+      "outcome": "no-change",
+      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/src/laws/truth/foldStory.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/laws/truth/foldStory.ts at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
       ]
     },
     "source:packages/core/src/laws/types/Life.ts": {
@@ -3538,15 +3538,15 @@
       ]
     },
     "source:packages/core/src/testing/conformance.test.ts": {
-      "fingerprint": "fd0cfeab5206c2d2e618f185c6a6d8407862f21de8eb13d00254379cf6096f89",
+      "fingerprint": "13a06fbbf302cb5185a977e83f9d257b1af9e13477e4281879480feca9248f83",
       "snapshot": {
-        "packages/core/src/testing/conformance.test.ts": "bb5233a9664bb2b8572cadf478c84b3f16012f736f8921abfab58337d6e4da0a"
+        "packages/core/src/testing/conformance.test.ts": "b9aa01c719715e631a40bfaef605e16418054d5d0fb9bc511ba13bc410f06e15"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
+      "outcome": "no-change",
+      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/src/testing/conformance.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/testing/conformance.test.ts at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
       ]
     },
     "source:packages/core/src/types/FlareSnapshot.ts": {
@@ -3694,15 +3694,15 @@
       ]
     },
     "source:packages/core/src/utils/common/observeRejection.ts": {
-      "fingerprint": "5f7c801c9114e09961431ed1a5637957f76af7e15ca1b912d1a8dff13584ce3e",
+      "fingerprint": "758ac8e8348422e5f099b26cb3e02d40416680f549d87fa124822beaa4fe6f46",
       "snapshot": {
-        "packages/core/src/utils/common/observeRejection.ts": "2a59ae670670c717512dd7880e7ead2cc7584acea2d1484706349f22101b81e8"
+        "packages/core/src/utils/common/observeRejection.ts": "e903074405382efcf8e2cbe5775eac557847569e6101d250f5d7dc03f4eabfdd"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
+      "outcome": "no-change",
+      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/common/observeRejection.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/common/observeRejection.ts at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
       ]
     },
     "source:packages/core/src/utils/containment.test.ts": {
