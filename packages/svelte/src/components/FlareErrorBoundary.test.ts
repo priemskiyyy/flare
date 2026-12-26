@@ -3,7 +3,7 @@ import type { Receipt } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import Harness from "./BoundaryHarness.fixture.svelte";
 import Orphan from "./Orphan.fixture.svelte";
 
@@ -138,4 +138,26 @@ test("a boundary outside a provider fails with a message that names the provider
       ),
     }),
   );
+});
+
+test("an onError callback that throws costs only itself: the fallback stays, and the error is reported to the platform", async () => {
+  const { flare } = create();
+  const failure = new Error("the callback failed");
+  const reportError = vi.fn();
+
+  vi.stubGlobal("reportError", reportError);
+
+  const view = render(Harness, {
+    flare,
+    isBroken: () => true,
+    onError: () => {
+      throw failure;
+    },
+  });
+
+  await tick();
+
+  expect(view.getByRole("button", { name: "try again" })).toBeTruthy();
+  expect(reportError.mock.calls).toEqual([[failure]]);
+  vi.unstubAllGlobals();
 });

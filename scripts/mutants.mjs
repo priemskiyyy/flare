@@ -230,8 +230,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
-    find: "now - previous < this.#window",
-    replace: "now - previous <= this.#window",
+    find: "now - reportedAt < this.#window",
+    replace: "now - reportedAt <= this.#window",
     describes: "the window one millisecond too long",
   },
   {
@@ -550,10 +550,9 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/intake/readOwnValues.ts",
-    find: "values.push([key, descriptor.value]);",
-    replace:
-      "values.push([key, Reflect.get(record, key)]);\n    losses.length = 0;",
-    describes: "losses of tags forgotten on the way",
+    find: '      losses.push({ path: `${path}.${key}`, reason: "unsupported" });',
+    replace: "",
+    describes: "a getter among the tags that is left out without a loss",
   },
   {
     file: "packages/core/src/utils/internal/destinations/copySubmissionOutcome.ts",
@@ -572,5 +571,47 @@ export const mutants = [
     find: "user === null || user === undefined",
     replace: "user === null",
     describes: "user(undefined) that keeps the previous account",
+  },
+  {
+    file: "packages/react/src/components/FlareErrorBoundary.tsx",
+    find: "      reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a React callback that takes the fallback away",
+  },
+  {
+    file: "packages/vue/src/components/FlareErrorBoundary.ts",
+    find: "          reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a Vue callback that lets an error out",
+  },
+  {
+    file: "packages/solid/src/components/FlareErrorBoundary.ts",
+    find: "      reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a Solid callback that takes the fallback away",
+  },
+  {
+    file: "packages/svelte/src/components/FlareErrorBoundary.svelte",
+    find: "      reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a Svelte callback that throws",
+  },
+  {
+    file: "packages/solid/src/components/FlareErrorBoundary.ts",
+    find: " || fallback.length === 0",
+    replace: "",
+    describes: "a Solid fallback that stops following its signals",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "    handleSubscribed();\n",
+    replace: "",
+    describes: "a React callback that misses a change before its effect",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "    if (told.current?.source === value && told.current.current === current) {\n      return;\n    }\n",
+    replace: "",
+    describes: "a React callback told twice in Strict Mode",
   },
 ];

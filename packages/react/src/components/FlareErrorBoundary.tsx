@@ -2,6 +2,7 @@ import { FlareError } from "@priemskiyyy/flare";
 import type { CaptureOptions, Receipt } from "@priemskiyyy/flare";
 import { Component } from "react";
 import type { ErrorInfo, PropsWithChildren, ReactNode } from "react";
+import { reportCallbackError } from "src/components/internal/reportCallbackError";
 import { FlareContext } from "src/context/FlareContext";
 import type {
   RegisteredDestinationName,
@@ -75,7 +76,11 @@ export class FlareErrorBoundary extends Component<
       return;
     }
 
-    onError({ error, receipt });
+    try {
+      onError({ error, receipt });
+    } catch (callbackError) {
+      reportCallbackError(callbackError);
+    }
   }
 
   handleReset = () => {

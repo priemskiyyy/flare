@@ -92,3 +92,33 @@ test("an error thrown while rendering on the server is reported through that Fla
   });
   flare.dispose();
 });
+
+test("a fallback without parameters is rendered on the server, and a callback that throws does not take it away", () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+  const failure = new Error("the callback failed");
+  const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+
+  const Broken = () => {
+    throw new Error("the widget could not render");
+  };
+
+  const html = renderToString(() => (
+    <FlareProvider flare={flare}>
+      <FlareErrorBoundary
+        fallback={() => <p>fallback</p>}
+        onError={() => {
+          throw failure;
+        }}
+      >
+        <Broken />
+      </FlareErrorBoundary>
+    </FlareProvider>
+  ));
+
+  expect(html).toContain("fallback");
+  // Node has no reportError.
+  expect(logged.mock.calls).toEqual([[failure]]);
+  logged.mockRestore();
+  flare.dispose();
+});

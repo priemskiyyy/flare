@@ -111,11 +111,11 @@ import { FlareErrorBoundary } from "@priemskiyyy/flare-react";
 </FlareErrorBoundary>;
 ```
 
-| Prop       | Meaning                                                                                                       |
-| ---------- | ------------------------------------------------------------------------------------------------------------- |
-| `fallback` | Required. What to render instead of the children, or a function that also receives the `error` and a `reset`. |
-| `capture`  | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`.                     |
-| `onError`  | Told after the report is made, with the `error` and the report's `receipt`.                                   |
+| Prop       | Meaning                                                                                                                                                               |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fallback` | Required. What to render instead of the children, or a function that also receives the `error` and a `reset`.                                                         |
+| `capture`  | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`.                                                                             |
+| `onError`  | Told after the report is made, with the `error` and the report's `receipt`. If it throws, the fallback stays, and what it threw goes to `reportError` or the console. |
 
 It reports the error once, Strict Mode included, and adds React's component stack as the `react` context, beside any contexts you pass. With a typed schema, declare that context or it is dropped and recorded on the report as a loss:
 

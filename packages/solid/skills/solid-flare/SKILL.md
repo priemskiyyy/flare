@@ -199,7 +199,7 @@ export const CartSection = () => (
 ```
 
 - The boundary wraps Solid's `ErrorBoundary` and reports each error it catches once. An error after `reset` is a new report.
-- `fallback` is an element or a function of `{ error, reset }`.
+- `fallback` is an element or a function of `{ error, reset }`. A function that declares no parameter, or only a rest parameter, is rendered as an element and receives nothing.
 - `capture` takes the options of `flare.capture` and is passed unchanged. Solid has no component stack, so the report carries no framework context.
 - `onError` is told after the report, with the `error` and its `receipt`.
 

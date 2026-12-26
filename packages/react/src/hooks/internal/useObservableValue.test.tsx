@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import type { ObservableValue } from "@priemskiyyy/flare";
 import { act, renderHook } from "@testing-library/react";
+import { useLayoutEffect } from "react";
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { expect, test, vi } from "vitest";
 
@@ -61,4 +62,37 @@ test("the optional callback adds a listener only while present and reads the lat
   rerender({});
 
   expect(listeners.size).toBe(1);
+});
+
+test.each([false, true])(
+  "a change between the first render and its effect is told once, Strict Mode: %s",
+  (reactStrictMode) => {
+    const { store, set } = createStore(1);
+    const onChange = vi.fn();
+
+    renderHook(
+      () => {
+        // A layout effect runs before the effect that subscribes, as the effect of a child does.
+        useLayoutEffect(() => {
+          if (store.get() === 1) {
+            set(2);
+          }
+        }, []);
+
+        return useObservableValue(store, () => 0, onChange);
+      },
+      { reactStrictMode },
+    );
+
+    expect(onChange.mock.calls).toEqual([[2]]);
+  },
+);
+
+test("the state the component was first rendered with is no change", () => {
+  const { store } = createStore(1);
+  const onChange = vi.fn();
+
+  renderHook(() => useObservableValue(store, () => 0, onChange));
+
+  expect(onChange).not.toHaveBeenCalled();
 });
