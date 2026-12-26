@@ -498,6 +498,10 @@ test("the losses of a hostile object do not push a report past totalSize", () =>
     JSON.stringify(report).length,
     'docs/privacy.md: "Every report is bounded, so a huge or hostile object cannot exhaust memory or exceed a provider\'s limits." totalSize: "the serialized size of a whole report, in characters", 200000 by default.',
   ).toBeLessThanOrEqual(200_000 + 1_000);
+  expect(report?.losses.at(-1)).toEqual({
+    path: "losses",
+    reason: "truncated",
+  });
 });
 
 test("a URL spends the size budget like the string it becomes", () => {
@@ -584,4 +588,26 @@ test("diagnostics never carry a breadcrumb's name before it was scrubbed", () =>
     JSON.stringify(events),
     'docs/privacy.md: "Nothing unsanitized is ever [...] written to diagnostics", and scrub "runs on [...] breadcrumb names".',
   ).not.toContain("ada@example.com");
+});
+
+test("a breadcrumb whose name could not be scrubbed is told to diagnostics without it", () => {
+  const flare = new Flare({
+    destinations: { primary: createMockAdapter().adapter },
+    privacy: {
+      scrub: () => {
+        throw new Error("broken scrubber");
+      },
+    },
+  });
+
+  const events: unknown[] = [];
+
+  flare.diagnostics.events.subscribe((event) => {
+    events.push(event);
+  });
+  flare.breadcrumb("Opened ada@example.com");
+
+  expect(events).toMatchObject([
+    { type: "session change rejected", context: { path: "breadcrumbs" } },
+  ]);
 });

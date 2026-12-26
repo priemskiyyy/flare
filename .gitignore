@@ -21,3 +21,7 @@ tasks/
 
 # What the OpenTelemetry Collector wrote during the service tests
 tests/services/.output/
+
+# What the laws write when one of them fails
+.oracle-gaps/
+.tear-failures/

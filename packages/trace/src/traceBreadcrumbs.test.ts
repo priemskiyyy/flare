@@ -358,3 +358,17 @@ test("bridging is passive: it starts nothing and creates no report", () => {
   expect(mock.submissions).toEqual([]);
   expect(flare.status.get()).toEqual({ state: "idle" });
 });
+
+test("an event named like something every object has is ignored without a mapper", () => {
+  const { flare, breadcrumbs } = create();
+  const trace = fakeTraceSource<{ constructor: { name: string } }>();
+
+  traceBreadcrumbs({ source: trace.source, flare, now: () => 1_000, map: {} });
+  trace.emit({
+    name: "constructor",
+    properties: { name: "never mapped" },
+    timestamp: 1_000,
+  });
+
+  expect(breadcrumbs()).toEqual([]);
+});

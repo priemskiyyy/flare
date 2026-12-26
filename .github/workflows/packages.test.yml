@@ -26,7 +26,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -75,3 +75,50 @@ jobs:
       # their own transports to receivers on loopback. No service, no Docker.
       - name: Provider tests
         run: pnpm test:providers
+
+      # Line coverage cannot see a rule that was quietly weakened, so mistakes
+      # are planted where a wrong answer is silent.
+      - name: Mutation tests
+        run: pnpm test:mutation
+
+  # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # Tear runs under Bun, which the Node jobs do not have.
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Attack Flare
+        run: pnpm attack orders stories races
+        env:
+          FLARE_RUNS: "300"
+          ORACLE_RUNS_MULTIPLIER: "5"
+
+  # The applications of the examples in a real browser.
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Examples in Chromium
+        run: pnpm test:examples

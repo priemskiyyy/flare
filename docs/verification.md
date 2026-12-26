@@ -83,9 +83,17 @@ Every binding's status readers read `idle` on the server and until the component
 
 ## How the tests themselves were checked
 
-Tests were written before the code and watched failing. After each milestone, the code was mutated on purpose, one change at a time, to confirm that a test fails for it. A mutation that survived led to a new test or exposed a bug. This found, among others, a cross-account leak through the ambient mirror of two adapters, which is now covered.
+Tests were written before the code and watched failing. After each milestone of the first version, the code was mutated on purpose, one change at a time, to confirm that a test fails for it. A mutation that survived led to a new test or exposed a bug. This found, among others, a cross-account leak through the ambient mirror of two adapters, which is now covered.
 
-This process is not part of continuous integration. Continuous integration runs the type checks, the linters, the unit tests on two Node and React versions and on one version each of Vue, Solid and Svelte, the provider transport tests, the collector tests in their own workflow, the packed-consumer check and the documentation checks. The examples' browser tests are not part of it.
+The laws of the core are checked in three more ways, all in `packages/core/src/laws`:
+
+- Random stories of captures, sign-ins, waits and answers are compared with a second, much simpler account of what the documentation promises: who gets which report, with whose data, and what the receipt says. Others put secrets under redacted names and search everything that left for them.
+- Every short order of actions is played with one more action from inside each callback Flare has.
+- Late, wrong and missing answers race with a flush, an account switch and the end.
+
+`pnpm test:mutation` plants 75 mistakes in the core, the adapters, the bindings and the Trace bridge, one at a time, and fails when no test notices one. `pnpm attack` runs all of this at length. It needs [Bun](https://bun.sh) for the races.
+
+Continuous integration runs the mutations, a short attack on each change and a long one each night, the examples in Chromium, the type checks, the linters, the unit tests on two Node and React versions and on one version each of Vue, Solid and Svelte, the provider transport tests, the collector tests in their own workflow, the packed-consumer check and the documentation checks.
 
 ## Checking it yourself
 
@@ -95,6 +103,7 @@ pnpm check
 pnpm check:release
 pnpm test:examples
 pnpm test:services
+pnpm attack
 ```
 
-The first command builds the packages and runs formatting, types, lint, the unit tests, the provider transport tests and the release metadata check. The second adds the built documentation and the packed-consumer check. The third builds the packages and runs the examples' browser tests in Chromium, through `@playwright/test`. The fourth needs Docker: it starts an OpenTelemetry Collector, runs the service tests against it and stops it again.
+The first command builds the packages and runs formatting, types, lint, the unit tests, the provider transport tests and the release metadata check. The second adds the built documentation and the packed-consumer check. The third builds the packages and runs the examples' browser tests in Chromium, through `@playwright/test`. The fourth needs Docker: it starts an OpenTelemetry Collector, runs the service tests against it and stops it again. The fifth takes a few minutes and needs Bun.

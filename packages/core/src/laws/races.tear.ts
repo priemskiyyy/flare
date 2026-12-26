@@ -282,7 +282,7 @@ const CHOICES: Choice<Act>[] = [
   choice<Act>({ op: "pass", ms: 1_999 }, 6),
   choice<Act>({ op: "pass", ms: 5_000 }, 5),
   choice<Act>({ op: "pass", ms: 8_000 }, 3),
-  choice<Act>({ op: "dispose" }, 1),
+  choice<Act>({ op: "dispose" }, 4),
 ];
 
 export default test<Act, undefined, { reporter: typeof reporter }>({

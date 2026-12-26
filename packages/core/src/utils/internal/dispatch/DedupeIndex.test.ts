@@ -77,3 +77,17 @@ test("the same Error is a new occurrence after an account switch", () => {
 
   expect(seen(dedupe, { thrown: error, generation: 2 })).toBe(false);
 });
+
+test("the window ends exactly when it says", () => {
+  const thrown = new Error("again");
+
+  const isRepeatAfter = (now: number) => {
+    const dedupe = index({ window: 1_000 });
+
+    seen(dedupe, { thrown, now: 0 });
+
+    return seen(dedupe, { thrown, now });
+  };
+
+  expect([999, 1_000].map(isRepeatAfter)).toEqual([true, false]);
+});
