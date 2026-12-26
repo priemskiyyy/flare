@@ -3,7 +3,7 @@ import ts from "typescript";
 import { packages, workspace } from "./packages.mjs";
 
 // ESLint sees only the written keyword. This fails on every name, written type and answer of a function that TypeScript inferred as `any`.
-// Tests are left out: they hand Flare what its types forbid, and JSON.parse is the way to have such a value without a cast.
+// Tests and laws are left out: they hand Flare what its types forbid, and JSON.parse is the way to have such a value without a cast.
 
 const findings = [];
 let count = 0;
@@ -151,7 +151,7 @@ for (const { directory } of packages) {
       continue;
     }
 
-    if (/\.test\.tsx?$/.test(source.fileName)) {
+    if (/\.test\.tsx?$|\/src\/laws\//.test(source.fileName)) {
       continue;
     }
 

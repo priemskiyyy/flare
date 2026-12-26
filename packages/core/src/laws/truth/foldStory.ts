@@ -55,7 +55,7 @@ export const foldStory = (steps: Step[]): Moment[] => {
         waiting: [],
         inFlight: [],
         keys: [],
-        seen: new Map(),
+        seen: new Map<number, number>(),
         generation: 0,
       },
     ]),
