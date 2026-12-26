@@ -25,17 +25,6 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
   const tags = new Set<string>();
   const contexts = new Set<string>();
   let generation = 0;
-  let holdsUser = false;
-
-  const mirrorUser = (user: AmbientSnapshot["user"]) => {
-    // Without one of Flare's own there is only the application's to clear.
-    if (user === null && !holdsUser) {
-      return;
-    }
-
-    holdsUser = user !== null;
-    sdk.setUser(user?.id, user?.email, user?.name);
-  };
 
   const mirrorTags = (next: AmbientSnapshot["tags"]) => {
     for (const key of tags) {
@@ -81,7 +70,10 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
       generation = snapshot.generation;
 
       if (parts.user === true) {
-        mirrorUser(snapshot.user);
+        const { user } = snapshot;
+
+        // Without a user too, and from the start on: on a phone, Bugsnag brings back the user of the last launch, whom Flare may have written.
+        sdk.setUser(user?.id, user?.email, user?.name);
       }
 
       if (parts.tags === true) {
@@ -122,7 +114,7 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
     /** Takes back the user, tags and contexts that were mirrored. */
     clear: () => {
       if (parts.user === true) {
-        mirrorUser(null);
+        sdk.setUser(undefined, undefined, undefined);
       }
 
       if (parts.tags === true) {

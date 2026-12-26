@@ -169,15 +169,16 @@ test("a tag named __proto__ arrives or is a loss on the receipt", async () => {
   flare.dispose();
 });
 
-test("starting without a Flare user keeps the user the application set itself", () => {
+test("a user Bugsnag remembered from the last launch is gone once Flare starts without one", () => {
   const { client, flare } = create({ ambient: { user: true } });
 
-  client.setUser("application-user");
+  // The native layer stores the user on the phone, and hands it to the client before anybody else can.
+  client.setUser("ada");
   flare.start();
 
   expect(
     client.getUser().id,
-    "writing-an-adapter.md: 'it clears nothing it did not write'",
-  ).toBe("application-user");
+    "writing-an-adapter.md: an adapter clears what it wrote when the account changes, also when that was one launch ago",
+  ).toBeUndefined();
   flare.dispose();
 });

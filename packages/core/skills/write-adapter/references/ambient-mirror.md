@@ -51,4 +51,5 @@ export const createMirror = (
 - Each part of the mirror is opt-in and off by default.
 - `session` is called when the destination opens and whenever the user, tags or contexts change, with the frozen, sanitized session. `breadcrumb` is called for every breadcrumb.
 - Clear what you wrote when the value is removed, when the account changes and on disposal, and nothing you did not write. Say in the README what the provider cannot take back.
+- An SDK that brings a value back after a restart, as Bugsnag does with the user, may hold one that Flare wrote in the last launch. Nothing tells it from the application's own, so clear it when the destination opens, and say in the README that Flare owns it from then on. The guard on `wroteUser` in `session` above is then wrong.
 - `submit` never uses this path. When the SDK merges globals into each event, clear from that event whatever the mirror wrote for a different account before writing the report's own.

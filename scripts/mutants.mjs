@@ -304,6 +304,13 @@ export const mutants = [
     describes: "an anonymous Bugsnag report with the client's user",
   },
   {
+    file: "packages/adapters/bugsnag/src/utils/createAmbientMirror.ts",
+    find: "      if (parts.user === true) {\n        const { user } = snapshot;",
+    replace:
+      "      if (parts.user === true && (snapshot.user !== null || snapshot.generation > 0)) {\n        const { user } = snapshot;",
+    describes: "the user of the last launch kept by Bugsnag at the start",
+  },
+  {
     file: "packages/adapters/crashlytics/src/crashlytics.ts",
     find: "        if (ambient.user === true && reportUserId !== mirror.userId()) {",
     replace: "        if (false) {",
