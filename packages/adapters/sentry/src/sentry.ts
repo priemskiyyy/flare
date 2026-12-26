@@ -45,6 +45,11 @@ const getReportLosses = (report: SanitizedReport): MappingLoss[] => {
     }
   }
 
+  // Sentry copies its contexts by assignment, which this name does not survive.
+  if (Object.hasOwn(report.contexts, "__proto__")) {
+    losses.push({ path: "contexts.__proto__", reason: "unsupported" });
+  }
+
   const hasAggregated =
     report.kind === "exception" && report.exception.aggregated.length > 0;
 
@@ -97,9 +102,15 @@ export const sentry = <TSdk extends SentryLike>({
         const id = sdk.withScope((scope) => {
           const mirrored = mirror.mirrored();
 
-          scope.addEventProcessor((event) =>
-            applyReportToEvent(event, report, mirrored),
-          );
+          scope.addEventProcessor((event) => {
+            // React Native merges its native scope in first, which may hold another account by now.
+            const latest = mirror.mirrored();
+
+            return applyReportToEvent(event, report, {
+              tags: [...mirrored.tags, ...latest.tags],
+              contexts: [...mirrored.contexts, ...latest.contexts],
+            });
+          });
 
           return captureReport(sdk, report);
         });

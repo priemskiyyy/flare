@@ -46,18 +46,18 @@ import * as Sentry from "@sentry/react-native";
 
 Each report registers an event processor inside `Sentry.withScope`. The processor runs after Sentry combines its global, isolation and current scopes, and replaces Flare's fields with the captured report. Nothing a report carries reaches shared scope state.
 
-| Flare             | Sentry                                                                                        |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| exception         | `captureException` with an `Error` rebuilt from the sanitized name, message and stack         |
-| cause chain       | `cause` on the rebuilt errors, which Sentry's linked errors integration follows               |
-| aggregated errors | the context `flare.aggregated`, because Sentry has no field for them                          |
-| message           | `captureMessage`, never a fake exception                                                      |
-| `level`           | `event.level`, with the same four names                                                       |
-| `identity.user`   | `event.user`, with `name` as `username`; an anonymous report replaces the user with `{}`      |
-| `tags`            | `event.tags`, plus `flare.report_id` so the same report can be found in every destination     |
-| `contexts`        | `event.contexts`, replacing each report context by name                                       |
-| `breadcrumbs`     | `event.breadcrumbs` with category `flare`, the name as message, and time converted to seconds |
-| `operation`       | `event.transaction`                                                                           |
+| Flare             | Sentry                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| exception         | `captureException` with an `Error` rebuilt from the sanitized name, message and stack           |
+| cause chain       | `cause` on the rebuilt errors, which Sentry's linked errors integration follows                 |
+| aggregated errors | the context `flare.aggregated`, one line of text for each, because Sentry has no field for them |
+| message           | `captureMessage`, never a fake exception                                                        |
+| `level`           | `event.level`, with the same four names                                                         |
+| `identity.user`   | `event.user`, with `name` as `username`; an anonymous report replaces the user with `{}`        |
+| `tags`            | `event.tags`, plus `flare.report_id` so the same report can be found in every destination       |
+| `contexts`        | `event.contexts`, replacing each report context by name                                         |
+| `breadcrumbs`     | `event.breadcrumbs` with category `flare`, the name as message, and time converted to seconds   |
+| `operation`       | `event.transaction`                                                                             |
 
 Losses: a tag whose key is longer than 32 characters or whose value is longer than 200 is reported as `truncated`, since Sentry cuts or refuses it. The tag `flare.report_id` is owned by the adapter; a supplied value is replaced and reported as `unsupported`. An aggregate error also replaces a supplied `flare.aggregated` context and records that loss.
 

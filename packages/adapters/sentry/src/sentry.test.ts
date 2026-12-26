@@ -254,10 +254,7 @@ test("aggregated errors travel as a context, since Sentry has no field for them"
 
   expect(fake.events[0]?.scope.contexts).toEqual({
     "flare.aggregated": {
-      errors: [
-        { name: "Error", message: "one" },
-        { name: "Error", message: "two" },
-      ],
+      errors: ["Error: one", "Error: two"],
     },
   });
 });
@@ -310,7 +307,7 @@ test("metadata replaced by Flare's report id and aggregate errors is reported as
   });
   expect(fake.events[0]?.scope.tags["flare.report_id"]).toBe(receipt.id);
   expect(fake.events[0]?.scope.contexts["flare.aggregated"]).toEqual({
-    errors: [{ name: "Error", message: "one" }],
+    errors: ["Error: one"],
   });
 });
 

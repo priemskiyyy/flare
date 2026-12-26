@@ -8,7 +8,7 @@
 | `identity.user`          | `event.user`, with `name` as `username`. An anonymous report gets `{}`       |
 | `tags`                   | `event.tags`, plus `flare.report_id`                                         |
 | `contexts`               | `event.contexts`, each replaced by name                                      |
-| aggregated errors        | the context `flare.aggregated`                                               |
+| aggregated errors        | the context `flare.aggregated`, one line of text for each                    |
 | `breadcrumbs`            | `event.breadcrumbs` with category `flare`                                    |
 | `operation`              | `event.transaction`                                                          |
 

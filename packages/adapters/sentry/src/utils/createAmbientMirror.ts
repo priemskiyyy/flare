@@ -19,6 +19,17 @@ export const createAmbientMirror = (sdk: SentryLike, parts: Parts) => {
   const tags = new Set<string>();
   const contexts = new Set<string>();
   let generation: number | null = null;
+  let holdsUser = false;
+
+  const mirrorUser = (user: AmbientSnapshot["user"]) => {
+    // Without one of Flare's own there is only the application's to clear.
+    if (user === null && !holdsUser) {
+      return;
+    }
+
+    holdsUser = user !== null;
+    sdk.setUser(getSentryUser(user));
+  };
 
   const mirrorTags = (next: AmbientSnapshot["tags"]) => {
     const removed: Record<string, undefined> = Object.create(null);
@@ -54,7 +65,7 @@ export const createAmbientMirror = (sdk: SentryLike, parts: Parts) => {
   const ambient: AmbientReporterContext = {
     session: (snapshot) => {
       if (parts.user === true) {
-        sdk.setUser(getSentryUser(snapshot.user));
+        mirrorUser(snapshot.user);
       }
 
       if (parts.tags === true) {
@@ -93,7 +104,7 @@ export const createAmbientMirror = (sdk: SentryLike, parts: Parts) => {
     /** Takes back what was mirrored. Breadcrumbs stay: that list is not Flare's alone. */
     clear: () => {
       if (parts.user === true) {
-        sdk.setUser(null);
+        mirrorUser(null);
       }
 
       if (parts.tags === true) {
