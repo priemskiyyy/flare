@@ -5,11 +5,11 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite build && node dist/main.js",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "@priemskiyyy/flare": "workspace:*",
     "example-shared": "workspace:*",
-    "zod": "4.1.12"
+    "zod": "4.6.7"
   }
 }

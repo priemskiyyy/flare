@@ -18,7 +18,7 @@ export default defineConfig([
   {
     entry: { index: "src/index.ts" },
     platform: "neutral",
-    dts: { emitDtsOnly: true },
+    dts: { dtsOnly: true },
     clean: false,
   },
   // A top-level `banner` reaches the declarations too, where a directive is

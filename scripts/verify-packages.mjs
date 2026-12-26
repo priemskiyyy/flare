@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -14,6 +14,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 
 const workspace = fileURLToPath(new URL("..", import.meta.url));
 const artifacts = path.join(workspace, ".artifacts");
@@ -23,6 +24,17 @@ const consumer = mkdtempSync(path.join(tmpdir(), "flare-consumer-"));
 const rootPackage = JSON.parse(
   readFileSync(path.join(workspace, "package.json"), "utf8"),
 );
+
+const secondCompiler = JSON.parse(
+  readFileSync(path.join(workspace, "tools/typescript-7/package.json"), "utf8"),
+);
+
+// Whoever uses Flare may still have the last TypeScript 5 that it was built with, or already 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootPackage.devDependencies.typescript,
+  "typescript-7": secondCompiler.devDependencies.typescript,
+};
 
 const run = (command, args, cwd = consumer) => {
   const result = spawnSync(command, args, {
@@ -39,6 +51,24 @@ const run = (command, args, cwd = consumer) => {
   }
 
   return result.stdout;
+};
+
+const PACKED_AT_ONCE = 4;
+
+const runBeside = async (command, args, cwd) => {
+  try {
+    const { stdout } = await promisify(execFile)(command, args, {
+      cwd,
+      timeout: 300_000,
+    });
+
+    return stdout;
+  } catch (error) {
+    throw new Error(
+      `${command} ${args.join(" ")} failed:\n${error.stdout}${error.stderr}`,
+      { cause: error },
+    );
+  }
 };
 
 const write = (name, content) =>
@@ -134,13 +164,13 @@ try {
   rmSync(release, { recursive: true, force: true });
   mkdirSync(artifacts, { recursive: true });
 
-  const tarballs = packages.map(({ directory: packageDirectory, manifest }) => {
+  const pack = async ({ directory: packageDirectory, manifest }) => {
     process.stdout.write(
-      run("pnpm", ["exec", "publint", packageDirectory], workspace),
+      await runBeside("pnpm", ["exec", "publint", packageDirectory], workspace),
     );
 
     const [packed] = JSON.parse(
-      run(
+      await runBeside(
         "npm",
         ["pack", "--ignore-scripts", "--json", "--pack-destination", artifacts],
         packageDirectory,
@@ -172,7 +202,16 @@ try {
     stageRelease(packed.name, tarball);
 
     return tarball;
-  });
+  };
+
+  const tarballs = [];
+
+  // A few at a time: one after the other takes most of the run.
+  for (let start = 0; start < packages.length; start += PACKED_AT_ONCE) {
+    const batch = packages.slice(start, start + PACKED_AT_ONCE);
+
+    tarballs.push(...(await Promise.all(batch.map(pack))));
+  }
 
   json("package.json", {
     name: "flare-package-consumer",
@@ -190,6 +229,12 @@ try {
           "svelte",
           "typescript",
         ].map((name) => [name, rootPackage.devDependencies[name]]),
+      ),
+      ...Object.fromEntries(
+        Object.entries(COMPILERS).map(([name, version]) => [
+          name,
+          `npm:typescript@${version}`,
+        ]),
       ),
       // Svelte's declarations import esrap's, which since esrap 2.3.10 import
       // this optional peer; a consumer that checks library types needs it. It
@@ -733,7 +778,31 @@ export const badBoundaryProps: vue.FlareErrorBoundaryProps = { capture: { tags: 
   );
 
   process.stdout.write("Typechecking the public contracts...\n");
-  run("npx", ["tsc", "--noEmit", "-p", "."]);
+
+  // Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+  await Promise.all(
+    Object.keys(COMPILERS).flatMap((compiler) =>
+      ["true", "false"].map((isExact) =>
+        promisify(execFile)(
+          "node",
+          [
+            `node_modules/${compiler}/bin/tsc`,
+            "--noEmit",
+            "-p",
+            ".",
+            "--exactOptionalPropertyTypes",
+            isExact,
+          ],
+          { cwd: consumer },
+        ).catch((error) => {
+          throw new Error(
+            `The contracts do not compile on ${compiler} with exactOptionalPropertyTypes ${isExact}:\n${error.stdout}`,
+            { cause: error },
+          );
+        }),
+      ),
+    ),
+  );
   process.stdout.write("Running the packed packages under Node...\n");
   process.stdout.write(run("node", ["smoke.mjs"]));
   process.stdout.write(

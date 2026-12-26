@@ -96,7 +96,7 @@ pnpm check
 pnpm check:release
 ```
 
-`pnpm check` builds every package, then runs the TypeScript, ESLint and Prettier checks and the unit tests. `pnpm check:release` adds the documentation checks and installs the packed tarballs into a clean consumer. See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout and the code rules, [SUPPORT.md](SUPPORT.md) for what a bug report needs, and [RELEASING.md](RELEASING.md) for publication.
+`pnpm check` builds every package, then runs the unit tests and the TypeScript, ESLint and Prettier checks. `pnpm check:release` builds the documentation and installs the packed tarballs into a clean consumer. See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout and the code rules, [SUPPORT.md](SUPPORT.md) for what a bug report needs, and [RELEASING.md](RELEASING.md) for publication.
 
 ## License
 

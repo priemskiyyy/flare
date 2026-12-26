@@ -48,7 +48,7 @@
   },
   "scripts": {
     "build": "vite build && tsdown",
-    "lint:typescript": "tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../.. --project devtools"
   },
@@ -95,8 +95,8 @@
     "@priemskiyyy/flare-solid": "workspace:*",
     "@priemskiyyy/flare-svelte": "workspace:*",
     "@priemskiyyy/flare-vue": "workspace:*",
-    "@tanstack/devtools": "0.17.0",
-    "@tanstack/react-devtools": "0.10.15"
+    "@tanstack/devtools": "0.17.2",
+    "@tanstack/react-devtools": "0.10.17"
   },
   "keywords": [
     "devtools",

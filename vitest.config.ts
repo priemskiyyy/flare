@@ -55,6 +55,8 @@ const devtoolsProject: TestProjectConfiguration = {
     name: "devtools",
     include: ["packages/devtools/src/**/*.test.{ts,tsx}"],
     environment: "jsdom",
+    // Some tests render the whole TanStack shell, which takes jsdom seconds.
+    testTimeout: 30_000,
     // The TanStack shell is inlined so it renders with the deduplicated React,
     // not the copy beside it in node_modules.
     server: {
