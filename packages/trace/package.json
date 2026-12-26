@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-trace",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bridge from Trace to flare: selected analytics events become error-relevant breadcrumbs, with only the properties you map, the time they occurred, and no history replayed.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "test:unit": "vitest run --root ../.. --project trace"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2"
+    "@priemskiyyy/flare": ">=0.2.0 <0.3"
   },
   "devDependencies": {
     "@priemskiyyy/flare": "workspace:*"

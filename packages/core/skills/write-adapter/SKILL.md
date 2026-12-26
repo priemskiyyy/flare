@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the adapter contract: a cold factory over an SDK the application owns, a session that maps one sanitized report onto one provider event without touching provider globals, honest results with the weakest true evidence and the losses the provider cannot carry, and the conformance suite plus the tests it cannot replace."
   type: core
   library: "@priemskiyyy/flare"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/types/ReporterAdapter.ts
   - src/types/ReporterSession.ts

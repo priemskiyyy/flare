@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the PostHog destination as one $exception event per report, sent only while PostHog identifies the report's own user: the application keeps posthog.identify and flare.user in step, routes messages elsewhere, keeps metadata names out of PostHog's reserved space, and gives autocaptured exceptions one owner."
   type: core
   library: "@priemskiyyy/flare-posthog"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/posthog.ts
   - src/types/PostHogAdapterOptions.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the React binding as a thin view over one Flare created outside React: a provider that owns no lifetime, hooks that subscribe instead of reading once, a boundary that reports render errors exactly once, and flare.capture for everything a boundary cannot see."
   type: framework
   library: "@priemskiyyy/flare-react"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
   framework: react
 sources:
   - src/context/FlareProvider.tsx

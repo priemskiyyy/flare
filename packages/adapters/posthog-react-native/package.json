@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-posthog-react-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PostHog error tracking destination for flare on React Native: each report is one $exception event with its own properties and exception steps, sent only while the client identifies the report's user, over the posthog-react-native client you inject.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "test:unit": "vitest run --root ../../.. --project posthog-react-native"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
     "posthog-react-native": ">=4.75.0 <6"
   },
   "peerDependenciesMeta": {

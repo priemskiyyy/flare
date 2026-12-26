@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the lifecycle of one Flare: who creates, starts, flushes and disposes it, how code outside components observes runtime and destination status through subscriptions instead of copied values, and what a destination's native handle gives and bypasses."
   type: core
   library: "@priemskiyyy/flare"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/utils/Flare.ts
   - src/types/FlareOptions.ts

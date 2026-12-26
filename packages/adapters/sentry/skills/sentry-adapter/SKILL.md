@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Sentry destination as a per-event mapping over an SDK the application initialized: Flare sets nothing on Sentry's shared scopes unless the ambient mirror is asked for, the user and tags come from Flare rather than Sentry.setUser, Sentry keeps owning unhandled errors and native crashes, and an event id proves only that the call returned."
   type: core
   library: "@priemskiyyy/flare-sentry"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/sentry.ts
   - src/types/SentryAdapterOptions.ts

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-devtools",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Devtools for flare: a framework-independent inspector for destination statuses, buffers, pending receipts and a payload-free timeline, with React, Vue, Solid and Svelte wrappers and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
@@ -53,11 +53,11 @@
     "test:unit": "vitest run --root ../.. --project devtools"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
-    "@priemskiyyy/flare-react": ">=0.1.0 <0.2",
-    "@priemskiyyy/flare-solid": ">=0.1.0 <0.2",
-    "@priemskiyyy/flare-svelte": ">=0.1.0 <0.2",
-    "@priemskiyyy/flare-vue": ">=0.1.0 <0.2",
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
+    "@priemskiyyy/flare-react": ">=0.2.0 <0.3",
+    "@priemskiyyy/flare-solid": ">=0.2.0 <0.3",
+    "@priemskiyyy/flare-svelte": ">=0.2.0 <0.3",
+    "@priemskiyyy/flare-vue": ">=0.2.0 <0.3",
     "react": ">=19.2.0 <20",
     "solid-js": ">=1.9.0 <2",
     "svelte": ">=5.29.0 <6",

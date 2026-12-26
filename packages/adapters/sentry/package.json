@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-sentry",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Sentry destination for flare: event-local user, tags, contexts and breadcrumbs through a forked scope, for the browser and React Native, over an SDK you inject.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:unit": "vitest run --root ../../.. --project sentry"
   },
   "peerDependencies": {
-    "@priemskiyyy/flare": ">=0.1.0 <0.2",
+    "@priemskiyyy/flare": ">=0.2.0 <0.3",
     "@sentry/browser": ">=8.0.0 <12",
     "@sentry/react-native": ">=6.0.0 <9"
   },

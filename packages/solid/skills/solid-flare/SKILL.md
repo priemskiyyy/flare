@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach the Solid binding as a thin view over one Flare created outside Solid: a provider that owns no lifetime, primitives that return accessors to call inside JSX or effects, and a boundary that reports what Solid's ErrorBoundary catches once, with flare().capture for handlers and async code."
   type: framework
   library: "@priemskiyyy/flare-solid"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
   framework: solid
 sources:
   - src/context/FlareProvider.ts
