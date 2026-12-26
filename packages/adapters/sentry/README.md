@@ -59,7 +59,7 @@ Each report registers an event processor inside `Sentry.withScope`. The processo
 | `breadcrumbs`     | `event.breadcrumbs` with category `flare`, the name as message, and time converted to seconds   |
 | `operation`       | `event.transaction`                                                                             |
 
-Losses: a tag whose key is longer than 32 characters or whose value is longer than 200 is reported as `truncated`, since Sentry cuts or refuses it. The tag `flare.report_id` is owned by the adapter; a supplied value is replaced and reported as `unsupported`. An aggregate error also replaces a supplied `flare.aggregated` context and records that loss.
+Losses: a tag whose key is longer than 32 characters or whose value is longer than 200 is reported as `truncated`, since Sentry cuts or refuses it. The tag `flare.report_id` is owned by the adapter; a supplied value is replaced and reported as `unsupported`. A context, or a field of any depth in a context or in breadcrumb data, that is named `__proto__` is an `unsupported` loss, because Sentry drops it. An aggregate error also replaces a supplied `flare.aggregated` context and records that loss.
 
 The user is replaced as a whole. A report Flare considers anonymous, for example one captured after `flare.user(null)`, therefore never inherits a user that is still on Sentry's scopes. A report with only an ID cannot inherit another user's email. Set the user through Flare.
 

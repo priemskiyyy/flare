@@ -14,6 +14,7 @@ import {
   MAX_TAG_VALUE_LENGTH,
 } from "src/utils/constants/limits";
 import { createAmbientMirror } from "src/utils/createAmbientMirror";
+import { getPrototypeLosses } from "src/utils/getPrototypeLosses";
 
 const captureReport = (sdk: SentryLike, report: SanitizedReport) => {
   if (report.kind === "exception") {
@@ -45,9 +46,10 @@ const getReportLosses = (report: SanitizedReport): MappingLoss[] => {
     }
   }
 
-  // Sentry copies its contexts by assignment, which this name does not survive.
-  if (Object.hasOwn(report.contexts, "__proto__")) {
-    losses.push({ path: "contexts.__proto__", reason: "unsupported" });
+  losses.push(...getPrototypeLosses(report.contexts, "contexts"));
+
+  for (const [index, { data }] of report.breadcrumbs.entries()) {
+    losses.push(...getPrototypeLosses(data, `breadcrumbs.${index}.data`));
   }
 
   const hasAggregated =

@@ -143,3 +143,38 @@ test("on React Native, a report carries nothing mirrored for the account that si
   ).toEqual({ "flare.report_id": receipt.id });
   flare.dispose();
 });
+
+test("a field named __proto__ is a loss wherever it stands, since Sentry drops it at any depth", async () => {
+  const flare = create();
+  const skipped = Object.fromEntries([["__proto__", { plan: "pro-plan" }]]);
+
+  flare.start();
+  flare.breadcrumb("opened", { screen: skipped });
+
+  const status = await flare.capture(new Error("boom"), {
+    contexts: { payload: { items: [skipped] } },
+  }).settled;
+
+  await Sentry.flush(1_000);
+
+  expect(events).toHaveLength(1);
+  expect(JSON.stringify(events)).not.toContain("pro-plan");
+  expect(status).toMatchObject({
+    outcomes: {
+      sentry: {
+        status: "submitted",
+        losses: [
+          {
+            path: "contexts.payload.items.0.__proto__",
+            reason: "unsupported",
+          },
+          {
+            path: "breadcrumbs.0.data.screen.__proto__",
+            reason: "unsupported",
+          },
+        ],
+      },
+    },
+  });
+  flare.dispose();
+});
