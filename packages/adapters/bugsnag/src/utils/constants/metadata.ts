@@ -13,3 +13,10 @@ export const RESERVED_SECTIONS: readonly string[] = [
   FLARE_SECTION,
   AGGREGATED_SECTION,
 ];
+
+/** Names that Bugsnag's metadata refuses, for a section and for a key in it. */
+export const REFUSED_NAMES: readonly string[] = [
+  "__proto__",
+  "constructor",
+  "prototype",
+];

@@ -9,7 +9,7 @@ import type { BugsnagAdapterOptions } from "src/types/BugsnagAdapterOptions";
 import type { BugsnagLike } from "src/types/BugsnagLike";
 import { applyReportToEvent } from "src/utils/applyReportToEvent";
 import { assertUnreachable } from "src/utils/assertUnreachable";
-import { RESERVED_SECTIONS } from "src/utils/constants/metadata";
+import { REFUSED_NAMES, RESERVED_SECTIONS } from "src/utils/constants/metadata";
 import { createAmbientMirror } from "src/utils/createAmbientMirror";
 
 const getReportError = (report: SanitizedReport) => {
@@ -40,7 +40,13 @@ const getReportLosses = (report: SanitizedReport): MappingLoss[] => {
     losses.push({ path: "level", reason: "unsupported" });
   }
 
-  for (const name of RESERVED_SECTIONS) {
+  for (const name of REFUSED_NAMES) {
+    if (Object.hasOwn(report.tags, name)) {
+      losses.push({ path: `tags.${name}`, reason: "unsupported" });
+    }
+  }
+
+  for (const name of [...RESERVED_SECTIONS, ...REFUSED_NAMES]) {
     if (Object.hasOwn(report.contexts, name)) {
       losses.push({ path: `contexts.${name}`, reason: "unsupported" });
     }

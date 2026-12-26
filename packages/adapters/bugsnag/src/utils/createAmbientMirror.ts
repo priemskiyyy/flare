@@ -8,7 +8,11 @@ import {
   BREADCRUMB_TYPE,
   GENERATION_KEY,
 } from "src/utils/constants/breadcrumbs";
-import { RESERVED_SECTIONS, TAGS_SECTION } from "src/utils/constants/metadata";
+import {
+  REFUSED_NAMES,
+  RESERVED_SECTIONS,
+  TAGS_SECTION,
+} from "src/utils/constants/metadata";
 
 type Parts = NonNullable<BugsnagAdapterOptions<BugsnagLike>["ambient"]>;
 
@@ -21,6 +25,17 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
   const tags = new Set<string>();
   const contexts = new Set<string>();
   let generation = 0;
+  let holdsUser = false;
+
+  const mirrorUser = (user: AmbientSnapshot["user"]) => {
+    // Without one of Flare's own there is only the application's to clear.
+    if (user === null && !holdsUser) {
+      return;
+    }
+
+    holdsUser = user !== null;
+    sdk.setUser(user?.id, user?.email, user?.name);
+  };
 
   const mirrorTags = (next: AmbientSnapshot["tags"]) => {
     for (const key of tags) {
@@ -50,7 +65,7 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
     }
 
     for (const [name, context] of Object.entries(next)) {
-      if (RESERVED_SECTIONS.includes(name)) {
+      if (RESERVED_SECTIONS.includes(name) || REFUSED_NAMES.includes(name)) {
         continue;
       }
 
@@ -66,9 +81,7 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
       generation = snapshot.generation;
 
       if (parts.user === true) {
-        const { user } = snapshot;
-
-        sdk.setUser(user?.id, user?.email, user?.name);
+        mirrorUser(snapshot.user);
       }
 
       if (parts.tags === true) {
@@ -109,7 +122,7 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
     /** Takes back the user, tags and contexts that were mirrored. */
     clear: () => {
       if (parts.user === true) {
-        sdk.setUser(undefined, undefined, undefined);
+        mirrorUser(null);
       }
 
       if (parts.tags === true) {
