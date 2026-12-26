@@ -504,4 +504,16 @@ export const mutants = [
     replace: "    return [];",
     describes: "a nested __proto__ that Datadog Logs drops without a loss",
   },
+  {
+    file: "packages/adapters/sentry/src/utils/getPrototypeLosses.ts",
+    find: "      return getPrototypeLosses(nested, `${path}.${key}`);",
+    replace: "      return [];",
+    describes: "a nested __proto__ that Sentry drops without a loss",
+  },
+  {
+    file: "packages/adapters/bugsnag/src/bugsnag.ts",
+    find: '!isRefused(name) && Object.hasOwn(context, "__proto__")',
+    replace: "false",
+    describes: "a field named __proto__ that Bugsnag drops without a loss",
+  },
 ];
