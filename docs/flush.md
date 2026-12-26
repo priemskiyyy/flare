@@ -39,13 +39,13 @@ The timeout, two seconds by default, bounds the wait and nothing else. It cancel
 
 What `flushed` means depends on the provider:
 
-| Provider                        | A completed flush means                                                                      |
-| ------------------------------- | -------------------------------------------------------------------------------------------- |
-| Sentry in the browser           | The SDK emptied its in-memory queue onto the network.                                        |
-| Sentry in React Native          | The events were handed to the native SDK, which persists and sends them on its own schedule. |
-| PostHog on React Native         | The client sent its queue and PostHog answered for it.                                       |
-| OpenTelemetry with `forceFlush` | The provider's processors exported what they held.                                           |
-| every other adapter             | Nothing: there is no provider flush, and the result is `unsupported`.                        |
+| Provider                        | A completed flush means                                                                       |
+| ------------------------------- | --------------------------------------------------------------------------------------------- |
+| Sentry in the browser           | The SDK emptied its in-memory queue onto the network.                                         |
+| Sentry in React Native          | The events were handed to the native SDK, which persists and sends them on its own schedule.  |
+| PostHog on React Native         | The client sent its queue and PostHog answered for it. From version 5 on, only that it tried. |
+| OpenTelemetry with `forceFlush` | The provider's processors exported what they held.                                            |
+| every other adapter             | Nothing: there is no provider flush, and the result is `unsupported`.                         |
 
 ## When to flush
 

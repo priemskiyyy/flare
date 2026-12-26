@@ -1,5 +1,6 @@
 import { Flare } from "@priemskiyyy/flare";
 import * as Sentry from "@sentry/browser";
+import { resetSentryScopes } from "src/resetSentryScopes.fixture";
 import { sentry } from "src/sentry";
 import type { SentryAdapterOptions } from "src/types/SentryAdapterOptions";
 import { afterEach, expect, test } from "vitest";
@@ -9,8 +10,7 @@ const events: Sentry.Event[] = [];
 afterEach(async () => {
   events.length = 0;
   await Sentry.close();
-  Sentry.getIsolationScope().clear();
-  Sentry.getCurrentScope().clear();
+  resetSentryScopes();
 });
 
 const create = (

@@ -9,8 +9,8 @@ import { afterEach, expect, onTestFinished, test } from "vitest";
 
 afterEach(async () => {
   await Sentry.close();
-  Sentry.getIsolationScope().clear();
-  Sentry.getCurrentScope().clear();
+  // Sentry 11 has no `scope.clear` any more, and these tests write nothing but the user.
+  Sentry.getIsolationScope().setUser(null);
 });
 
 const handleAccepted = (response: ServerResponse) => {

@@ -47,11 +47,12 @@ Each exception is one `captureException` call, mapped as [`@priemskiyyy/flare-po
 
 ## Behavior
 
-- Versions: `posthog-react-native` 4.75 or later within 4.x, an optional peer dependency, typed structurally through `PostHogLike`.
+- Versions: `posthog-react-native` 4.75 to 5, an optional peer dependency, typed structurally through `PostHogLike`.
 - Initialization is yours. Flare never creates the client, identifies anyone or resets anything.
 - Evidence is `sdk-call-returned`, and there is no event id. `captureException` answers nothing: a disabled or opted-out client and `before_send` drop an event without saying so.
 - Queue and offline: the client keeps its queue in the storage it finds on the device, such as AsyncStorage or expo-file-system, so events are sent later, even after a restart. With `persistence: "memory"`, or with no storage, they live in memory only.
-- Flush: `flare.flush()` sends the client's queue and settles once PostHog answered for it. A refused batch is a `failed` flush. Flare bounds the wait.
+- Flush: `flare.flush()` sends the client's queue and settles once PostHog answered for it. A refused batch is a `failed` flush. Flare bounds the wait. With version 5, the client settles a flush also when it could not deliver and keeps the events for later, so `flushed` then means only that it tried. Listen to `on("error")` of the client for events it dropped.
+- With version 5, properties that are `null` are left off, also those of a report, and the receipt does not list them. PostHog drops an event whose distinct id is longer than 200 bytes, so do not use a long token as the user id.
 - Automatic capture is PostHog's own. Exceptions PostHog autocaptures never pass through Flare. Give each source one owner.
 - `native` is the client, fully typed, for everything Flare does not wrap, such as `identify` and feature flags. Calls made on it bypass Flare's routing, receipts and privacy.
 
@@ -61,7 +62,7 @@ The user is PostHog's person, which your application sets with `identify` and `r
 
 ## Tests
 
-Mapping and lifecycle tests use an in-process fake modelled on `posthog-react-native` 4.75 and `@posthog/core`, including a client that waits for its storage and attaches buffered steps only when none are passed. A typecheck-only contract assigns the real client to its structural type. The client never ran, on a device or anywhere else: delivery, storage and the native layer are not covered, and no event was sent to PostHog.
+Mapping and lifecycle tests use an in-process fake modelled on `posthog-react-native` 4.75, whose types 5.6 satisfies as well, and `@posthog/core`, including a client that waits for its storage and attaches buffered steps only when none are passed. A typecheck-only contract assigns the real client to its structural type. The client never ran, on a device or anywhere else: delivery, storage and the native layer are not covered, and no event was sent to PostHog.
 
 ## License
 

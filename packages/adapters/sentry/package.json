@@ -38,7 +38,7 @@
   },
   "peerDependencies": {
     "@priemskiyyy/flare": ">=0.1.0 <0.2",
-    "@sentry/browser": ">=8.0.0 <11",
+    "@sentry/browser": ">=8.0.0 <12",
     "@sentry/react-native": ">=6.0.0 <9"
   },
   "peerDependenciesMeta": {

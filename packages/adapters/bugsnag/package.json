@@ -37,8 +37,8 @@
   },
   "peerDependencies": {
     "@priemskiyyy/flare": ">=0.1.0 <0.2",
-    "@bugsnag/js": ">=7.20.0 <9",
-    "@bugsnag/react-native": ">=7.20.0 <9"
+    "@bugsnag/js": ">=7.20.0 <10",
+    "@bugsnag/react-native": ">=7.20.0 <10"
   },
   "peerDependenciesMeta": {
     "@bugsnag/js": {

@@ -1,12 +1,12 @@
 import { Flare } from "@priemskiyyy/flare";
 import * as Sentry from "@sentry/browser";
+import { resetSentryScopes } from "src/resetSentryScopes.fixture";
 import { sentry } from "src/sentry";
 import { afterEach, expect, test } from "vitest";
 
 afterEach(async () => {
   await Sentry.close();
-  Sentry.getIsolationScope().clear();
-  Sentry.getCurrentScope().clear();
+  resetSentryScopes();
 });
 
 test("the real SDK keeps a buffered report independent of the account mirrored at delivery", async () => {

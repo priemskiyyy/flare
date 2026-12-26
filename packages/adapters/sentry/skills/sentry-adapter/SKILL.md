@@ -43,7 +43,13 @@ import * as Sentry from "@sentry/browser";
 
 Sentry.init({
   dsn: "https://key@example.ingest.sentry.io/1",
-  sendDefaultPii: false,
+  // Sentry 11 collects all of this by itself unless it is told not to.
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: false,
+    httpBodies: [],
+  },
 });
 
 export const flare = new Flare({
@@ -58,10 +64,10 @@ flare.start();
 | `sdk`     | required | The initialized SDK's module namespace                                      |
 | `ambient` | all off  | `{ user, tags, contexts, breadcrumbs }` mirrored into Sentry's global scope |
 
-- `@sentry/browser` and `@sentry/react` 8 to 10 fit, and so does `@sentry/react-native` 6 to 8. On React Native, import `* as Sentry from "@sentry/react-native"` and nothing else changes.
+- `@sentry/browser` and `@sentry/react` 8 to 11 fit, and so does `@sentry/react-native` 6 to 8. On React Native, import `* as Sentry from "@sentry/react-native"` and nothing else changes.
 - The SDK is an optional peer dependency, so a browser bundle never pulls in the React Native SDK.
 - Each report is captured inside `Sentry.withScope`, with an event processor that runs after Sentry combines its scopes. It replaces the user with the report's own and merges the report's tags and contexts over what is on Sentry's scopes. It swaps Flare's breadcrumbs for the report's while keeping Sentry's own. Read [the event mapping](references/event-mapping.md) for each field.
-- Sentry's own integrations capture unhandled errors, unhandled rejections and native crashes, and those never pass through Flare: no routing, no receipt, no Flare redaction. Report handled errors through Flare and leave unhandled ones to Sentry, so each error has one owner. Harden what Sentry collects itself with `sendDefaultPii: false` and `beforeSend`.
+- Sentry's own integrations capture unhandled errors, unhandled rejections and native crashes, and those never pass through Flare: no routing, no receipt, no Flare redaction. Report handled errors through Flare and leave unhandled ones to Sentry, so each error has one owner. Harden what Sentry collects itself with `dataCollection` and `beforeSend`. Versions 8, 9 and the first releases of 10 have no `dataCollection`, and `sendDefaultPii: false` is their option; version 11 ignores `sendDefaultPii` and collects user info, cookies, headers and bodies by default.
 
 ## Core Patterns
 
