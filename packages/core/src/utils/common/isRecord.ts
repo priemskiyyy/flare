@@ -7,5 +7,10 @@ export const isRecord = (value: unknown): value is Record<string, unknown> => {
     return false;
   }
 
-  return !Array.isArray(value);
+  try {
+    return !Array.isArray(value);
+  } catch {
+    // A revoked proxy throws even here, and holds nothing that could be read.
+    return false;
+  }
 };

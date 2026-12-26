@@ -3,6 +3,7 @@ import type { MappingLoss } from "src/types/MappingLoss";
 import type { NormalizedError } from "src/types/NormalizedError";
 import type { NormalizedException } from "src/types/NormalizedException";
 import { isInstanceOf } from "src/utils/common/isInstanceOf";
+import { isReadableArray } from "src/utils/common/isReadableArray";
 import { sanitizeString } from "src/utils/internal/privacy/sanitizeString";
 
 type Origin = NormalizedException["origin"];
@@ -161,7 +162,7 @@ const collectAggregated = (
 
   const errors = readGuardedProperty(thrown, "errors");
 
-  if (!Array.isArray(errors)) {
+  if (!isReadableArray(errors)) {
     return [];
   }
 
