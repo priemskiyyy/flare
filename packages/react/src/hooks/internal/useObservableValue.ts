@@ -16,8 +16,9 @@ export const useObservableValue = <TValue>(
   getServerSnapshot: () => TValue,
   onChange?: (value: TValue) => void | Promise<unknown>,
 ) => {
-  const handleChange = useEffectEvent(() => {
-    if (typeof onChange !== "function") {
+  const handleChange = useEffectEvent((source: ObservableValue<TValue>) => {
+    // Between a commit and its effects, the previous source is still subscribed.
+    if (source !== value || typeof onChange !== "function") {
       return;
     }
 
@@ -42,7 +43,7 @@ export const useObservableValue = <TValue>(
 
     told.current = { source: value, current };
 
-    return handleChange();
+    return handleChange(value);
   });
 
   const hasOnChange = typeof onChange === "function";
@@ -53,7 +54,7 @@ export const useObservableValue = <TValue>(
       return;
     }
 
-    const unsubscribe = value.subscribe(() => handleChange());
+    const unsubscribe = value.subscribe(() => handleChange(value));
 
     // Not told by the store, so nothing else contains what the callback throws.
     const tellMissedChange = async () => {

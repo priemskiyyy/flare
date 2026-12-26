@@ -124,3 +124,31 @@ test("a callback that throws on a change it nearly missed does not disturb what 
   expect(reportError.mock.calls).toEqual([[failure]]);
   vi.unstubAllGlobals();
 });
+
+test("a change of the previous source, after the next one was rendered, tells the callback nothing", () => {
+  const first = createStore(1);
+  const second = createStore(10);
+  const onChange = vi.fn();
+
+  const { rerender } = renderHook(
+    ({ store }) => {
+      // It runs after the commit, while the old subscription still stands.
+      useLayoutEffect(() => {
+        if (store === second.store) {
+          first.set(2);
+        }
+      }, [store]);
+
+      return useObservableValue(store, () => 0, onChange);
+    },
+    { initialProps: { store: first.store } },
+  );
+
+  rerender({ store: second.store });
+
+  expect(onChange).not.toHaveBeenCalled();
+
+  act(() => second.set(11));
+
+  expect(onChange.mock.calls).toEqual([[11]]);
+});
