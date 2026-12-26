@@ -4,6 +4,7 @@ import type { MappingLoss } from "src/types/MappingLoss";
 import type { TagValue } from "src/types/TagValue";
 import { isRecord } from "src/utils/common/isRecord";
 import { isTagValue } from "src/utils/internal/intake/isTagValue";
+import { readOwnValues } from "src/utils/internal/intake/readOwnValues";
 import { sanitizeValue } from "src/utils/internal/privacy/sanitizeValue";
 import { validateDeclared } from "src/utils/internal/schema/validateDeclared";
 
@@ -16,7 +17,7 @@ export const prepareTags = (
   const accepted: [string, TagValue][] = [];
   const losses: MappingLoss[] = [];
 
-  for (const [key, raw] of Object.entries(tags)) {
+  for (const [key, raw] of readOwnValues(tags, "tags", losses)) {
     const validation = validateDeclared(declared, key, raw);
 
     if (!validation.valid || !isTagValue(validation.value)) {

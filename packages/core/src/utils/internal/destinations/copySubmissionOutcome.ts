@@ -1,9 +1,15 @@
 import type { DestinationOutcome } from "src/types/DestinationOutcome";
 import type { MappingLoss } from "src/types/MappingLoss";
+import type { SubmissionEvidence } from "src/types/SubmissionEvidence";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import { FlareError } from "src/utils/FlareError";
 
 const NO_LOSSES: readonly MappingLoss[] = Object.freeze([]);
+
+const isEvidence = (value: unknown): value is SubmissionEvidence =>
+  value === "sdk-call-returned" ||
+  value === "sdk-callback-completed" ||
+  value === "backend-acknowledged";
 
 const copyEvent = (event: { id: string } | null | undefined) => {
   if (event === undefined || event === null) {
@@ -26,7 +32,8 @@ const copyLosses = (losses: readonly MappingLoss[] | undefined) => {
 const INVALID_ANSWER = () =>
   new FlareError({
     code: "INVALID_ANSWER",
-    message: "The adapter answered submit with no status its contract allows.",
+    message:
+      "The adapter answered submit with no status its contract allows, or with submitted and no evidence.",
   });
 
 /**
@@ -45,6 +52,11 @@ export const copySubmissionOutcome = (
 
   if (result.status === "submitted") {
     const { evidence, event, losses } = result;
+
+    // Without it the receipt would claim something nobody vouches for.
+    if (!isEvidence(evidence)) {
+      throw INVALID_ANSWER();
+    }
 
     return {
       status: "submitted",

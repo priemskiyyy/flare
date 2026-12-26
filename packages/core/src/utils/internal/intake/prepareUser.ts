@@ -27,10 +27,11 @@ const INVALID: PreparedUser = Object.freeze({
 
 /** Redacts and bounds a user. The scrubber never rewrites identity fields. */
 export const prepareUser = (
-  user: FlareUser | null,
+  user: FlareUser | null | undefined,
   policy: PrivacyPolicy,
 ): PreparedUser => {
-  if (user === null) {
+  // JavaScript passes `session?.user`. Refusing it would keep the previous account.
+  if (user === null || user === undefined) {
     return SIGNED_OUT;
   }
 

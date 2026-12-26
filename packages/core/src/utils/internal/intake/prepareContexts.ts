@@ -2,6 +2,7 @@ import type { FlareSchema } from "src/types/FlareSchema";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { isRecord } from "src/utils/common/isRecord";
+import { readOwnValues } from "src/utils/internal/intake/readOwnValues";
 import { sanitizeValue } from "src/utils/internal/privacy/sanitizeValue";
 import { validateDeclared } from "src/utils/internal/schema/validateDeclared";
 
@@ -17,7 +18,7 @@ export const prepareContexts = (
   const value: [string, Record<string, unknown>][] = [];
   const losses: MappingLoss[] = [];
 
-  for (const [name, raw] of Object.entries(contexts)) {
+  for (const [name, raw] of readOwnValues(contexts, "contexts", losses)) {
     const path = `contexts.${name}`;
     const validation = validateDeclared(declared, name, raw);
 

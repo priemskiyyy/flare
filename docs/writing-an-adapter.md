@@ -121,7 +121,7 @@ A submitted result needs only `status` and `evidence`. Return `event: { id }` wh
 | `failed`        | The attempt failed.                                                           |
 | `indeterminate` | With `ambiguous`, when you cannot tell whether it went out.                   |
 
-An answer the contract does not allow is a failure with a `FlareError` whose code is `INVALID_ANSWER`: an `open` without a `submit` function fails the start, a result with an unknown status fails the outcome, and a flush that answers anything but `flushed`, `timeout` or `failed` fails the flush.
+An answer the contract does not allow is a failure with a `FlareError` whose code is `INVALID_ANSWER`: an `open` without a `submit` function fails the start, a result with an unknown status, or `submitted` without `evidence`, fails the outcome, and a flush that answers anything but `flushed`, `timeout` or `failed` fails the flush.
 
 **Respect the signal.** `submit` receives an `AbortSignal` that fires at the deadline and on disposal. Pass it to whatever can be cancelled. `flush` receives what is left of the caller's timeout, and a signal that fires when it passes.
 

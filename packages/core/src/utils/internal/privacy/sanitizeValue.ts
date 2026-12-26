@@ -32,8 +32,35 @@ const spendBudget = (walk: Walk, cost: number) => {
 
 type Constructor = abstract new (...parameters: never[]) => object;
 
+// A Date of another realm, such as an iframe, is no instance of this one. The
+// native method knows any Date, and throws for everything else. Ordinary
+// objects are told apart first, because a throw for each of them is slow.
+const isDate = (value: object) => {
+  if (isInstanceOf(value, Date)) {
+    return true;
+  }
+
+  try {
+    const prototype: unknown = Object.getPrototypeOf(value);
+
+    if (
+      prototype === null ||
+      prototype === Object.prototype ||
+      prototype === Array.prototype
+    ) {
+      return false;
+    }
+
+    Date.prototype.getTime.call(value);
+
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 // The native method, so a subclass cannot run its own code here.
-const describeDate = (date: Date) => {
+const describeDate = (date: object) => {
   try {
     return Date.prototype.toISOString.call(date);
   } catch {
@@ -249,7 +276,7 @@ const sanitizeContainer = (
   path: string,
   depth: number,
 ) => {
-  if (isInstanceOf(value, Date)) {
+  if (isDate(value)) {
     return describeDate(value);
   }
 

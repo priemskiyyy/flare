@@ -534,4 +534,43 @@ export const mutants = [
     replace: "",
     describes: "the password of a database in a text",
   },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "      this.#dedupe.forgetKey({ generation, key: entry.key });",
+    replace: "",
+    describes: "a dedupe key used up by a report that never went out",
+  },
+  {
+    file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
+    find: "    if (generation === this.#generation) {\n      this.#keys.delete(key);\n    }",
+    replace:
+      "    if (generation !== null) {\n      this.#keys.delete(key);\n    }",
+    describes:
+      "a key of the next account freed by a report of the previous one",
+  },
+  {
+    file: "packages/core/src/utils/internal/intake/readOwnValues.ts",
+    find: "values.push([key, descriptor.value]);",
+    replace:
+      "values.push([key, Reflect.get(record, key)]);\n    losses.length = 0;",
+    describes: "losses of tags forgotten on the way",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/copySubmissionOutcome.ts",
+    find: "if (!isEvidence(evidence)) {",
+    replace: "if (false) {",
+    describes: "submitted without evidence",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: "    Date.prototype.getTime.call(value);\n\n    return true;",
+    replace: "    return false;",
+    describes: "a date of an iframe that is lost",
+  },
+  {
+    file: "packages/core/src/utils/internal/intake/prepareUser.ts",
+    find: "user === null || user === undefined",
+    replace: "user === null",
+    describes: "user(undefined) that keeps the previous account",
+  },
 ];

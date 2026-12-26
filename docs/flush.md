@@ -21,9 +21,11 @@ Calling `start()` again is safe. It retries only the destinations whose start fa
 ```ts
 const result = await flare.flush({ timeout: 1500 });
 
-result.drained; // true when everything accepted before the call has an outcome
+result.drained; // true when every destination is ready and has settled what it accepted before the call
 result.destinations.sentry; // { status: "flushed" }
 ```
+
+`drained` is false as long as one destination is not ready, also when no report waits for it. Read `destinations` to see which one.
 
 The timeout, two seconds by default, bounds the wait and nothing else. It cancels nothing, and it proves nothing about delivery. Reports captured after the call do not extend the wait. A provider's own flush gets what is left of the timeout, not all of it again. `flush` never throws: a timeout outside 0 to 2147483647 ms is clamped into that range. Unlike Flare's other timers, a pending flush keeps a Node process alive, because its caller is waiting for it.
 

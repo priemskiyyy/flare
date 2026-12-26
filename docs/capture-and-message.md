@@ -62,7 +62,7 @@ Reading a hostile value is contained. A getter that throws, a `Proxy` that throw
 
 ## Duplicates
 
-The same error object is often caught twice, once where it happened and once in an error boundary. Flare drops the second report of the same object to the same destination when it arrives within one second.
+The same error object is often caught twice, once where it happened and once in an error boundary. Flare drops the second report of the same object to the same destination when it arrives within one second. The second counts from the report that went out, not from the last repeat, so an error that is thrown again and again is reported once per second and not once forever.
 
 When the failure has no stable object, name it:
 
@@ -70,7 +70,7 @@ When the failure has no stable object, name it:
 flare.capture(new Error("Socket closed"), { dedupe: { key: "socket-closed" } });
 ```
 
-A key is remembered per destination and per signed-in account, so a repeat after an account switch is reported again. Unlike the same-object check, a key has no time window: it stays remembered until 100 newer keys push it out, so use a key for a failure you want reported once, not once a second.
+A key is remembered per destination and per signed-in account, so a repeat after an account switch is reported again. Unlike the same-object check, a key has no time window: it stays remembered until 100 newer keys push it out, so use a key for a failure you want reported once, not once a second. A report that was dropped while it still waited for its destination does not count, and the next one with its key is sent.
 
 A dropped duplicate is visible on its receipt as `dropped` with the reason `deduped`. The `dedupe` option sets `window`, the same-object window in milliseconds, 1000 by default, where `0` turns that check off:
 

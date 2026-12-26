@@ -32,9 +32,12 @@ type Accepted = {
   settle: (outcome: DestinationOutcome) => void;
 };
 
-type Entry = Accepted & { done: ReturnType<typeof createDeferred<void>> };
+type Entry = Accepted & {
+  key: string | null;
+  done: ReturnType<typeof createDeferred<void>>;
+};
 
-/** What identifies a capture for dedupe. It is read on arrival and never retained. */
+/** What identifies a capture for dedupe. The thrown value is read on arrival and never retained. */
 type Occurrence = { key: string | null; thrown: unknown };
 
 type Buffered = Entry & { acceptedAt: number };
@@ -211,7 +214,7 @@ export class DestinationRuntime<TNative = unknown> {
 
   /** Takes one report, unless this destination was already sent the same occurrence. */
   accept = (accepted: Accepted, { key, thrown }: Occurrence) => {
-    const entry = { ...accepted, done: createDeferred<void>() };
+    const entry = { ...accepted, key, done: createDeferred<void>() };
 
     this.#unsettled.add(entry);
 
@@ -464,7 +467,7 @@ export class DestinationRuntime<TNative = unknown> {
       const pushedOut = this.#buffer.shift();
 
       if (pushedOut !== undefined) {
-        this.#settle(pushedOut, {
+        this.#discard(pushedOut, {
           status: "dropped",
           reason: "buffer-overflow",
         });
@@ -526,7 +529,7 @@ export class DestinationRuntime<TNative = unknown> {
       }
 
       this.#buffer.shift();
-      this.#settle(oldest, outcome);
+      this.#discard(oldest, outcome);
     }
 
     this.#scheduleExpiry();
@@ -648,6 +651,17 @@ export class DestinationRuntime<TNative = unknown> {
 
     clearTimeout(flight.timer);
     this.#settle(flight.entry, outcome);
+  }
+
+  // It was never handed over, so it must not hold back the next one with its key.
+  #discard(entry: Entry, outcome: DestinationOutcome) {
+    if (entry.key !== null) {
+      const { generation } = entry.report.identity;
+
+      this.#dedupe.forgetKey({ generation, key: entry.key });
+    }
+
+    this.#settle(entry, outcome);
   }
 
   #settle(entry: Entry, outcome: DestinationOutcome) {

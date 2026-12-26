@@ -87,7 +87,7 @@ const stepArbitrary: fc.Arbitrary<Step> = fc.oneof(
     arbitrary: fc.record({
       op: fc.constant("wait"),
       // One before, at, and long after the limits.
-      ms: fc.constantFrom(1, 1_000, 4_999, 5_000, 59_999, 60_000),
+      ms: fc.constantFrom(1, 600, 1_000, 4_999, 5_000, 59_999, 60_000),
     }),
   },
   {
@@ -149,8 +149,7 @@ oracleProperty({
     statement: `${LAWS.arrivals}. ${LAWS.receipts}.`,
     authority:
       "docs/receipts.md, docs/routing.md, docs/identity.md, docs/flush.md and docs/capture-and-message.md",
-    limits:
-      "One thing happens after the other. The same object is never thrown again a little after a repeat, because the docs do not say from which of the two the second counts.",
+    limits: "One thing happens after the other.",
   },
   owns: [
     "src/utils/Flare.ts",
@@ -239,6 +238,10 @@ oracleProperty({
           { op: "user", account: "ada" },
           { op: "wait", ms: 1_000 },
           capture({ error: 0 }),
+          capture({ error: 0 }),
+          { op: "wait", ms: 600 },
+          capture({ error: 0 }),
+          { op: "wait", ms: 600 },
           capture({ error: 0 }),
           capture({ key: "socket" }),
           { op: "wait", ms: 60_000 },

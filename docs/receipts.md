@@ -61,7 +61,7 @@ if (status.state === "settled") {
 
 `indeterminate` is the honest answer when a destination did not respond in time or was disposed mid-flight. The report may already be on its way, so treating it as failed would produce duplicates.
 
-A `failed` outcome's `error` is what the adapter threw or answered, exactly as it was. When an adapter answers with something its contract does not allow, such as an unknown status, the error is a `FlareError` with the code `INVALID_ANSWER`. An answer is copied field by field before it is published, so nothing an adapter adds beyond its status's own fields ever reaches a receipt.
+A `failed` outcome's `error` is what the adapter threw or answered, exactly as it was. When an adapter answers with something its contract does not allow, such as an unknown status or `submitted` without `evidence`, the error is a `FlareError` with the code `INVALID_ANSWER`. An answer is copied field by field before it is published, so nothing an adapter adds beyond its status's own fields ever reaches a receipt.
 
 ## Evidence
 
