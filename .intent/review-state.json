@@ -203,23 +203,23 @@
       ]
     },
     "skill:packages/react/skills/react-flare/SKILL.md": {
-      "fingerprint": "93b2dde698fd3126d373012f5f790a938215086330c57a0b001b53c09d7b3484",
+      "fingerprint": "6a54c0871d84bc5ac0c0fc4de723e33a08ce43524b24f642b566cadd35f42c12",
       "snapshot": {
         "docs/react.md": "46f6f0cf8a2da73dd6f06e156aaec8df42095b1d4d55854aa4e8cfad5ca7d5c6",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "packages/react/skills/react-flare/SKILL.md": "3709cc92c80a5d914a25946297708f632817a7d08ee57c4faf19c062c3a85ea0",
         "packages/react/src/components/FlareErrorBoundary.tsx": "adac8b5d78f9f35af3928e822e2c5724e560b634416b4bd14b40e14da475637e",
         "packages/react/src/context/FlareProvider.tsx": "a36f4f3119e6baf91e1c9d168f9242445e255238ebda348f33426add15783995",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "0695537616de3d38e2d456f07e3a6ae1c3148f78f3e24cad4035d63b69f62f60",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "79e66238d104e124c34b3d93354d9fc92b109491c7681cb4c42ee929a77033b6",
         "packages/react/src/hooks/useDestinationStatus.ts": "d6a2ce8fad5934ce777630dac3d13b98be50c32d40ed2bf2fa55ced944908fd0",
         "packages/react/src/hooks/useFlare.ts": "39b18349f228d639dc6894785af6a86de27f6ed29fb8de94ed0b51de3c854302",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
       "outcome": "no-change",
-      "reason": "only the library version",
+      "reason": "the skill promises nothing about a late change of the previous destination",
       "evidence": [
-        "Changed: packages/react/skills/react-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: packages/react/src/hooks/internal/useObservableValue.ts at 3048603cc01404788a2cee67694d46b1e78a4630"
       ]
     },
     "skill:packages/solid/skills/solid-flare/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9c88bbf4224b615fe9831f8ac69ee61bc5abc4e1061f3f6a38f373b6ef0efa22",
+      "fingerprint": "bed3b34a12e3842e276099672e33e76e55d4657524be40b515d2c95bb08b6f16",
       "snapshot": {
         "_artifacts/domain_map.yaml": "02db05d30d4e73e54f1f0d3cca3718bdfb302b4b60f65c4547608fd8024703ba",
         "_artifacts/skill_spec.md": "97c37c0bdae8743407f67b71f2668d101029760db3f129c1917fa487f38e593c",
@@ -381,7 +381,7 @@
         "packages/react/skills/react-flare/SKILL.md": "3709cc92c80a5d914a25946297708f632817a7d08ee57c4faf19c062c3a85ea0",
         "packages/react/src/components/FlareErrorBoundary.tsx": "adac8b5d78f9f35af3928e822e2c5724e560b634416b4bd14b40e14da475637e",
         "packages/react/src/context/FlareProvider.tsx": "a36f4f3119e6baf91e1c9d168f9242445e255238ebda348f33426add15783995",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "0695537616de3d38e2d456f07e3a6ae1c3148f78f3e24cad4035d63b69f62f60",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "79e66238d104e124c34b3d93354d9fc92b109491c7681cb4c42ee929a77033b6",
         "packages/react/src/hooks/useDestinationStatus.ts": "d6a2ce8fad5934ce777630dac3d13b98be50c32d40ed2bf2fa55ced944908fd0",
         "packages/react/src/hooks/useFlare.ts": "39b18349f228d639dc6894785af6a86de27f6ed29fb8de94ed0b51de3c854302",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52",
@@ -410,11 +410,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
       "outcome": "no-change",
-      "reason": "only the library version",
+      "reason": "the skill promises nothing about a late change of the previous destination",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/posthog/skills/posthog-adapter/SKILL.md, packages/adapters/sentry/skills/sentry-adapter/SKILL.md, packages/core/skills/flare-runtime/SKILL.md, packages/core/skills/identity-and-metadata/SKILL.md, packages/core/skills/privacy-and-routing/SKILL.md, packages/core/skills/report-errors/SKILL.md, packages/core/skills/test-error-reporting/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/flare-devtools/SKILL.md, packages/react/skills/react-flare/SKILL.md, packages/solid/skills/solid-flare/SKILL.md, packages/svelte/skills/svelte-flare/SKILL.md, packages/vue/skills/vue-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: packages/react/src/hooks/internal/useObservableValue.ts at 3048603cc01404788a2cee67694d46b1e78a4630"
       ]
     },
     "source:packages/vue/README.md": {
@@ -540,15 +540,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "b0ab2e89b4295703d5a20ad57120539a9fa343e8c5edc2aeef2d177bd908b455",
+      "fingerprint": "19435cd952029d6849c01c9e1c41b5a32ebf09fabdc2108be56db83d1fcd224e",
       "snapshot": {
-        "CHANGELOG.md": "710e2794b5b4542a2c4bdf2b04ca0ae4e643cb2138c16652ad00b1dca71ad19e"
+        "CHANGELOG.md": "01ab12b1d81c7c2b842e7ae9eb858e145b4eb14653b8190c03295a3ad05b7ef6"
       },
-      "head": "f3628a4b99bb9a28bbc04fc25aea18f7d044ab0d",
+      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
       "outcome": "no-change",
-      "reason": "changelog only",
+      "reason": "the skill promises nothing about a late change of the previous destination",
       "evidence": [
-        "Changed: CHANGELOG.md at f3628a4b99bb9a28bbc04fc25aea18f7d044ab0d"
+        "Changed: CHANGELOG.md at 3048603cc01404788a2cee67694d46b1e78a4630"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -612,15 +612,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "109d65824be6efe42b1fa593b92114fd4f289f3b582b1fb27509595d828cc3c4",
+      "fingerprint": "36700c9543ce9b99bfe8086a51ee32c2c31bf5b9e62d30f99a4ad7386eaa39f5",
       "snapshot": {
-        "docs/verification.md": "c9bc8a58be3ce267b8b4bce860ff1cdd46a4acfe88608fd21a7789f251f00952"
+        "docs/verification.md": "8e416eb05ba6ae61972fe50966c760e1ccec505e67f765dc6ed72f8528551178"
       },
-      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
-      "outcome": "updated",
-      "reason": "sentry-adapter: version 11 and its data collection",
+      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
+      "outcome": "no-change",
+      "reason": "the skill promises nothing about a late change of the previous destination",
       "evidence": [
-        "Changed: docs/verification.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
+        "Changed: docs/verification.md at 3048603cc01404788a2cee67694d46b1e78a4630"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -4680,15 +4680,15 @@
       ]
     },
     "source:packages/react/src/hooks/internal/useObservableValue.test.tsx": {
-      "fingerprint": "3daca8c994d2160c8c5d077b508707f70ac30bbe7fb26a1123dbe4c7330a6728",
+      "fingerprint": "ededb6cd8611b64f6cdb9b66c9e0cdb891ff9ce4ad4b8d4146c8a174aa9c4728",
       "snapshot": {
-        "packages/react/src/hooks/internal/useObservableValue.test.tsx": "e07bc7a14f470564689f6573a99798f5810e9591f1f30d058e7b3cde19ef1c62"
+        "packages/react/src/hooks/internal/useObservableValue.test.tsx": "4ea3d0eecffe7bed93ce5b15038a712b4d163d625d1f681a7b1391c738fcf179"
       },
-      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
       "outcome": "no-change",
-      "reason": "a type annotation, a contained callback and one more planted mistake",
+      "reason": "the skill promises nothing about a late change of the previous destination",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.test.tsx at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
+        "Changed: packages/react/src/hooks/internal/useObservableValue.test.tsx at 3048603cc01404788a2cee67694d46b1e78a4630"
       ]
     },
     "source:packages/react/src/hooks/useFlareStatus.ts": {
@@ -5028,15 +5028,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "d5b071e9b608e128fc3ebd4b71637c92f7c7ca9cec7a75242534116706fdfc04",
+      "fingerprint": "e60486213a14aa51971bf5cdf70672b5313956a543bca6b72428b7c58308e373",
       "snapshot": {
-        "scripts/mutants.mjs": "a13a894297a1868e7c1554e8d2ee0abd30168983f5881f1f71795fb26815799d"
+        "scripts/mutants.mjs": "e719603ba91d363baf3d0ef65d075e6dbed42080acb06328c3e01e22cbdc6402"
       },
-      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
       "outcome": "no-change",
-      "reason": "a type annotation, a contained callback and one more planted mistake",
+      "reason": "the skill promises nothing about a late change of the previous destination",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
+        "Changed: scripts/mutants.mjs at 3048603cc01404788a2cee67694d46b1e78a4630"
       ]
     },
     "source:scripts/mutate.config.mjs": {

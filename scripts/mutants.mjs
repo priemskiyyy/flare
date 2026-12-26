@@ -632,4 +632,10 @@ export const mutants = [
     replace: "",
     describes: "a loss where Sentry has no limit",
   },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "source !== value || ",
+    replace: "",
+    describes: "a React callback told about a destination it left",
+  },
 ];

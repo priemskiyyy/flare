@@ -39,7 +39,7 @@
 ## @priemskiyyy/flare-react 0.2.0 - Unreleased
 
 - An `onError` that throws keeps the fallback, and what it threw goes to `reportError`, or to the console where the platform has none.
-- A status callback is told about a change between the first render and its effect, once, also in Strict Mode.
+- A status callback is told about a change between the first render and its effect, once, also in Strict Mode. After a switch to another destination, a late change of the previous one no longer reaches it.
 - Requires `@priemskiyyy/flare` 0.2.
 
 ## @priemskiyyy/flare-react 0.1.1 - 2026-12-14
