@@ -604,7 +604,7 @@ export const mutants = [
   },
   {
     file: "packages/react/src/hooks/internal/useObservableValue.ts",
-    find: "    handleSubscribed();\n",
+    find: "    tellMissedChange().catch(reportCallbackError);\n",
     replace: "",
     describes: "a React callback that misses a change before its effect",
   },

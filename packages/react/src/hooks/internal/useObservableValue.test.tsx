@@ -96,3 +96,31 @@ test("the state the component was first rendered with is no change", () => {
 
   expect(onChange).not.toHaveBeenCalled();
 });
+
+test("a callback that throws on a change it nearly missed does not disturb what React renders", async () => {
+  const { store, set } = createStore(1);
+  const failure = new Error("the callback failed");
+  const reportError = vi.fn();
+
+  vi.stubGlobal("reportError", reportError);
+
+  const { result } = renderHook(() => {
+    useLayoutEffect(() => {
+      set(2);
+    }, []);
+
+    return useObservableValue(
+      store,
+      () => 0,
+      () => {
+        throw failure;
+      },
+    );
+  });
+
+  await Promise.resolve();
+
+  expect(result.current).toBe(2);
+  expect(reportError.mock.calls).toEqual([[failure]]);
+  vi.unstubAllGlobals();
+});

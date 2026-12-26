@@ -22,6 +22,13 @@ export type FlareErrorBoundaryProps = ParentProps<{
   }) => void;
 }>;
 
+// An element such as `<Show>` is a function too, one that Solid keeps calling.
+// It has no parameters, which is how Solid itself tells the two apart.
+const isElement = (
+  fallback: FlareErrorBoundaryProps["fallback"],
+): fallback is JSX.Element =>
+  typeof fallback !== "function" || fallback.length === 0;
+
 /**
  * Reports an error caught by Solid's `ErrorBoundary` in the tree below it, and
  * renders a fallback. Solid has no component stack, so the report carries only
@@ -56,9 +63,7 @@ export const FlareErrorBoundary = (props: FlareErrorBoundaryProps) => {
       }
     }
 
-    // An element such as `<Show>` is a function too, one that Solid keeps
-    // calling. It has no parameters, which is how Solid itself tells the two apart.
-    if (typeof fallback !== "function" || fallback.length === 0) {
+    if (isElement(fallback)) {
       return fallback;
     }
 

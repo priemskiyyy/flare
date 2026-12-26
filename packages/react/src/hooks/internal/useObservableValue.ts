@@ -1,5 +1,6 @@
 import type { ObservableValue } from "@priemskiyyy/flare";
 import { useEffect, useEffectEvent, useRef, useSyncExternalStore } from "react";
+import { reportCallbackError } from "src/components/internal/reportCallbackError";
 
 /**
  * Reads an external snapshot and optionally observes subsequent changes with the latest callback.
@@ -54,7 +55,12 @@ export const useObservableValue = <TValue>(
 
     const unsubscribe = value.subscribe(() => handleChange());
 
-    handleSubscribed();
+    // Not told by the store, so nothing else contains what the callback throws.
+    const tellMissedChange = async () => {
+      await handleSubscribed();
+    };
+
+    tellMissedChange().catch(reportCallbackError);
 
     return unsubscribe;
   }, [value, hasOnChange]);
