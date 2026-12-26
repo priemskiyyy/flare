@@ -47,11 +47,11 @@ Crashlytics is initialized by the native Firebase SDK, never from JavaScript, so
 | Flare           | Crashlytics                                                                       |
 | --------------- | --------------------------------------------------------------------------------- |
 | exception       | `recordError` with an `Error` rebuilt from the sanitized name, message and stack  |
-| cause chain     | `cause` on the rebuilt errors                                                     |
+| cause chain     | not sent: the SDK hands over one message and its frames. Listed as a loss         |
 | message         | skipped as `unsupported-report-kind`. Crashlytics records errors and nothing else |
 | everything else | not sent with the report, and listed on the receipt as a loss                     |
 
-Losses, each with the reason `unsupported`: `identity.user`, `tags`, `contexts`, `breadcrumbs`, `operation`, `exception.aggregated`, and `level` when it is not `error`, since whatever is recorded is a non-fatal. A report that carries none of these has no losses.
+Losses, each with the reason `unsupported`: `identity.user`, `tags`, `contexts`, `breadcrumbs`, `operation`, `exception.causes`, `exception.aggregated`, and `level` when it is not `error`, since whatever is recorded is a non-fatal. A report that carries none of these has no losses.
 
 The adapter never sets the global user id or keys around a `recordError` call to imitate per-report data. That state is global, so it would leak into every other report and into crashes Crashlytics captures by itself. The losses stay listed even with the ambient integration on, because what Crashlytics attaches then is its global state, not this report's.
 
