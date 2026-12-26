@@ -642,3 +642,34 @@ test("tags count for the size of a report, and the longest are shed last of all 
     report?.losses.filter(({ path }) => path.startsWith("tags.")).length,
   ).toBeGreaterThan(200);
 });
+
+test("without a scrub of its own, no token, link or address of a database carries its secret out", () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+
+  flare.start();
+  flare.breadcrumb("fetch https://api.test/?token=s3cret-crumb");
+  flare.capture(new Error("connect postgres://admin:s3cret-cause@db.test"), {
+    contexts: { request: { header: "Bearer s3cret-context" } },
+    operation: "load https://api.test/?api_key=s3cret-operation",
+  });
+
+  expect(mock.submissions).toHaveLength(1);
+  expect(JSON.stringify(mock.submissions)).not.toContain("s3cret");
+});
+
+test("a scrub of the application replaces the default one", () => {
+  const mock = createMockAdapter();
+
+  const flare = new Flare({
+    destinations: { primary: mock.adapter },
+    privacy: { scrub: (text) => text },
+  });
+
+  flare.start();
+  flare.message("load https://api.test/?token=mine");
+
+  expect(mock.submissions[0]?.report).toMatchObject({
+    message: "load https://api.test/?token=mine",
+  });
+});

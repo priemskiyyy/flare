@@ -17,7 +17,7 @@ const flare = new Flare({
     console: console(),
   },
   defaults: { to: ["backend"] },
-  privacy: { redact: (key) => isSensitiveKey(key) || key === "iban" },
+  privacy: { redact: (key) => isSensitiveKey(key) || key === "birthday" },
   timeout: 3_000,
   rateLimits: { perMinute: 60 },
 });
@@ -30,7 +30,7 @@ const flare = new Flare({
 | `defaults.to`                        | every destination               | Where a report goes: a list of names, or a function of `{ report }` that returns one. A report's own `to` replaces it. See [routing](routing.md). |
 | `defaults.tags`, `defaults.contexts` | none                            | Tags and contexts every report carries, across account changes. A report's own are merged over them.                                              |
 | `privacy.redact`                     | `isSensitiveKey`                | Decides which values are replaced with `[Redacted]`. See [privacy](privacy.md).                                                                   |
-| `privacy.scrub`                      | none                            | Rewrites free text.                                                                                                                               |
+| `privacy.scrub`                      | `scrubSecrets`                  | Rewrites free text.                                                                                                                               |
 | `privacy.limits`                     | see [bounds](privacy.md#bounds) | Bounds on every report's size.                                                                                                                    |
 | `buffer.capacity`                    | 30                              | Reports each destination holds until it is ready.                                                                                                 |
 | `buffer.maxAge`                      | 60000                           | How long a report may wait there.                                                                                                                 |

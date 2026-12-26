@@ -82,7 +82,7 @@ Flare reports errors through one runtime that owns normalization, redaction, acc
 | --- | ----------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
 | 1   | A custom `redact` that drops the defaults                   | CRITICAL | docs/privacy.md#redacting-by-key                                 |
 | 2   | Sending through `native` to get around redaction or routing | CRITICAL | docs/privacy.md#what-flare-cannot-protect, docs/native-access.md |
-| 3   | Secrets in free text expected to be redacted                | HIGH     | docs/privacy.md#scrubbing-text                                   |
+| 3   | Personal data in free text expected to be redacted          | HIGH     | docs/privacy.md#scrubbing-text                                   |
 | 4   | Data in names                                               | HIGH     | docs/privacy.md#scrubbing-text                                   |
 | 5   | Expecting `to` to merge with or be limited by `defaults.to` | HIGH     | docs/routing.md#choosing-destinations                            |
 | 6   | A redactor or scrubber that can throw                       | MEDIUM   | docs/privacy.md#when-redaction-or-scrubbing-fails                |

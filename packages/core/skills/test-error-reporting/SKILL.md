@@ -39,7 +39,7 @@ export const createFlare = <TDestinations extends Destinations>(
 ) =>
   new Flare({
     destinations,
-    privacy: { redact: (key) => isSensitiveKey(key) || key === "iban" },
+    privacy: { redact: (key) => isSensitiveKey(key) || key === "birthday" },
   });
 ```
 
