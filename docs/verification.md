@@ -58,6 +58,8 @@ These were confirmed by reading the installed SDK source:
 - On iOS and Android, Bugsnag stores the user on the phone and starts the next launch with it, unless `persistUser` is off. It does not do so with metadata. Sentry reads its stored scope only for an event about the launch before, and Crashlytics keeps the user id and keys for one session. A reload of the JavaScript ends no session, so the native state of all three stays.
 - React Native Firebase 26 exposes the modular API that the Crashlytics adapter calls.
 - `@sentry/react-native` 8 has no `isInitialized`, and its `flush` takes no timeout. Its `withScope` logs an error thrown inside the callback and answers `undefined`, which the adapter reports as `failed`.
+- On React Native, Sentry's scope hands each tag to the native SDK as text, and a value of `undefined` as the text `undefined`. No call removes a native tag, so that is what a native crash shows for a tag that Flare's mirror removed.
+- React Native Firebase gives each error to `stacktrace-js`, which refuses one with an empty stack, and drops what it refuses without a word. A rebuilt error therefore always has a stack, and a test runs the installed parser.
 - posthog-js assigns a caller's properties over the exception's own, and merges them over its persisted properties and the distinct id on that event only. It attaches the exception steps it buffered only when the caller passes none, and clears them after a capture. The installed SDK test covers this.
 - posthog-react-native defers a capture until the client has loaded its storage, and its distinct id is empty until then. A `$groups` property on a capture registers groups on the client itself.
 - Datadog RUM merges its global context over an error's own attributes, skips the key `__proto__` at any depth, follows `cause` ten levels deep, and keeps up to 500 calls made before `init` in a buffer of its own.
@@ -107,7 +109,7 @@ The laws of the core are checked in three more ways, all in `packages/core/src/l
 - Every short order of actions is played with one more action from inside each callback Flare has.
 - Late, wrong and missing answers race with a flush, an account switch and the end.
 
-`pnpm test:mutation` plants 77 mistakes in the core, the adapters, the bindings and the Trace bridge, one at a time, and fails when no test notices one. `pnpm attack` runs all of this at length. It needs [Bun](https://bun.sh) for the races.
+`pnpm test:mutation` plants 82 mistakes in the core, the adapters, the bindings and the Trace bridge, one at a time, and fails when no test notices one. `pnpm attack` runs all of this at length. It needs [Bun](https://bun.sh) for the races.
 
 Continuous integration runs the mutations, a short attack on each change and a long one each night. It runs the examples in Chromium, the type checks, the linters, the unit tests on two Node and React versions and on one version each of Vue, Solid and Svelte, the provider transport tests, the collector tests in their own workflow, the packed-consumer check and the documentation checks.
 
