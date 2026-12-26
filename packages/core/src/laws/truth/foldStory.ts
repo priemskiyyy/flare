@@ -11,6 +11,7 @@ const NAMES: DestinationName[] = ["quick", "slow", "broken"];
 
 /** What the story configures. The timeout and the age are the defaults of Flare. */
 export const CAPACITY = 2;
+
 const MAX_AGE = 60_000;
 const TIMEOUT = 5_000;
 const SAME_ERROR = 1_000;

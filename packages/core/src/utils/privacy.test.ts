@@ -477,3 +477,111 @@ test("schema inputs are transformed once before every metadata layer is retained
 
   flare.dispose();
 });
+
+test("the losses of a hostile object do not push a report past totalSize", () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+
+  const rows = Array.from({ length: 50 }, () =>
+    Array.from({ length: 50 }, () =>
+      Array.from({ length: 10 }, () => new Map()),
+    ),
+  );
+
+  flare.start();
+  flare.message("boom", { contexts: { table: { rows } } });
+
+  const report = mock.submissions[0]?.report;
+
+  expect(report?.contexts).toEqual({});
+  expect(
+    JSON.stringify(report).length,
+    'docs/privacy.md: "Every report is bounded, so a huge or hostile object cannot exhaust memory or exceed a provider\'s limits." totalSize: "the serialized size of a whole report, in characters", 200000 by default.',
+  ).toBeLessThanOrEqual(200_000 + 1_000);
+});
+
+test("a URL spends the size budget like the string it becomes", () => {
+  const address = `https://example.com/${"a".repeat(1_880)}`;
+
+  const captureThree = (value: unknown) => {
+    const mock = createMockAdapter();
+
+    const flare = new Flare({
+      destinations: { primary: mock.adapter },
+      privacy: { limits: { totalSize: 5_000 } },
+    });
+
+    flare.start();
+    flare.message("boom", {
+      contexts: { page: { first: value, second: value, third: value } },
+    });
+
+    return mock.submissions[0]?.report.contexts;
+  };
+
+  const expected = {
+    page: { first: address, second: address, third: "[Size limit]" },
+  };
+
+  expect(captureThree(address)).toEqual(expected);
+  expect(
+    captureThree(new URL(address)),
+    'docs/privacy.md: "A URL becomes its text, scrubbed and bounded like any string", and "past totalSize [a value becomes] [Size limit]".',
+  ).toEqual(expected);
+});
+
+test("a symbol's text is scrubbed and bounded like any other string", () => {
+  const mock = createMockAdapter();
+
+  const flare = new Flare({
+    destinations: { primary: mock.adapter },
+    privacy: {
+      scrub: (text) => text.replace("ada@example.com", "[email]"),
+      limits: { stringLength: 100 },
+    },
+  });
+
+  flare.start();
+  flare.message("boom", {
+    contexts: {
+      owner: {
+        key: Symbol("ada@example.com"),
+        long: Symbol("x".repeat(500)),
+      },
+    },
+  });
+
+  const owner = mock.submissions[0]?.report.contexts["owner"];
+
+  expect(
+    JSON.stringify(owner),
+    'docs/privacy.md: "a bigint or a symbol becomes its string", and scrub "runs on [...] every string value in tags, contexts and breadcrumb data".',
+  ).not.toContain("ada@example.com");
+  expect(
+    String(owner?.["long"]).length,
+    'docs/privacy.md: stringLength bounds "any string value".',
+  ).toBeLessThanOrEqual(100);
+});
+
+test("diagnostics never carry a breadcrumb's name before it was scrubbed", () => {
+  const flare = new Flare({
+    destinations: { primary: createMockAdapter().adapter },
+    privacy: {
+      scrub: (text) => text.replace("ada@example.com", "[email]"),
+      limits: { stringLength: 50 },
+    },
+  });
+
+  const events: unknown[] = [];
+
+  flare.diagnostics.events.subscribe((event) => {
+    events.push(event);
+  });
+  flare.breadcrumb("Opened ada@example.com", { note: "n".repeat(51) });
+
+  expect(events).toHaveLength(1);
+  expect(
+    JSON.stringify(events),
+    'docs/privacy.md: "Nothing unsanitized is ever [...] written to diagnostics", and scrub "runs on [...] breadcrumb names".',
+  ).not.toContain("ada@example.com");
+});

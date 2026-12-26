@@ -1,6 +1,6 @@
+import { CAPACITY } from "src/laws/truth/foldStory";
 import type { Moment } from "src/laws/types/Life";
 import type { Account, DestinationName, Step } from "src/laws/types/Step";
-import { CAPACITY } from "src/laws/truth/foldStory";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockSubmission } from "src/mock/createMockAdapter";
 import type { DestinationOutcome } from "src/types/DestinationOutcome";

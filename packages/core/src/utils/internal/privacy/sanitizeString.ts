@@ -1,5 +1,6 @@
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { MappingLoss } from "src/types/MappingLoss";
+import { observeRejection } from "src/utils/common/observeRejection";
 import { FlareError } from "src/utils/FlareError";
 
 const scrubText = (
@@ -32,6 +33,8 @@ export const sanitizeString = (
   const value = scrubText(text, path, scrub);
 
   if (typeof value !== "string") {
+    observeRejection(value);
+
     throw new FlareError({
       code: "INVALID_CONFIGURATION",
       message: "The scrub option must return a string.",
