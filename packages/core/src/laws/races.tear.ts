@@ -4,6 +4,7 @@ import { ManualTime } from "src/laws/ManualTime.fixture";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockFlush, MockSubmission } from "src/mock/createMockAdapter";
 import type { Receipt } from "src/types/Receipt";
+import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { Flare } from "src/utils/Flare";
 import { FlareError } from "src/utils/FlareError";
 
@@ -103,7 +104,7 @@ const createApp = () => {
       submission.fail(new Error("refused"));
     } else {
       // What an adapter in JavaScript can say.
-      submission.settle(JSON.parse('{"status":"perhaps"}'));
+      Reflect.apply(submission.settle, undefined, [{ status: "perhaps" }]);
     }
   };
 
@@ -173,9 +174,11 @@ const createApp = () => {
       }
     } else if (act.op === "pass") {
       time.pass(act.ms);
-    } else {
+    } else if (act.op === "dispose") {
       isDisposed = true;
       flare.dispose();
+    } else {
+      assertUnreachable(act);
     }
   };
 

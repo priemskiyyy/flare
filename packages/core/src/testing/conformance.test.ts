@@ -74,8 +74,8 @@ const getConformanceFailures = async (createAdapter: () => ReporterAdapter) => {
   for (const { name, run } of registered) {
     try {
       await run();
-    } catch {
-      failures.push(name);
+    } catch (error) {
+      failures.push(`${name}: ${String(error)}`);
     }
   }
 

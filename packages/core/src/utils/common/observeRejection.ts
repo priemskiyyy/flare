@@ -6,5 +6,7 @@ export const observeRejection = (answer: unknown) => {
     return;
   }
 
-  Promise.resolve(answer).catch(() => {});
+  Promise.resolve(answer).catch(() => {
+    // Whoever asked has gone on without the answer already.
+  });
 };

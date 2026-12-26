@@ -24,15 +24,13 @@ const createReactNativeFirebase = () => {
   const sdk = {
     getCrashlytics: () => instance,
     recordError: (_instance: typeof instance, error: Error) => {
-      Promise.resolve([{ file: "app.js:1:1" }])
-        .then((frames) => {
-          recorded.push({
-            error: { message: error.message, frames },
-            userId: native.userId,
-            attributes: { ...native.attributes },
-          });
-        })
-        .catch(() => {});
+      Promise.resolve([{ file: "app.js:1:1" }]).then((frames) => {
+        recorded.push({
+          error: { message: error.message, frames },
+          userId: native.userId,
+          attributes: { ...native.attributes },
+        });
+      });
     },
     log: () => {},
     setAttributes: async (

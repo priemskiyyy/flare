@@ -93,7 +93,7 @@ The laws of the core are checked in three more ways, all in `packages/core/src/l
 
 `pnpm test:mutation` plants 75 mistakes in the core, the adapters, the bindings and the Trace bridge, one at a time, and fails when no test notices one. `pnpm attack` runs all of this at length. It needs [Bun](https://bun.sh) for the races.
 
-Continuous integration runs the mutations, a short attack on each change and a long one each night, the examples in Chromium, the type checks, the linters, the unit tests on two Node and React versions and on one version each of Vue, Solid and Svelte, the provider transport tests, the collector tests in their own workflow, the packed-consumer check and the documentation checks.
+Continuous integration runs the mutations, a short attack on each change and a long one each night. It runs the examples in Chromium, the type checks, the linters, the unit tests on two Node and React versions and on one version each of Vue, Solid and Svelte, the provider transport tests, the collector tests in their own workflow, the packed-consumer check and the documentation checks.
 
 ## Checking it yourself
 

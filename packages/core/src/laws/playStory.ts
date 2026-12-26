@@ -7,6 +7,7 @@ import type { DestinationOutcome } from "src/types/DestinationOutcome";
 import type { FlareScope } from "src/types/FlareScope";
 import type { Receipt } from "src/types/Receipt";
 import type { ReceiptStatus } from "src/types/ReceiptStatus";
+import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { Flare } from "src/utils/Flare";
 
 const describeOutcome = (outcome: DestinationOutcome | null | undefined) => {
@@ -57,7 +58,8 @@ export const playStory = async ({ steps, passTime, now }: StoryOptions) => {
     }),
   };
 
-  const flare = new Flare({
+  // Typed by any name, because a caller in JavaScript can name what is not there.
+  const flare: Flare = new Flare({
     destinations: {
       quick: mocks.quick.adapter,
       slow: mocks.slow.adapter,
@@ -112,8 +114,7 @@ export const playStory = async ({ steps, passTime, now }: StoryOptions) => {
       const { to, key, error } = step;
 
       const options = {
-        // A caller in JavaScript can name what is not there.
-        ...(to === undefined ? {} : { to: JSON.parse(JSON.stringify(to)) }),
+        ...(to === undefined ? {} : { to }),
         ...(key === null ? {} : { dedupe: { key } }),
       };
 
@@ -140,8 +141,10 @@ export const playStory = async ({ steps, passTime, now }: StoryOptions) => {
           next.fail(new Error("refused"));
         }
       }
-    } else {
+    } else if (step.op === "dispose") {
       flare.dispose();
+    } else {
+      assertUnreachable(step);
     }
   };
 

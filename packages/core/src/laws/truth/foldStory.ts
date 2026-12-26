@@ -1,5 +1,6 @@
 import type { Arrival, Moment } from "src/laws/types/Life";
 import type { Account, DestinationName, Step } from "src/laws/types/Step";
+import { assertUnreachable } from "src/utils/common/assertUnreachable";
 
 /*
  * What Flare promises, as one loop over the story. It is written from the docs: routing.md says who
@@ -255,7 +256,7 @@ export const foldStory = (steps: Step[]): Moment[] => {
       tag = step.value;
     } else if (step.op === "crumb") {
       crumbs = [...crumbs, step.name];
-    } else {
+    } else if (step.op === "dispose") {
       isDisposed = true;
 
       for (const [name, place] of places) {
@@ -267,6 +268,8 @@ export const foldStory = (steps: Step[]): Moment[] => {
           settle(arrival.report, name, "indeterminate: disposed");
         }
       }
+    } else {
+      assertUnreachable(step);
     }
   };
 
