@@ -22,6 +22,11 @@ export const createMirror = (
         return;
       }
 
+      // Nobody is signed in to Flare, so the user there is the application's own.
+      if (snapshot.user === null && !wroteUser) {
+        return;
+      }
+
       sdk.setUser(snapshot.user === null ? null : { id: snapshot.user.id });
       wroteUser = snapshot.user !== null;
     },
