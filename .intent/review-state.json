@@ -459,9 +459,7 @@
       "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
-      "evidence": [
-        "pnpm verify:snippets and pnpm check pass."
-      ]
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
     },
     "source:scripts/snippets/src/Application.d.ts": {
       "fingerprint": "e03f43729b254cacf87f5f6c8ab80dcebb1194bd94e5f99556b0ced437e46a4d",
@@ -471,9 +469,7 @@
       "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
-      "evidence": [
-        "pnpm verify:snippets and pnpm check pass."
-      ]
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
     },
     "source:scripts/snippets/src/Cart.d.ts": {
       "fingerprint": "95f4b6ca7d7f70ce783901aa1b0cfbad20dee19519924dc934e4ae892822b534",
@@ -483,9 +479,7 @@
       "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
-      "evidence": [
-        "pnpm verify:snippets and pnpm check pass."
-      ]
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
     },
     "source:scripts/snippets/src/api.d.ts": {
       "fingerprint": "05a30f7f2604d086b04f9058bd58a3d73eed1bccd78961273c1935ffc4b088a6",
@@ -495,9 +489,7 @@
       "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
-      "evidence": [
-        "pnpm verify:snippets and pnpm check pass."
-      ]
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
     },
     "source:scripts/snippets/src/flare.d.ts": {
       "fingerprint": "03f9b95a93e0587296dec308a053b646c797cca1b5f59a924a0543f7f7487559",
@@ -507,9 +499,7 @@
       "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
-      "evidence": [
-        "pnpm verify:snippets and pnpm check pass."
-      ]
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
     },
     "source:scripts/snippets/write-adapter.d.ts": {
       "fingerprint": "25783ea702992ec9f630ca7aeb81deb9d2cc355b2b2e374fcef244dc6a588b0d",
@@ -531,9 +521,7 @@
       "head": "81bb8b10efd75b8e828f111e65e2c00c109b2126",
       "outcome": "no-change",
       "reason": "Snippet verifier tooling: pnpm verify:snippets now compiles the skill examples against the built packages, and no skill guidance describes it.",
-      "evidence": [
-        "pnpm verify:snippets and pnpm check pass."
-      ]
+      "evidence": ["pnpm verify:snippets and pnpm check pass."]
     },
     "source:vitest.config.ts": {
       "fingerprint": "e3a9d9cdf65cdb2b25927800b63ba677c500e7e54e132d5659e159f5843ef6f3",
