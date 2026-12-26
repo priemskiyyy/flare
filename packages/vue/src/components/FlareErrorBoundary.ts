@@ -53,14 +53,17 @@ export const FlareErrorBoundary = defineComponent(
   ) => {
     const flare = useFlareContext("FlareErrorBoundary");
     const caught = shallowRef<{ error: unknown } | null>(null);
+    // Not the same as having caught one: siblings can fail before the fallback is rendered, and on a server it never is.
+    let isFallbackRendered = false;
 
     const handleReset = () => {
+      isFallbackRendered = false;
       caught.value = null;
     };
 
     onErrorCaptured((error, _instance, info) => {
       // The fallback failed too. That is the parent's to handle, as in React.
-      if (caught.value !== null) {
+      if (isFallbackRendered) {
         return true;
       }
 
@@ -86,6 +89,8 @@ export const FlareErrorBoundary = defineComponent(
       if (current === null) {
         return slots.default?.();
       }
+
+      isFallbackRendered = true;
 
       return slots.fallback?.({ error: current.error, reset: handleReset });
     };
