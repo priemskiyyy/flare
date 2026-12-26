@@ -1,11 +1,10 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import { useFlare } from "@priemskiyyy/flare-solid";
-import { Show, createSignal, onCleanup } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
+import { Show, createSignal, onCleanup } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 const UPLOAD_DURATION = 3_000;

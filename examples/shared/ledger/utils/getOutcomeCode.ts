@@ -1,5 +1,4 @@
 import type { DestinationOutcome } from "@priemskiyyy/flare";
-
 import { assertUnreachable } from "examples/shared/ledger/utils/assertUnreachable";
 
 /** The name Flare's API gives an outcome's evidence or reason, to look up in the docs. */

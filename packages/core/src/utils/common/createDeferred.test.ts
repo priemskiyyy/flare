@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { createDeferred } from "src/utils/common/createDeferred";
+import { expect, test } from "vitest";
 
 const macrotask = () => new Promise((resolve) => setTimeout(resolve, 0));
 

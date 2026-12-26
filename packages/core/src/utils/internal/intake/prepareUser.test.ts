@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { prepareUser } from "src/utils/internal/intake/prepareUser";
+import { expect, test, vi } from "vitest";
 
 const policy: PrivacyPolicy = {
   redact: () => false,

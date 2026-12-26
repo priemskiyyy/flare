@@ -1,7 +1,7 @@
+import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { MappingLoss } from "src/types/MappingLoss";
 import type { NormalizedError } from "src/types/NormalizedError";
 import type { NormalizedException } from "src/types/NormalizedException";
-import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import { isInstanceOf } from "src/utils/common/isInstanceOf";
 import { sanitizeString } from "src/utils/internal/privacy/sanitizeString";
 

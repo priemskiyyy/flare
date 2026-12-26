@@ -1,5 +1,4 @@
 import type { FlareStatus } from "@priemskiyyy/flare";
-
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { useFlare } from "src/primitives/useFlare";
 

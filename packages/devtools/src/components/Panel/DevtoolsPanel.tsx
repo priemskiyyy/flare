@@ -1,5 +1,4 @@
 import type { FlareSnapshot } from "@priemskiyyy/flare";
-
 import { Inspector } from "src/components/Inspector";
 import { PanelControls } from "src/components/Panel/PanelControls";
 import { ResizeHandle } from "src/components/Panel/ResizeHandle";

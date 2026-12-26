@@ -1,5 +1,4 @@
 import type { Accessor } from "solid-js";
-
 import type { PanelPosition } from "src/types/PanelPosition";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 

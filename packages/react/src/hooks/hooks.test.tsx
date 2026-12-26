@@ -5,12 +5,11 @@ import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { StrictMode } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { FlareProvider } from "src/context/FlareProvider";
 import { useDestinationStatus } from "src/hooks/useDestinationStatus";
 import { useFlare } from "src/hooks/useFlare";
 import { useFlareStatus } from "src/hooks/useFlareStatus";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

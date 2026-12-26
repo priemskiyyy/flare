@@ -21,7 +21,6 @@ import prohibitDuotone from "@phosphor-icons/core/duotone/prohibit-duotone.svg?u
 import pulse from "@phosphor-icons/core/duotone/pulse-duotone.svg?url";
 import signOut from "@phosphor-icons/core/duotone/sign-out-duotone.svg?url";
 import terminal from "@phosphor-icons/core/duotone/terminal-duotone.svg?url";
-
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import type { OutcomeStatus } from "examples/shared/ledger/types/OutcomeStatus";
 

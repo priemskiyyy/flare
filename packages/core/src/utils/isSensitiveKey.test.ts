@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
+import { expect, test } from "vitest";
 
 test.each([
   "accessToken",

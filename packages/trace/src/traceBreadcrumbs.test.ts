@@ -1,9 +1,8 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { expect, test, vi } from "vitest";
-
 import { traceBreadcrumbs } from "src/traceBreadcrumbs";
 import { fakeTraceSource } from "src/traceSource.fixture";
+import { expect, test, vi } from "vitest";
 
 type Events = {
   "checkout.started": { cartId: string; total: number; email: string };

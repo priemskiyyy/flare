@@ -5,7 +5,6 @@ import type {
   SanitizedReport,
   SubmissionResult,
 } from "@priemskiyyy/flare";
-
 import type { BugsnagAdapterOptions } from "src/types/BugsnagAdapterOptions";
 import type { BugsnagLike } from "src/types/BugsnagLike";
 import { applyReportToEvent } from "src/utils/applyReportToEvent";

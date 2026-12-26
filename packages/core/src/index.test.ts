@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import * as api from "src/index";
 import * as mock from "src/mock";
 import * as testing from "src/testing";
+import { expect, test, vi } from "vitest";
 
 test("the package exposes the runtime, its errors and the default redaction, and no internals", () => {
   expect(Object.keys(api).sort()).toEqual([

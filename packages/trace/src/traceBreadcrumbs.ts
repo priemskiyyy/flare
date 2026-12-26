@@ -65,7 +65,6 @@ export const traceBreadcrumbs = <TEvents extends Record<string, unknown>>({
       flare.breadcrumb(breadcrumb.name, breadcrumb.data, { timestamp });
     } catch {
       // A failing mapper costs only this breadcrumb, never the source's dispatch.
-      return;
     }
   };
 

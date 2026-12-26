@@ -1,5 +1,5 @@
-import type { MappingLoss } from "src/types/MappingLoss";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
+import type { MappingLoss } from "src/types/MappingLoss";
 import { isInstanceOf } from "src/utils/common/isInstanceOf";
 import { REDACTED } from "src/utils/constants/privacy";
 import { sanitizeString } from "src/utils/internal/privacy/sanitizeString";
@@ -51,7 +51,7 @@ const describeUrl = (url: URL) => {
 
 // These keep their content outside their own properties, where a copy would
 // find an empty object, so only their kind is kept.
-const OPAQUE_BUILT_INS: ReadonlyArray<readonly [Constructor, string]> = [
+const OPAQUE_BUILT_INS: readonly (readonly [Constructor, string])[] = [
   [Map, "[Map]"],
   [Set, "[Set]"],
   [WeakMap, "[WeakMap]"],
@@ -87,7 +87,7 @@ const describeOpaqueBuiltIn = (value: object) => {
 
 const readObjectDescriptors = (value: object, limit: number) => {
   try {
-    const entries: Array<[string, PropertyDescriptor]> = [];
+    const entries: [string, PropertyDescriptor][] = [];
 
     // Retain a snapshot before scrubbing, without copying every input descriptor.
     for (const key of Reflect.ownKeys(value)) {
@@ -215,7 +215,7 @@ const sanitizeObject = (
     recordTruncation(walk, path);
   }
 
-  const entries: Array<[string, unknown]> = [];
+  const entries: [string, unknown][] = [];
 
   for (const [key, descriptor] of descriptors.entries) {
     if (!spendBudget(walk, key.length)) {

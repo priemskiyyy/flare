@@ -1,10 +1,9 @@
 import type { DestinationStatus } from "@priemskiyyy/flare";
-import { toValue } from "vue";
-import type { MaybeRefOrGetter } from "vue";
-
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useFlare } from "src/composables/useFlare";
 import type { RegisteredDestinationName } from "src/types/Register";
+import type { MaybeRefOrGetter } from "vue";
+import { toValue } from "vue";
 
 const IDLE_DESTINATION_STATUS = { state: "idle" } satisfies DestinationStatus;
 

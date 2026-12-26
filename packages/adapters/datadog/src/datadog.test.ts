@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { datadog } from "src/datadog";
 import { fakeDatadogRum } from "src/fakeDatadogRum.fixture";
+import { expect, test } from "vitest";
 
 const create = (fake = fakeDatadogRum()) => {
   const flare = new Flare({

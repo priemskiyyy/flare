@@ -68,7 +68,7 @@ const describeError = (error: Error) => {
     field.message = "Empty message";
   }
 
-  const causes: Array<{ type: string; message: string }> = [];
+  const causes: { type: string; message: string }[] = [];
   let current = error.cause;
 
   while (current instanceof Error && causes.length < 10) {

@@ -2,11 +2,10 @@ import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { FlareProvider } from "@priemskiyyy/flare-vue";
 import { mount } from "@vue/test-utils";
+import { FlareDevtools } from "src/vue";
 import { afterEach, expect, test, vi } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
 import { renderToString } from "vue/server-renderer";
-
-import { FlareDevtools } from "src/vue";
 
 afterEach(() => {
   localStorage.clear();

@@ -1,6 +1,6 @@
 import type { FlareSchema } from "src/types/FlareSchema";
-import type { MappingLoss } from "src/types/MappingLoss";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
+import type { MappingLoss } from "src/types/MappingLoss";
 import type { TagValue } from "src/types/TagValue";
 import { isRecord } from "src/utils/common/isRecord";
 import { isTagValue } from "src/utils/internal/intake/isTagValue";
@@ -13,7 +13,7 @@ export const prepareTags = (
   declared: FlareSchema["tags"],
   policy: PrivacyPolicy,
 ): { value: Record<string, TagValue>; losses: MappingLoss[] } => {
-  const accepted: Array<[string, TagValue]> = [];
+  const accepted: [string, TagValue][] = [];
   const losses: MappingLoss[] = [];
 
   for (const [key, raw] of Object.entries(tags)) {
@@ -28,7 +28,7 @@ export const prepareTags = (
   }
 
   const sanitized = sanitizeValue(Object.fromEntries(accepted), "tags", policy);
-  const value: Array<[string, TagValue]> = [];
+  const value: [string, TagValue][] = [];
 
   if (isRecord(sanitized.value)) {
     for (const [key, tag] of Object.entries(sanitized.value)) {

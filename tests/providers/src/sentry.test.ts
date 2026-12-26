@@ -1,12 +1,11 @@
+import type { ServerResponse } from "node:http";
 import { Flare } from "@priemskiyyy/flare";
 import { sentry } from "@priemskiyyy/flare-sentry";
 import * as Sentry from "@sentry/browser";
-import type { ServerResponse } from "node:http";
-import { afterEach, expect, onTestFinished, test } from "vitest";
-
 import { readField } from "src/readField";
 import { startReceiver } from "src/startReceiver";
 import type { ReceivedRequest } from "src/types/ReceivedRequest";
+import { afterEach, expect, onTestFinished, test } from "vitest";
 
 afterEach(async () => {
   await Sentry.close();

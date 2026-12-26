@@ -1,13 +1,12 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import { useFlare } from "@priemskiyyy/flare-react";
 import type { RegisteredDestinationName } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { useState } from "react";
-import { ScrollView, StyleSheet } from "react-native";
-
 import { INITIAL_ACCOUNT } from "examples/shared/ledger/constants/accounts";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 import type { TrackedReceipt } from "examples/shared/ledger/types/TrackedReceipt";
+import type React from "react";
+import { useState } from "react";
+import { ScrollView, StyleSheet } from "react-native";
 import { AccountSwitcher } from "src/components/AccountSwitcher/AccountSwitcher";
 import { AttachmentUpload } from "src/components/AttachmentUpload/AttachmentUpload";
 import { Header } from "src/components/Header/Header";

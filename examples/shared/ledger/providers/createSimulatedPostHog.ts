@@ -1,5 +1,4 @@
 import type { PostHogLike } from "@priemskiyyy/flare-posthog";
-
 import { formatError } from "examples/shared/ledger/formatting/formatError";
 import type { ProviderEvent } from "examples/shared/ledger/types/ProviderEvent";
 import { createEventLog } from "examples/shared/ledger/utils/createEventLog";

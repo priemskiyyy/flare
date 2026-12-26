@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { crashlytics } from "src/crashlytics";
 import { fakeCrashlytics } from "src/fakeCrashlytics.fixture";
+import { expect, test } from "vitest";
 
 const create = (fake = fakeCrashlytics()) => {
   const flare = new Flare({

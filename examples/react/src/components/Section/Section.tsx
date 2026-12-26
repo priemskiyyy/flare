@@ -1,7 +1,6 @@
 import { Lightbulb } from "@phosphor-icons/react";
 import type React from "react";
 import type { ReactNode } from "react";
-
 import type { SectionId } from "src/types/SectionId";
 import { SECTIONS } from "src/utils/constants/sections";
 

@@ -1,7 +1,6 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { Flare } from "src/utils/Flare";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -87,13 +86,11 @@ test("a destination forgets an explicit dedupe key only once 100 newer ones push
 });
 
 test("a capture made from inside an adapter's submit is refused, so a feedback loop cannot start", async () => {
-  const receipts: Array<
-    ReturnType<
-      Flare<{
-        primary: ReturnType<typeof createMockAdapter>["adapter"];
-      }>["capture"]
-    >
-  > = [];
+  const receipts: ReturnType<
+    Flare<{
+      primary: ReturnType<typeof createMockAdapter>["adapter"];
+    }>["capture"]
+  >[] = [];
 
   const mock = createMockAdapter({
     onSubmit: () => {

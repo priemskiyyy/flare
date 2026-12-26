@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatCounters } from "src/formatting/formatCounters";
+import { expect, test } from "vitest";
 
 test("the header counts the identity, the breadcrumbs and the pending receipts", () => {
   expect(

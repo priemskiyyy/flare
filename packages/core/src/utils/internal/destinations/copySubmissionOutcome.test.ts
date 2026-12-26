@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { MappingLoss } from "src/types/MappingLoss";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import { copySubmissionOutcome } from "src/utils/internal/destinations/copySubmissionOutcome";
+import { expect, test } from "vitest";
 
 test("a submitted result without an event or losses publishes null and an empty list", () => {
   expect(

@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { datadog } from "src/datadog";
 import { fakeDdRum } from "src/fakeDdRum.fixture";
+import { expect, test } from "vitest";
 
 const CAPTURED_AT = Date.UTC(2026, 8, 23, 12, 0, 0);
 

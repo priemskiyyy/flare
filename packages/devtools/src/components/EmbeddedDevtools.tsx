@@ -1,6 +1,5 @@
 import { createSignal } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { Inspector } from "src/components/Inspector";
 import { useRecording } from "src/hooks/useRecording";
 import { embeddedStyles, styles } from "src/styles";

@@ -1,7 +1,7 @@
 import type { Breadcrumb } from "src/types/Breadcrumb";
 import type { FlareSchema } from "src/types/FlareSchema";
-import type { MappingLoss } from "src/types/MappingLoss";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
+import type { MappingLoss } from "src/types/MappingLoss";
 import { isRecord } from "src/utils/common/isRecord";
 import { sanitizeString } from "src/utils/internal/privacy/sanitizeString";
 import { sanitizeValue } from "src/utils/internal/privacy/sanitizeValue";

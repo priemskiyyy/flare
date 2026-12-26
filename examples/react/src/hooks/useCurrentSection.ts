@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import type { SectionId } from "src/types/SectionId";
 import { SECTION_IDS } from "src/utils/constants/sections";
 

@@ -1,12 +1,11 @@
 import type { CaptureOptions, Receipt } from "@priemskiyyy/flare";
-import { defineComponent, onErrorCaptured, shallowRef } from "vue";
-import type { SetupContext, SlotsType, VNodeChild } from "vue";
-
 import { useFlareContext } from "src/composables/internal/useFlareContext";
 import type {
   RegisteredDestinationName,
   RegisteredSchema,
 } from "src/types/Register";
+import { defineComponent, onErrorCaptured, shallowRef } from "vue";
+import type { SetupContext, SlotsType, VNodeChild } from "vue";
 
 export type FlareErrorBoundaryProps = {
   /** Options for the report the boundary makes, such as tags, a level or `to`. */

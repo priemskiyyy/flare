@@ -2,17 +2,16 @@ import { Flare } from "@priemskiyyy/flare";
 import type { DestinationStatus, FlareStatus } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { mount } from "@vue/test-utils";
-import { afterEach, expect, test, vi } from "vitest";
-import { defineComponent, h, nextTick, shallowRef } from "vue";
-
 import {
   FlareProvider,
   useDestinationStatus,
   useFlare,
   useFlareStatus,
 } from "src/index";
+import { afterEach, expect, test, vi } from "vitest";
+import { defineComponent, h, nextTick, shallowRef } from "vue";
 
-const cleanups: Array<() => void> = [];
+const cleanups: (() => void)[] = [];
 
 afterEach(() => {
   for (const cleanup of cleanups.splice(0).reverse()) {

@@ -1,8 +1,6 @@
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
 import { fireEvent, screen, within } from "@testing-library/dom";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import {
   createFlare,
   getEventTypes,
@@ -11,6 +9,7 @@ import {
   waitForPluginPane,
 } from "src/embedded.fixture";
 import { flareDevtoolsPlugin } from "src/flareDevtoolsPlugin";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
   stubResizeObserver();

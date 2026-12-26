@@ -1,8 +1,5 @@
 import type { DestinationOutcome } from "@priemskiyyy/flare";
 import { useDestinationStatus } from "@priemskiyyy/flare-solid";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { DESTINATION_GUIDES } from "examples/shared/ledger/constants/destinations";
 import {
   DESTINATION_STATUS_LABELS,
@@ -18,6 +15,8 @@ import {
 } from "examples/shared/ui/constants/icons";
 import { OUTCOME_TONES } from "examples/shared/ui/constants/tones";
 import { CODE_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 

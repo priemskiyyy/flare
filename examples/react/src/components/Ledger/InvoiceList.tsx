@@ -1,9 +1,8 @@
 import type { Receipt } from "@priemskiyyy/flare";
-import type React from "react";
-
 import { INVOICES } from "examples/shared/ledger/constants/invoices";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
+import type React from "react";
 import { InvoiceRow } from "src/components/Ledger/InvoiceRow";
 
 type InvoiceListProps = {

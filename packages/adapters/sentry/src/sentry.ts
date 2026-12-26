@@ -4,7 +4,6 @@ import type {
   ReporterAdapter,
   SanitizedReport,
 } from "@priemskiyyy/flare";
-
 import type { SentryAdapterOptions } from "src/types/SentryAdapterOptions";
 import type { SentryLike } from "src/types/SentryLike";
 import { applyReportToEvent } from "src/utils/applyReportToEvent";

@@ -45,12 +45,12 @@ export const fakeSentry = ({
 
   const processors = new WeakMap<
     ScopeData,
-    Array<(event: SentryEventLike) => SentryEventLike>
+    ((event: SentryEventLike) => SentryEventLike)[]
   >();
 
   const events: CapturedEvent[] = [];
 
-  const calls: { init: number; flush: Array<number | undefined> } = {
+  const calls: { init: number; flush: (number | undefined)[] } = {
     init: 0,
     flush: [],
   };

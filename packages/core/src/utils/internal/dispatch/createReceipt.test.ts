@@ -1,7 +1,6 @@
-import { expect, test, vi } from "vitest";
-
 import type { DestinationOutcome } from "src/types/DestinationOutcome";
 import { createReceipt } from "src/utils/internal/dispatch/createReceipt";
+import { expect, test, vi } from "vitest";
 
 const submitted: DestinationOutcome = {
   status: "submitted",

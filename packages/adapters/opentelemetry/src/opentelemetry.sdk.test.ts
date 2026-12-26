@@ -4,9 +4,8 @@ import {
   SimpleLogRecordProcessor,
 } from "@opentelemetry/sdk-logs";
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { opentelemetry } from "src/opentelemetry";
+import { expect, test } from "vitest";
 
 const CAPTURED_AT = Date.UTC(2026, 8, 23, 12, 0, 0);
 

@@ -1,9 +1,8 @@
-import { expect, test, vi } from "vitest";
-
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { sanitizeValue } from "src/utils/internal/privacy/sanitizeValue";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
+import { expect, test, vi } from "vitest";
 
 const policy = (overrides: Partial<PrivacyPolicy> = {}): PrivacyPolicy => ({
   redact: () => false,

@@ -1,6 +1,4 @@
 import { fireEvent, within } from "@testing-library/dom";
-import { afterEach, expect, test, vi } from "vitest";
-
 import {
   createFlare,
   getDevtoolsHost,
@@ -8,6 +6,7 @@ import {
   macrotask,
 } from "src/embedded.fixture";
 import { FlareDevtoolsPanel } from "src/FlareDevtoolsPanel";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

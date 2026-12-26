@@ -182,7 +182,7 @@ try {
     assert(!packed.files.some((file) => file.path.startsWith("src/")));
     assert(
       !packed.files.some((file) =>
-        /\.(test|fixture|contracts)\./.test(file.path),
+        /\.(?:test|fixture|contracts)\./.test(file.path),
       ),
     );
 

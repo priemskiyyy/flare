@@ -1,11 +1,10 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MappingLoss } from "src/types/MappingLoss";
 import type { Receipt } from "src/types/Receipt";
 import type { StandardSchema } from "src/types/StandardSchema";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import { Flare } from "src/utils/Flare";
+import { afterEach, expect, test, vi } from "vitest";
 
 // Accepts only "upload", from any string, so a test can type an invalid value.
 const uploadArea: StandardSchema<string, "upload"> = {

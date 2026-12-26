@@ -1,7 +1,7 @@
-import type { MappingLoss } from "src/types/MappingLoss";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { ReportPayload } from "src/types/internal/ReportPayload";
 import type { ReportSource } from "src/types/internal/ReportSource";
+import type { MappingLoss } from "src/types/MappingLoss";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { sanitizeString } from "src/utils/internal/privacy/sanitizeString";
 import { normalizeException } from "src/utils/internal/report/normalizeException";

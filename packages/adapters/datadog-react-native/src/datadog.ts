@@ -3,7 +3,6 @@ import type {
   ReporterAdapter,
   SanitizedReport,
 } from "@priemskiyyy/flare";
-
 import type { DatadogAdapterOptions } from "src/types/DatadogAdapterOptions";
 import type { DdRumLike } from "src/types/DdRumLike";
 import { CUSTOM_SOURCE, FLARE_ATTRIBUTE } from "src/utils/constants/attributes";

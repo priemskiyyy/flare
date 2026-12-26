@@ -1,8 +1,7 @@
-import type React from "react";
-
 import { describeTimelineEntry } from "examples/shared/ledger/formatting/describeTimelineEntry";
 import { formatClockTime } from "examples/shared/ledger/formatting/formatClockTime";
 import type { TimelineEntry } from "examples/shared/ledger/types/TimelineEntry";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type TimelineRowProps = { entry: TimelineEntry };

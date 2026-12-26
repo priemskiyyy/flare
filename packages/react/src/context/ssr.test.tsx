@@ -4,12 +4,11 @@ import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { FlareErrorBoundary } from "src/components/FlareErrorBoundary";
 import { FlareProvider } from "src/context/FlareProvider";
 import { useDestinationStatus } from "src/hooks/useDestinationStatus";
 import { useFlareStatus } from "src/hooks/useFlareStatus";
+import { expect, test, vi } from "vitest";
 
 test("SSR is inert and hydrates from the same snapshots without a mismatch", async () => {
   const mock = createMockAdapter();

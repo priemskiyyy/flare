@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test, vi } from "vitest";
-
 import { crashlytics } from "src/crashlytics";
 import { fakeCrashlytics } from "src/fakeCrashlytics.fixture";
+import { expect, test, vi } from "vitest";
 
 const create = (
   ambient: NonNullable<Parameters<typeof crashlytics>[0]["ambient"]>,

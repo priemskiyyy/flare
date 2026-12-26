@@ -1,9 +1,8 @@
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { flushSync, mount, unmount } from "svelte";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { startLedger } from "examples/shared/ledger/utils/startLedger";
 import Application from "src/Application.svelte";
+import { flushSync, mount, unmount } from "svelte";
+import { afterEach, expect, test, vi } from "vitest";
 
 const disposals: (() => Promise<void>)[] = [];
 

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { DedupeIndex } from "src/utils/internal/dispatch/DedupeIndex";
+import { expect, test } from "vitest";
 
 const index = (overrides: { window?: number; maxKeys?: number } = {}) =>
   new DedupeIndex({ window: 1_000, maxKeys: 100, ...overrides });

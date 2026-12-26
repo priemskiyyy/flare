@@ -1,5 +1,4 @@
 import type { ReportDropReason } from "@priemskiyyy/flare";
-
 import { assertUnreachable } from "examples/shared/ledger/utils/assertUnreachable";
 
 /** Why a report reached no destination at all, in words. */

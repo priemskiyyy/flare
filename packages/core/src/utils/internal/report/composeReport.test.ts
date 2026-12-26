@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import type { ReportLayer } from "src/types/internal/ReportLayer";
 import type { MappingLoss } from "src/types/MappingLoss";
 import type { NormalizedException } from "src/types/NormalizedException";
 import type { SessionSnapshot } from "src/types/SessionSnapshot";
 import { composeReport } from "src/utils/internal/report/composeReport";
+import { expect, test } from "vitest";
 
 const EMPTY_LAYER: ReportLayer = {};
 

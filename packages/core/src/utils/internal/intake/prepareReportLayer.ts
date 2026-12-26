@@ -1,9 +1,9 @@
 import type { FlareLevel } from "src/types/FlareLevel";
 import type { FlareSchema } from "src/types/FlareSchema";
-import type { MappingLoss } from "src/types/MappingLoss";
-import type { ReportOptions } from "src/types/ReportOptions";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { ReportLayer } from "src/types/internal/ReportLayer";
+import type { MappingLoss } from "src/types/MappingLoss";
+import type { ReportOptions } from "src/types/ReportOptions";
 import { prepareContexts } from "src/utils/internal/intake/prepareContexts";
 import { prepareTags } from "src/utils/internal/intake/prepareTags";
 import { prepareUser } from "src/utils/internal/intake/prepareUser";

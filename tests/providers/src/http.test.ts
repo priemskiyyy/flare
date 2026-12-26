@@ -1,10 +1,9 @@
+import type { ServerResponse } from "node:http";
 import { Flare } from "@priemskiyyy/flare";
 import { http } from "@priemskiyyy/flare-http";
 import type { HttpAdapterOptions } from "@priemskiyyy/flare-http";
-import type { ServerResponse } from "node:http";
-import { expect, onTestFinished, test } from "vitest";
-
 import { startReceiver } from "src/startReceiver";
+import { expect, onTestFinished, test } from "vitest";
 
 // The application's own client, as the adapter's README writes it.
 const createRequest =

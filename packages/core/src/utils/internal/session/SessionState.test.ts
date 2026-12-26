@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { SessionState } from "src/utils/internal/session/SessionState";
+import { expect, test, vi } from "vitest";
 
 const ada = { user: { id: "ada" }, identity: "ada" };
 const grace = { user: { id: "grace" }, identity: "grace" };

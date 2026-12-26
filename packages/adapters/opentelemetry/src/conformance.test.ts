@@ -1,5 +1,4 @@
 import { testReporterAdapter } from "@priemskiyyy/flare/testing";
-
 import { fakeLogger } from "src/fakeLogger.fixture";
 import { opentelemetry } from "src/opentelemetry";
 

@@ -1,5 +1,4 @@
 import type { PropsWithChildren } from "react";
-
 import { FlareContext } from "src/context/FlareContext";
 import type { RegisteredFlare } from "src/types/Register";
 

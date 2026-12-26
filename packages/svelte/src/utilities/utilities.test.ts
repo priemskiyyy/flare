@@ -4,7 +4,6 @@ import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { cleanup, render } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import EarlyHarness from "./EarlyHarness.fixture.svelte";
 import NamedHarness from "./NamedHarness.fixture.svelte";
 import ObservedHarness from "./ObservedHarness.fixture.svelte";
@@ -12,7 +11,7 @@ import ReaderHarness from "./ReaderHarness.fixture.svelte";
 import Status from "./Status.fixture.svelte";
 import StatusHarness from "./StatusHarness.fixture.svelte";
 
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 
 afterEach(() => {
   cleanup();

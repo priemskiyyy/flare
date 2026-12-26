@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { fakeSentry } from "src/fakeSentry.fixture";
 import { sentry } from "src/sentry";
+import { expect, test } from "vitest";
 
 const create = (
   options: Partial<Parameters<typeof sentry>[0]> = {},

@@ -1,5 +1,4 @@
 import type React from "react";
-
 import { useCurrentSection } from "src/hooks/useCurrentSection";
 import { navLinkStyles } from "src/styles/navLinkStyles";
 import { SECTION_IDS, SECTIONS } from "src/utils/constants/sections";

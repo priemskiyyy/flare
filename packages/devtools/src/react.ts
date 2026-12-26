@@ -1,16 +1,15 @@
-import {
-  FlareDevtools as Devtools,
-  FlareDevtoolsPanel as Panel,
-} from "@priemskiyyy/flare-devtools";
+import { useFlare } from "@priemskiyyy/flare-react";
+import { createElement, useEffect, useState } from "react";
+import { getPluginPanel } from "src/internal/getPluginPanel";
 import type {
   FlareDevtoolsOptions,
   FlareDevtoolsPanelOptions,
   FlareDevtoolsTheme,
 } from "@priemskiyyy/flare-devtools";
-import { useFlare } from "@priemskiyyy/flare-react";
-import { createElement, useEffect, useState } from "react";
-
-import { getPluginPanel } from "src/internal/getPluginPanel";
+import {
+  FlareDevtools as Devtools,
+  FlareDevtoolsPanel as Panel,
+} from "@priemskiyyy/flare-devtools";
 
 export type FlareDevtoolsProps = Omit<FlareDevtoolsOptions, "flare">;
 

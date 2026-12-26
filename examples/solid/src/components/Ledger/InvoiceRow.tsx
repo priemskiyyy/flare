@@ -1,13 +1,12 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import { useFlare } from "@priemskiyyy/flare-solid";
-import type { Component } from "solid-js";
-
 import { formatMoney } from "examples/shared/ledger/formatting/formatMoney";
 import type { Invoice } from "examples/shared/ledger/types/Invoice";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { PaymentDeclinedError } from "examples/shared/ledger/utils/PaymentDeclinedError";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type InvoiceRowProps = {

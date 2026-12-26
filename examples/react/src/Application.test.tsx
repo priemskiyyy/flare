@@ -7,11 +7,10 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import type { LedgerRuntime } from "examples/shared/ledger/types/LedgerRuntime";
 import { startLedger } from "examples/shared/ledger/utils/startLedger";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

@@ -1,6 +1,5 @@
-import { render } from "solid-js/web";
-
 import { startLedger } from "examples/shared/ledger/utils/startLedger";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
 import "src/style.css";
 

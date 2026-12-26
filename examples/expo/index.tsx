@@ -1,8 +1,7 @@
 import { FlareProvider } from "@priemskiyyy/flare-react";
+import { INITIAL_ACCOUNT } from "examples/shared/ledger/constants/accounts";
 import { registerRootComponent } from "expo";
 import { AppState } from "react-native";
-
-import { INITIAL_ACCOUNT } from "examples/shared/ledger/constants/accounts";
 import { Application } from "src/Application";
 import { flare } from "src/reporting/flare";
 import { switchAccount } from "src/utils/switchAccount";

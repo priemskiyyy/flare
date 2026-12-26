@@ -1,9 +1,6 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import { FlareDevtools } from "@priemskiyyy/flare-devtools/react";
 import { FlareProvider } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { useEffect, useState } from "react";
-
 import { INITIAL_ACCOUNT } from "examples/shared/ledger/constants/accounts";
 import { createLedgerRuntime } from "examples/shared/ledger/reporting/createLedgerRuntime";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
@@ -12,6 +9,8 @@ import type { LedgerRuntime } from "examples/shared/ledger/types/LedgerRuntime";
 import type { ReportBackend } from "examples/shared/ledger/types/ReportBackend";
 import type { SimulatedProviders } from "examples/shared/ledger/types/SimulatedProviders";
 import { switchAccount } from "examples/shared/ledger/utils/switchAccount";
+import { useEffect, useState } from "react";
+import type React from "react";
 import { DestinationsPanel } from "src/components/Destinations/DestinationsPanel";
 import { Footer } from "src/components/Footer/Footer";
 import { Header } from "src/components/Header/Header";

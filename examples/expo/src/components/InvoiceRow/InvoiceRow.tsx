@@ -1,12 +1,11 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import { useFlare } from "@priemskiyyy/flare-react";
 import type { RegisteredDestinationName } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatMoney } from "examples/shared/ledger/formatting/formatMoney";
 import type { Invoice } from "examples/shared/ledger/types/Invoice";
 import { PaymentDeclinedError } from "examples/shared/ledger/utils/PaymentDeclinedError";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Button/Button";
 import { COLORS } from "src/utils/constants/colors";
 

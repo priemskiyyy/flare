@@ -1,13 +1,12 @@
 // @vitest-environment jsdom
+import type { ServerResponse } from "node:http";
 import Bugsnag, { Breadcrumb } from "@bugsnag/js";
 import { Flare } from "@priemskiyyy/flare";
 import { bugsnag } from "@priemskiyyy/flare-bugsnag";
-import type { ServerResponse } from "node:http";
-import { afterAll, beforeAll, expect, onTestFinished, test } from "vitest";
-
 import { readField } from "src/readField";
 import { readItems } from "src/readItems";
 import { startReceiver } from "src/startReceiver";
+import { afterAll, beforeAll, expect, onTestFinished, test } from "vitest";
 
 let receiver: Awaited<ReturnType<typeof startReceiver>>;
 

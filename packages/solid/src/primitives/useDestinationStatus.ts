@@ -1,6 +1,5 @@
 import type { DestinationStatus } from "@priemskiyyy/flare";
 import type { Accessor } from "solid-js";
-
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { useFlare } from "src/primitives/useFlare";
 import type { RegisteredDestinationName } from "src/types/Register";

@@ -1,11 +1,10 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import { FlareErrorBoundary } from "@priemskiyyy/flare-solid";
-import { createSignal } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
+import { createSignal } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { InvoiceDocument } from "src/components/Ledger/InvoiceDocument";
 

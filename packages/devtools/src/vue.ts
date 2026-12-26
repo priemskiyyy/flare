@@ -1,5 +1,3 @@
-import { FlareDevtools as Devtools } from "@priemskiyyy/flare-devtools";
-import type { FlareDevtoolsOptions } from "@priemskiyyy/flare-devtools";
 import { useFlare } from "@priemskiyyy/flare-vue";
 import {
   defineComponent,
@@ -9,6 +7,8 @@ import {
   shallowRef,
   watch,
 } from "vue";
+import { FlareDevtools as Devtools } from "@priemskiyyy/flare-devtools";
+import type { FlareDevtoolsOptions } from "@priemskiyyy/flare-devtools";
 
 export type FlareDevtoolsProps = Omit<FlareDevtoolsOptions, "flare">;
 

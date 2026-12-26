@@ -4,7 +4,6 @@ import type {
   ReporterAdapter,
   SanitizedReport,
 } from "@priemskiyyy/flare";
-
 import type { CrashlyticsAdapterOptions } from "src/types/CrashlyticsAdapterOptions";
 import { createAmbientMirror } from "src/utils/createAmbientMirror";
 

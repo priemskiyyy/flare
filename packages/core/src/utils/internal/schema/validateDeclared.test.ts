@@ -1,7 +1,6 @@
-import { expect, test, vi } from "vitest";
-
 import type { StandardSchema } from "src/types/StandardSchema";
 import { validateDeclared } from "src/utils/internal/schema/validateDeclared";
+import { expect, test, vi } from "vitest";
 
 const validate = (schema: StandardSchema, value: unknown) =>
   validateDeclared({ value: schema }, "value", value);

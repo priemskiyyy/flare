@@ -1,5 +1,4 @@
 import type { FlareDiagnosticEvent } from "@priemskiyyy/flare";
-
 import { describeContext } from "src/utils/describeContext";
 import type { RecordedEventKind } from "src/utils/getEventKind";
 

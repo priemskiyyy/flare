@@ -22,8 +22,8 @@ import { FlareError } from "src/utils/FlareError";
 import { copyFlushResult } from "src/utils/internal/destinations/copyFlushResult";
 import { copySubmissionOutcome } from "src/utils/internal/destinations/copySubmissionOutcome";
 import { unrefTimer } from "src/utils/internal/destinations/unrefTimer";
-import type { RecordedEvent } from "src/utils/internal/diagnostics/Diagnostics";
 import { describeOutcome } from "src/utils/internal/diagnostics/describeOutcome";
+import type { RecordedEvent } from "src/utils/internal/diagnostics/Diagnostics";
 import { DedupeIndex } from "src/utils/internal/dispatch/DedupeIndex";
 
 type Entry = {

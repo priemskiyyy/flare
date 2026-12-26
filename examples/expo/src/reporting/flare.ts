@@ -1,7 +1,6 @@
 import { Flare } from "@priemskiyyy/flare";
 import { console } from "@priemskiyyy/flare-console";
 import { http } from "@priemskiyyy/flare-http";
-
 import { LEDGER_PRIVACY } from "examples/shared/ledger/constants/ledgerPrivacy";
 import { LEDGER_SCHEMA } from "examples/shared/ledger/constants/ledgerSchema";
 import { REPORTS_URL } from "src/utils/constants/reportsUrl";

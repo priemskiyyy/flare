@@ -1,5 +1,4 @@
 import { testReporterAdapter } from "@priemskiyyy/flare/testing";
-
 import { bugsnag } from "src/bugsnag";
 import { fakeBugsnag } from "src/fakeBugsnag.fixture";
 

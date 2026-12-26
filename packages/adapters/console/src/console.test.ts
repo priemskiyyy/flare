@@ -1,9 +1,8 @@
 import { Flare } from "@priemskiyyy/flare";
 import type { FlareLevel } from "@priemskiyyy/flare";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { console } from "src/console";
 import type { ConsoleWriter } from "src/types/ConsoleWriter";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -100,7 +99,7 @@ test.each(LEVEL_METHODS)(
 test("a console that forwards its errors back into Flare cannot start a feedback loop", async () => {
   const printed: unknown[] = [];
   const flare = new Flare({ destinations: { console: console() } });
-  const forwarded: Array<ReturnType<typeof flare.capture>> = [];
+  const forwarded: ReturnType<typeof flare.capture>[] = [];
 
   // What console instrumentation does: every console.error becomes a report.
   vi.spyOn(globalThis.console, "error").mockImplementation((...parameters) => {

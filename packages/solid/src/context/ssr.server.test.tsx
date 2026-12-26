@@ -1,14 +1,13 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { renderToString } from "solid-js/web";
-import { expect, test, vi } from "vitest";
-
 import {
   FlareErrorBoundary,
   FlareProvider,
   useDestinationStatus,
   useFlareStatus,
 } from "src/index";
+import { expect, test, vi } from "vitest";
 
 const Status = () => {
   const status = useFlareStatus();

@@ -1,5 +1,4 @@
 import { Flare } from "@priemskiyyy/flare";
-import type { FlareDevtoolsTheme } from "@priemskiyyy/flare-devtools";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { FlareProvider } from "@priemskiyyy/flare-react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
@@ -13,8 +12,6 @@ import {
 } from "@testing-library/react";
 import { Fragment, StrictMode, createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { afterEach, expect, test, vi } from "vitest";
-
 import {
   createFlare,
   getDevtoolsHost,
@@ -28,6 +25,8 @@ import {
   FlareDevtoolsPanel,
   flareDevtoolsPlugin,
 } from "src/react";
+import { afterEach, expect, test, vi } from "vitest";
+import type { FlareDevtoolsTheme } from "@priemskiyyy/flare-devtools";
 
 afterEach(() => {
   cleanup();

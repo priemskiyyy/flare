@@ -1,15 +1,14 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
-import { expect, test, vi } from "vitest";
-import { createSSRApp, defineComponent, h } from "vue";
-import { renderToString } from "vue/server-renderer";
-
 import {
   FlareErrorBoundary,
   FlareProvider,
   useDestinationStatus,
   useFlareStatus,
 } from "src/index";
+import { expect, test, vi } from "vitest";
+import { createSSRApp, defineComponent, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 test("server rendering is inert: it reads idle, subscribes to nothing, opens nothing and reports nothing", async () => {
   expect(typeof window).toBe("undefined");

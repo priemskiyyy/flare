@@ -4,12 +4,11 @@ import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import type { JSX } from "solid-js";
-import { afterEach, expect, test } from "vitest";
-
 import { FlareErrorBoundary, FlareProvider } from "src/index";
 import type { FlareErrorBoundaryProps } from "src/index";
+import { afterEach, expect, test } from "vitest";
 
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 
 afterEach(() => {
   cleanup();
@@ -131,7 +130,7 @@ test("a second error after a reset is a new report", () => {
 
 test("an onError callback is told after the report is made, with its receipt", async () => {
   const { flare } = create();
-  const told: Array<{ error: unknown; receipt: Receipt }> = [];
+  const told: { error: unknown; receipt: Receipt }[] = [];
 
   renderBoundary(flare, { onError: (caught) => told.push(caught) });
 

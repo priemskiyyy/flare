@@ -1,5 +1,4 @@
 import { testReporterAdapter } from "@priemskiyyy/flare/testing";
-
 import { datadogLogs } from "src/datadogLogs";
 import { fakeDatadogLogs } from "src/fakeDatadogLogs.fixture";
 

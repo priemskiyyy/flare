@@ -1,7 +1,6 @@
-import { mount } from "svelte";
-
 import { startLedger } from "examples/shared/ledger/utils/startLedger";
 import Application from "src/Application.svelte";
+import { mount } from "svelte";
 import "src/style.css";
 
 const target = document.getElementById("root");

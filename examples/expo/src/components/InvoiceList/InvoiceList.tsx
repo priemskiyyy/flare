@@ -1,11 +1,10 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import type { RegisteredDestinationName } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { StyleSheet, View } from "react-native";
-
 import { ACCOUNTS } from "examples/shared/ledger/constants/accounts";
 import { INVOICES } from "examples/shared/ledger/constants/invoices";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
+import type React from "react";
+import { StyleSheet, View } from "react-native";
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { InvoiceRow } from "src/components/InvoiceRow/InvoiceRow";

@@ -1,8 +1,7 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { FlareOptions } from "src/types/FlareOptions";
 import { Flare } from "src/utils/Flare";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -49,13 +48,13 @@ test("an undefined buffer age keeps the default, so a report captured before sta
   });
 });
 
-const INVALID_OPTIONS: Array<{
+const INVALID_OPTIONS: {
   name: string;
   options: Pick<
     FlareOptions,
     "timeout" | "buffer" | "dedupe" | "rateLimits" | "privacy"
   >;
-}> = [
+}[] = [
   { name: "timeout", options: { timeout: Number.NaN } },
   { name: "timeout", options: { timeout: -1 } },
   { name: "timeout", options: { timeout: Number.POSITIVE_INFINITY } },

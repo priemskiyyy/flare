@@ -1,6 +1,5 @@
 import type React from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
-
 import { COLORS } from "src/utils/constants/colors";
 
 type ButtonProps = {

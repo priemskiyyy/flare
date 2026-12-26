@@ -1,5 +1,5 @@
-import type { MappingLoss } from "src/types/MappingLoss";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
+import type { MappingLoss } from "src/types/MappingLoss";
 import { FlareError } from "src/utils/FlareError";
 
 const scrubText = (

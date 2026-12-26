@@ -3,9 +3,8 @@ import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { FlareProvider } from "@priemskiyyy/flare-solid";
 import { cleanup, render } from "@solidjs/testing-library";
 import { createComponent, createSignal } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { FlareDevtools } from "src/solid";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   cleanup();

@@ -3,7 +3,6 @@ import type {
   FlareStatus,
   ReceiptStatus,
 } from "@priemskiyyy/flare";
-
 import type { NetworkRequest } from "examples/shared/ledger/types/NetworkRequest";
 import type { OutcomeStatus } from "examples/shared/ledger/types/OutcomeStatus";
 import type { Tone } from "examples/shared/ui/types/Tone";

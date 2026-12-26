@@ -4,16 +4,15 @@ import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { cleanup, render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import type { JSX } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-
 import {
   FlareProvider,
   useDestinationStatus,
   useFlare,
   useFlareStatus,
 } from "src/index";
+import { afterEach, expect, test, vi } from "vitest";
 
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 
 afterEach(() => {
   cleanup();

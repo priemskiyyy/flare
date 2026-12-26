@@ -1,7 +1,6 @@
-import { computed, defineComponent, provide } from "vue";
-
 import { FLARE_CONTEXT } from "src/context/FlareContext";
 import type { RegisteredFlare } from "src/types/Register";
+import { computed, defineComponent, provide } from "vue";
 
 export type FlareProviderProps = {
   flare: RegisteredFlare;

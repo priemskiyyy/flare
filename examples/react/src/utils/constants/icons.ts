@@ -13,7 +13,6 @@ import {
   XCircle,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
-
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import type { OutcomeStatus } from "examples/shared/ledger/types/OutcomeStatus";
 

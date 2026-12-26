@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { createReportServer } from "src/createReportServer";
+import { expect, test } from "vitest";
 
 const listen = async () => {
   const host = createReportServer();

@@ -11,7 +11,7 @@ export const fakeTraceSource = <TEvents extends Record<string, unknown>>({
   history = [],
   ignoresUnsubscribe = false,
 }: {
-  history?: Array<TraceEvent<TEvents>>;
+  history?: TraceEvent<TEvents>[];
   /** Keeps calling a listener after it unsubscribed, like a source with a late callback. */
   ignoresUnsubscribe?: boolean;
 } = {}) => {

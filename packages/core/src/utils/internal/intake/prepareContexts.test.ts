@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { prepareContexts } from "src/utils/internal/intake/prepareContexts";
+import { expect, test } from "vitest";
 
 const policy: PrivacyPolicy = {
   redact: () => false,

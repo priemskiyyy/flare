@@ -3,7 +3,6 @@ import type {
   AmbientSnapshot,
   Breadcrumb,
 } from "@priemskiyyy/flare";
-
 import type { CrashlyticsAdapterOptions } from "src/types/CrashlyticsAdapterOptions";
 import type { CrashlyticsLike } from "src/types/CrashlyticsLike";
 import { MAX_KEYS, MAX_VALUE_LENGTH } from "src/utils/constants/limits";
@@ -70,7 +69,7 @@ export const createAmbientMirror = <TInstance>(
     try {
       Promise.resolve(task()).catch(() => {});
     } catch {
-      return;
+      // Some of them throw at once instead.
     }
   };
 

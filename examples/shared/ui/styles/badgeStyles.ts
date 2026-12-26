@@ -1,5 +1,4 @@
 import { cva } from "class-variance-authority";
-
 import type { Tone } from "examples/shared/ui/types/Tone";
 
 export const badgeStyles = cva(

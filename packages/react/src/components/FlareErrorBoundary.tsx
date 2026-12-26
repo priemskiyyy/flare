@@ -2,7 +2,6 @@ import { FlareError } from "@priemskiyyy/flare";
 import type { CaptureOptions, Receipt } from "@priemskiyyy/flare";
 import { Component } from "react";
 import type { ErrorInfo, PropsWithChildren, ReactNode } from "react";
-
 import { FlareContext } from "src/context/FlareContext";
 import type {
   RegisteredDestinationName,
