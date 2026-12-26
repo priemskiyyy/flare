@@ -54,17 +54,17 @@ Creating a Flare starts nothing. `start()` opens the destinations, and a report 
 
 Durations are in milliseconds.
 
-| Option         | Default                             | Meaning                                                                                                                                                                                                  |
-| -------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `destinations` | required                            | Named adapters. The names are typed everywhere.                                                                                                                                                          |
-| `schema`       | none                                | Standard Schema validators for tags, contexts and breadcrumbs.                                                                                                                                           |
-| `defaults`     | none                                | `to`, where a report goes: a list, or a function of `{ report }`, every destination if omitted. A report's own `to` replaces it. And `tags` and `contexts` every report carries, across account changes. |
-| `privacy`      | `isSensitiveKey` and default limits | A `redact` predicate, a `scrub` function and size `limits`.                                                                                                                                              |
-| `buffer`       | `{ capacity: 30, maxAge: 60000 }`   | Bounds of each destination's startup buffer.                                                                                                                                                             |
-| `timeout`      | 5000                                | After this, a submission settles as `indeterminate`.                                                                                                                                                     |
-| `dedupe`       | `{ window: 1000 }`                  | How long the same thrown object counts as a duplicate. `0` turns it off.                                                                                                                                 |
-| `rateLimits`   | `{ perMinute: 120 }`                | The storm guard.                                                                                                                                                                                         |
-| `now`          | `Date.now`                          | The clock, for tests.                                                                                                                                                                                    |
+| Option         | Default                                             | Meaning                                                                                                                                                                                                  |
+| -------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `destinations` | required                                            | Named adapters. The names are typed everywhere.                                                                                                                                                          |
+| `schema`       | none                                                | Standard Schema validators for tags, contexts and breadcrumbs.                                                                                                                                           |
+| `defaults`     | none                                                | `to`, where a report goes: a list, or a function of `{ report }`, every destination if omitted. A report's own `to` replaces it. And `tags` and `contexts` every report carries, across account changes. |
+| `privacy`      | `isSensitiveKey`, `scrubSecrets` and default limits | A `redact` predicate, a `scrub` function and size `limits`.                                                                                                                                              |
+| `buffer`       | `{ capacity: 30, maxAge: 60000 }`                   | Bounds of each destination's startup buffer.                                                                                                                                                             |
+| `timeout`      | 5000                                                | After this, a submission settles as `indeterminate`.                                                                                                                                                     |
+| `dedupe`       | `{ window: 1000 }`                                  | How long the same thrown object counts as a duplicate. `0` turns it off.                                                                                                                                 |
+| `rateLimits`   | `{ perMinute: 120 }`                                | The storm guard.                                                                                                                                                                                         |
+| `now`          | `Date.now`                                          | The clock, for tests.                                                                                                                                                                                    |
 
 Misconfiguration throws a `FlareError` with the code `INVALID_CONFIGURATION`: from the constructor, for a count that is not a whole number of 0 or more, a duration outside 0 to 2147483647, a `defaults.to` list naming an unknown destination, a `redact` or `scrub` that is not a function, or `defaults` that fail the schema or cannot be sanitized, and from `destination()` for a name that was never configured. An option set to `undefined` keeps its default. Nothing on the reporting path throws.
 
@@ -88,7 +88,7 @@ console.log(mock.submissions[0]?.report.tags);
 
 **`@priemskiyyy/flare/testing`** registers the contract every adapter must keep. It needs `vitest`, which is an optional peer for that reason.
 
-The main entry also exports `FlareError`, the error Flare itself creates, with a `code` to branch on; `SanitizedError`, the `Error` an adapter builds from a sanitized report for an SDK that takes nothing else; `isSensitiveKey`, the default `redact`, to extend it; and every public type, `ReporterAdapter` among them.
+The main entry also exports `FlareError`, the error Flare itself creates, with a `code` to branch on; `SanitizedError`, the `Error` an adapter builds from a sanitized report for an SDK that takes nothing else; `isSensitiveKey` and `scrubSecrets`, the default `redact` and `scrub`, to extend them; and every public type, `ReporterAdapter` among them.
 
 ## Documentation
 

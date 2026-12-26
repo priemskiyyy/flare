@@ -211,8 +211,8 @@ skills:
         source: "docs/privacy.md#what-flare-cannot-protect, docs/native-access.md"
         priority: CRITICAL
         status: active
-      - mistake: "Secrets in free text expected to be redacted"
-        mechanism: "`redact` sees keys only. A token inside an error message, a URL or any string value passes unless `scrub` removes it."
+      - mistake: "Personal data in free text expected to be redacted"
+        mechanism: "`redact` sees keys only. An address inside an error message or any string value passes unless `scrub` removes it."
         source: "docs/privacy.md#scrubbing-text"
         priority: HIGH
         status: active

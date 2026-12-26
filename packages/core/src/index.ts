@@ -1,6 +1,7 @@
 export { Flare } from "src/utils/Flare";
 export { FlareError } from "src/utils/FlareError";
 export { isSensitiveKey } from "src/utils/isSensitiveKey";
+export { scrubSecrets } from "src/utils/scrubSecrets";
 export { SanitizedError } from "src/utils/SanitizedError";
 
 export type { AmbientReporterContext } from "src/types/AmbientReporterContext";

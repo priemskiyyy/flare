@@ -46,6 +46,9 @@ const SENSITIVE: string[] = [
   "apiKey",
   "accessKey",
   "PRIVATE_KEY",
+  "iban",
+  "cardNumber",
+  "otpCode",
 ];
 
 const PLAIN = ["url", "accept", "size", "__proto__", "constructor", "id", "0"];

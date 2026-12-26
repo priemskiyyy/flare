@@ -516,4 +516,22 @@ export const mutants = [
     replace: "false",
     describes: "a field named __proto__ that Bugsnag drops without a loss",
   },
+  {
+    file: "packages/core/src/utils/Flare.ts",
+    find: "scrub = scrubSecrets }",
+    replace: "scrub = null }",
+    describes: "a Flare without its default scrubber",
+  },
+  {
+    file: "packages/core/src/utils/isSensitiveKey.ts",
+    find: " || SENSITIVE_WORD.test(separateWords(key))",
+    replace: "",
+    describes: "an iban that is not redacted",
+  },
+  {
+    file: "packages/core/src/utils/scrubSecrets.ts",
+    find: "    .replaceAll(URL_PASSWORD, `$1${REDACTED}@`)\n",
+    replace: "",
+    describes: "the password of a database in a text",
+  },
 ];

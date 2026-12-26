@@ -61,6 +61,7 @@ import { createReportId } from "src/utils/internal/report/createReportId";
 import { fitReport } from "src/utils/internal/report/fitReport";
 import { SessionState } from "src/utils/internal/session/SessionState";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
+import { scrubSecrets } from "src/utils/scrubSecrets";
 
 type BoundScope = ReturnType<typeof prepareReportLayer> & {
   generation: number;
@@ -210,7 +211,7 @@ export class Flare<
   }: FlareOptions<TDestinations, TSchema>) {
     const now = createContainedClock(readNow);
 
-    const { redact = isSensitiveKey, scrub = null } = privacy;
+    const { redact = isSensitiveKey, scrub = scrubSecrets } = privacy;
 
     if (typeof redact !== "function") {
       throw new FlareError({

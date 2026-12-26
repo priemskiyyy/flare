@@ -7,8 +7,8 @@ import type { FlareLimits } from "src/types/FlareLimits";
  * @example
  * ```ts
  * privacy: {
- *   redact: (key) => isSensitiveKey(key) || key === "ssn",
- *   scrub: (text) => text.replace(EMAIL, "[email]"),
+ *   redact: (key) => isSensitiveKey(key) || key === "birthday",
+ *   scrub: (text) => scrubSecrets(text).replaceAll(EMAIL, "[email]"),
  * }
  * ```
  */
@@ -24,8 +24,8 @@ export type FlarePrivacy = {
   redact?: (key: string, path: string) => boolean;
   /**
    * Rewrites free text: messages, exceptions, the operation, breadcrumb names
-   * and every string value in tags, contexts and breadcrumb data. It must
-   * return a string. If it throws, the data it was given is dropped rather
+   * and every string value in tags, contexts and breadcrumb data. Omitted,
+   * `scrubSecrets` does. It must return a string. If it throws, the data it was given is dropped rather
    * than sent unscrubbed.
    */
   scrub?: (text: string, path: string) => string;

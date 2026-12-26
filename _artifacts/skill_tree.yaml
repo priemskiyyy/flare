@@ -112,6 +112,7 @@ skills:
     sources:
       - src/types/FlarePrivacy.ts
       - src/utils/isSensitiveKey.ts
+      - src/utils/scrubSecrets.ts
       - src/types/FlareOptions.ts
       - priemskiyyy/flare:docs/privacy.md
       - priemskiyyy/flare:docs/routing.md

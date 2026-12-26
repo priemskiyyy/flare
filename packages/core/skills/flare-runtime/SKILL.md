@@ -63,19 +63,19 @@ flare.start();
 - Every adapter takes the SDK the application set up and imports none itself. Initialize the SDK before `flare.start()`. Flare never initializes or closes it.
 - Destination names are the keys of `destinations`, and they are typed everywhere: in `defaults.to`, in a report's `to`, in `flare.destination(name)` and in the bindings' status readers.
 
-| Option                 | Default           | Meaning                                                                          |
-| ---------------------- | ----------------- | -------------------------------------------------------------------------------- |
-| `destinations`         | Required          | Named adapters                                                                   |
-| `defaults.to`          | Every destination | Where a report goes. See privacy-and-routing                                     |
-| `defaults.tags`        | None              | Tags every report carries, across account changes. See identity-and-metadata     |
-| `defaults.contexts`    | None              | Contexts every report carries, across account changes. See identity-and-metadata |
-| `schema`               | None              | Standard Schema validators for tags, contexts and breadcrumbs                    |
-| `privacy`              | `isSensitiveKey`  | Redaction, scrubbing and limits. See privacy-and-routing                         |
-| `buffer`               | 30 reports, 60 s  | `capacity` and `maxAge` of each destination's startup buffer                     |
-| `timeout`              | 5000              | Milliseconds before a destination's outcome is `indeterminate`                   |
-| `dedupe.window`        | 1000              | How long the same thrown object counts as a repeat. `0` turns it off             |
-| `rateLimits.perMinute` | 120               | Reports admitted per minute. The rest are dropped as `rate-limited`              |
-| `now`                  | `Date.now`        | The clock, for tests                                                             |
+| Option                 | Default                          | Meaning                                                                          |
+| ---------------------- | -------------------------------- | -------------------------------------------------------------------------------- |
+| `destinations`         | Required                         | Named adapters                                                                   |
+| `defaults.to`          | Every destination                | Where a report goes. See privacy-and-routing                                     |
+| `defaults.tags`        | None                             | Tags every report carries, across account changes. See identity-and-metadata     |
+| `defaults.contexts`    | None                             | Contexts every report carries, across account changes. See identity-and-metadata |
+| `schema`               | None                             | Standard Schema validators for tags, contexts and breadcrumbs                    |
+| `privacy`              | `isSensitiveKey`, `scrubSecrets` | Redaction, scrubbing and limits. See privacy-and-routing                         |
+| `buffer`               | 30 reports, 60 s                 | `capacity` and `maxAge` of each destination's startup buffer                     |
+| `timeout`              | 5000                             | Milliseconds before a destination's outcome is `indeterminate`                   |
+| `dedupe.window`        | 1000                             | How long the same thrown object counts as a repeat. `0` turns it off             |
+| `rateLimits.perMinute` | 120                              | Reports admitted per minute. The rest are dropped as `rate-limited`              |
+| `now`                  | `Date.now`                       | The clock, for tests                                                             |
 
 An option set to `undefined` keeps its default. The constructor throws a `FlareError` with the code `INVALID_CONFIGURATION` for a configuration that cannot work:
 
