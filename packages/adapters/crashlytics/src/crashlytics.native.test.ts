@@ -16,8 +16,8 @@ type Recorded = {
  * afterwards, with `error.message` and the frames only, while the setters call
  * the native module at once.
  */
-const createReactNativeFirebase = () => {
-  const native = { userId: "", attributes: {} };
+const createReactNativeFirebase = (userId: string) => {
+  const native = { userId, attributes: {} };
   const recorded: Recorded[] = [];
   const instance = { name: "crashlytics" };
 
@@ -50,8 +50,9 @@ const createReactNativeFirebase = () => {
 const create = (
   ambient: NonNullable<CrashlyticsAdapterOptions<unknown>["ambient"]> = {},
   privacy: ConstructorParameters<typeof Flare>[0]["privacy"] = {},
+  userId = "",
 ) => {
-  const { sdk, recorded } = createReactNativeFirebase();
+  const { sdk, recorded } = createReactNativeFirebase(userId);
 
   const flare = new Flare({
     destinations: { crashlytics: crashlytics({ sdk, ambient }) },
@@ -104,5 +105,19 @@ test("two accounts whose ids are redacted to the same text are still two account
     JSON.stringify(recorded),
     "identity.md: 'two different accounts can never look like one because both ids were redacted to the same text'",
   ).not.toContain("grace-plan");
+  flare.dispose();
+});
+
+test("an anonymous report is not recorded under a user the native side still holds from before the start", async () => {
+  // The JavaScript was reloaded, and the process with its native state was not.
+  const { flare, recorded } = create({ user: true }, {}, "ada");
+
+  flare.start();
+  await flare.capture(new Error("nobody is signed in")).settled;
+
+  expect(
+    recorded.map(({ error, userId }) => [error.message, userId]),
+    "README.md: a report that would be recorded under the wrong account is skipped",
+  ).toEqual([["nobody is signed in", ""]]);
   flare.dispose();
 });

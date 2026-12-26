@@ -72,6 +72,8 @@ Limits, which are Crashlytics' own:
 - A key cannot be deleted. A removed tag or context is written as an empty string, and it keeps its slot among the 64.
 - A value, and a log line, is cut at 1024 characters.
 - The user id cannot be cleared. Signing out writes an empty string.
+- With `user` on, Flare owns the user id from `flare.start()` on. It writes an empty one when nobody is signed in to Flare, because the native side outlives a reload of the JavaScript and may still hold an account that Flare wrote. Set the id through `flare.user`, or leave `user` off.
+- After a reload of the JavaScript without a restart of the app, as an over-the-air update does it, keys that Flare mirrored before stay until the app ends or they are written again: the new mirror cannot know them.
 - Log lines cannot be cleared. Crashlytics keeps a rolling buffer of about 64 kB, so after an account switch a crash can still show lines logged under the previous account. Leave `breadcrumbs` off if that matters to you.
 
 These limits were checked against the installed type declarations and Firebase's documentation, not on a device. The Android documentation states 64 key-value pairs of up to 1 kB each; verify the behavior of your platform and SDK version before relying on a limit.

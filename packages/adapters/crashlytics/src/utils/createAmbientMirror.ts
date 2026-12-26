@@ -62,7 +62,8 @@ export const createAmbientMirror = <TInstance>(
   // Every distinct key ever written, because a slot is never given back.
   const written = new Set<string>();
   let holding = new Set<string>();
-  let userId: string | null = null;
+  // Unknown before the first write: the native side outlives a reload of the JavaScript, and may hold an account Flare wrote.
+  let userId: string | null | undefined;
 
   // The native setters are asynchronous, and nothing here can act on a failure.
   const callNativeSetter = (task: () => PromiseLike<unknown>) => {
@@ -134,10 +135,13 @@ export const createAmbientMirror = <TInstance>(
   return {
     ambient,
     /** The user id Flare last wrote, or `null` when it wrote none or blanked it. */
-    userId: () => userId,
+    userId: () => userId ?? null,
     /** Blanks what was mirrored. Log lines stay: Crashlytics has no way to clear them. */
     clear: () => {
-      mirrorUser(null);
+      if (parts.user === true) {
+        mirrorUser(null);
+      }
+
       mirrorKeys({});
     },
   };
