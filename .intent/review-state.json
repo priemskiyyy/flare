@@ -157,12 +157,12 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "eebc0fcca084005a4f6b9a9521d93d1e656e7db2ae2363249b7e796bd6c87214",
+      "fingerprint": "6002ee26cd1470870a5aa5c70b339a71f7fd56cd8574d2f9c447b265b190df62",
       "snapshot": {
         "docs/writing-an-adapter.md": "b2101855a8cb1d0da56940adec457656c6164e0f3bfe6633d200c6bd742c28b9",
         "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
-        "packages/core/skills/write-adapter/references/ambient-mirror.md": "0b2c9a136c6f0860bc45d212c478f9370546aea9f6a0ea192b26e4144f7c281a",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "026ce64097ce1b89312e8d03f1674a55b8bd279a5dfdd5504cb2b13f3355bb3d",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/testing/testReporterAdapter.ts": "dc8ad3ab3ade907d618d0c9cd58da26610332d196a6bb3ad19ad3c14f9e0530d",
         "packages/core/src/types/AmbientReporterContext.ts": "013fbe20b427205878d7a5a849bedf3120643d77d7c9c5d5bb07ead7cf55c471",
@@ -172,11 +172,11 @@
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f"
       },
-      "head": "84f563173be82222542a9af4944fb56b04ce0746",
+      "head": "c4c9f57314e4e4e1a382887a8a1c9572f2afbdfb",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
+      "reason": "The example of the ambient mirror asks whether the SDK brings its user back after a restart.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md at 84f563173be82222542a9af4944fb56b04ce0746"
+        "Changed: packages/core/skills/write-adapter/references/ambient-mirror.md at c4c9f57314e4e4e1a382887a8a1c9572f2afbdfb"
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
@@ -285,7 +285,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "65c305d70476f8ddefce4490395d6cc44f4b38901145aaebedb706bcd0d88076",
+      "fingerprint": "f2bf2913f116e951bee293d2e92be7aa693ac289d9edc2ace3bcff60d9da79e7",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
         "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
@@ -343,7 +343,7 @@
         "packages/core/skills/test-error-reporting/SKILL.md": "69efae1051e2bc36cbf46bf2fe5e71824c2c09f5ad7fc9b6f4da5c4e44ae9bbb",
         "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
-        "packages/core/skills/write-adapter/references/ambient-mirror.md": "0b2c9a136c6f0860bc45d212c478f9370546aea9f6a0ea192b26e4144f7c281a",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "026ce64097ce1b89312e8d03f1674a55b8bd279a5dfdd5504cb2b13f3355bb3d",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6",
         "packages/core/src/testing/testReporterAdapter.ts": "dc8ad3ab3ade907d618d0c9cd58da26610332d196a6bb3ad19ad3c14f9e0530d",
@@ -408,11 +408,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "84f563173be82222542a9af4944fb56b04ce0746",
+      "head": "c4c9f57314e4e4e1a382887a8a1c9572f2afbdfb",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
+      "reason": "The example of the ambient mirror asks whether the SDK brings its user back after a restart.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md at 84f563173be82222542a9af4944fb56b04ce0746"
+        "Changed: packages/core/skills/write-adapter/references/ambient-mirror.md at c4c9f57314e4e4e1a382887a8a1c9572f2afbdfb"
       ]
     },
     "source:packages/vue/README.md": {
