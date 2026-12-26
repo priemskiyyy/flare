@@ -26,6 +26,7 @@ import type { ReportOptions } from "src/types/ReportOptions";
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import type { SessionSnapshot } from "src/types/SessionSnapshot";
 import type { TagsOf } from "src/types/TagsOf";
+import { observeRejection } from "src/utils/common/observeRejection";
 import { ValueStore } from "src/utils/common/ValueStore";
 import {
   DEFAULT_BUFFER,
@@ -227,7 +228,13 @@ export class Flare<
 
     this.#now = now;
     this.#policy = {
-      redact,
+      redact: (key, path) => {
+        const answer = redact(key, path);
+
+        observeRejection(answer);
+
+        return answer;
+      },
       scrub,
       limits: resolveLimits(privacy.limits),
     };
@@ -377,11 +384,21 @@ export class Flare<
         return;
       }
 
-      if (!this.#session.identify(prepared)) {
+      if (!this.#session.isSwitch(prepared.identity)) {
+        this.#session.identify(prepared);
+
         return;
       }
 
-      this.#identityBeganAt = this.#now();
+      const beganAt = this.#now();
+
+      if (!this.#isCurrentSession(generation)) {
+        return;
+      }
+
+      // Before the switch is told to anyone, who could answer with a breadcrumb of the previous account.
+      this.#identityBeganAt = beganAt;
+      this.#session.identify(prepared);
       this.#diagnostics.record({
         source: "session",
         type: "identity changed",
@@ -487,7 +504,8 @@ export class Flare<
     name: TName,
     ...[data, options = {}]: BreadcrumbArguments<TSchema, TName>
   ) => {
-    this.#guardSession(`breadcrumbs.${name}`, (generation) => {
+    // Without the name: what could not be scrubbed may hold anything.
+    this.#guardSession("breadcrumbs", (generation) => {
       const occurredAt = getBreadcrumbTime(options.timestamp);
 
       // A backward clock must not reject a breadcrumb recorded under the current identity.
@@ -715,7 +733,7 @@ export class Flare<
       status: this.#status.get(),
       generation: session.generation,
       breadcrumbs: session.breadcrumbs.length,
-      pendingReceipts: this.#pendingReceipts,
+      pendingReceipts: this.#countPendingReceipts(),
       destinations: Object.freeze(
         [...this.#runtimes.values()].map((runtime) =>
           Object.freeze({
@@ -729,6 +747,15 @@ export class Flare<
       ),
     });
   };
+
+  // Disposal settles every receipt, also one that an adapter's own dispose call has left on its way to the next destination.
+  #countPendingReceipts() {
+    if (this.#status.get().state === "disposed") {
+      return 0;
+    }
+
+    return this.#pendingReceipts;
+  }
 
   // Breadcrumbs change the session too, but they reach providers one by one.
   #handleSessionChange = () => {
@@ -919,7 +946,11 @@ export class Flare<
         return this.#defaultDestinations;
       }
 
-      return this.#selectDestinations(this.#defaultTo({ report }));
+      const chosen = this.#defaultTo({ report });
+
+      observeRejection(chosen);
+
+      return this.#selectDestinations(chosen);
     } catch {
       return null;
     }

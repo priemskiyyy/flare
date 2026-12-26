@@ -347,3 +347,22 @@ test("a breadcrumb refused for belonging to a previous identity is announced, wi
     context: null,
   });
 });
+
+test("the last snapshot counts no pending receipt when an adapter disposes from inside submit", () => {
+  const first = createMockAdapter({ onSubmit: () => flare.dispose() });
+  const second = createMockAdapter();
+
+  const flare = new Flare({
+    destinations: { first: first.adapter, second: second.adapter },
+  });
+
+  flare.start();
+
+  const receipt = flare.capture(new Error("boom"));
+
+  expect(receipt.status.get().state).toBe("settled");
+  expect(
+    flare.diagnostics.get().pendingReceipts,
+    'FlareDiagnostics: "Disposal [...] leaves a stable snapshot"; Flare.#dispatch: "so the snapshot disposal freezes counts nothing that disposal settled". It says 1 for good.',
+  ).toBe(0);
+});

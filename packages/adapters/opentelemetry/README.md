@@ -70,7 +70,7 @@ Each report is one log record. A record carries everything itself, so nothing is
 | report id         | `flare.report_id`, so the same report can be found in every destination                       |
 | time              | the record's timestamp: when the report was captured                                          |
 
-Tags, contexts and breadcrumbs are nested values, which the log data model allows. A backend that flattens them shows `flare.tags.area` and so on. There are no losses: everything a report carries fits a log record.
+Tags, contexts and breadcrumbs are nested values, which the log data model allows. A backend that flattens them shows `flare.tags.area` and so on. Everything a report carries fits a log record, except a field named `constructor` in tags, contexts or breadcrumb data: the SDK takes such an object for a class instance and would drop all of it, so the field is left out and listed as an `unsupported` loss.
 
 ## Behavior
 

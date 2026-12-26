@@ -415,3 +415,111 @@ test("a clock that steps back does not turn a later report into a duplicate", ()
 
   expect(mock.submissions).toHaveLength(2);
 });
+
+const createRevokedProxy = <TValue extends object>(target: TValue) => {
+  const { proxy, revoke } = Proxy.revocable(target, {});
+
+  revoke();
+
+  return proxy;
+};
+
+test("an aggregate whose errors are a revoked proxy costs only its members", () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+
+  const thrown = Object.assign(new Error("boom"), {
+    errors: createRevokedProxy([]),
+  });
+
+  flare.start();
+
+  const receipt = flare.capture(thrown);
+
+  expect(
+    receipt.status.get(),
+    'docs/capture-and-message.md: "Reading a hostile value is contained. [...] a Proxy that throws [...] costs the part that could not be read, and the report still goes out."',
+  ).toMatchObject({ state: "settled" });
+  expect(mock.submissions).toHaveLength(1);
+});
+
+test("a context that is itself a revoked proxy costs only that context", () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+
+  flare.start();
+
+  const receipt = flare.capture(new Error("boom"), {
+    contexts: { upload: createRevokedProxy({}) },
+  });
+
+  expect(
+    receipt.status.get(),
+    'docs/mental-model.md: "Delivery outranks metadata." docs/privacy.md: "an object whose properties cannot be read [becomes] [Unreadable]".',
+  ).toMatchObject({ state: "settled" });
+  expect(mock.submissions).toHaveLength(1);
+});
+
+test("a context that could not be read is recorded as a loss", () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+
+  const unreadable = new Proxy(
+    {},
+    {
+      ownKeys: () => {
+        throw new Error("unreadable");
+      },
+    },
+  );
+
+  flare.start();
+  flare.capture(new Error("boom"), { contexts: { upload: unreadable } });
+
+  const report = mock.submissions[0]?.report;
+
+  expect(report?.contexts).toEqual({});
+  expect(
+    report?.losses,
+    'docs/metadata.md: "What was left out is recorded on the report as a loss".',
+  ).toEqual([expect.objectContaining({ path: "contexts.upload" })]);
+});
+
+test("a scrubber that answers with a rejected promise raises no unhandled rejection in the host", async () => {
+  const handleRejection = vi.fn();
+  const existing = process.listeners("unhandledRejection");
+
+  const rejecting = {
+    // What a JavaScript application can pass.
+    scrub: () => JSON.parse("null") ?? Promise.reject(new Error("too late")),
+  };
+
+  process.removeAllListeners("unhandledRejection");
+  process.on("unhandledRejection", handleRejection);
+
+  try {
+    const flare = new Flare({
+      destinations: { primary: createMockAdapter().adapter },
+      privacy: rejecting,
+    });
+
+    expect(flare.message("boom").status.get()).toEqual({
+      state: "dropped",
+      reason: "sanitizer-failed",
+    });
+    await new Promise((resolve) => {
+      setTimeout(resolve, 10);
+    });
+  } finally {
+    process.off("unhandledRejection", handleRejection);
+
+    for (const listener of existing) {
+      process.on("unhandledRejection", listener);
+    }
+  }
+
+  expect(
+    handleRejection,
+    'docs/mental-model.md: "Flare never takes the application down." An unhandled rejection ends a Node process.',
+  ).not.toHaveBeenCalled();
+});

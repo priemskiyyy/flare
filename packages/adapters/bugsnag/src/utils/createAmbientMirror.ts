@@ -8,7 +8,11 @@ import {
   BREADCRUMB_TYPE,
   GENERATION_KEY,
 } from "src/utils/constants/breadcrumbs";
-import { RESERVED_SECTIONS, TAGS_SECTION } from "src/utils/constants/metadata";
+import {
+  REFUSED_NAMES,
+  RESERVED_SECTIONS,
+  TAGS_SECTION,
+} from "src/utils/constants/metadata";
 
 type Parts = NonNullable<BugsnagAdapterOptions<BugsnagLike>["ambient"]>;
 
@@ -50,7 +54,7 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
     }
 
     for (const [name, context] of Object.entries(next)) {
-      if (RESERVED_SECTIONS.includes(name)) {
+      if (RESERVED_SECTIONS.includes(name) || REFUSED_NAMES.includes(name)) {
         continue;
       }
 
@@ -68,6 +72,7 @@ export const createAmbientMirror = (sdk: BugsnagLike, parts: Parts) => {
       if (parts.user === true) {
         const { user } = snapshot;
 
+        // Without a user too, and from the start on: on a phone, Bugsnag brings back the user of the last launch, whom Flare may have written.
         sdk.setUser(user?.id, user?.email, user?.name);
       }
 

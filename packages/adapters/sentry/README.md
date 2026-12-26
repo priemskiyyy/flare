@@ -46,18 +46,18 @@ import * as Sentry from "@sentry/react-native";
 
 Each report registers an event processor inside `Sentry.withScope`. The processor runs after Sentry combines its global, isolation and current scopes, and replaces Flare's fields with the captured report. Nothing a report carries reaches shared scope state.
 
-| Flare             | Sentry                                                                                        |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| exception         | `captureException` with an `Error` rebuilt from the sanitized name, message and stack         |
-| cause chain       | `cause` on the rebuilt errors, which Sentry's linked errors integration follows               |
-| aggregated errors | the context `flare.aggregated`, because Sentry has no field for them                          |
-| message           | `captureMessage`, never a fake exception                                                      |
-| `level`           | `event.level`, with the same four names                                                       |
-| `identity.user`   | `event.user`, with `name` as `username`; an anonymous report replaces the user with `{}`      |
-| `tags`            | `event.tags`, plus `flare.report_id` so the same report can be found in every destination     |
-| `contexts`        | `event.contexts`, replacing each report context by name                                       |
-| `breadcrumbs`     | `event.breadcrumbs` with category `flare`, the name as message, and time converted to seconds |
-| `operation`       | `event.transaction`                                                                           |
+| Flare             | Sentry                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| exception         | `captureException` with an `Error` rebuilt from the sanitized name, message and stack           |
+| cause chain       | `cause` on the rebuilt errors, which Sentry's linked errors integration follows                 |
+| aggregated errors | the context `flare.aggregated`, one line of text for each, because Sentry has no field for them |
+| message           | `captureMessage`, never a fake exception                                                        |
+| `level`           | `event.level`, with the same four names                                                         |
+| `identity.user`   | `event.user`, with `name` as `username`; an anonymous report replaces the user with `{}`        |
+| `tags`            | `event.tags`, plus `flare.report_id` so the same report can be found in every destination       |
+| `contexts`        | `event.contexts`, replacing each report context by name                                         |
+| `breadcrumbs`     | `event.breadcrumbs` with category `flare`, the name as message, and time converted to seconds   |
+| `operation`       | `event.transaction`                                                                             |
 
 Losses: a tag whose key is longer than 32 characters or whose value is longer than 200 is reported as `truncated`, since Sentry cuts or refuses it. The tag `flare.report_id` is owned by the adapter; a supplied value is replaced and reported as `unsupported`. An aggregate error also replaces a supplied `flare.aggregated` context and records that loss.
 
@@ -79,6 +79,8 @@ The user is replaced as a whole. A report Flare considers anonymous, for example
 ## Ambient integration
 
 `ambient` mirrors the parts you enable into Sentry's global scope, so that events Sentry captures on its own carry them. It is off by default because isolation is weaker there: the global scope is shared by everything Sentry sends.
+
+With `ambient.user`, Flare owns the user of that scope from `flare.start()` on, and clears it when nobody is signed in to Flare. On React Native the native scope can outlive a reload of the JavaScript, and may still hold an account that Flare wrote. Set the user through `flare.user`, or leave `ambient.user` off. After a reload of the JavaScript without a restart of the app, as an over-the-air update does it, native tags and contexts that Flare mirrored before stay until the app ends or they are written again: the new mirror cannot know them.
 
 - Signing out, removing a tag and removing a context are mirrored, so the global scope stops naming the previous account.
 - Reports Flare submits replace mirrored tags and contexts after Sentry combines its scopes. A report captured under one account and delivered after a switch therefore carries none of the next account's mirrored metadata.

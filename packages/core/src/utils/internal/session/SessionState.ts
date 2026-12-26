@@ -30,6 +30,9 @@ export class SessionState {
 
   state: ObservableValue<SessionSnapshot> = this.#state.observable;
 
+  /** Whether this identity is another one than the current. */
+  isSwitch = (identity: string | null) => identity !== this.#identity;
+
   /** Sets the user and reports whether a new identity generation started. */
   identify = ({
     user,

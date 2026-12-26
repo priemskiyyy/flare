@@ -266,3 +266,33 @@ test("a provider given another Flare moves its listeners to it", async () => {
   expect(firstLive.count).toBe(0);
   expect(secondLive.count).toBe(2);
 });
+
+test("a provider given another Flare never renders it with the status of the one before", async () => {
+  const { flare: first } = create();
+  const { flare: second } = create();
+  const rendered: string[] = [];
+
+  const Pair = defineComponent(() => {
+    const flare = useFlare();
+    const status = useFlareStatus();
+
+    return () => {
+      const name = flare.value === second ? "second" : "first";
+
+      rendered.push(`${name} ${status.value.state}`);
+
+      return h("span");
+    };
+  });
+
+  first.start();
+
+  const { current } = render(first, Pair);
+
+  await nextTick();
+  rendered.length = 0;
+  current.value = second;
+  await nextTick();
+
+  expect(rendered).toEqual(["second idle"]);
+});

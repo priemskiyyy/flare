@@ -55,7 +55,7 @@ Crashlytics has the most limited client API of these providers, and the adapter 
 - **No messages and no levels.** A `message()` is skipped. Everything recorded is a non-fatal.
 - **Metadata only through the ambient mirror.** Turn on `ambient` and the session's user, tags, contexts and breadcrumbs are written to Crashlytics' global state, where native crashes pick them up too. Custom keys are limited to 64, values are cut at 1024 characters, and breadcrumbs become log lines.
 - **Account safety costs reports.** With `ambient.user` on, a report whose user differs from the mirrored user is skipped as `identity-mismatch`. Without it, a report whose account changed since it was captured is skipped the same way. Filing it under the wrong account would be worse than not filing it.
-- **Stack traces are rebuilt.** The adapter never holds your error object, so it rebuilds an `Error` from the sanitized name, message and stack. The `cause` chain is kept.
+- **Stack traces are rebuilt.** The adapter never holds your error object, so it rebuilds an `Error` from the sanitized name, message and stack. The SDK hands the native side one message and its frames, so a `cause` chain is a loss, `exception.causes`.
 
 ## PostHog
 
@@ -91,7 +91,7 @@ Crashlytics has the most limited client API of these providers, and the adapter 
 
 ## OpenTelemetry
 
-- **Nothing is lost.** A log record carries the report's own user, severity, exception and attributes.
+- **Nothing is lost, but for one name.** A field named `constructor` is left out and listed as a loss, because the SDK would drop everything beside it. A log record carries the report's own user, severity, exception and attributes.
 - **Filtering is invisible.** A logger that is disabled, below its minimum severity or shut down drops a record without saying so, and there is no event id.
 - **Attribute limits are the SDK's.** The SDK keeps at most 128 attributes per record by default, and cuts values past `attributeValueLengthLimit` when you set one, without a loss on the receipt.
 - **Flush needs `forceFlush`.** Without it, `flare.flush()` reports `unsupported`.

@@ -1,4 +1,5 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { ReporterAdapter } from "src/types/ReporterAdapter";
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import { Flare } from "src/utils/Flare";
 import { expect, test } from "vitest";
@@ -521,4 +522,45 @@ test("a breadcrumb recorded now is kept even when the wall clock steps backwards
   expect(reports(mock)[0]?.breadcrumbs.map((entry) => entry.name)).toEqual([
     "opened",
   ]);
+});
+
+test("a breadcrumb older than the new account is refused from inside the ambient callback of the switch too", () => {
+  let time = 1_000;
+
+  const mock = createMockAdapter();
+
+  const mirror: ReporterAdapter = {
+    name: "mirror",
+    open: () => ({
+      native: null,
+      submit: () => ({ status: "submitted", evidence: "sdk-call-returned" }),
+      ambient: {
+        session: ({ user }) => {
+          if (user?.id === "grace") {
+            flare.breadcrumb("adaOpenedCart", {}, { timestamp: 1_500 });
+          }
+        },
+        breadcrumb: () => {},
+      },
+    }),
+  };
+
+  const flare = new Flare({
+    destinations: { mirror, primary: mock.adapter },
+    now: () => time,
+  });
+
+  flare.start();
+  flare.user({ id: "ada" });
+  time = 2_000;
+  flare.user({ id: "grace" });
+  flare.message("boom", { to: ["primary"] });
+
+  const report = mock.submissions[0]?.report;
+
+  expect(report?.identity.user?.id).toBe("grace");
+  expect(
+    report?.breadcrumbs,
+    'docs/metadata.md: "a breadcrumb whose explicit timestamp is older than the current account is refused".',
+  ).toEqual([]);
 });

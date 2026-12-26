@@ -159,3 +159,36 @@ test("an error storm is cut off per minute, announced once, and let through agai
 
   expect(mock.submissions).toHaveLength(4);
 });
+
+test("a fallback captured when a submit threw is not refused as reentrant", async () => {
+  const broken = createMockAdapter({
+    onSubmit: () => {
+      throw new Error("SDK exploded");
+    },
+  });
+
+  const backup = createMockAdapter();
+
+  const flare = new Flare({
+    destinations: { broken: broken.adapter, backup: backup.adapter },
+  });
+
+  const receipt = flare.capture(new Error("original"), { to: ["broken"] });
+  const fallbacks: ReturnType<typeof flare.message>[] = [];
+
+  receipt.status.subscribe(() => {
+    fallbacks.push(
+      flare.message("The primary destination failed", { to: ["backup"] }),
+    );
+  });
+  flare.start();
+
+  expect(receipt.status.get()).toMatchObject({
+    outcomes: { broken: { status: "failed" } },
+  });
+  expect(
+    fallbacks[0]?.status.get(),
+    'docs/receipts.md: reentrant is "captured synchronously from inside an adapter\'s submit". This submit had already thrown.',
+  ).toMatchObject({ state: "settled" });
+  expect(backup.submissions).toHaveLength(1);
+});

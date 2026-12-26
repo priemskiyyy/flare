@@ -54,6 +54,7 @@ export const createAmbientMirror = (sdk: SentryLike, parts: Parts) => {
   const ambient: AmbientReporterContext = {
     session: (snapshot) => {
       if (parts.user === true) {
+        // Without a user too, and from the start on: on React Native the native scope outlives a reload, and may hold an account Flare wrote.
         sdk.setUser(getSentryUser(snapshot.user));
       }
 

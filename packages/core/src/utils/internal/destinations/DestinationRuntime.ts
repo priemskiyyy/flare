@@ -12,6 +12,7 @@ import type { SubmissionResult } from "src/types/SubmissionResult";
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { createDeferred } from "src/utils/common/createDeferred";
 import { isPromiseLike } from "src/utils/common/isPromiseLike";
+import { observeRejection } from "src/utils/common/observeRejection";
 import { ValueStore } from "src/utils/common/ValueStore";
 import {
   DISPOSED_DESTINATION_STATUS,
@@ -26,10 +27,12 @@ import { describeOutcome } from "src/utils/internal/diagnostics/describeOutcome"
 import type { RecordedEvent } from "src/utils/internal/diagnostics/Diagnostics";
 import { DedupeIndex } from "src/utils/internal/dispatch/DedupeIndex";
 
-type Entry = {
+type Accepted = {
   report: SanitizedReport;
   settle: (outcome: DestinationOutcome) => void;
 };
+
+type Entry = Accepted & { done: ReturnType<typeof createDeferred<void>> };
 
 /** What identifies a capture for dedupe. It is read on arrival and never retained. */
 type Occurrence = { key: string | null; thrown: unknown };
@@ -40,7 +43,6 @@ type Flight = {
   entry: Entry;
   controller: AbortController;
   timer: ReturnType<typeof setTimeout>;
-  done: ReturnType<typeof createDeferred<void>>;
 };
 
 /** A session, and the two fields read from it once, when it was opened. */
@@ -73,7 +75,8 @@ const TIMED_OUT = Symbol("timed out");
 
 type Answer =
   | { kind: "pending"; promise: PromiseLike<SubmissionResult> }
-  | { kind: "result"; result: SubmissionResult };
+  | { kind: "result"; result: SubmissionResult }
+  | { kind: "thrown"; error: unknown };
 
 // Telling a promise from a result reads the answer's `then`, which is adapter
 // code too, so it runs where the submission's failures are contained.
@@ -92,6 +95,8 @@ const getSubmissionAnswer = (
 const getOpenedSession = <TNative>(
   session: ReporterSession<TNative>,
 ): OpenedSession<TNative> => {
+  observeRejection(session);
+
   if (
     typeof session !== "object" ||
     session === null ||
@@ -119,6 +124,7 @@ export class DestinationRuntime<TNative = unknown> {
   #buffer: Buffered[] = [];
   #expiry: ReturnType<typeof setTimeout> | null = null;
   #flights = new Set<Flight>();
+  #unsettled = new Set<Entry>();
   #opening = false;
 
   constructor(options: Options<TNative>) {
@@ -204,7 +210,11 @@ export class DestinationRuntime<TNative = unknown> {
   };
 
   /** Takes one report, unless this destination was already sent the same occurrence. */
-  accept = (entry: Entry, { key, thrown }: Occurrence) => {
+  accept = (accepted: Accepted, { key, thrown }: Occurrence) => {
+    const entry = { ...accepted, done: createDeferred<void>() };
+
+    this.#unsettled.add(entry);
+
     const duplicate = this.#dedupe.isDuplicate({
       generation: entry.report.identity.generation,
       key,
@@ -241,8 +251,8 @@ export class DestinationRuntime<TNative = unknown> {
     }, timeout);
 
     try {
-      // Later submissions are not in this list, so they cannot extend the wait.
-      const accepted = [...this.#flights].map((flight) => flight.done.promise);
+      // Later reports are not in this list, so they cannot extend the wait. Asked for on ready, some still stand in the buffer.
+      const accepted = [...this.#unsettled].map((entry) => entry.done.promise);
 
       const drained = await Promise.race([
         Promise.all(accepted),
@@ -264,10 +274,8 @@ export class DestinationRuntime<TNative = unknown> {
       }
 
       // The provider gets what is left of the deadline, not all of it again.
-      const remaining = Math.max(
-        0,
-        timeout - (this.#options.now() - startedAt),
-      );
+      const elapsed = Math.max(0, this.#options.now() - startedAt);
+      const remaining = Math.max(0, timeout - elapsed);
 
       const boundary = await Promise.race([
         session.flush({ timeout: remaining, signal: controller.signal }),
@@ -449,7 +457,10 @@ export class DestinationRuntime<TNative = unknown> {
   #hold(entry: Entry) {
     this.#buffer.push({ ...entry, acceptedAt: this.#options.now() });
 
-    if (this.#buffer.length > this.#options.buffer.capacity) {
+    // Once it is ready, what waits is on its way already, and pushes nothing out.
+    const isWaiting = this.#state.get().state !== "ready";
+
+    if (isWaiting && this.#buffer.length > this.#options.buffer.capacity) {
       const pushedOut = this.#buffer.shift();
 
       if (pushedOut !== undefined) {
@@ -481,10 +492,23 @@ export class DestinationRuntime<TNative = unknown> {
     }
 
     const { now, buffer } = this.#options;
-    const delay = Math.max(0, oldest.acceptedAt + buffer.maxAge - now());
+    const time = now();
+
+    this.#restartWaits(time);
+
+    const delay = Math.max(0, oldest.acceptedAt + buffer.maxAge - time);
 
     this.#expiry = setTimeout(this.#expire, delay);
     unrefTimer(this.#expiry);
+  }
+
+  // The clock stepped back past these reports: they wait from now instead.
+  #restartWaits(time: number) {
+    for (const entry of this.#buffer) {
+      if (entry.acceptedAt > time) {
+        entry.acceptedAt = time;
+      }
+    }
   }
 
   #expire = () => {
@@ -492,12 +516,7 @@ export class DestinationRuntime<TNative = unknown> {
     const outcome = this.#expiredOutcome();
     const time = now();
 
-    // The clock stepped back past these reports: they wait from now instead.
-    for (const entry of this.#buffer) {
-      if (entry.acceptedAt > time) {
-        entry.acceptedAt = time;
-      }
-    }
+    this.#restartWaits(time);
 
     while (this.#buffer.length > 0) {
       const oldest = this.#buffer[0];
@@ -531,7 +550,6 @@ export class DestinationRuntime<TNative = unknown> {
     const flight: Flight = {
       entry,
       controller,
-      done: createDeferred<void>(),
       timer: setTimeout(() => {
         controller.abort();
         // The provider may still send it: a deadline proves nothing either way.
@@ -561,11 +579,16 @@ export class DestinationRuntime<TNative = unknown> {
         }),
       );
     } catch (error) {
-      this.#land(flight, { status: "failed", error });
-
-      return;
+      answer = { kind: "thrown", error };
     } finally {
       submitDepth.exit();
+    }
+
+    // Outside of the bracket: a fallback that is captured on this outcome is no loop.
+    if (answer.kind === "thrown") {
+      this.#land(flight, { status: "failed", error: answer.error });
+
+      return;
     }
 
     if (answer.kind === "pending") {
@@ -625,7 +648,6 @@ export class DestinationRuntime<TNative = unknown> {
 
     clearTimeout(flight.timer);
     this.#settle(flight.entry, outcome);
-    flight.done.resolve();
   }
 
   #settle(entry: Entry, outcome: DestinationOutcome) {
@@ -636,6 +658,8 @@ export class DestinationRuntime<TNative = unknown> {
       describeOutcome(outcome),
     );
     this.#options.changed();
+    this.#unsettled.delete(entry);
+    entry.done.resolve();
   }
 
   #release(session: ReporterSession<TNative>) {

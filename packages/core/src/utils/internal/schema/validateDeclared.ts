@@ -1,5 +1,6 @@
 import type { StandardSchema } from "src/types/StandardSchema";
 import { isPromiseLike } from "src/utils/common/isPromiseLike";
+import { observeRejection } from "src/utils/common/observeRejection";
 
 type Validation = { valid: true; value: unknown } | { valid: false };
 
@@ -31,7 +32,7 @@ export const validateDeclared = (
 
     if (isPromiseLike(result)) {
       // Capture is synchronous. Observe a rejected promise without retaining it.
-      Promise.resolve(result).catch(() => {});
+      observeRejection(result);
 
       return { valid: false };
     }

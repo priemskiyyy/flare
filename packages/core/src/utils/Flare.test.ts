@@ -615,3 +615,50 @@ test("disposing from a submission diagnostic prevents the provider call", async 
     outcomes: { primary: { status: "indeterminate", reason: "disposed" } },
   });
 });
+
+test("a report waits no longer than buffer.maxAge when another is buffered after the clock steps back", async () => {
+  vi.useFakeTimers();
+
+  let skew = 0;
+
+  const flare = new Flare({
+    destinations: { primary: createMockAdapter().adapter },
+    buffer: { maxAge: 60_000 },
+    now: () => Date.now() + skew,
+  });
+
+  const receipt = flare.capture(new Error("before the step"));
+
+  skew = -3_600_000;
+  flare.capture(new Error("after the step"));
+  await vi.advanceTimersByTimeAsync(120_000);
+
+  expect(
+    receipt.status.get(),
+    'docs/receipts.md: "The buffer holds 30 reports for up to 60 seconds." Twice that has passed on the timers.',
+  ).toEqual({
+    state: "settled",
+    outcomes: { primary: { status: "dropped", reason: "buffer-expired" } },
+  });
+});
+
+test("a report captured once the destination is ready pushes no buffered report out", () => {
+  const mock = createMockAdapter();
+
+  const flare = new Flare({
+    destinations: { primary: mock.adapter },
+    buffer: { capacity: 1 },
+  });
+
+  const waiting = flare.capture(new Error("captured before start"));
+
+  flare.destination("primary").status.subscribe(() => {
+    flare.message("the destination is ready");
+  });
+  flare.start();
+
+  expect(
+    waiting.status.get(),
+    'docs/flush.md: "Until a destination is ready, its reports wait in a buffer, so a capture during startup is not lost." The destination was ready when the second report came.',
+  ).toMatchObject({ outcomes: { primary: { status: "submitted" } } });
+});

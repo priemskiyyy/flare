@@ -86,7 +86,7 @@ Every report is bounded, so a huge or hostile object cannot exhaust memory or ex
 | `breadcrumbs`      | 50      | retained breadcrumbs                                 |
 | `totalSize`        | 200000  | the serialized size of a whole report, in characters |
 
-A report over `totalSize` sheds its oldest breadcrumbs first, then its most recently added contexts. What the report is about, the error itself, is never shed. Everything that was cut is recorded on the report as a loss with the reason `truncated`.
+A report over `totalSize` sheds its oldest breadcrumbs first, then its most recently added contexts, and at last the end of its list of losses, if a hostile object made that one too long. What the report is about, the error itself, is never shed. Everything that was cut is recorded on the report as a loss with the reason `truncated`.
 
 ## Values that are not plain data
 

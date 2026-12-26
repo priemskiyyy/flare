@@ -52,7 +52,7 @@ test("an exception is recorded as an Error rebuilt from the sanitized report, wi
         status: "submitted",
         evidence: "sdk-call-returned",
         event: null,
-        losses: [],
+        losses: [{ path: "exception.causes", reason: "unsupported" }],
       },
     },
   });

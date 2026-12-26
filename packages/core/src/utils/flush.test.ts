@@ -137,3 +137,49 @@ test("a provider whose flush throws is a failed boundary, not a rejected promise
     destinations: { primary: { status: "failed", error: failure } },
   });
 });
+
+test("a flush asked for on ready waits for the reports buffered before it", async () => {
+  const mock = createMockAdapter({ hold: true });
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+  const receipt = flare.capture(new Error("buffered"));
+  const { status } = flare.destination("primary");
+  const flushes: ReturnType<typeof flare.flush>[] = [];
+
+  status.subscribe(() => {
+    flushes.push(flare.flush({ timeout: 20 }));
+  });
+  flare.start();
+
+  const result = await flushes[0];
+
+  expect(receipt.status.get().state).toBe("pending");
+  expect(
+    result?.drained,
+    'docs/flush.md: drained is "true when everything accepted before the call has an outcome". The buffered report has none.',
+  ).toBe(false);
+});
+
+test("a provider's flush never gets more than the caller's timeout, even when the clock steps back", async () => {
+  let time = 10_000_000;
+
+  const mock = createMockAdapter({ hold: true, flush: true });
+
+  const flare = new Flare({
+    destinations: { primary: mock.adapter },
+    now: () => time,
+  });
+
+  flare.start();
+  flare.capture(new Error("in flight"));
+
+  const flushing = flare.flush({ timeout: 1_000 });
+
+  time -= 3_600_000;
+  mock.submissions[0]?.settle();
+  await flushing;
+
+  expect(
+    mock.sessions[0]?.flushes[0]?.context.timeout,
+    'docs/flush.md: "A provider\'s own flush gets what is left of the timeout, not all of it again."',
+  ).toBeLessThanOrEqual(1_000);
+});

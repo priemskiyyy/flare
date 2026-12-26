@@ -15,6 +15,21 @@ export const prepareBreadcrumb = (
 ): { value: Breadcrumb | null; losses: MappingLoss[] } => {
   const { timestamp } = breadcrumb;
   const path = `breadcrumbs.${breadcrumb.name}`;
+  const losses: MappingLoss[] = [];
+
+  const name = sanitizeString(breadcrumb.name, {
+    path,
+    maxLength: policy.limits.stringLength,
+    scrub: policy.scrub,
+    losses,
+  });
+
+  // A loss is told to diagnostics, where the name may stand only as it was scrubbed.
+  const getLosses = () =>
+    losses.map((loss) => ({
+      ...loss,
+      path: `breadcrumbs.${name}${loss.path.slice(path.length)}`,
+    }));
 
   const validation = validateDeclared(
     declared,
@@ -26,21 +41,18 @@ export const prepareBreadcrumb = (
     !validation.valid ||
     (validation.value !== undefined && !isRecord(validation.value))
   ) {
-    return { value: null, losses: [{ path, reason: "invalid" }] };
+    return {
+      value: null,
+      losses: [{ path: `breadcrumbs.${name}`, reason: "invalid" }],
+    };
   }
-
-  const losses: MappingLoss[] = [];
-
-  const name = sanitizeString(breadcrumb.name, {
-    path,
-    maxLength: policy.limits.stringLength,
-    scrub: policy.scrub,
-    losses,
-  });
 
   // A breadcrumb the predicate names keeps its name and loses its data.
   if (policy.redact(breadcrumb.name, path)) {
-    return { value: Object.freeze({ name, data: null, timestamp }), losses };
+    return {
+      value: Object.freeze({ name, data: null, timestamp }),
+      losses: getLosses(),
+    };
   }
 
   const sanitized = sanitizeValue(validation.value, path, policy);
@@ -48,11 +60,18 @@ export const prepareBreadcrumb = (
   losses.push(...sanitized.losses);
 
   if (!isRecord(sanitized.value)) {
-    return { value: Object.freeze({ name, data: null, timestamp }), losses };
+    if (validation.value !== undefined && sanitized.losses.length === 0) {
+      losses.push({ path, reason: "unsupported" });
+    }
+
+    return {
+      value: Object.freeze({ name, data: null, timestamp }),
+      losses: getLosses(),
+    };
   }
 
   return {
     value: Object.freeze({ name, data: sanitized.value, timestamp }),
-    losses,
+    losses: getLosses(),
   };
 };

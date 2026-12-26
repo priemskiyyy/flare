@@ -36,6 +36,10 @@ export const prepareContexts = (
     losses.push(...sanitized.losses);
 
     if (!isRecord(sanitized.value)) {
+      if (sanitized.losses.length === 0) {
+        losses.push({ path, reason: "unsupported" });
+      }
+
       continue;
     }
 

@@ -32,10 +32,10 @@ export const applyReportToEvent = (
 
   if (report.kind === "exception" && report.exception.aggregated.length > 0) {
     reportContexts[AGGREGATED_CONTEXT] = {
-      errors: report.exception.aggregated.map(({ name, message }) => ({
-        name,
-        message,
-      })),
+      // As text: Sentry cuts a context at three levels, and an object here is the fourth.
+      errors: report.exception.aggregated.map(
+        ({ name, message }) => `${name}: ${message}`,
+      ),
     };
   }
 

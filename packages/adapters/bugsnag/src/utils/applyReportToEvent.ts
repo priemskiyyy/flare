@@ -9,6 +9,7 @@ import {
 import {
   AGGREGATED_SECTION,
   FLARE_SECTION,
+  REFUSED_NAMES,
   RESERVED_SECTIONS,
   TAGS_SECTION,
 } from "src/utils/constants/metadata";
@@ -80,7 +81,7 @@ export const applyReportToEvent = (
   }
 
   for (const [name, context] of Object.entries(report.contexts)) {
-    if (RESERVED_SECTIONS.includes(name)) {
+    if (RESERVED_SECTIONS.includes(name) || REFUSED_NAMES.includes(name)) {
       continue;
     }
 
@@ -118,7 +119,11 @@ export const applyReportToEvent = (
     return breadcrumb;
   });
 
+  // On React Native, the native layer has put its own breadcrumbs there, whose time is an ISO string.
+  const getTime = ({ timestamp }: { timestamp: Date }) =>
+    new Date(timestamp).getTime();
+
   event.breadcrumbs = [...kept, ...own].sort(
-    (first, second) => first.timestamp.getTime() - second.timestamp.getTime(),
+    (first, second) => getTime(first) - getTime(second),
   );
 };

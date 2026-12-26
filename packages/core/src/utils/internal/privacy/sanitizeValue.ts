@@ -255,7 +255,7 @@ const sanitizeContainer = (
 
   // Hermes has no URL unless the application installs one.
   if (typeof URL === "function" && isInstanceOf(value, URL)) {
-    return sanitizeLeaf(walk, describeUrl(value), path);
+    return sanitizeCharged(walk, describeUrl(value), path);
   }
 
   const marker = describeOpaqueBuiltIn(value);
@@ -295,7 +295,11 @@ const sanitizeContainer = (
   }
 };
 
-const sanitizeLeaf = (walk: Walk, value: unknown, path: string) => {
+const sanitizeLeaf = (
+  walk: Walk,
+  value: unknown,
+  path: string,
+): string | number | boolean => {
   if (typeof value === "string") {
     return sanitizeString(value, {
       path,
@@ -323,7 +327,20 @@ const sanitizeLeaf = (walk: Walk, value: unknown, path: string) => {
   }
 
   // What remains is a bigint or a symbol; both coerce without running user code.
-  return String(value);
+  return sanitizeLeaf(walk, String(value), path);
+};
+
+// A leaf spends as much of the size as it takes.
+const sanitizeCharged = (walk: Walk, value: unknown, path: string) => {
+  const leaf = sanitizeLeaf(walk, value, path);
+
+  if (!spendBudget(walk, String(leaf).length)) {
+    recordTruncation(walk, path);
+
+    return "[Size limit]";
+  }
+
+  return leaf;
 };
 
 const sanitize = (
@@ -356,15 +373,7 @@ const sanitize = (
     return sanitizeContainer(walk, value, path, depth);
   }
 
-  const leaf = sanitizeLeaf(walk, value, path);
-
-  if (!spendBudget(walk, String(leaf).length)) {
-    recordTruncation(walk, path);
-
-    return "[Size limit]";
-  }
-
-  return leaf;
+  return sanitizeCharged(walk, value, path);
 };
 
 /**

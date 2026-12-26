@@ -40,6 +40,10 @@ An adapter maps one sanitized report onto one provider and nothing more. [Writin
 
 `pnpm test:unit` runs one vitest project per package, each with a `src` alias onto its own source. Tests sit beside their sources as `<Source>.test.ts` and are named after the invariant they guard. A new test is watched failing once before it is trusted. Interleaving is tested by reentrancy and by held mock submissions, not by sleeping; fake timers are for deadlines, buffer age and dedupe windows.
 
+`packages/core/src/laws` holds what must be true whatever happens: random stories against a second account of the documentation (`*.oracle.property.test.ts`), every short order (`orders.test.ts`, deeper with `FLARE_DEPTH`) and races (`races.tear.ts`, with Bun). When a law fails, play the shortest story by hand and read the documentation first: the model can be wrong too. A change of a promise changes `truth/foldStory.ts` in the same commit.
+
+`pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time and only in what Vitest loads. A rule that is new, or a bug that is fixed, gets one. `pnpm test:mutation sentry` runs only those with that word. `pnpm attack` runs the laws at length and the mutations, and is what CI runs each night.
+
 `tests/providers` runs the real Sentry, PostHog and Bugsnag SDKs and the HTTP adapter over their own transports to receivers on loopback, as `pnpm test:providers`, which `pnpm check` includes. `tests/services` sends OpenTelemetry logs to a real collector in Docker, as `pnpm test:services`, in its own CI workflow and before every release. Each suite's README says what it covers and what it does not.
 
 ## Documentation

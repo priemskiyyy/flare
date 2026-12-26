@@ -133,7 +133,8 @@ An SDK that captures crashes by itself only knows what is in its global state. A
 
 - It is opt-in, per part, and off by default.
 - It receives session data only, which is already sanitized. It never receives a report.
-- It clears what it wrote when the value is removed, when the account changes, and on disposal, and it clears nothing it did not write. When the provider cannot remove something, such as a breadcrumb, the README says so.
+- It clears what it wrote when the value is removed, when the account changes, and on disposal, and of tags and contexts it clears nothing it did not write. When the provider cannot remove something, such as a breadcrumb, the README says so.
+- With `ambient.user`, Flare owns the provider's user from the moment the destination opens. It writes it once then, also when nobody is signed in, because the provider may still hold an account that Flare wrote before a restart of the app or a reload of the JavaScript, and nothing tells it from the application's own. The README says so.
 - When you then write a report to an event, first clear from that event whatever your mirror put there for a different account. A report that waited in the buffer across a sign-in must not pick up the new account's tags.
 
 ## Test it
@@ -150,4 +151,4 @@ testReporterAdapter({
 });
 ```
 
-The suite checks what is provider independent: a named description, a stable native handle, an untouched report, reports answered without failing and messages sent or honestly skipped, a flush and an ambient integration that answer, disposal that completes, and an independent session per `open`. It cannot check how you map each field or that the factory is cold. Those belong in your own tests, along with one that proves two concurrent reports for different accounts never share state.
+The suite checks what is provider independent: a named description, a stable native handle, an untouched report, reports answered without failing and messages sent or honestly skipped, a flush and an ambient integration that answer, disposal that completes, and an independent session per `open`, also while another one is open. It cannot check how you map each field or that the factory is cold. Those belong in your own tests, along with one that proves two concurrent reports for different accounts never share state.

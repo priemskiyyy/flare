@@ -55,7 +55,7 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["{scripts,evals}/**/*.mjs", "*.config.js"] }),
     formatting,
     {
       // The ESLint of the repository owns these comments: AGENTS.md names each of them, and Canon has other rules for the same places.
@@ -64,7 +64,7 @@ const eslint = new ESLint({
     },
     {
       // They print what they found.
-      files: ["scripts/**/*.mjs", "examples/server/src/main.ts"],
+      files: ["{scripts,evals}/**/*.mjs", "examples/server/src/main.ts"],
       rules: { "no-console": "off" },
     },
     {
@@ -89,7 +89,7 @@ const eslint = new ESLint({
       // A rejection that nobody can act on is observed, so that it is not an unhandled one. Each place says why.
       files: [
         "packages/core/src/utils/common/createDeferred.ts",
-        "packages/core/src/utils/internal/schema/validateDeclared.ts",
+        "packages/core/src/utils/common/observeRejection.ts",
         "packages/adapters/crashlytics/src/utils/createAmbientMirror.ts",
         "packages/devtools/src/hooks/useStoredValue.ts",
       ],
@@ -151,11 +151,22 @@ const eslint = new ESLint({
       rules: { "canon/no-boolean-parameters": "off" },
     },
     {
+      // A model keeps lists and changes them, and plays what a caller in JavaScript can pass.
+      files: ["packages/core/src/laws/**/*.ts"],
+      rules: {
+        "canon/no-array-mutation": "off",
+        "canon/no-boolean-parameters": "off",
+        "canon/no-partial-union-checks": "off",
+        "@typescript-eslint/no-unsafe-argument": "off",
+      },
+    },
+    {
       files: ["**/*.test.{ts,tsx}", "**/*.fixture.ts"],
       rules: {
         // An untyped value comes from JSON.parse, because casts are not allowed.
         "@typescript-eslint/no-unsafe-argument": "off",
         "@typescript-eslint/no-unsafe-return": "off",
+        "@typescript-eslint/no-unsafe-call": "off",
         // What answers later is played by what answers at once, and an application may hand over an async callback.
         "@typescript-eslint/require-await": "off",
         "@typescript-eslint/no-misused-promises": "off",

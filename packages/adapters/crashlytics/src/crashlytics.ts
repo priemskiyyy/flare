@@ -7,6 +7,9 @@ import type {
 import type { CrashlyticsAdapterOptions } from "src/types/CrashlyticsAdapterOptions";
 import { createAmbientMirror } from "src/utils/createAmbientMirror";
 
+/** What the core writes in place of an id that `redact` names. */
+const REDACTED_ID = "[Redacted]";
+
 type ExceptionReport = Extract<SanitizedReport, { kind: "exception" }>;
 
 // Everything `recordError` has no argument for, listed even with the ambient
@@ -37,6 +40,11 @@ const getReportLosses = (report: ExceptionReport): MappingLoss[] => {
   // Whatever is recorded is a non-fatal. There is no other level.
   if (report.level !== "error") {
     losses.push({ path: "level", reason: "unsupported" });
+  }
+
+  // The SDK hands the native side one message and its frames.
+  if (report.exception.causes.length > 0) {
+    losses.push({ path: "exception.causes", reason: "unsupported" });
   }
 
   if (report.exception.aggregated.length > 0) {
@@ -91,6 +99,11 @@ export const crashlytics = <TInstance>({
         const isStale = report.identity.generation !== currentGeneration();
 
         if (ambient.user !== true && reportUserId !== null && isStale) {
+          return { status: "skipped", reason: "identity-mismatch" };
+        }
+
+        // Two accounts look alike once their ids are redacted.
+        if (reportUserId === REDACTED_ID && isStale) {
           return { status: "skipped", reason: "identity-mismatch" };
         }
 
