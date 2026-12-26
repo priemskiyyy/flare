@@ -157,12 +157,12 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "72ca5fbe77fee1d1cfe254b71beba12fb6e58d3d210615f6613ea04d7f0913e6",
+      "fingerprint": "eebc0fcca084005a4f6b9a9521d93d1e656e7db2ae2363249b7e796bd6c87214",
       "snapshot": {
-        "docs/writing-an-adapter.md": "a772f68e620e6776b4fca4a86f05a95914da464cf505d9053e994b2a35fd6d46",
+        "docs/writing-an-adapter.md": "b2101855a8cb1d0da56940adec457656c6164e0f3bfe6633d200c6bd742c28b9",
         "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
-        "packages/core/skills/write-adapter/references/ambient-mirror.md": "b5851d00d59daa80a9a911f755a09aaf236920112e39b38c279c6f885bc848e4",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "0b2c9a136c6f0860bc45d212c478f9370546aea9f6a0ea192b26e4144f7c281a",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/testing/testReporterAdapter.ts": "dc8ad3ab3ade907d618d0c9cd58da26610332d196a6bb3ad19ad3c14f9e0530d",
         "packages/core/src/types/AmbientReporterContext.ts": "013fbe20b427205878d7a5a849bedf3120643d77d7c9c5d5bb07ead7cf55c471",
@@ -172,11 +172,11 @@
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/SanitizedError.ts": "d2d700db563c0d350d61b95a02cd3f8039e7476b27ebaf96de234dbaf0c8ad2f"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "84f563173be82222542a9af4944fb56b04ce0746",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md, packages/core/src/testing/testReporterAdapter.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md at 84f563173be82222542a9af4944fb56b04ce0746"
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
@@ -285,7 +285,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "050561b0aa23e04d4eaa2f8081133717e1429a3aee247171d5617bc1a16827d5",
+      "fingerprint": "65c305d70476f8ddefce4490395d6cc44f4b38901145aaebedb706bcd0d88076",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
         "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
@@ -311,7 +311,7 @@
         "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
         "docs/troubleshooting.md": "4abd956ca9cd7b0af7cf69dbff3efc7d86da08124121216e68f68be21a6d3776",
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
-        "docs/writing-an-adapter.md": "a772f68e620e6776b4fca4a86f05a95914da464cf505d9053e994b2a35fd6d46",
+        "docs/writing-an-adapter.md": "b2101855a8cb1d0da56940adec457656c6164e0f3bfe6633d200c6bd742c28b9",
         "packages/adapters/http/README.md": "7be34794e68241d2f3a219c6daaee9c37d3c6ebf7d0ee69c384724a6b17c01be",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "b553fffb5ce74e1eb82c3d68b75093a859805fe957714dcd6072df5c8b4ac670",
         "packages/adapters/http/src/http.ts": "17b5345731ffc7ad1bbbdfafad9980b9c7c486423c0eaf85e68ad2a7ee896884",
@@ -343,7 +343,7 @@
         "packages/core/skills/test-error-reporting/SKILL.md": "69efae1051e2bc36cbf46bf2fe5e71824c2c09f5ad7fc9b6f4da5c4e44ae9bbb",
         "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
-        "packages/core/skills/write-adapter/references/ambient-mirror.md": "b5851d00d59daa80a9a911f755a09aaf236920112e39b38c279c6f885bc848e4",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "0b2c9a136c6f0860bc45d212c478f9370546aea9f6a0ea192b26e4144f7c281a",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6",
         "packages/core/src/testing/testReporterAdapter.ts": "dc8ad3ab3ade907d618d0c9cd58da26610332d196a6bb3ad19ad3c14f9e0530d",
@@ -408,11 +408,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "84f563173be82222542a9af4944fb56b04ce0746",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
       "evidence": [
-        "Changed: docs/privacy.md, docs/writing-an-adapter.md, packages/adapters/http/src/http.ts, packages/adapters/posthog/src/posthog.ts, packages/adapters/sentry/README.md, packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md, packages/adapters/sentry/src/sentry.ts, packages/adapters/sentry/src/utils/applyReportToEvent.ts, packages/adapters/sentry/src/utils/createAmbientMirror.ts, packages/core/skills/privacy-and-routing/references/limits-and-failures.md, packages/core/skills/write-adapter/references/ambient-mirror.md, packages/core/src/testing/testReporterAdapter.ts, packages/core/src/utils/Flare.ts, packages/devtools/src/FlareDevtools.ts, packages/devtools/src/FlareDevtoolsPanel.ts, packages/devtools/src/react.ts, packages/devtools/src/solid.ts, packages/devtools/src/svelte.ts, packages/devtools/src/vue.ts, packages/react/src/components/FlareErrorBoundary.tsx, packages/react/src/context/FlareProvider.tsx, packages/react/src/hooks/useDestinationStatus.ts, packages/react/src/hooks/useFlare.ts, packages/solid/src/components/FlareErrorBoundary.ts, packages/solid/src/context/FlareProvider.ts, packages/solid/src/primitives/useDestinationStatus.ts, packages/vue/src/components/FlareErrorBoundary.ts, packages/vue/src/composables/internal/useFlareContext.ts, packages/vue/src/composables/useDestinationStatus.ts, packages/vue/src/context/FlareProvider.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md at 84f563173be82222542a9af4944fb56b04ce0746"
       ]
     },
     "source:packages/vue/README.md": {
@@ -610,15 +610,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "76e0ba8516b088b9ac2acc2843c301e6adf81d2dc32313d679d7c9fd33ba2314",
+      "fingerprint": "0fd3ce298219dfb3720cd4b633bdce2c111b8d8d23b273fe8b008f17e41bdea0",
       "snapshot": {
-        "docs/verification.md": "f053707966d55f3573a9e07d78e6c90bb65f99984d72c29d4424cb3ada2b4ed4"
+        "docs/verification.md": "1c14a40a30f353c60e28b02640aaf48c656e7114e38d186f572ea8e45dba1805"
       },
-      "head": "750b3f40088ab7c10f3a01cb90c1034fbee5d6b0",
-      "outcome": "no-change",
-      "reason": "Tests, a comment in an internal helper, and a list for a real phone in the verification page. No behavior that a skill describes changed.",
+      "head": "84f563173be82222542a9af4944fb56b04ce0746",
+      "outcome": "updated",
+      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
       "evidence": [
-        "Changed: docs/verification.md at 750b3f40088ab7c10f3a01cb90c1034fbee5d6b0"
+        "Changed: docs/verification.md at 84f563173be82222542a9af4944fb56b04ce0746"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -2542,15 +2542,15 @@
       ]
     },
     "source:packages/adapters/bugsnag/README.md": {
-      "fingerprint": "f4b81c8ee1336711b578b8306c6838771d727e0ac06a832a657543fd3f0efa97",
+      "fingerprint": "b13b79a7a397024d3377aec9d1ce0b97c27bb9b926bfb33a172851f82c4ecf4e",
       "snapshot": {
-        "packages/adapters/bugsnag/README.md": "c9ea9b30487df64223c54a6e16df560f3bbc3e9e51af8864bc3b75724ece3bda"
+        "packages/adapters/bugsnag/README.md": "b36d82dfe98148418340cd661cc590ecd9a812aed60ce1e6c05168d5a2e4742f"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "84f563173be82222542a9af4944fb56b04ce0746",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
       "evidence": [
-        "Changed: packages/adapters/bugsnag/README.md at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/bugsnag/README.md at 84f563173be82222542a9af4944fb56b04ce0746"
       ]
     },
     "source:packages/adapters/bugsnag/src/ambient.test.ts": {
@@ -2566,15 +2566,15 @@
       ]
     },
     "source:packages/adapters/bugsnag/src/bugsnag.client.test.ts": {
-      "fingerprint": "447417926171eca4efa808a3e5f13658a068854b64aade8e5325a0fdc1daea09",
+      "fingerprint": "85433cc8c9a37e6abe20d14c0bbbe7eecac568339e7dfbf95a84c1ca468dbda7",
       "snapshot": {
-        "packages/adapters/bugsnag/src/bugsnag.client.test.ts": "9a5bd07cecb683cc95b642f8e25f4866b76bc009a5f5334a08d0023a4381ff29"
+        "packages/adapters/bugsnag/src/bugsnag.client.test.ts": "fb6067cd069eb22ba89ff5f26c9e3c1268e35737586c7a6f131967bafd53be75"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "84f563173be82222542a9af4944fb56b04ce0746",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
       "evidence": [
-        "Changed: packages/adapters/bugsnag/src/bugsnag.client.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/bugsnag/src/bugsnag.client.test.ts at 84f563173be82222542a9af4944fb56b04ce0746"
       ]
     },
     "source:packages/adapters/bugsnag/src/bugsnag.test.ts": {
@@ -2662,15 +2662,15 @@
       ]
     },
     "source:packages/adapters/bugsnag/src/utils/createAmbientMirror.ts": {
-      "fingerprint": "162f24c5a76285675aae3045f49fb436a37e92c53ee85233488c41e7f4406908",
+      "fingerprint": "1069904dfd8fc2dea568c276f10e79b665dfd2b1ae30429536383636be72445a",
       "snapshot": {
-        "packages/adapters/bugsnag/src/utils/createAmbientMirror.ts": "314cf5685d02ad1408d5d9c225fe59b520dc5e7791fb2ee6b9e70279f8974458"
+        "packages/adapters/bugsnag/src/utils/createAmbientMirror.ts": "27bba2bccdb100d682c3f6a6e8a684c0c47611aca9287b54a31b94ee55f0cd3b"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "84f563173be82222542a9af4944fb56b04ce0746",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
       "evidence": [
-        "Changed: packages/adapters/bugsnag/src/utils/createAmbientMirror.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/bugsnag/src/utils/createAmbientMirror.ts at 84f563173be82222542a9af4944fb56b04ce0746"
       ]
     },
     "source:packages/adapters/console/src/conformance.test.ts": {
@@ -5026,15 +5026,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "1745cc8948b7c7ef354c2c14c7936e96d898b7b25f629a327f60e798b76cb6cc",
+      "fingerprint": "6a5aa02eb873dab5f064067045be2a64e87d04a3b06f56bbb5d2cb290a549813",
       "snapshot": {
-        "scripts/mutants.mjs": "b7424baac8bc48ea36fcdb442f60c7d947a8b70f3c6f79a9e860bf8392f67043"
+        "scripts/mutants.mjs": "6988c3fa36e8b2c763715dd479c9a37767a21312a48ba0b2c7c8ba81baec4705"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "84f563173be82222542a9af4944fb56b04ce0746",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "The ambient mirror of write-adapter says what to do with an SDK that brings a value back after a restart.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: scripts/mutants.mjs at 84f563173be82222542a9af4944fb56b04ce0746"
       ]
     },
     "source:scripts/mutate.config.mjs": {
