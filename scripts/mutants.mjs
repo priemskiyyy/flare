@@ -286,9 +286,16 @@ export const mutants = [
   },
   {
     file: "packages/adapters/sentry/src/utils/createAmbientMirror.ts",
-    find: "    if (user === null && !holdsUser) {",
-    replace: "    if (false) {",
-    describes: "Sentry's own user wiped at the start",
+    find: "      if (parts.user === true) {\n        // Without",
+    replace:
+      "      if (parts.user === true && (snapshot.user !== null || snapshot.generation > 0)) {\n        // Without",
+    describes: "a user that Sentry still holds kept at the start",
+  },
+  {
+    file: "packages/adapters/crashlytics/src/utils/createAmbientMirror.ts",
+    find: "  let userId: string | null | undefined;",
+    replace: "  let userId: string | null | undefined = null;",
+    describes: "a user that Crashlytics still holds kept at the start",
   },
   {
     file: "packages/adapters/bugsnag/src/utils/applyReportToEvent.ts",

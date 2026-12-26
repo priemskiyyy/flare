@@ -133,8 +133,8 @@ An SDK that captures crashes by itself only knows what is in its global state. A
 
 - It is opt-in, per part, and off by default.
 - It receives session data only, which is already sanitized. It never receives a report.
-- It clears what it wrote when the value is removed, when the account changes, and on disposal, and it clears nothing it did not write. When the provider cannot remove something, such as a breadcrumb, the README says so.
-- An SDK that brings a value back after a restart, as Bugsnag does with the user, may hold one that Flare wrote in the last launch. Nothing tells it from the application's own, so clear it when the destination opens, and say in the README that Flare owns it from then on.
+- It clears what it wrote when the value is removed, when the account changes, and on disposal, and of tags and contexts it clears nothing it did not write. When the provider cannot remove something, such as a breadcrumb, the README says so.
+- With `ambient.user`, Flare owns the provider's user from the moment the destination opens. It writes it once then, also when nobody is signed in, because the provider may still hold an account that Flare wrote before a restart of the app or a reload of the JavaScript, and nothing tells it from the application's own. The README says so.
 - When you then write a report to an event, first clear from that event whatever your mirror put there for a different account. A report that waited in the buffer across a sign-in must not pick up the new account's tags.
 
 ## Test it

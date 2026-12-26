@@ -94,6 +94,8 @@ The `tags` and `flare` sections belong to Flare on the events it submits: a sect
 
 With `ambient.user`, Flare owns the user of the client from `flare.start()` on, and clears it when nobody is signed in to Flare. On iOS and Android, Bugsnag stores its user on the phone and starts the next launch with it, so the one it holds may be an account that Flare handed over before the app was closed. Set the user through `flare.user`, or leave `ambient.user` off and set it yourself.
 
+After a reload of the JavaScript without a restart of the app, as an over-the-air update does it, tags and contexts that Flare mirrored before stay until the app ends or they are written again: the new mirror cannot know them.
+
 - Signing out, removing a tag and removing a context are mirrored. A context is replaced in the client as a whole. Tags are taken back key by key, so keys your application keeps in the `tags` section stay.
 - Reports Flare submits never inherit what the mirror wrote. Bugsnag copies the client onto every event, and the mirrored state describes the current account, so the adapter clears those sections from each event before it writes the report's own. A report captured under one account and delivered after a switch therefore carries nothing of the next account.
 - Bugsnag has no way to remove a breadcrumb from the client. Mirrored breadcrumbs are stamped under the key `flare.generation`. Each submitted event removes these mirrored entries and restores its captured history using the `Breadcrumb` class, while retaining Bugsnag's own entries.

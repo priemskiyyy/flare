@@ -55,7 +55,7 @@ These were confirmed by reading the installed SDK source:
 - Sentry's `withScope` forks the current scope. Sentry separately merges the isolation scope into each event, then runs the fork's event processors. The real SDK test covers this ordering because a single-scope fake cannot prove it.
 - Bugsnag builds each event from a copy of the client state, and runs the `notify` completion callback with no error even when an `onError` callback discarded the event.
 - Bugsnag's `clearMetadata` leaves an emptied section behind.
-- On iOS and Android, Bugsnag stores the user on the phone and starts the next launch with it, unless `persistUser` is off. It does not do so with metadata. Sentry reads its stored scope only for an event about the launch before, and Crashlytics keeps the user id and keys for one session.
+- On iOS and Android, Bugsnag stores the user on the phone and starts the next launch with it, unless `persistUser` is off. It does not do so with metadata. Sentry reads its stored scope only for an event about the launch before, and Crashlytics keeps the user id and keys for one session. A reload of the JavaScript ends no session, so the native state of all three stays.
 - React Native Firebase 26 exposes the modular API that the Crashlytics adapter calls.
 - `@sentry/react-native` 8 has no `isInitialized`, and its `flush` takes no timeout. Its `withScope` logs an error thrown inside the callback and answers `undefined`, which the adapter reports as `failed`.
 - posthog-js assigns a caller's properties over the exception's own, and merges them over its persisted properties and the distinct id on that event only. It attaches the exception steps it buffered only when the caller passes none, and clears them after a capture. The installed SDK test covers this.
@@ -90,9 +90,10 @@ None of this has been done yet. Use a release build on one iPhone and one Androi
 2. Bugsnag: rotate the phone twice, then report an error. It arrives, and the rotations stand beside Flare's breadcrumbs in the order of time.
 3. Sign in as one test account, report an error, and sign in as another one in the same moment. The error stands under the first account, or the receipt says that it was skipped.
 4. Close the app while you are signed in, open it signed out, and let the provider capture an error by itself. It carries no user.
-5. Turn on flight mode, report an error, turn it off. It arrives, or the receipt says `indeterminate`, and never both `failed` and an event.
-6. Report an error and send the app to the background at once, with `flare.flush()` as in [React Native](react-native.md). Open it again and look for the event.
-7. Throw an `AggregateError` and an error with a `cause`. Read in the provider's web page what [provider limitations](provider-limitations.md) says about them.
+5. Reload the JavaScript while you are signed in, for example with `Updates.reloadAsync()`, come back signed out, and provoke a crash. It carries no user.
+6. Turn on flight mode, report an error, turn it off. It arrives, or the receipt says `indeterminate`, and never both `failed` and an event.
+7. Report an error and send the app to the background at once, with `flare.flush()` as in [React Native](react-native.md). Open it again and look for the event.
+8. Throw an `AggregateError` and an error with a `cause`. Read in the provider's web page what [provider limitations](provider-limitations.md) says about them.
 
 Write down the phone, its system and the versions, and move what held out of the list above.
 
@@ -106,7 +107,7 @@ The laws of the core are checked in three more ways, all in `packages/core/src/l
 - Every short order of actions is played with one more action from inside each callback Flare has.
 - Late, wrong and missing answers race with a flush, an account switch and the end.
 
-`pnpm test:mutation` plants 76 mistakes in the core, the adapters, the bindings and the Trace bridge, one at a time, and fails when no test notices one. `pnpm attack` runs all of this at length. It needs [Bun](https://bun.sh) for the races.
+`pnpm test:mutation` plants 77 mistakes in the core, the adapters, the bindings and the Trace bridge, one at a time, and fails when no test notices one. `pnpm attack` runs all of this at length. It needs [Bun](https://bun.sh) for the races.
 
 Continuous integration runs the mutations, a short attack on each change and a long one each night. It runs the examples in Chromium, the type checks, the linters, the unit tests on two Node and React versions and on one version each of Vue, Solid and Svelte, the provider transport tests, the collector tests in their own workflow, the packed-consumer check and the documentation checks.
 
