@@ -1,12 +1,9 @@
 import { FlareError, SanitizedError } from "@priemskiyyy/flare";
-import type {
-  MappingLoss,
-  ReporterAdapter,
-  SanitizedReport,
-} from "@priemskiyyy/flare";
+import type { ReporterAdapter, SanitizedReport } from "@priemskiyyy/flare";
 import type { DatadogAdapterOptions } from "src/types/DatadogAdapterOptions";
 import type { DatadogRumLike } from "src/types/DatadogRumLike";
-import { FLARE_ATTRIBUTE, PROTOTYPE_KEY } from "src/utils/constants/attributes";
+import { FLARE_ATTRIBUTE } from "src/utils/constants/attributes";
+import { getPrototypeLosses } from "src/utils/getPrototypeLosses";
 
 type ExceptionReport = Extract<SanitizedReport, { kind: "exception" }>;
 
@@ -36,19 +33,13 @@ const getReportAttributes = (report: ExceptionReport) => {
   return attributes;
 };
 
-const getReportLosses = (report: ExceptionReport): MappingLoss[] => {
-  const losses: MappingLoss[] = [];
-
-  if (Object.hasOwn(report.tags, PROTOTYPE_KEY)) {
-    losses.push({ path: `tags.${PROTOTYPE_KEY}`, reason: "unsupported" });
-  }
-
-  if (Object.hasOwn(report.contexts, PROTOTYPE_KEY)) {
-    losses.push({ path: `contexts.${PROTOTYPE_KEY}`, reason: "unsupported" });
-  }
-
-  return losses;
-};
+const getReportLosses = (report: ExceptionReport) => [
+  ...getPrototypeLosses(report.tags, "tags"),
+  ...getPrototypeLosses(report.contexts, "contexts"),
+  ...report.breadcrumbs.flatMap(({ data }, index) =>
+    getPrototypeLosses(data, `breadcrumbs.${index}.data`),
+  ),
+];
 
 /**
  * Sends exceptions to Datadog RUM through the `datadogRum` the application

@@ -64,7 +64,7 @@ Each report is one log sent through the default logger. Everything it carries be
 | report id         | `flare.report_id`, so the same report can be found in every destination            |
 | time              | when the report is submitted                                                       |
 
-Losses, each `unsupported`: a tag or context named `__proto__`, which Datadog's merge skips.
+Losses, each `unsupported`: a tag, a context or a field of any depth in a context or in breadcrumb data that is named `__proto__`, which Datadog's merge skips.
 
 ## Behavior
 
