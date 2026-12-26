@@ -10,6 +10,7 @@ report those with `flare.current.capture`.
 -->
 <script lang="ts">
   import type { FlareErrorBoundaryProps } from "../types/FlareErrorBoundaryProps.js";
+  import { reportCallbackError } from "../utilities/internal/reportCallbackError.js";
   import { useFlareContext } from "../utilities/internal/useFlareContext.js";
 
   const props: FlareErrorBoundaryProps = $props();
@@ -23,7 +24,11 @@ report those with `flare.current.capture`.
       return;
     }
 
-    props.onError({ error, receipt });
+    try {
+      props.onError({ error, receipt });
+    } catch (callbackError) {
+      reportCallbackError(callbackError);
+    }
   };
 </script>
 

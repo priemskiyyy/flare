@@ -17,7 +17,12 @@ const MAX_AGE = 60_000;
 const TIMEOUT = 5_000;
 const SAME_ERROR = 1_000;
 
-type Waiting = { arrival: Arrival; since: number };
+type Waiting = {
+  arrival: Arrival;
+  since: number;
+  key: string | null;
+  generation: number;
+};
 
 type Place = {
   state: "idle" | "ready" | "failed";
@@ -79,11 +84,27 @@ export const foldStory = (steps: Step[]): Moment[] => {
     }
   };
 
-  const hand = (name: DestinationName, place: Place, arrival: Arrival) => {
+  // A key counts for the report that went out with it, and this one never did.
+  const discard = (
+    name: DestinationName,
+    place: Place,
+    entry: Waiting,
+    outcome: string,
+  ) => {
+    if (entry.generation === place.generation) {
+      place.keys = place.keys.filter((key) => key !== entry.key);
+    }
+
+    settle(entry.arrival.report, name, outcome);
+  };
+
+  const hand = (name: DestinationName, place: Place, entry: Waiting) => {
+    const { arrival } = entry;
+
     arrivals[name] = [...arrivals[name], arrival];
 
     if (name === "slow") {
-      place.inFlight.push({ arrival, since: now });
+      place.inFlight.push({ ...entry, since: now });
     } else {
       settle(arrival.report, name, "submitted");
     }
@@ -147,27 +168,34 @@ export const foldStory = (steps: Step[]): Moment[] => {
       if (step.key === null && step.error !== null) {
         const before = place.seen.get(step.error);
 
-        place.seen.set(step.error, now);
-
         if (before !== undefined && now - before < SAME_ERROR) {
           settle(report, name, "dropped: deduped");
           continue;
         }
+
+        place.seen.set(step.error, now);
       }
 
-      const arrival = { report, account, tag, crumbs, isScoped };
+      const entry: Waiting = {
+        arrival: { report, account, tag, crumbs, isScoped },
+        since: now,
+        key: step.key,
+        generation,
+      };
 
       if (place.state === "ready") {
-        hand(name, place, arrival);
+        hand(name, place, entry);
         continue;
       }
 
-      place.waiting.push({ arrival, since: now });
+      place.waiting.push(entry);
 
       if (place.waiting.length > CAPACITY) {
         const oldest = place.waiting.shift();
 
-        settle(oldest?.arrival.report ?? -1, name, "dropped: buffer-overflow");
+        if (oldest !== undefined) {
+          discard(name, place, oldest, "dropped: buffer-overflow");
+        }
       }
     }
   };
@@ -185,8 +213,8 @@ export const foldStory = (steps: Step[]): Moment[] => {
 
     place.state = "ready";
 
-    for (const { arrival } of place.waiting.splice(0)) {
-      hand(name, place, arrival);
+    for (const entry of place.waiting.splice(0)) {
+      hand(name, place, entry);
     }
   };
 
@@ -201,10 +229,11 @@ export const foldStory = (steps: Step[]): Moment[] => {
         settle(arrival.report, name, "indeterminate: timeout");
       }
 
-      for (const { arrival } of place.waiting.filter(isOld)) {
-        settle(
-          arrival.report,
+      for (const entry of place.waiting.filter(isOld)) {
+        discard(
           name,
+          place,
+          entry,
           place.state === "failed"
             ? "skipped: start-failed"
             : "dropped: buffer-expired",

@@ -230,8 +230,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
-    find: "now - previous < this.#window",
-    replace: "now - previous <= this.#window",
+    find: "now - reportedAt < this.#window",
+    replace: "now - reportedAt <= this.#window",
     describes: "the window one millisecond too long",
   },
   {
@@ -533,5 +533,103 @@ export const mutants = [
     find: "    .replaceAll(URL_PASSWORD, `$1${REDACTED}@`)\n",
     replace: "",
     describes: "the password of a database in a text",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "      this.#dedupe.forgetKey({ generation, key: entry.key });",
+    replace: "",
+    describes: "a dedupe key used up by a report that never went out",
+  },
+  {
+    file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
+    find: "    if (generation === this.#generation) {\n      this.#keys.delete(key);\n    }",
+    replace:
+      "    if (generation !== null) {\n      this.#keys.delete(key);\n    }",
+    describes:
+      "a key of the next account freed by a report of the previous one",
+  },
+  {
+    file: "packages/core/src/utils/internal/intake/readOwnValues.ts",
+    find: '      losses.push({ path: `${path}.${key}`, reason: "unsupported" });',
+    replace: "",
+    describes: "a getter among the tags that is left out without a loss",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/copySubmissionOutcome.ts",
+    find: "if (!isEvidence(evidence)) {",
+    replace: "if (false) {",
+    describes: "submitted without evidence",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: "    Date.prototype.getTime.call(value);\n\n    return true;",
+    replace: "    return false;",
+    describes: "a date of an iframe that is lost",
+  },
+  {
+    file: "packages/core/src/utils/internal/intake/prepareUser.ts",
+    find: "user === null || user === undefined",
+    replace: "user === null",
+    describes: "user(undefined) that keeps the previous account",
+  },
+  {
+    file: "packages/react/src/components/FlareErrorBoundary.tsx",
+    find: "      reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a React callback that takes the fallback away",
+  },
+  {
+    file: "packages/vue/src/components/FlareErrorBoundary.ts",
+    find: "          reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a Vue callback that lets an error out",
+  },
+  {
+    file: "packages/solid/src/components/FlareErrorBoundary.ts",
+    find: "      reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a Solid callback that takes the fallback away",
+  },
+  {
+    file: "packages/svelte/src/components/FlareErrorBoundary.svelte",
+    find: "      reportCallbackError(callbackError);",
+    replace: "      throw callbackError;",
+    describes: "a Svelte callback that throws",
+  },
+  {
+    file: "packages/solid/src/components/FlareErrorBoundary.ts",
+    find: " || fallback.length === 0",
+    replace: "",
+    describes: "a Solid fallback that stops following its signals",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "    tellMissedChange().catch(reportCallbackError);\n",
+    replace: "",
+    describes: "a React callback that misses a change before its effect",
+  },
+  {
+    file: "packages/react/src/hooks/internal/useObservableValue.ts",
+    find: "    if (told.current?.source === value && told.current.current === current) {\n      return;\n    }\n",
+    replace: "",
+    describes: "a React callback told twice in Strict Mode",
+  },
+  {
+    file: "packages/adapters/sentry/src/sentry.ts",
+    find: "      ...getDepthLosses(data, path, depth),\n",
+    replace: "",
+    describes: "breadcrumb data that Sentry cuts without a loss",
+  },
+  {
+    file: "packages/adapters/sentry/src/sentry.ts",
+    find: "depth - 1));",
+    replace: "depth));",
+    describes: "a context cut one level earlier than its loss says",
+  },
+  {
+    file: "packages/adapters/sentry/src/utils/getNormalizeDepth.ts",
+    find: "  if (options.normalizeDepth <= 0) {\n    return Number.POSITIVE_INFINITY;\n  }\n",
+    replace: "",
+    describes: "a loss where Sentry has no limit",
   },
 ];

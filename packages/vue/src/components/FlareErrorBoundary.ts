@@ -1,4 +1,5 @@
 import type { CaptureOptions, Receipt } from "@priemskiyyy/flare";
+import { reportCallbackError } from "src/components/internal/reportCallbackError";
 import { useFlareContext } from "src/composables/internal/useFlareContext";
 import type {
   RegisteredDestinationName,
@@ -77,7 +78,11 @@ export const FlareErrorBoundary = defineComponent(
       caught.value = { error };
 
       if (typeof onError === "function") {
-        onError({ error, receipt });
+        try {
+          onError({ error, receipt });
+        } catch (callbackError) {
+          reportCallbackError(callbackError);
+        }
       }
 
       return false;

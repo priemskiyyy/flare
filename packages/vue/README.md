@@ -83,12 +83,12 @@ const handleSaveClick = () => save().catch(flare.value.capture);
 
 ## FlareErrorBoundary
 
-| Part            | Meaning                                                                                   |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| default slot    | The tree to guard.                                                                        |
-| `fallback` slot | Rendered instead, with `{ error, reset }`. `reset` renders the default slot again.        |
-| `capture` prop  | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`. |
-| `onError` prop  | Told after the report is made, with the `error` and the report's `receipt`.               |
+| Part            | Meaning                                                                                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| default slot    | The tree to guard.                                                                                                                                                    |
+| `fallback` slot | Rendered instead, with `{ error, reset }`. `reset` renders the default slot again.                                                                                    |
+| `capture` prop  | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`.                                                                             |
+| `onError` prop  | Told after the report is made, with the `error` and the report's `receipt`. If it throws, the fallback stays, and what it threw goes to `reportError` or the console. |
 
 It reports each captured error once and adds where Vue caught it as the `vue` context, such as `{ info: "render function" }`. In a production build Vue passes a link into its error reference instead of that text, such as `https://vuejs.org/error-reference/#runtime-1`. With a typed schema, declare that context or it is dropped and recorded as a loss.
 

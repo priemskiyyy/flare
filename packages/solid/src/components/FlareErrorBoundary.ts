@@ -1,6 +1,7 @@
 import type { CaptureOptions, Receipt } from "@priemskiyyy/flare";
 import { ErrorBoundary, createComponent } from "solid-js";
 import type { JSX, ParentProps } from "solid-js";
+import { reportCallbackError } from "src/components/internal/reportCallbackError";
 import { useFlareContext } from "src/primitives/internal/useFlareContext";
 import type {
   RegisteredDestinationName,
@@ -20,6 +21,13 @@ export type FlareErrorBoundaryProps = ParentProps<{
     receipt: Receipt<RegisteredDestinationName>;
   }) => void;
 }>;
+
+// An element such as `<Show>` is a function too, one that Solid keeps calling.
+// It has no parameters, which is how Solid itself tells the two apart.
+const isElement = (
+  fallback: FlareErrorBoundaryProps["fallback"],
+): fallback is JSX.Element =>
+  typeof fallback !== "function" || fallback.length === 0;
 
 /**
  * Reports an error caught by Solid's `ErrorBoundary` in the tree below it, and
@@ -48,10 +56,14 @@ export const FlareErrorBoundary = (props: FlareErrorBoundaryProps) => {
     const receipt = flare().capture(error, capture);
 
     if (typeof onError === "function") {
-      onError({ error, receipt });
+      try {
+        onError({ error, receipt });
+      } catch (callbackError) {
+        reportCallbackError(callbackError);
+      }
     }
 
-    if (typeof fallback !== "function") {
+    if (isElement(fallback)) {
       return fallback;
     }
 

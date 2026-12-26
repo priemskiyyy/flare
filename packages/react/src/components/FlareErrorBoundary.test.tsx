@@ -218,3 +218,28 @@ test("a boundary outside a provider fails with a message that names the provider
     }),
   );
 });
+
+test("an onError callback that throws costs only itself: the fallback stays, and the error is reported to the platform", () => {
+  const { flare } = create();
+  const failure = new Error("the callback failed");
+  const reportError = vi.fn();
+
+  vi.stubGlobal("reportError", reportError);
+
+  render(
+    <FlareProvider flare={flare}>
+      <FlareErrorBoundary
+        fallback={<p>Something went wrong.</p>}
+        onError={() => {
+          throw failure;
+        }}
+      >
+        <Broken />
+      </FlareErrorBoundary>
+    </FlareProvider>,
+  );
+
+  expect(screen.getByText("Something went wrong.")).toBeDefined();
+  expect(reportError.mock.calls).toEqual([[failure]]);
+  vi.unstubAllGlobals();
+});

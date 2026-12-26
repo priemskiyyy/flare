@@ -68,6 +68,11 @@ const eslint = new ESLint({
       rules: { "no-console": "off" },
     },
     {
+      // Where a platform has no reportError, the console is what is left.
+      files: ["packages/*/src/**/internal/reportCallbackError.ts"],
+      rules: { "no-console": "off" },
+    },
+    {
       rules: {
         // Flare checks what its types promise: a caller in JavaScript, an adapter and a provider can answer anything. And a union ends in assertUnreachable, where the last member is known already.
         "@typescript-eslint/no-unnecessary-condition": "off",

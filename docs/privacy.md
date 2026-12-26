@@ -105,9 +105,9 @@ A report over `totalSize` sheds its oldest breadcrumbs first, then its most rece
 
 Flare copies data without running any of it:
 
-- A getter or setter becomes `[Accessor]`, and Flare never calls it. A cycle becomes `[Circular]`, a function `[Function]`, and an object whose properties cannot be read `[Unreadable]`.
+- A getter or setter becomes `[Accessor]`, and Flare never calls it. One that stands for a whole tag or context is left out, with an `unsupported` loss. A cycle becomes `[Circular]`, a function `[Function]`, and an object whose properties cannot be read `[Unreadable]`.
 - Past `depth` a value becomes `[Depth limit]`, and past `totalSize` `[Size limit]`.
-- A `Date` becomes its ISO string, or `[Invalid Date]`. A `URL` becomes its text, scrubbed and bounded like any string, or `[Invalid URL]`.
+- A `Date`, also one of an iframe, becomes its ISO string, or `[Invalid Date]`. A `URL` becomes its text, scrubbed and bounded like any string, or `[Invalid URL]`.
 - A `Map`, `Set`, `WeakMap`, `WeakSet`, `Promise`, `RegExp` or `Error` becomes `[Map]`, `[Set]` and so on, and binary data becomes `[Binary]`, each with an `unsupported` loss: their content lives outside their own properties.
 - `NaN` and the infinities become their names, and a bigint or a symbol becomes its string.
 - An `undefined` property is left out, and in an array it becomes `null`.

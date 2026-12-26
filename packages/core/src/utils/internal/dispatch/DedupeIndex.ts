@@ -38,6 +38,13 @@ export class DedupeIndex {
     return this.#isDuplicateObject(thrown, now);
   };
 
+  /** For a report that never went out, so that the next one with its key can. */
+  forgetKey = ({ generation, key }: { generation: number; key: string }) => {
+    if (generation === this.#generation) {
+      this.#keys.delete(key);
+    }
+  };
+
   #isDuplicateKey(key: string) {
     if (this.#keys.has(key)) {
       return true;
@@ -66,13 +73,20 @@ export class DedupeIndex {
       return false;
     }
 
-    const previous = this.#objects.get(thrown);
-
-    this.#objects.set(thrown, now);
+    const reportedAt = this.#objects.get(thrown);
 
     // A clock that stepped back says nothing about how long ago it was seen.
-    return (
-      previous !== undefined && now >= previous && now - previous < this.#window
-    );
+    if (
+      reportedAt !== undefined &&
+      now >= reportedAt &&
+      now - reportedAt < this.#window
+    ) {
+      return true;
+    }
+
+    // Only for the one that goes out. Repeats must not keep the window open.
+    this.#objects.set(thrown, now);
+
+    return false;
   }
 }

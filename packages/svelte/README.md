@@ -83,12 +83,12 @@ const handleSaveClick = () => save().catch(flare.current.capture);
 
 ## FlareErrorBoundary
 
-| Part               | Meaning                                                                                   |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| children           | The tree to guard.                                                                        |
-| `fallback` snippet | Rendered instead, with `{ error, reset }`. `reset` renders the children again.            |
-| `capture` prop     | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`. |
-| `onError` prop     | Told after the report is made, with the `error` and the report's `receipt`.               |
+| Part               | Meaning                                                                                                                                                               |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| children           | The tree to guard.                                                                                                                                                    |
+| `fallback` snippet | Rendered instead, with `{ error, reset }`. `reset` renders the children again.                                                                                        |
+| `capture` prop     | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`.                                                                             |
+| `onError` prop     | Told after the report is made, with the `error` and the report's `receipt`. If it throws, the fallback stays, and what it threw goes to `reportError` or the console. |
 
 It wraps `svelte:boundary` and reports each error that boundary catches, once. A second error after a `reset` is a new report. Svelte has no component stack, so the report carries only what `capture` gives it. Every prop also accepts `undefined`, so a parent can forward its own optional props.
 

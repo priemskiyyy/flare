@@ -91,3 +91,13 @@ test("the window ends exactly when it says", () => {
 
   expect([999, 1_000].map(isRepeatAfter)).toEqual([true, false]);
 });
+
+test("a report of the previous account frees no key of the current one", () => {
+  const dedupe = index();
+
+  seen(dedupe, { key: "checkout-failed", generation: 1 });
+  seen(dedupe, { key: "checkout-failed", generation: 2 });
+  dedupe.forgetKey({ key: "checkout-failed", generation: 1 });
+
+  expect(seen(dedupe, { key: "checkout-failed", generation: 2 })).toBe(true);
+});

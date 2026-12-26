@@ -78,11 +78,11 @@ const handleSaveClick = () => save().catch(flare().capture);
 
 ## FlareErrorBoundary
 
-| Prop       | Meaning                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------- |
-| `fallback` | Required. What to render instead of the children, or a function that receives `{ error, reset }`. |
-| `capture`  | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`.         |
-| `onError`  | Told after the report is made, with the `error` and the report's `receipt`.                       |
+| Prop       | Meaning                                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `fallback` | Required. What to render instead of the children, or a function that receives `{ error, reset }`. The function has to declare that parameter: Solid takes one without parameters for an element. |
+| `capture`  | Options for the report: `tags`, `contexts`, `level`, `operation`, `to`, `user`, `dedupe`.                                                                                                        |
+| `onError`  | Told after the report is made, with the `error` and the report's `receipt`. If it throws, the fallback stays, and what it threw goes to `reportError` or the console.                            |
 
 It wraps Solid's own `ErrorBoundary` and reports each error that boundary catches, once. A second error after a `reset` is a new report. Solid has no component stack, so the report carries only what `capture` gives it.
 

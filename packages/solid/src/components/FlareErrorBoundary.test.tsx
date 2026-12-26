@@ -2,11 +2,11 @@ import { Flare } from "@priemskiyyy/flare";
 import type { Receipt } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { Show, createSignal } from "solid-js";
 import type { JSX } from "solid-js";
 import { FlareErrorBoundary, FlareProvider } from "src/index";
 import type { FlareErrorBoundaryProps } from "src/index";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 
 const disposals: (() => void)[] = [];
 
@@ -176,4 +176,54 @@ test("a boundary outside a provider fails with a message that names the provider
       message: "FlareErrorBoundary must be used within a FlareProvider.",
     }),
   );
+});
+
+test("an onError callback that throws costs only itself: the fallback stays, and the error is reported to the platform", () => {
+  const { flare } = create();
+  const failure = new Error("the callback failed");
+  const reportError = vi.fn();
+
+  vi.stubGlobal("reportError", reportError);
+
+  const view = renderBoundary(flare, {
+    onError: () => {
+      throw failure;
+    },
+  });
+
+  expect(view.container.textContent).toBe("something went wrong");
+  expect(reportError.mock.calls).toEqual([[failure]]);
+  vi.unstubAllGlobals();
+});
+
+test("a fallback element such as Show keeps following its signals", () => {
+  const { flare } = create();
+  const [isOpen, setIsOpen] = createSignal(false);
+
+  setIsBroken(true);
+
+  const view = render(() => (
+    <FlareProvider flare={flare}>
+      <FlareErrorBoundary
+        fallback={
+          <Show when={isOpen()} fallback={<p>closed</p>}>
+            <p>open</p>
+          </Show>
+        }
+      >
+        <Widget />
+      </FlareErrorBoundary>
+    </FlareProvider>
+  ));
+
+  expect(view.container.textContent).toBe("closed");
+  setIsOpen(true);
+  expect(view.container.textContent).toBe("open");
+});
+
+test("a fallback function without parameters is rendered too", () => {
+  const { flare } = create();
+  const view = renderBoundary(flare, { fallback: () => <p>no parameters</p> });
+
+  expect(view.container.textContent).toBe("no parameters");
 });

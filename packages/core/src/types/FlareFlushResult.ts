@@ -1,8 +1,8 @@
 import type { DestinationFlushResult } from "src/types/DestinationFlushResult";
 
 /**
- * What `flush()` reached. `drained` says whether every submission accepted
- * before the call settled in time; `destinations` says how far each provider's
+ * What `flush()` reached. `drained` says whether every destination was ready
+ * and settled in time what it had accepted before the call; `destinations` says how far each provider's
  * own flush got.
  *
  * @example

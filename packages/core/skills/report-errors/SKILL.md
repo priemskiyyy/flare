@@ -188,8 +188,8 @@ export const handleSocketClose = (code: number) => {
 };
 ```
 
-- The same thrown object reported to the same destination within `dedupe.window`, one second by default, is dropped as `deduped`. That covers an error caught where it happened and again by an error boundary.
-- A `dedupe.key` is remembered per destination and per signed-in account with no time window, until 100 newer keys push it out. Use a key for a failure you want reported once per account, not once a second.
+- The same thrown object reported to the same destination within `dedupe.window`, one second by default, is dropped as `deduped`. The window counts from the report that went out, so an error thrown in a loop is reported once per window. That covers an error caught where it happened and again by an error boundary.
+- A `dedupe.key` is remembered per destination and per signed-in account with no time window, until 100 newer keys push it out. A report that never left the startup buffer frees its key again. Use a key for a failure you want reported once per account, not once a second.
 - Beyond duplicates, Flare admits `rateLimits.perMinute` reports, 120 by default, and drops the rest as `rate-limited`.
 
 ### Leave uncaught errors to exactly one owner

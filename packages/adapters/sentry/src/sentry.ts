@@ -14,6 +14,8 @@ import {
   MAX_TAG_VALUE_LENGTH,
 } from "src/utils/constants/limits";
 import { createAmbientMirror } from "src/utils/createAmbientMirror";
+import { getDepthLosses } from "src/utils/getDepthLosses";
+import { getNormalizeDepth } from "src/utils/getNormalizeDepth";
 import { getPrototypeLosses } from "src/utils/getPrototypeLosses";
 
 const captureReport = (sdk: SentryLike, report: SanitizedReport) => {
@@ -28,7 +30,10 @@ const captureReport = (sdk: SentryLike, report: SanitizedReport) => {
   return assertUnreachable(report);
 };
 
-const getReportLosses = (report: SanitizedReport): MappingLoss[] => {
+const getReportLosses = (
+  report: SanitizedReport,
+  depth: number,
+): MappingLoss[] => {
   const losses: MappingLoss[] = [];
 
   for (const [key, value] of Object.entries(report.tags)) {
@@ -48,8 +53,22 @@ const getReportLosses = (report: SanitizedReport): MappingLoss[] => {
 
   losses.push(...getPrototypeLosses(report.contexts, "contexts"));
 
+  for (const [name, context] of Object.entries(report.contexts)) {
+    // Sentry leaves its own `trace` context whole.
+    if (name === "trace" || name === "__proto__") {
+      continue;
+    }
+
+    losses.push(...getDepthLosses(context, `contexts.${name}`, depth - 1));
+  }
+
   for (const [index, { data }] of report.breadcrumbs.entries()) {
-    losses.push(...getPrototypeLosses(data, `breadcrumbs.${index}.data`));
+    const path = `breadcrumbs.${index}.data`;
+
+    losses.push(
+      ...getPrototypeLosses(data, path),
+      ...getDepthLosses(data, path, depth),
+    );
   }
 
   const hasAggregated =
@@ -136,7 +155,7 @@ export const sentry = <TSdk extends SentryLike>({
           // so it proves the call returned and nothing more.
           evidence: "sdk-call-returned",
           event: { id },
-          losses: getReportLosses(report),
+          losses: getReportLosses(report, getNormalizeDepth(sdk.getClient())),
         };
       },
       flush: async ({ timeout }) => {

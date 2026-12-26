@@ -1,5 +1,6 @@
 import type { ObservableValue } from "@priemskiyyy/flare";
-import { useEffect, useEffectEvent, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useRef, useSyncExternalStore } from "react";
+import { reportCallbackError } from "src/components/internal/reportCallbackError";
 
 /**
  * Reads an external snapshot and optionally observes subsequent changes with the latest callback.
@@ -23,6 +24,27 @@ export const useObservableValue = <TValue>(
     return onChange(value.get());
   });
 
+  const rendered = value.get();
+  const told = useRef<{ source: unknown; current: TValue } | null>(null);
+
+  // The effect of a child runs first, and may be what starts Flare.
+  const handleSubscribed = useEffectEvent(() => {
+    const current = value.get();
+
+    if (Object.is(current, rendered)) {
+      return;
+    }
+
+    // Strict Mode subscribes twice.
+    if (told.current?.source === value && told.current.current === current) {
+      return;
+    }
+
+    told.current = { source: value, current };
+
+    return handleChange();
+  });
+
   const hasOnChange = typeof onChange === "function";
 
   // A separate effect-owned listener isolates callback errors from React's snapshot updates.
@@ -31,7 +53,16 @@ export const useObservableValue = <TValue>(
       return;
     }
 
-    return value.subscribe(() => handleChange());
+    const unsubscribe = value.subscribe(() => handleChange());
+
+    // Not told by the store, so nothing else contains what the callback throws.
+    const tellMissedChange = async () => {
+      await handleSubscribed();
+    };
+
+    tellMissedChange().catch(reportCallbackError);
+
+    return unsubscribe;
   }, [value, hasOnChange]);
 
   return useSyncExternalStore(value.subscribe, value.get, getServerSnapshot);
