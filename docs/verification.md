@@ -81,6 +81,19 @@ Every binding's status readers read `idle` on the server and until the component
 - The Datadog browser SDK did not start inside jsdom, so no test runs it. Its fake rests on reading the source, as does the fake of `@datadog/browser-logs`, which has not run either.
 - posthog-react-native and `@datadog/mobile-react-native` have never run: both need a React Native runtime.
 
+## Ten minutes with a real phone
+
+None of this has been done yet. Use a release build on one iPhone and one Android phone, with the provider of your app and `ambient: { user: true }` where the adapter has it.
+
+1. Report an error on a fresh start, before you sign in. It arrives once, without a user.
+2. Bugsnag: rotate the phone twice, then report an error. It arrives, and the rotations stand beside Flare's breadcrumbs in the order of time.
+3. Sign in as one test account, report an error, and sign in as another one in the same moment. The error stands under the first account, or the receipt says that it was skipped.
+4. Turn on flight mode, report an error, turn it off. It arrives, or the receipt says `indeterminate`, and never both `failed` and an event.
+5. Report an error and send the app to the background at once, with `flare.flush()` as in [React Native](react-native.md). Open it again and look for the event.
+6. Throw an `AggregateError` and an error with a `cause`. Read in the provider's web page what [provider limitations](provider-limitations.md) says about them.
+
+Write down the phone, its system and the versions, and move what held out of the list above.
+
 ## How the tests themselves were checked
 
 Tests were written before the code and watched failing. After each milestone of the first version, the code was mutated on purpose, one change at a time, to confirm that a test fails for it. A mutation that survived led to a new test or exposed a bug. This found, among others, a cross-account leak through the ambient mirror of two adapters, which is now covered.
