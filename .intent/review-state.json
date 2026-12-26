@@ -61,28 +61,28 @@
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
-      "fingerprint": "6cdaed259a4df25906a4f217812fe3875035659ad6b10be468cdd69433804421",
+      "fingerprint": "57ea1969e362ee71dd3bf2077d46b02787ba40d706abcecdc2457ebc393e2558",
       "snapshot": {
-        "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
+        "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
         "docs/flush.md": "46cc0d1d6323983d59444e9073af52c586a3b5e8f41c7117bf2935551cdcdff8",
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
         "docs/native-access.md": "2549c5ce4db16f41d541c5604a5400d7fb3d26115055d024431d682f2cca36e8",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
-        "packages/core/skills/flare-runtime/SKILL.md": "f68e4786de3cc8a7ca27c65d03741dae75825656311cc127659f031cf90c10dd",
+        "packages/core/skills/flare-runtime/SKILL.md": "b6c8efdb1c4737571cb93927c0664eb0d5e3843f680167eefa390c75a7ccd9c8",
         "packages/core/src/types/DestinationHandle.ts": "daed898b61c56372f51db4011f0cb112cd68c53fe2299386f91459e0efe0dd9a",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
-        "packages/core/src/utils/Flare.ts": "15ea4e3d2661edda32370d5f7829e9e32b3b3f3b822379ee5a38e0c1caa3f6b2"
+        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: docs/configuration.md, packages/core/skills/flare-runtime/SKILL.md, packages/core/src/utils/Flare.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "skill:packages/core/skills/identity-and-metadata/SKILL.md": {
-      "fingerprint": "350661136b0c7a5c5a86515baf0870f9a2a8271a030db3404e9aa7f130bc0e8a",
+      "fingerprint": "b47d26f91b4d657aef9f4a94de9c680b3c50b583922908bc47b932f95e2853c7",
       "snapshot": {
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
@@ -92,68 +92,69 @@
         "packages/core/src/types/FlareScope.ts": "4dcbcd0abd60c7db82c677f542c6335cec3a299abe864bf6ba440f4af3656cb2",
         "packages/core/src/types/FlareUser.ts": "f1177ff0fe146bdb0e7f72c3a59a4372e58ab33cf95445d1d284effe9b43d860",
         "packages/core/src/types/ReportOptions.ts": "5347f49c9dc548f538a246ca3c59b2f789944c3b451b029c1f9b08e26c532c93",
-        "packages/core/src/utils/Flare.ts": "15ea4e3d2661edda32370d5f7829e9e32b3b3f3b822379ee5a38e0c1caa3f6b2"
+        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/Flare.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "skill:packages/core/skills/privacy-and-routing/SKILL.md": {
-      "fingerprint": "5eb1fab6d893d8345ab86e6a401a29e56f888e3ad0f94ee7e865028ce3fd224a",
+      "fingerprint": "27907a45882f9eaf0e386a362a3b69804a8b68f6ac0a6da97cb70810a417c6f0",
       "snapshot": {
-        "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
-        "docs/privacy.md": "bdb18988bad9d376364f9f518d328ec969f62ce0e9fb0d7b441b603b4929e5ff",
+        "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
+        "docs/privacy.md": "8c98ede2e4ca5aee4394140a7dff21dd1d32c66fb9b5fa3b57f5b14b8dad762a",
         "docs/routing.md": "4907fff0fe250981cb317eadba9801ceab73874d23bcca92c0a1681c96599f1c",
-        "packages/core/skills/privacy-and-routing/SKILL.md": "d4cffb8e8c6c82c8409d3a4eea834e9bc18277f83649d02a6f7b257e90a53ec5",
+        "packages/core/skills/privacy-and-routing/SKILL.md": "715020fd7ad01868b6de91a68634fc01f94327457a313d82480606a1fc04a686",
         "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "98c09f003c64b9c2a7d6be05a7a905ea2087ef1f6e6269f2ce88af0381996ab1",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
-        "packages/core/src/types/FlarePrivacy.ts": "88d664f3965163cd4b35923379dab0391d1e7075e898cb2a122087df8cb0facf",
-        "packages/core/src/utils/isSensitiveKey.ts": "0626e4d1f91c8cb88bf223747aa47365968445d25853225e261ec4f533e727ec"
+        "packages/core/src/types/FlarePrivacy.ts": "30c0f0e42add7daa5a862e38a78be20eecafe6737712d06808bce650433e0749",
+        "packages/core/src/utils/isSensitiveKey.ts": "fb6164ba5a7db5829f10a5d77c150e13e8c0300ac437709cf1f8919a8ba8538e",
+        "packages/core/src/utils/scrubSecrets.ts": "362a755bc7b495c258daa756beac8876f6f39af6f26aabac0b0a1caaa63408cc"
       },
-      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: docs/privacy.md, packages/core/skills/privacy-and-routing/references/limits-and-failures.md at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+        "Changed: docs/configuration.md, docs/privacy.md, packages/core/skills/privacy-and-routing/SKILL.md, packages/core/src/types/FlarePrivacy.ts, packages/core/src/utils/isSensitiveKey.ts, packages/core/src/utils/scrubSecrets.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "skill:packages/core/skills/report-errors/SKILL.md": {
-      "fingerprint": "66b10047c8374bb5e1b1ae6a9882ca4f7c1a35f57f5435645be22d4828ed78f2",
+      "fingerprint": "ea84204556845065ce8a241df3e5931d2f077637429668c4332cdebca18396de",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "7a54ba6712bdff1508215c330825ef5668dae71ac5f8122a9cde8994138499c2",
         "docs/receipts.md": "7912ff1e9a69e9f30627c599952b406dbf692dd80377e2eb5b0b641796d40df1",
         "docs/scopes.md": "547e89357b3f378a412f62b868c83354091757b9b80d8a02530aa2ea45615f6b",
-        "docs/troubleshooting.md": "4abd956ca9cd7b0af7cf69dbff3efc7d86da08124121216e68f68be21a6d3776",
+        "docs/troubleshooting.md": "0abca0b44fc9219c3bde99f2c6a9fc63599bc10f7d741bb92a7d029c7d99a060",
         "packages/core/skills/report-errors/SKILL.md": "34b6f7007f60a9288ae0c9c8757c64453f5de44c9d6e1c054a3e5c8135da4178",
         "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
         "packages/core/src/types/CaptureOptions.ts": "3f0e2a663fab79f6431c15546139aaacfde542510b0d36d4c767f57f8e638bc4",
         "packages/core/src/types/DestinationOutcome.ts": "1c015763daea67b2a55e68834c5d157cc03be0c461b6983881d243c3f780aa7b",
         "packages/core/src/types/Receipt.ts": "af8d994d200bdb06e693323f892b2bdece326e3ab56241484fac91766837bb65",
-        "packages/core/src/utils/Flare.ts": "15ea4e3d2661edda32370d5f7829e9e32b3b3f3b822379ee5a38e0c1caa3f6b2"
+        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: docs/troubleshooting.md, packages/core/src/utils/Flare.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "skill:packages/core/skills/test-error-reporting/SKILL.md": {
-      "fingerprint": "1934e4e6dfd501c31dbc359906db25db778d739809512c34f329b0039ef35e16",
+      "fingerprint": "c76d0272b284cc8d156ec22d07e38236a9382e4ab9400b3cc3c412865d94ff70",
       "snapshot": {
         "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
-        "packages/core/skills/test-error-reporting/SKILL.md": "69efae1051e2bc36cbf46bf2fe5e71824c2c09f5ad7fc9b6f4da5c4e44ae9bbb",
+        "packages/core/skills/test-error-reporting/SKILL.md": "79095bd9d32c95510b8cf4149d27fa551c73edb709fcea77cbcb036e77fa2dde",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6"
       },
-      "head": "69dfdc31064635eaff062b3c21e5eb3b5acd935d",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/skills/test-error-reporting/SKILL.md at 69dfdc31064635eaff062b3c21e5eb3b5acd935d"
+        "Changed: packages/core/skills/test-error-reporting/SKILL.md at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -285,14 +286,14 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f3d1e41d01d22f28592a00a087f6e08c6c58ed8c885d57da58ddaa114f189985",
+      "fingerprint": "4ecfe00fdb3475118ec8391439a274dcd200d751a565a5eac6c41b41be1556b8",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "b65b39066c3d6a097976b17d8dd6e9337154c47c3d0ec6f095c7365e6b64aa67",
-        "_artifacts/skill_spec.md": "4d0a64aaf21c1989fc22bd1e9a12359412eb51f75009217d33ec7a11bc43e706",
-        "_artifacts/skill_tree.yaml": "3991e4ea74b2c4de352fc340b86f7f061c92290cdc3085c5bbccb3b66ce7a95e",
+        "_artifacts/domain_map.yaml": "02db05d30d4e73e54f1f0d3cca3718bdfb302b4b60f65c4547608fd8024703ba",
+        "_artifacts/skill_spec.md": "97c37c0bdae8743407f67b71f2668d101029760db3f129c1917fa487f38e593c",
+        "_artifacts/skill_tree.yaml": "dc7fb1febd499c11cd0dafe468c8c912b3afdfe893e0efea9a4f5046307a2afd",
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "7a54ba6712bdff1508215c330825ef5668dae71ac5f8122a9cde8994138499c2",
-        "docs/configuration.md": "aa432f36d6b11687462319d07ee9bf249cd9ebbdbf4129cfea9a9102f7d49021",
+        "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
         "docs/devtools.md": "5e04a08106b3ea0d3bcec93c4d331ca394a59e5b122b6348a5086c04c20f2886",
         "docs/flush.md": "46cc0d1d6323983d59444e9073af52c586a3b5e8f41c7117bf2935551cdcdff8",
         "docs/http-backend.md": "f3011415084fcba1afabfdb7c3014746adbab6a74f93616dc36127ed9256bed6",
@@ -300,7 +301,7 @@
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
         "docs/native-access.md": "2549c5ce4db16f41d541c5604a5400d7fb3d26115055d024431d682f2cca36e8",
-        "docs/privacy.md": "bdb18988bad9d376364f9f518d328ec969f62ce0e9fb0d7b441b603b4929e5ff",
+        "docs/privacy.md": "8c98ede2e4ca5aee4394140a7dff21dd1d32c66fb9b5fa3b57f5b14b8dad762a",
         "docs/react.md": "46f6f0cf8a2da73dd6f06e156aaec8df42095b1d4d55854aa4e8cfad5ca7d5c6",
         "docs/receipts.md": "7912ff1e9a69e9f30627c599952b406dbf692dd80377e2eb5b0b641796d40df1",
         "docs/routing.md": "4907fff0fe250981cb317eadba9801ceab73874d23bcca92c0a1681c96599f1c",
@@ -309,7 +310,7 @@
         "docs/solid.md": "06eeef1ec62ec0b2b17fd615a98a7152075e6ee75f28ed49051c3f7cae6cdcef",
         "docs/svelte.md": "17859e58eeb7c0a22050e98ce940bd1d4bc352665f35f91fc965e058b18e2264",
         "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
-        "docs/troubleshooting.md": "4abd956ca9cd7b0af7cf69dbff3efc7d86da08124121216e68f68be21a6d3776",
+        "docs/troubleshooting.md": "0abca0b44fc9219c3bde99f2c6a9fc63599bc10f7d741bb92a7d029c7d99a060",
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
         "docs/writing-an-adapter.md": "b1e525332336c50be0436a10a8e39e84fbf42ce041fb8d7533ba9fcd0d1a12d1",
         "packages/adapters/http/README.md": "7be34794e68241d2f3a219c6daaee9c37d3c6ebf7d0ee69c384724a6b17c01be",
@@ -334,13 +335,13 @@
         "packages/adapters/sentry/src/utils/constants/event.ts": "f4f62dbd9312637fcdcb25efa4a59b513a372c1ce8b757a5d6466f493e6db0e0",
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "b2a134c258aa08056690904a029bd04dfb1b468ce14d8305408902a872c89a29",
-        "packages/core/skills/flare-runtime/SKILL.md": "f68e4786de3cc8a7ca27c65d03741dae75825656311cc127659f031cf90c10dd",
+        "packages/core/skills/flare-runtime/SKILL.md": "b6c8efdb1c4737571cb93927c0664eb0d5e3843f680167eefa390c75a7ccd9c8",
         "packages/core/skills/identity-and-metadata/SKILL.md": "38928ef0b464c8b47132c5683ac22c43a7d0d829b3bcf2c97e2cddd438ca1ab0",
-        "packages/core/skills/privacy-and-routing/SKILL.md": "d4cffb8e8c6c82c8409d3a4eea834e9bc18277f83649d02a6f7b257e90a53ec5",
+        "packages/core/skills/privacy-and-routing/SKILL.md": "715020fd7ad01868b6de91a68634fc01f94327457a313d82480606a1fc04a686",
         "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "98c09f003c64b9c2a7d6be05a7a905ea2087ef1f6e6269f2ce88af0381996ab1",
         "packages/core/skills/report-errors/SKILL.md": "34b6f7007f60a9288ae0c9c8757c64453f5de44c9d6e1c054a3e5c8135da4178",
         "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
-        "packages/core/skills/test-error-reporting/SKILL.md": "69efae1051e2bc36cbf46bf2fe5e71824c2c09f5ad7fc9b6f4da5c4e44ae9bbb",
+        "packages/core/skills/test-error-reporting/SKILL.md": "79095bd9d32c95510b8cf4149d27fa551c73edb709fcea77cbcb036e77fa2dde",
         "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
         "packages/core/skills/write-adapter/references/ambient-mirror.md": "0cfc91f0a267c7292b0c6f5e7e728860a34641b7903b18b6d4074dd16d1027b3",
@@ -352,7 +353,7 @@
         "packages/core/src/types/DestinationHandle.ts": "daed898b61c56372f51db4011f0cb112cd68c53fe2299386f91459e0efe0dd9a",
         "packages/core/src/types/DestinationOutcome.ts": "1c015763daea67b2a55e68834c5d157cc03be0c461b6983881d243c3f780aa7b",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
-        "packages/core/src/types/FlarePrivacy.ts": "88d664f3965163cd4b35923379dab0391d1e7075e898cb2a122087df8cb0facf",
+        "packages/core/src/types/FlarePrivacy.ts": "30c0f0e42add7daa5a862e38a78be20eecafe6737712d06808bce650433e0749",
         "packages/core/src/types/FlareSchema.ts": "f4aab3288e5bbe612b2c9e0b80dae24d8f6185b533c70645807baa1db308d719",
         "packages/core/src/types/FlareScope.ts": "4dcbcd0abd60c7db82c677f542c6335cec3a299abe864bf6ba440f4af3656cb2",
         "packages/core/src/types/FlareUser.ts": "f1177ff0fe146bdb0e7f72c3a59a4372e58ab33cf95445d1d284effe9b43d860",
@@ -363,9 +364,10 @@
         "packages/core/src/types/ReporterSession.ts": "a4949a78bab3a01328de945c0fc7387d92391b4efcd3ebc3c6ae5083569a5104",
         "packages/core/src/types/SubmissionContext.ts": "22aacc99618ac600c091eaece2f5f735c9cd11a5fd38d38e56c80f9a88b28a99",
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
-        "packages/core/src/utils/Flare.ts": "15ea4e3d2661edda32370d5f7829e9e32b3b3f3b822379ee5a38e0c1caa3f6b2",
+        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151",
         "packages/core/src/utils/SanitizedError.ts": "6017c57c9a10d0738b0eb714333fab6ee0230abeb722a76f469cc4578d349372",
-        "packages/core/src/utils/isSensitiveKey.ts": "0626e4d1f91c8cb88bf223747aa47365968445d25853225e261ec4f533e727ec",
+        "packages/core/src/utils/isSensitiveKey.ts": "fb6164ba5a7db5829f10a5d77c150e13e8c0300ac437709cf1f8919a8ba8538e",
+        "packages/core/src/utils/scrubSecrets.ts": "362a755bc7b495c258daa756beac8876f6f39af6f26aabac0b0a1caaa63408cc",
         "packages/devtools/README.md": "d24c794cb06f605285f2acbf6348c55f4682a8d31c935b2f8d1e9283ba8212b2",
         "packages/devtools/skills/flare-devtools/SKILL.md": "b6db3833336fd2470e206bc38a25c44351e12767cdbba91717e30505e395b3c9",
         "packages/devtools/src/FlareDevtools.ts": "4edea09fe8117fb6702eaea486c8139da5c9052b598b9543e0d70970a57a32d2",
@@ -408,11 +410,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
-      "outcome": "no-change",
-      "reason": "the skills do not list what a provider SDK drops",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/adapters/sentry/README.md, packages/adapters/sentry/src/sentry.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/configuration.md, docs/privacy.md, docs/troubleshooting.md, packages/core/skills/flare-runtime/SKILL.md, packages/core/skills/privacy-and-routing/SKILL.md, packages/core/skills/test-error-reporting/SKILL.md, packages/core/src/types/FlarePrivacy.ts, packages/core/src/utils/Flare.ts, packages/core/src/utils/isSensitiveKey.ts, packages/core/src/utils/scrubSecrets.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "source:packages/vue/README.md": {
@@ -610,15 +612,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "92bc5b8b3c79c42ad8e3637f51f0f67e4f4ee7f420df8e11b0d23e7703d5a6a8",
+      "fingerprint": "ed3715b5a158839444ec2ddd87075fc2ef32ecc79d4f58e9e16c4c447e948270",
       "snapshot": {
-        "docs/verification.md": "f0c4f79f7610f23bdc4bd689670cb8a1acbe7813399c382ce5c8da6036108216"
+        "docs/verification.md": "d78b54f05b159edac8a9fa61f0a89b869e269b83a4660fb21e86003cc723bf88"
       },
-      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
-      "outcome": "no-change",
-      "reason": "the skills do not list what a provider SDK drops",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: docs/verification.md at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
+        "Changed: docs/verification.md at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -3394,15 +3396,15 @@
       ]
     },
     "source:packages/core/src/index.test.ts": {
-      "fingerprint": "516541cdba62f288ea7be85d78fc0878e249c7dc5725213c611a962e5d82d3bb",
+      "fingerprint": "33cd7d46d292bd63acd603334c7652ac49a0fb8c0bbd9f74a87208d999691f34",
       "snapshot": {
-        "packages/core/src/index.test.ts": "776620619a48aec9095841f3d5a6bec2d3fd938d6d464d3692aa41a0e95a51b1"
+        "packages/core/src/index.test.ts": "522fa320e5f707283db95b389fbfa8174353277162fde6f6442bf9de1cc5d9a1"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/src/index.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/index.test.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "source:packages/core/src/laws/ManualTime.fixture.ts": {
@@ -3478,15 +3480,15 @@
       ]
     },
     "source:packages/core/src/laws/secrets.oracle.property.test.ts": {
-      "fingerprint": "cac2d1e26954b4593c16004d218d1ee7dde92993646eb1d25ffef08b054e94c7",
+      "fingerprint": "509ef3a1bde35b4339ec7c255bc419c31e037c24510f5af16377afe153ce3353",
       "snapshot": {
-        "packages/core/src/laws/secrets.oracle.property.test.ts": "0441b2edc58eae57167e9cdd8b17c4f3be6b744002ecc77c4ef21ec3aaa394f3"
+        "packages/core/src/laws/secrets.oracle.property.test.ts": "a69ddf368422263d5cd52163d001b7912a30cc0ae8dca6979a64bf2f6686d1e4"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/src/laws/secrets.oracle.property.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/laws/secrets.oracle.property.test.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "source:packages/core/src/laws/truth/foldStory.ts": {
@@ -4114,15 +4116,15 @@
       ]
     },
     "source:packages/core/src/utils/isSensitiveKey.test.ts": {
-      "fingerprint": "8010521ba079d395bc04aee8c2eba7b08511816f7a44adb5487f7a4a697d58f6",
+      "fingerprint": "28b6e91017385510eb128bf2764e36dccc56811d3ebd0143db2e30ab22accb80",
       "snapshot": {
-        "packages/core/src/utils/isSensitiveKey.test.ts": "80abd03785471324c8afd2ce79a83e4ac93f9d4cd0dd5d563d8d532448859540"
+        "packages/core/src/utils/isSensitiveKey.test.ts": "eaf2301ca657c33ad72ac71dfe258abf923ab47942d877ee1234da3ee7bd8daf"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/src/utils/isSensitiveKey.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/isSensitiveKey.test.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "source:packages/core/src/utils/isolation.test.ts": {
@@ -4150,15 +4152,15 @@
       ]
     },
     "source:packages/core/src/utils/privacy.test.ts": {
-      "fingerprint": "c1bbb124afd8edad797230cca9b0f0320d4974a9e859355550ab689de2e7cf05",
+      "fingerprint": "fd0e0e7b16bd4e122bc210c88f65fb98b6a18430da231078fa6f3181e4db97a7",
       "snapshot": {
-        "packages/core/src/utils/privacy.test.ts": "201cc052afb1fc846e5aa36f996030987fbe3dfa4ae0ea4036940eb2e6765b6c"
+        "packages/core/src/utils/privacy.test.ts": "8cf6e85a05ed5d5476673e4fb886bd4972de2ff4997f91cbf8683d4fb4f57085"
       },
-      "head": "1c7aa83d1a9f68f4da41172f558711d32b0971ba",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
       "outcome": "updated",
-      "reason": "privacy-and-routing: a report over totalSize sheds its longest tags after its contexts",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: packages/core/src/utils/privacy.test.ts at 1c7aa83d1a9f68f4da41172f558711d32b0971ba"
+        "Changed: packages/core/src/utils/privacy.test.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "source:packages/core/src/utils/routing.test.ts": {
@@ -5026,15 +5028,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "4cbeb430d37226b2a2bc4ea712f8b0d21d85aaff3eacbac6379a6ccc52477901",
+      "fingerprint": "0c11d4529627ded992f6c169ea26eaad6fc020606734a73b5a0039a398ed1197",
       "snapshot": {
-        "scripts/mutants.mjs": "f3bb46c68e7f602ef91a61cb578a01f73154fbdb1a740874260e1bc20c35adc6"
+        "scripts/mutants.mjs": "74896bb2317637fef7a438da518c575b1a6c64cc4d1ca639851856abb15243d2"
       },
-      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
-      "outcome": "no-change",
-      "reason": "the skills do not list what a provider SDK drops",
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
+        "Changed: scripts/mutants.mjs at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5491,6 +5493,66 @@
       "reason": "the skills do not list what a provider SDK drops",
       "evidence": [
         "Changed: packages/adapters/sentry/src/utils/getPrototypeLosses.ts at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
+      ]
+    },
+    "source:examples/shared/ledger/constants/ledgerPrivacy.ts": {
+      "fingerprint": "eac585bed4c63a48c3e19925aa6cf476166f4d5b706374bf2605b91aae016235",
+      "snapshot": {
+        "examples/shared/ledger/constants/ledgerPrivacy.ts": "c6e937e5ddeb88135c7327de44332f3fcd9bb857d9fd83b4121ab6a39e978726"
+      },
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
+      "evidence": [
+        "Changed: examples/shared/ledger/constants/ledgerPrivacy.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
+      ]
+    },
+    "source:packages/core/README.md": {
+      "fingerprint": "f044057a22238a9b2bd3077fd466de74706dcd68bd2dcccc1903653f7d58bcb7",
+      "snapshot": {
+        "packages/core/README.md": "1496604cb07df54e8e384b8e8760a4a49ec73a121dc6b969ad20bcbf47b1ccd5"
+      },
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
+      "evidence": [
+        "Changed: packages/core/README.md at 4b700f7b5571949fae092ea8c0da62d2910e824a"
+      ]
+    },
+    "source:packages/core/src/index.ts": {
+      "fingerprint": "3a684e1f291116ad8f21e57b9234e722d3a393c78454a0958c97231f8a9f3fbb",
+      "snapshot": {
+        "packages/core/src/index.ts": "8be875f8b88b6c4fef5b1028ab9d24c26e6c1692527a54c3d249db5b1f13ce59"
+      },
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
+      "evidence": [
+        "Changed: packages/core/src/index.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
+      ]
+    },
+    "source:packages/core/src/utils/constants/privacy.ts": {
+      "fingerprint": "bcc14ae3ea52e32ac9b75c8cc744eb4a979178496d144ead1092c6d410079833",
+      "snapshot": {
+        "packages/core/src/utils/constants/privacy.ts": "5c6dcd84722516388e536bc7283525fb7492600c31bc769e20a9ada5cb17fa89"
+      },
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
+      "evidence": [
+        "Changed: packages/core/src/utils/constants/privacy.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
+      ]
+    },
+    "source:packages/core/src/utils/scrubSecrets.test.ts": {
+      "fingerprint": "f74b389fd7ea95d14e0568253a6fbf0a2290f80f66acdf38e414b7de89c43da0",
+      "snapshot": {
+        "packages/core/src/utils/scrubSecrets.test.ts": "e7ddc714132f7dad63902787ed7453cb3a99c6e88a07085332683582393a7977"
+      },
+      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
+      "outcome": "updated",
+      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
+      "evidence": [
+        "Changed: packages/core/src/utils/scrubSecrets.test.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
       ]
     }
   }
