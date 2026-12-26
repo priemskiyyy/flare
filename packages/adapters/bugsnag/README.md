@@ -66,7 +66,7 @@ The adapter remembers which ambient sections were copied at submission time, inc
 
 Bugsnag's `event.context` says what the user was doing, which is Flare's `operation`. Flare's structured contexts are a different thing and go to metadata.
 
-The context names `tags`, `flare` and `flare.aggregated` are reserved for the adapter's metadata. They are omitted from reports and ambient mirroring, and each submitted report records an `unsupported` loss for a context using one of those names. A context or a tag named `__proto__`, `constructor` or `prototype` is a loss too, because Bugsnag refuses these names. Other context names are preserved.
+The context names `tags`, `flare` and `flare.aggregated` are reserved for the adapter's metadata. They are omitted from reports and ambient mirroring, and each submitted report records an `unsupported` loss for a context using one of those names. A context or a tag named `__proto__`, `constructor` or `prototype` is a loss too, because Bugsnag refuses these names. So is a field named `__proto__` directly in a context. Other context names are preserved.
 
 Losses, recorded on the receipt:
 
