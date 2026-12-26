@@ -22,6 +22,9 @@ const getCachedSize = (value: object) => {
   return size;
 };
 
+// More than an ordinary report ever has, so none of those loses one.
+const MIN_LOSSES = 20;
+
 const NO_BREADCRUMBS: SanitizedReport["breadcrumbs"] = Object.freeze([]);
 const NO_CONTEXTS: SanitizedReport["contexts"] = Object.freeze({});
 
@@ -53,8 +56,8 @@ const measureReport = (report: SanitizedReport) => {
 
 /**
  * Keeps a report within the size limit by shedding the oldest
- * breadcrumbs first and then the most recently added contexts. What the
- * report is about is never shed; its own bounds are applied earlier.
+ * breadcrumbs first and then the most recently added contexts, and the list of
+ * losses only when that was not enough. What the report is about is never shed; its own bounds are applied earlier.
  */
 export const fitReport = (
   report: SanitizedReport,
@@ -94,13 +97,21 @@ export const fitReport = (
     losses.push({ path: `contexts.${name}`, reason: "truncated" });
   }
 
+  // Only a hostile object has so many losses that they alone are too much.
+  const kept = [...report.losses, ...losses];
+
+  if (excess > 0 && kept.length > MIN_LOSSES) {
+    while (kept.length > MIN_LOSSES && excess > 0) {
+      excess -= getSerializedLength(kept.pop()) + 1;
+    }
+
+    kept.push({ path: "losses", reason: "truncated" });
+  }
+
   return Object.freeze({
     ...report,
     breadcrumbs: Object.freeze(report.breadcrumbs.slice(shed)),
     contexts: Object.freeze(contexts),
-    losses: Object.freeze([
-      ...report.losses,
-      ...losses.map((loss) => Object.freeze(loss)),
-    ]),
+    losses: Object.freeze(kept.map((loss) => Object.freeze(loss))),
   });
 };
