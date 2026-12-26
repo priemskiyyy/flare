@@ -611,3 +611,34 @@ test("a breadcrumb whose name could not be scrubbed is told to diagnostics witho
     { type: "session change rejected", context: { path: "breadcrumbs" } },
   ]);
 });
+
+test("tags count for the size of a report, and the longest are shed last of all it carries", () => {
+  const mock = createMockAdapter();
+  const flare = new Flare({ destinations: { primary: mock.adapter } });
+
+  flare.start();
+  flare.tag("area", "upload");
+  flare.breadcrumb("opened");
+  flare.context("cart", { items: 2 });
+
+  for (let index = 0; index < 300; index += 1) {
+    flare.tag(`note-${index}`, "n".repeat(2_000));
+  }
+
+  flare.message("boom");
+
+  const report = mock.submissions[0]?.report;
+  const tags = report?.tags ?? {};
+
+  expect(
+    JSON.stringify(report).length,
+    'docs/privacy.md: totalSize bounds "the serialized size of a whole report, in characters"',
+  ).toBeLessThanOrEqual(200_000);
+  // The short one is what an application routes and searches by.
+  expect(tags.area).toBe("upload");
+  expect(Object.keys(tags).length).toBeGreaterThan(50);
+  expect(report).toMatchObject({ breadcrumbs: [], contexts: {} });
+  expect(
+    report?.losses.filter(({ path }) => path.startsWith("tags.")).length,
+  ).toBeGreaterThan(200);
+});
