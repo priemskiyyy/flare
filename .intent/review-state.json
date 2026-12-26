@@ -40,11 +40,11 @@
       ]
     },
     "skill:packages/adapters/sentry/skills/sentry-adapter/SKILL.md": {
-      "fingerprint": "ac01826ae621b4edc4d3e071fd706b7779ec024067f8cbe687a1d3322a900c3c",
+      "fingerprint": "85844940dcd8aab940a88b20bb4a404f891084e1715a04fca783dedbc200d763",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
-        "packages/adapters/sentry/README.md": "dcd28efc173be2f2a66779336b066efd4c5bbbb47e85e84a4ffc9718123f9cd4",
-        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "257affae0cfddb97ea5c5d3641670830e6317f68306e9aea68b5c526a6f1aef5",
+        "packages/adapters/sentry/README.md": "01ba0a645ac2926bb02d2aef672bd2f2ef3b884cc58214a53282bfb15b19713a",
+        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "dc8e8a9b2d592041c5bf918987d494245886a57a84fb07beedde24aa7fd39bcb",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
         "packages/adapters/sentry/src/sentry.ts": "01daeb2294510249b56cf0867f756aa36fbfc942f52bfcc70d0be67cf9717b6e",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
@@ -53,18 +53,18 @@
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "b2a134c258aa08056690904a029bd04dfb1b468ce14d8305408902a872c89a29"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: packages/adapters/sentry/README.md, packages/adapters/sentry/src/sentry.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/adapters/sentry/README.md, packages/adapters/sentry/skills/sentry-adapter/SKILL.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
-      "fingerprint": "3d289342e4d3545f05b111e34052fdcbc8c558e10f5785bf14013c6476c740d2",
+      "fingerprint": "53e5ec01f620858ade6fd6e8478c6405e4bfc75e6489c4ba94b6fd727aea0416",
       "snapshot": {
         "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
-        "docs/flush.md": "93e83ee668e2229f9cd41ce2ad0292ce1654d0c0b203aede26182472f25c617c",
+        "docs/flush.md": "7fb1b1169d27ece2f3afaa5f00185327be3ec6cc2aadb5650ecce315714a6ee5",
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
         "docs/native-access.md": "2549c5ce4db16f41d541c5604a5400d7fb3d26115055d024431d682f2cca36e8",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
@@ -74,11 +74,11 @@
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
         "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: docs/flush.md at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: docs/flush.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "skill:packages/core/skills/identity-and-metadata/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2b00a52b5722d9dbb9de29c45d53e8b5a9f58f404a8c5b3c3c7285e350a0c6c2",
+      "fingerprint": "db7feff40abcd33d3aabf73d1daa908ef657e34fe002120262263be678add9c4",
       "snapshot": {
         "_artifacts/domain_map.yaml": "02db05d30d4e73e54f1f0d3cca3718bdfb302b4b60f65c4547608fd8024703ba",
         "_artifacts/skill_spec.md": "97c37c0bdae8743407f67b71f2668d101029760db3f129c1917fa487f38e593c",
@@ -295,7 +295,7 @@
         "docs/capture-and-message.md": "0ebbe1a9b24ea2c97725fbf08bb8995408b0b76ee21c7f6aa91c955c156c92c1",
         "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
         "docs/devtools.md": "5e04a08106b3ea0d3bcec93c4d331ca394a59e5b122b6348a5086c04c20f2886",
-        "docs/flush.md": "93e83ee668e2229f9cd41ce2ad0292ce1654d0c0b203aede26182472f25c617c",
+        "docs/flush.md": "7fb1b1169d27ece2f3afaa5f00185327be3ec6cc2aadb5650ecce315714a6ee5",
         "docs/http-backend.md": "f3011415084fcba1afabfdb7c3014746adbab6a74f93616dc36127ed9256bed6",
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
@@ -326,8 +326,8 @@
         "packages/adapters/posthog/src/types/PostHogAdapterOptions.ts": "b470d0e217758e36f9fe932deaa555950a45c7439f88d8e10a36c92de6175c35",
         "packages/adapters/posthog/src/types/PostHogLike.ts": "68b7d06ede1f2ebe8346819f246143c06010b485af4ce3b72cef4ff519545ce8",
         "packages/adapters/posthog/src/utils/constants/properties.ts": "0d423fc77dbf5f0b56bf68c959d483efedd440f1d77eb79c6a5d1c4147e2e7b3",
-        "packages/adapters/sentry/README.md": "dcd28efc173be2f2a66779336b066efd4c5bbbb47e85e84a4ffc9718123f9cd4",
-        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "257affae0cfddb97ea5c5d3641670830e6317f68306e9aea68b5c526a6f1aef5",
+        "packages/adapters/sentry/README.md": "01ba0a645ac2926bb02d2aef672bd2f2ef3b884cc58214a53282bfb15b19713a",
+        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "dc8e8a9b2d592041c5bf918987d494245886a57a84fb07beedde24aa7fd39bcb",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
         "packages/adapters/sentry/src/sentry.ts": "01daeb2294510249b56cf0867f756aa36fbfc942f52bfcc70d0be67cf9717b6e",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
@@ -410,11 +410,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
-      "outcome": "no-change",
-      "reason": "a type annotation, a contained callback and one more planted mistake",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
+      "outcome": "updated",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.ts, packages/solid/src/components/FlareErrorBoundary.ts at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
+        "Changed: docs/flush.md, packages/adapters/sentry/README.md, packages/adapters/sentry/skills/sentry-adapter/SKILL.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:packages/vue/README.md": {
@@ -612,15 +612,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "c9410832787705dbee1fa072b3185b7d28a4e7dc80eb8cc8347c9d81f506e879",
+      "fingerprint": "109d65824be6efe42b1fa593b92114fd4f289f3b582b1fb27509595d828cc3c4",
       "snapshot": {
-        "docs/verification.md": "883518a38e14336bd3673de39e1cef5ac1a3909c8bb7ca60a4b5d9d6b87fb5ea"
+        "docs/verification.md": "c9bc8a58be3ce267b8b4bce860ff1cdd46a4acfe88608fd21a7789f251f00952"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: docs/verification.md at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: docs/verification.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -1116,15 +1116,15 @@
       ]
     },
     "source:docs/provider-limitations.md": {
-      "fingerprint": "393224316bd45e56e9fe073c446cbaa35857fa88433e7f4be5ccd41351db3f29",
+      "fingerprint": "d1dc3d5232f686ca78cf787d7167bda1c4e01c06f692b4cdcefc04e4ca84074f",
       "snapshot": {
-        "docs/provider-limitations.md": "2256855e79b9f97e829febe58a53d21c2220770399171a7cd291f33ae87c6265"
+        "docs/provider-limitations.md": "2ee1cda47487226b5bc188f379724d719533793d38be98be3bab6067584634ea"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: docs/provider-limitations.md at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: docs/provider-limitations.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:eslint.config.js": {
@@ -2544,15 +2544,15 @@
       ]
     },
     "source:packages/adapters/bugsnag/README.md": {
-      "fingerprint": "9533e262857315583db92becb06eb90229d6c82c5b15745b5bc117ececf56b6e",
+      "fingerprint": "35604b7a01d1dbe0fb1312257f6a8d23285e9af7f0873c7cb4ab58ea72517e2d",
       "snapshot": {
-        "packages/adapters/bugsnag/README.md": "aebf9f8e05876aabd06bc742e41b55cdda7dfe0a1a2be58aa998d051c9bc8dcb"
+        "packages/adapters/bugsnag/README.md": "f45041d9e74862b737af89e9c5a474ad2a4e7bd00053d329033087e47ad1cb52"
       },
-      "head": "5fd52226c98282ee6f828e2867c923ae1fc7aa5f",
-      "outcome": "no-change",
-      "reason": "the skills do not list what a provider SDK drops",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
+      "outcome": "updated",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: packages/adapters/bugsnag/README.md at 5fd52226c98282ee6f828e2867c923ae1fc7aa5f"
+        "Changed: packages/adapters/bugsnag/README.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:packages/adapters/bugsnag/src/ambient.test.ts": {
@@ -2736,15 +2736,15 @@
       ]
     },
     "source:packages/adapters/crashlytics/README.md": {
-      "fingerprint": "11a902a2270c40e781e0a192df18743787619103e0d8f91531f2a8601b628b6c",
+      "fingerprint": "4856034adc947bfced6f53dc857edd400ff431d70fef11c5d802c6a0811a8bc3",
       "snapshot": {
-        "packages/adapters/crashlytics/README.md": "c0d71c18499e766dfb7b1b5052a84e8fc5a9c4d2e99d194e984dc2ed524c3dac"
+        "packages/adapters/crashlytics/README.md": "457633dde50ef60c11be2eed25032ff78ddd049f04cd0bc158c15ed4ee617f84"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: packages/adapters/crashlytics/README.md at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/adapters/crashlytics/README.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:packages/adapters/crashlytics/src/ambient.test.ts": {
@@ -3324,27 +3324,27 @@
       ]
     },
     "source:packages/adapters/sentry/src/sentry.composition.test.ts": {
-      "fingerprint": "9e7637ed2ed53e61e23ce7f9018c33ae4c2893f9f393233f3d7ff521403684f2",
+      "fingerprint": "fa712686e86053321130c1008135feba554a1b09a8599762900ed4d154f92820",
       "snapshot": {
-        "packages/adapters/sentry/src/sentry.composition.test.ts": "f02dcda2969352dad0e65b2417b2b2745baea51ef1ad6e6dfdcee838344bd1f8"
+        "packages/adapters/sentry/src/sentry.composition.test.ts": "6e8842aa580c0e22682fc13128c36e1bdb3a960a498ef0f37385b2ac678a138a"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: packages/adapters/sentry/src/sentry.composition.test.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/adapters/sentry/src/sentry.composition.test.ts at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:packages/adapters/sentry/src/sentry.sdk.test.ts": {
-      "fingerprint": "d240ef34f0960690a9015a0057480b549519a88824a3a2519eb8a229c270b366",
+      "fingerprint": "b9255237aaa4b330b34e92a12dcf0d2b18247eba939d9a21294bee1fcb2b8383",
       "snapshot": {
-        "packages/adapters/sentry/src/sentry.sdk.test.ts": "bb08822c0ad4cee84c08273d7c159b32ee7f60643e781712d81523c279bb11c6"
+        "packages/adapters/sentry/src/sentry.sdk.test.ts": "58eb3dc64eaf0d95c5b5b1ed929b03baca009eb3df5210ce0d56603776e71d52"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: packages/adapters/sentry/src/sentry.sdk.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/sentry/src/sentry.sdk.test.ts at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:packages/adapters/sentry/src/sentry.test.ts": {
@@ -5124,15 +5124,15 @@
       ]
     },
     "source:tests/providers/src/sentry.test.ts": {
-      "fingerprint": "500a3b0469b1b1402317dc98b2608ef7aad057593d49a1775666c70b5939a56b",
+      "fingerprint": "cb3d4c7101003abb8dd0aec416ffa3c28bf11460130146ee4451188394ce0e2e",
       "snapshot": {
-        "tests/providers/src/sentry.test.ts": "08313525d8a0a018b080f35902f4f5a62bec041f6988de8da42ce250c6f93f09"
+        "tests/providers/src/sentry.test.ts": "ff144f4893489ca7c54e036c368e2f2d300967eb3fae55a136b3fa3e78efb2e8"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
       "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
-        "Changed: tests/providers/src/sentry.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: tests/providers/src/sentry.test.ts at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     },
     "source:tests/providers/src/startReceiver.ts": {
@@ -5721,6 +5721,42 @@
       "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
       "evidence": [
         "Changed: packages/vue/src/components/internal/reportCallbackError.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+      ]
+    },
+    "source:docs/installation.md": {
+      "fingerprint": "a4fdf0e55c0613f317d8d223e2881e6e7d71ee7b185534ef7dbe12241d4fb424",
+      "snapshot": {
+        "docs/installation.md": "4897e789f6d8649c11581b786510537aa8a5a45dab35a64b660b4acab7f4ef60"
+      },
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
+      "outcome": "updated",
+      "reason": "sentry-adapter: version 11 and its data collection",
+      "evidence": [
+        "Changed: docs/installation.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
+      ]
+    },
+    "source:packages/adapters/posthog-react-native/README.md": {
+      "fingerprint": "7fcc2db5905fb75d09a74eabeb457dd7272f02d1a8caa9b5a6f0df2c8eacccf4",
+      "snapshot": {
+        "packages/adapters/posthog-react-native/README.md": "5c7136c7297161f834f4037dce23bb9c94c003e7fdbe64b23b56603081cef911"
+      },
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
+      "outcome": "updated",
+      "reason": "sentry-adapter: version 11 and its data collection",
+      "evidence": [
+        "Changed: packages/adapters/posthog-react-native/README.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
+      ]
+    },
+    "source:packages/adapters/sentry/src/resetSentryScopes.fixture.ts": {
+      "fingerprint": "d9826563379bedf14ac39a9571f66b4b5cbaf51c9fecd57bfadefcf60e27567c",
+      "snapshot": {
+        "packages/adapters/sentry/src/resetSentryScopes.fixture.ts": "3d4eff711ffeb7b19fc8c51ec8fc391a07d038af06c3ca6aaa7336ceca85a632"
+      },
+      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
+      "outcome": "updated",
+      "reason": "sentry-adapter: version 11 and its data collection",
+      "evidence": [
+        "Changed: packages/adapters/sentry/src/resetSentryScopes.fixture.ts at d4314214e2277ef906694ca388e1d2d0be7d2811"
       ]
     }
   }
