@@ -1,4 +1,5 @@
 import type {
+  MappingLoss,
   ReporterAdapter,
   ReporterSession,
   SanitizedReport,
@@ -7,6 +8,7 @@ import type { OpenTelemetryAdapterOptions } from "src/types/OpenTelemetryAdapter
 import type { OpenTelemetryLoggerLike } from "src/types/OpenTelemetryLoggerLike";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { SEVERITIES } from "src/utils/constants/severities";
+import { omitConstructorFields } from "src/utils/omitConstructorFields";
 
 const getLogBody = (report: SanitizedReport) => {
   if (report.kind === "message") {
@@ -24,15 +26,19 @@ const getLogBody = (report: SanitizedReport) => {
   return assertUnreachable(report);
 };
 
-const getLogAttributes = (report: SanitizedReport) => {
+const getLogAttributes = (report: SanitizedReport, losses: MappingLoss[]) => {
   const attributes: Record<string, unknown> = {
     "flare.report_id": report.id,
-    "flare.tags": report.tags,
-    "flare.contexts": report.contexts,
+    "flare.tags": omitConstructorFields(report.tags, "tags", losses),
+    "flare.contexts": omitConstructorFields(
+      report.contexts,
+      "contexts",
+      losses,
+    ),
     "flare.breadcrumbs": report.breadcrumbs.map(
-      ({ name, data, timestamp }) => ({
+      ({ name, data, timestamp }, index) => ({
         name,
-        data,
+        data: omitConstructorFields(data, `breadcrumbs.${index}.data`, losses),
         timestamp: new Date(timestamp).toISOString(),
       }),
     ),
@@ -109,14 +115,16 @@ export const opentelemetry = <TLogger extends OpenTelemetryLoggerLike>({
     const session: ReporterSession<TLogger> = {
       native: logger,
       submit: (report) => {
+        const losses: MappingLoss[] = [];
+
         logger.emit({
           timestamp: new Date(report.timestamp),
           ...SEVERITIES[report.level],
           body: getLogBody(report),
-          attributes: getLogAttributes(report),
+          attributes: getLogAttributes(report, losses),
         });
 
-        return { status: "submitted", evidence: "sdk-call-returned" };
+        return { status: "submitted", evidence: "sdk-call-returned", losses };
       },
     };
 

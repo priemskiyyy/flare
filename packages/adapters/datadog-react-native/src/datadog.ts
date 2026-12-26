@@ -6,20 +6,24 @@ import type {
 import type { DatadogAdapterOptions } from "src/types/DatadogAdapterOptions";
 import type { DdRumLike } from "src/types/DdRumLike";
 import { CUSTOM_SOURCE, FLARE_ATTRIBUTE } from "src/utils/constants/attributes";
+import { omitConstructorFields } from "src/utils/omitConstructorFields";
 
 type ExceptionReport = Extract<SanitizedReport, { kind: "exception" }>;
 
-const getReportAttributes = (report: ExceptionReport) => {
+const getReportAttributes = (
+  report: ExceptionReport,
+  losses: MappingLoss[],
+) => {
   const { exception } = report;
 
   const attributes: Record<string, unknown> = {
     report_id: report.id,
     level: report.level,
-    tags: report.tags,
-    contexts: report.contexts,
-    breadcrumbs: report.breadcrumbs.map(({ name, data, timestamp }) => ({
+    tags: omitConstructorFields(report.tags, "tags", losses),
+    contexts: omitConstructorFields(report.contexts, "contexts", losses),
+    breadcrumbs: report.breadcrumbs.map(({ name, data, timestamp }, index) => ({
       name,
-      data,
+      data: omitConstructorFields(data, `breadcrumbs.${index}.data`, losses),
       timestamp: new Date(timestamp).toISOString(),
     })),
     causes: exception.causes.map(({ name, message, stack }) => ({
@@ -86,20 +90,21 @@ export const datadog = <TSdk extends DdRumLike>({
       }
 
       const { exception } = report;
+      const losses = getReportLosses(report);
 
       await sdk.addError(
         exception.message,
         CUSTOM_SOURCE,
         // The header names the error, as the SDK's own stack traces do.
         exception.stack ?? `${exception.name}: ${exception.message}`,
-        { [FLARE_ATTRIBUTE]: getReportAttributes(report) },
+        { [FLARE_ATTRIBUTE]: getReportAttributes(report, losses) },
         report.timestamp,
       );
 
       return {
         status: "submitted",
         evidence: "sdk-call-returned",
-        losses: getReportLosses(report),
+        losses,
       };
     },
   }),

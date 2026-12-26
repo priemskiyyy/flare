@@ -57,7 +57,7 @@ Each report is one RUM error, recorded at the time it was captured. Everything i
 | `operation`       | `flare.operation`                                                          |
 | report id         | `flare.report_id`, so the same report can be found in every destination    |
 
-The SDK drops every object that is neither a plain object nor an array. The core builds sanitized data as plain objects and arrays, so contexts and breadcrumb data arrive intact.
+The SDK drops every object that is neither a plain object nor an array. The core builds sanitized data as plain objects and arrays, so contexts and breadcrumb data arrive. A field named `constructor` would make one look like a class instance, so it is left out and listed as an `unsupported` loss.
 
 ## Behavior
 
