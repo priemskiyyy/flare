@@ -203,43 +203,43 @@
       ]
     },
     "skill:packages/react/skills/react-flare/SKILL.md": {
-      "fingerprint": "d1184cb440011a0a081298b63d92bc85114e0e8b0b854527825b61bed524ab2e",
+      "fingerprint": "e7e2540c315e2db7059eeb059f1d4cbb19d99092ee4942f8c3c07bf9dcd760cb",
       "snapshot": {
         "docs/react.md": "46f6f0cf8a2da73dd6f06e156aaec8df42095b1d4d55854aa4e8cfad5ca7d5c6",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "packages/react/skills/react-flare/SKILL.md": "e773709ef82bddc4de1eff8e1f241a7b2428639b062a98d5ca998295f8d2322f",
         "packages/react/src/components/FlareErrorBoundary.tsx": "adac8b5d78f9f35af3928e822e2c5724e560b634416b4bd14b40e14da475637e",
         "packages/react/src/context/FlareProvider.tsx": "a36f4f3119e6baf91e1c9d168f9242445e255238ebda348f33426add15783995",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "2f7ea7332da3dd13fdf71f1bf9bba4525f6908550c69565095b1a1100bbe3e1f",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "0695537616de3d38e2d456f07e3a6ae1c3148f78f3e24cad4035d63b69f62f60",
         "packages/react/src/hooks/useDestinationStatus.ts": "d6a2ce8fad5934ce777630dac3d13b98be50c32d40ed2bf2fa55ced944908fd0",
         "packages/react/src/hooks/useFlare.ts": "39b18349f228d639dc6894785af6a86de27f6ed29fb8de94ed0b51de3c854302",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "outcome": "no-change",
+      "reason": "a type annotation, a contained callback and one more planted mistake",
       "evidence": [
-        "Changed: packages/react/src/components/FlareErrorBoundary.tsx, packages/react/src/hooks/internal/useObservableValue.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/react/src/hooks/internal/useObservableValue.ts at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
       ]
     },
     "skill:packages/solid/skills/solid-flare/SKILL.md": {
-      "fingerprint": "7506f74a9d226d672615c1d46cb68bc6531cf116ffd8243abb1dbc376f8442b7",
+      "fingerprint": "bd9504252d511be33120b0a3d53dc2a019506cf268cb76b98116697729f580fc",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/solid.md": "06eeef1ec62ec0b2b17fd615a98a7152075e6ee75f28ed49051c3f7cae6cdcef",
         "packages/solid/skills/solid-flare/SKILL.md": "1df96407c8a5539f7f0b732bdb452fa7bc00a36d7c4ba5bb917e45a0a99f2983",
-        "packages/solid/src/components/FlareErrorBoundary.ts": "69d9bdd36494bb797a3dfb54fb986907acbf3d37cbec79f90add356f8f336fc6",
+        "packages/solid/src/components/FlareErrorBoundary.ts": "26160695d0150059ca6edcfe1c9af85dfcee8775610c86b22d92260de97e1431",
         "packages/solid/src/context/FlareProvider.ts": "961d605e29db660d8790abd221107d61e8757502cea852407284c6e4242ff248",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
         "packages/solid/src/primitives/useDestinationStatus.ts": "e0895cd28ac672d59a4d15eea605f152f6be32f3aec0ede3c946a9bbc4a5f651",
         "packages/solid/src/primitives/useFlare.ts": "07fe501e854f13028b8f401d3d632fb10d99991462f998989d203fef31206a76",
         "packages/solid/src/types/Register.ts": "cf3e1fd77c590651626e7614a996d1440fdd608a25a831190b333015f4d2e861"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "outcome": "no-change",
+      "reason": "a type annotation, a contained callback and one more planted mistake",
       "evidence": [
-        "Changed: packages/solid/skills/solid-flare/SKILL.md, packages/solid/src/components/FlareErrorBoundary.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/solid/src/components/FlareErrorBoundary.ts at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
       ]
     },
     "skill:packages/svelte/skills/svelte-flare/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "76b09befd94d9f197a483c6d4151e6652110562f0c93c664021532fb54859cf1",
+      "fingerprint": "2b00a52b5722d9dbb9de29c45d53e8b5a9f58f404a8c5b3c3c7285e350a0c6c2",
       "snapshot": {
         "_artifacts/domain_map.yaml": "02db05d30d4e73e54f1f0d3cca3718bdfb302b4b60f65c4547608fd8024703ba",
         "_artifacts/skill_spec.md": "97c37c0bdae8743407f67b71f2668d101029760db3f129c1917fa487f38e593c",
@@ -381,12 +381,12 @@
         "packages/react/skills/react-flare/SKILL.md": "e773709ef82bddc4de1eff8e1f241a7b2428639b062a98d5ca998295f8d2322f",
         "packages/react/src/components/FlareErrorBoundary.tsx": "adac8b5d78f9f35af3928e822e2c5724e560b634416b4bd14b40e14da475637e",
         "packages/react/src/context/FlareProvider.tsx": "a36f4f3119e6baf91e1c9d168f9242445e255238ebda348f33426add15783995",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "2f7ea7332da3dd13fdf71f1bf9bba4525f6908550c69565095b1a1100bbe3e1f",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "0695537616de3d38e2d456f07e3a6ae1c3148f78f3e24cad4035d63b69f62f60",
         "packages/react/src/hooks/useDestinationStatus.ts": "d6a2ce8fad5934ce777630dac3d13b98be50c32d40ed2bf2fa55ced944908fd0",
         "packages/react/src/hooks/useFlare.ts": "39b18349f228d639dc6894785af6a86de27f6ed29fb8de94ed0b51de3c854302",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52",
         "packages/solid/skills/solid-flare/SKILL.md": "1df96407c8a5539f7f0b732bdb452fa7bc00a36d7c4ba5bb917e45a0a99f2983",
-        "packages/solid/src/components/FlareErrorBoundary.ts": "69d9bdd36494bb797a3dfb54fb986907acbf3d37cbec79f90add356f8f336fc6",
+        "packages/solid/src/components/FlareErrorBoundary.ts": "26160695d0150059ca6edcfe1c9af85dfcee8775610c86b22d92260de97e1431",
         "packages/solid/src/context/FlareProvider.ts": "961d605e29db660d8790abd221107d61e8757502cea852407284c6e4242ff248",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
         "packages/solid/src/primitives/useDestinationStatus.ts": "e0895cd28ac672d59a4d15eea605f152f6be32f3aec0ede3c946a9bbc4a5f651",
@@ -410,11 +410,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "outcome": "no-change",
+      "reason": "a type annotation, a contained callback and one more planted mistake",
       "evidence": [
-        "Changed: docs/capture-and-message.md, docs/flush.md, docs/privacy.md, docs/receipts.md, docs/writing-an-adapter.md, packages/adapters/sentry/README.md, packages/adapters/sentry/src/sentry.ts, packages/core/skills/report-errors/SKILL.md, packages/react/src/components/FlareErrorBoundary.tsx, packages/react/src/hooks/internal/useObservableValue.ts, packages/solid/skills/solid-flare/SKILL.md, packages/solid/src/components/FlareErrorBoundary.ts, packages/svelte/src/components/FlareErrorBoundary.svelte, packages/vue/src/components/FlareErrorBoundary.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/react/src/hooks/internal/useObservableValue.ts, packages/solid/src/components/FlareErrorBoundary.ts at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
       ]
     },
     "source:packages/vue/README.md": {
@@ -4680,15 +4680,15 @@
       ]
     },
     "source:packages/react/src/hooks/internal/useObservableValue.test.tsx": {
-      "fingerprint": "cddedb269738d7d709312a2193aa997acd6d2950ec11ddb19d02e907763c115b",
+      "fingerprint": "3daca8c994d2160c8c5d077b508707f70ac30bbe7fb26a1123dbe4c7330a6728",
       "snapshot": {
-        "packages/react/src/hooks/internal/useObservableValue.test.tsx": "2f5f3c4010460d2c7db2a613e4c233a2e9e14ea51b6588c473dc25187e61d251"
+        "packages/react/src/hooks/internal/useObservableValue.test.tsx": "e07bc7a14f470564689f6573a99798f5810e9591f1f30d058e7b3cde19ef1c62"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "outcome": "no-change",
+      "reason": "a type annotation, a contained callback and one more planted mistake",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.test.tsx at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/react/src/hooks/internal/useObservableValue.test.tsx at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
       ]
     },
     "source:packages/react/src/hooks/useFlareStatus.ts": {
@@ -5016,27 +5016,27 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "b7e8613ac4a5bccf3faa54eb0a363dc6ee37bad059efcb40801a97104db77d2c",
+      "fingerprint": "c03e6bacacdc9e9c5c8139d889b0e8b8f59ad4818e42df438587a72e628dd371",
       "snapshot": {
-        "scripts/lint-canon.mjs": "bf8a05f9863b0762535d46899c61bc008bd9a8f812982dfe2dbce987ad0b4beb"
+        "scripts/lint-canon.mjs": "d22eb54c376ece179c79a49574e80aadfde0048a2776182a3cbb78bc19fcec9e"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "outcome": "no-change",
+      "reason": "a type annotation, a contained callback and one more planted mistake",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: scripts/lint-canon.mjs at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "d94f8a98af1ae9755387e7c64de9a58d22365e05badb7c0373fe6c54ff6bab0f",
+      "fingerprint": "d5b071e9b608e128fc3ebd4b71637c92f7c7ca9cec7a75242534116706fdfc04",
       "snapshot": {
-        "scripts/mutants.mjs": "064adfdf02380ff8341f1cadef163822ad5a6bcc57a9ceb25c084f3ca2fba81d"
+        "scripts/mutants.mjs": "a13a894297a1868e7c1554e8d2ee0abd30168983f5881f1f71795fb26815799d"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "outcome": "no-change",
+      "reason": "a type annotation, a contained callback and one more planted mistake",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: scripts/mutants.mjs at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5568,15 +5568,15 @@
       ]
     },
     "source:packages/adapters/sentry/src/utils/getNormalizeDepth.ts": {
-      "fingerprint": "4f5e3ce6038694ba5af23cbdd3ca46a0ac45f36c98a6ac54d674d90732cdde53",
+      "fingerprint": "918510e67c3c6d9eddf6233e48537c22d4559638201be6db12b3537d0c94e2e8",
       "snapshot": {
-        "packages/adapters/sentry/src/utils/getNormalizeDepth.ts": "338300cc612dcb2c1afa77bd39579ed1e23b66e196ff6f56d8667d19d52a6a47"
+        "packages/adapters/sentry/src/utils/getNormalizeDepth.ts": "73129dd12b7343a55dc1d605f51cad7fd4b701ad07af3fdcf99f5c2eb159626c"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "outcome": "no-change",
+      "reason": "a type annotation, a contained callback and one more planted mistake",
       "evidence": [
-        "Changed: packages/adapters/sentry/src/utils/getNormalizeDepth.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/adapters/sentry/src/utils/getNormalizeDepth.ts at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
       ]
     },
     "source:packages/core/src/types/FlareFlushResult.ts": {
