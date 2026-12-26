@@ -1,6 +1,5 @@
 import { createEffect, onCleanup } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { useObservableValue } from "src/hooks/useObservableValue";
 import type { ObservedFlare } from "src/types/ObservedFlare";
 import type { EventLog } from "src/utils/EventLog";

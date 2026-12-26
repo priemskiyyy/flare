@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { fakeRequest } from "src/fakeRequest.fixture";
 import { http } from "src/http";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

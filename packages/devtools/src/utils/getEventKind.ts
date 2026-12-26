@@ -1,5 +1,4 @@
 import type { FlareDiagnosticEvent } from "@priemskiyyy/flare";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
 
 export type RecordedEventKind =

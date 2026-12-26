@@ -3,7 +3,6 @@ import type {
   SentryLike,
   SentryScopeLike,
 } from "@priemskiyyy/flare-sentry";
-
 import { formatError } from "examples/shared/ledger/formatting/formatError";
 import type { ProviderEvent } from "examples/shared/ledger/types/ProviderEvent";
 import { createEventLog } from "examples/shared/ledger/utils/createEventLog";

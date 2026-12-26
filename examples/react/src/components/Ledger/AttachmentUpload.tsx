@@ -1,11 +1,10 @@
 import { Paperclip } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/flare";
 import { useFlare } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
-
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 
 const UPLOAD_DURATION = 3_000;
 

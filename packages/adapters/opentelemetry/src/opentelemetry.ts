@@ -3,7 +3,6 @@ import type {
   ReporterSession,
   SanitizedReport,
 } from "@priemskiyyy/flare";
-
 import type { OpenTelemetryAdapterOptions } from "src/types/OpenTelemetryAdapterOptions";
 import type { OpenTelemetryLoggerLike } from "src/types/OpenTelemetryLoggerLike";
 import { assertUnreachable } from "src/utils/assertUnreachable";

@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import type { SubmissionContext } from "src/types/SubmissionContext";
+import { expect, test } from "vitest";
 
 const report: SanitizedReport = {
   id: "report-1",

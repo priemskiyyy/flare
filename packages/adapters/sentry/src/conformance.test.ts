@@ -1,5 +1,4 @@
 import { testReporterAdapter } from "@priemskiyyy/flare/testing";
-
 import { fakeSentry } from "src/fakeSentry.fixture";
 import { sentry } from "src/sentry";
 

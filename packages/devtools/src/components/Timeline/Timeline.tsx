@@ -1,5 +1,4 @@
 import type { ParentProps } from "solid-js";
-
 import { TimelineEmpty } from "src/components/Timeline/TimelineEmpty";
 import { TimelineKinds } from "src/components/Timeline/TimelineKinds";
 import { TimelineRows } from "src/components/Timeline/TimelineRows";

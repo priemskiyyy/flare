@@ -1,9 +1,8 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { ReporterAdapter } from "src/types/ReporterAdapter";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import { Flare } from "src/utils/Flare";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { assertUnreachable } from "src/utils/common/assertUnreachable";
+import { expect, test } from "vitest";
 
 type Level = "error" | "warning";
 

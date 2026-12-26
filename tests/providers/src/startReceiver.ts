@@ -1,6 +1,5 @@
 import { createServer } from "node:http";
 import type { IncomingHttpHeaders, ServerResponse } from "node:http";
-
 import type { ReceivedRequest } from "src/types/ReceivedRequest";
 
 type Answer = (request: ReceivedRequest, response: ServerResponse) => void;

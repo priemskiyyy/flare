@@ -4,7 +4,7 @@ type AssembledError = {
   error: {
     type: string;
     message: string;
-    causes: Array<{ type: string; message: string }>;
+    causes: { type: string; message: string }[];
   };
   context: unknown;
   /** Absent when no user is set, as Datadog leaves it out. */
@@ -71,7 +71,7 @@ const describeError = (error: unknown) => {
     return { type: "Error", message: String(error), causes: [] };
   }
 
-  const causes: Array<{ type: string; message: string }> = [];
+  const causes: { type: string; message: string }[] = [];
   let current = error.cause;
 
   while (current instanceof Error && causes.length < 10) {

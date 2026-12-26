@@ -1,12 +1,11 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { FlareDiagnosticEvent } from "src/types/FlareDiagnosticEvent";
 import type { FlarePrivacy } from "src/types/FlarePrivacy";
 import type { FlareSchema } from "src/types/FlareSchema";
 import type { StandardSchema } from "src/types/StandardSchema";
 import { Flare } from "src/utils/Flare";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 const SECRET = "sk_live_12345";
 

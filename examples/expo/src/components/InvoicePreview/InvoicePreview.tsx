@@ -4,7 +4,6 @@ import type { RegisteredDestinationName } from "@priemskiyyy/flare-react";
 import type React from "react";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { Button } from "src/components/Button/Button";
 import { Card } from "src/components/Card/Card";
 import { InvoiceDocument } from "src/components/InvoiceDocument/InvoiceDocument";

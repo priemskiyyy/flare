@@ -1,5 +1,4 @@
 import type { DestinationOutcome } from "@priemskiyyy/flare";
-
 import {
   BILLING_DESTINATIONS,
   DESTINATION_GUIDES,

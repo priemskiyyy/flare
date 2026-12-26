@@ -3,10 +3,9 @@ import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { StrictMode, useState } from "react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { FlareErrorBoundary } from "src/components/FlareErrorBoundary";
 import { FlareProvider } from "src/context/FlareProvider";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
   // React logs every error a boundary catches.

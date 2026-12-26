@@ -1,8 +1,7 @@
 import type { Icon } from "@phosphor-icons/react";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import type React from "react";
 import { useId } from "react";
-
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 
 type LabControlProps = {
   icon: Icon;

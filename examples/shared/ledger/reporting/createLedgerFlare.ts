@@ -6,7 +6,6 @@ import { datadog } from "@priemskiyyy/flare-datadog";
 import { http } from "@priemskiyyy/flare-http";
 import { posthog } from "@priemskiyyy/flare-posthog";
 import { sentry } from "@priemskiyyy/flare-sentry";
-
 import {
   BILLING_DESTINATIONS,
   PRODUCT_DESTINATIONS,

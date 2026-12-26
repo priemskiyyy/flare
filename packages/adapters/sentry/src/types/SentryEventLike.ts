@@ -22,12 +22,12 @@ export type SentryEventLike = {
   /** The operation during which the report was captured. */
   transaction?: string;
   /** Provider breadcrumbs combined with Flare's capture-time snapshot. */
-  breadcrumbs?: Array<{
+  breadcrumbs?: {
     category?: string;
     message?: string;
     level?: NonNullable<SentryEventLike["level"]>;
     data?: Record<string, unknown>;
     /** Seconds since the epoch. */
     timestamp?: number;
-  }>;
+  }[];
 };

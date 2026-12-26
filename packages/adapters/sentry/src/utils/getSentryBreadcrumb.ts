@@ -1,5 +1,4 @@
 import type { Breadcrumb } from "@priemskiyyy/flare";
-
 import type { SentryEventLike } from "src/types/SentryEventLike";
 import { BREADCRUMB_CATEGORY } from "src/utils/constants/event";
 

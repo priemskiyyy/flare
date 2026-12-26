@@ -1,7 +1,6 @@
 import { FlareError } from "@priemskiyyy/flare";
 import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
-
 import { Devtools } from "src/components/Devtools";
 import type { ObservedFlare } from "src/types/ObservedFlare";
 import { createInspectorInputs } from "src/utils/createInspectorInputs";

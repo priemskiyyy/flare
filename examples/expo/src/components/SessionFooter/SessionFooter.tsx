@@ -1,7 +1,6 @@
 import { useFlare } from "@priemskiyyy/flare-react";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { useObservable } from "src/hooks/useObservable";
 import { COLORS } from "src/utils/constants/colors";
 

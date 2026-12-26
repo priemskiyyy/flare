@@ -1,7 +1,6 @@
+import { ICONS } from "examples/shared/ui/constants/icons";
 import { createMemo } from "solid-js";
 import type { Component } from "solid-js";
-
-import { ICONS } from "examples/shared/ui/constants/icons";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type InvoiceDocumentProps = { isBroken: boolean };

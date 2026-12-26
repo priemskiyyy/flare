@@ -1,5 +1,4 @@
 import type { ReporterAdapter } from "@priemskiyyy/flare";
-
 import type { HttpAdapterOptions } from "src/types/HttpAdapterOptions";
 
 /**

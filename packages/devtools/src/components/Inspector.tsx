@@ -1,6 +1,5 @@
 import type { FlareSnapshot } from "@priemskiyyy/flare";
 import type { ParentProps } from "solid-js";
-
 import { DestinationList } from "src/components/Destinations/DestinationList";
 import { PanelHeader } from "src/components/Panel/PanelHeader";
 import { Timeline } from "src/components/Timeline/Timeline";

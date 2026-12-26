@@ -16,12 +16,12 @@ export type FlareSnapshot = {
   readonly generation: number;
   readonly breadcrumbs: number;
   readonly pendingReceipts: number;
-  readonly destinations: ReadonlyArray<{
+  readonly destinations: readonly {
     readonly name: string;
     /** The adapter's diagnostic name, such as `sentry`. */
     readonly adapter: string;
     readonly status: DestinationStatus;
     readonly buffered: number;
     readonly inFlight: number;
-  }>;
+  }[];
 };

@@ -1,5 +1,4 @@
 import { Index, Show } from "solid-js";
-
 import { formatDestinationLine } from "src/formatting/formatDestinationLine";
 import type { ObservedDestination } from "src/types/ObservedDestination";
 

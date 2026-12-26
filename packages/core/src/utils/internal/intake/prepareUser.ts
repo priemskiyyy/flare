@@ -1,6 +1,6 @@
 import type { FlareUser } from "src/types/FlareUser";
-import type { MappingLoss } from "src/types/MappingLoss";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
+import type { MappingLoss } from "src/types/MappingLoss";
 import { isRecord } from "src/utils/common/isRecord";
 import { sanitizeValue } from "src/utils/internal/privacy/sanitizeValue";
 

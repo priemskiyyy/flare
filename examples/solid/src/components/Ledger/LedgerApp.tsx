@@ -1,12 +1,11 @@
 import type { Receipt } from "@priemskiyyy/flare";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { ACCOUNTS } from "examples/shared/ledger/constants/accounts";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { AccountSwitcher } from "src/components/Ledger/AccountSwitcher";

@@ -2,13 +2,12 @@ import { Flare } from "@priemskiyyy/flare";
 import type { Receipt } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { mount } from "@vue/test-utils";
+import { FlareErrorBoundary, FlareProvider } from "src/index";
+import type { FlareErrorBoundaryProps } from "src/index";
 import { afterEach, expect, test, vi } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
 
-import { FlareErrorBoundary, FlareProvider } from "src/index";
-import type { FlareErrorBoundaryProps } from "src/index";
-
-const cleanups: Array<() => void> = [];
+const cleanups: (() => void)[] = [];
 
 afterEach(() => {
   for (const cleanup of cleanups.splice(0).reverse()) {
@@ -147,7 +146,7 @@ test("the fallback slot receives the error and a reset that renders the children
 
 test("an onError callback is told after the report is made, with its receipt", async () => {
   const { flare } = create();
-  const told: Array<{ error: unknown; receipt: Receipt }> = [];
+  const told: { error: unknown; receipt: Receipt }[] = [];
 
   render(flare, { onError: (caught) => told.push(caught) });
   await nextTick();

@@ -1,5 +1,4 @@
 import { cva } from "class-variance-authority";
-
 import type { IconSize } from "examples/shared/ui/types/IconSize";
 
 /** An icon drawn as a mask over the current text color, so it takes the tone around it. */

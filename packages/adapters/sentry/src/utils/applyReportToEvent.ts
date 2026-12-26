@@ -1,5 +1,4 @@
 import type { SanitizedReport } from "@priemskiyyy/flare";
-
 import type { SentryEventLike } from "src/types/SentryEventLike";
 import {
   AGGREGATED_CONTEXT,

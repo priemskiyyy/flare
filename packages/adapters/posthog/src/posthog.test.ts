@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { fakePostHog } from "src/fakePostHog.fixture";
 import { posthog } from "src/posthog";
+import { expect, test } from "vitest";
 
 const create = (fake = fakePostHog()) => {
   const flare = new Flare({

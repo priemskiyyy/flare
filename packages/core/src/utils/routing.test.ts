@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { Flare } from "src/utils/Flare";
+import { expect, test } from "vitest";
 
 const trio = () => {
   const sentry = createMockAdapter({ name: "sentry" });

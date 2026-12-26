@@ -73,13 +73,12 @@ export const fakePostHog = ({
       return undefined;
     }
 
-    const merged: Properties = Object.assign(
-      {},
-      state.superProperties,
-      { distinct_id: state.distinctId },
-      properties,
-      { token: TOKEN },
-    );
+    const merged: Properties = {
+      ...state.superProperties,
+      distinct_id: state.distinctId,
+      ...properties,
+      token: TOKEN,
+    };
 
     const set = merged.$set;
 
@@ -135,10 +134,11 @@ export const fakePostHog = ({
         return undefined;
       }
 
-      const properties: Properties = Object.assign(
-        { $exception_list: toExceptionList(error), $exception_level: "error" },
-        additionalProperties,
-      );
+      const properties: Properties = {
+        $exception_list: toExceptionList(error),
+        $exception_level: "error",
+        ...additionalProperties,
+      };
 
       if (!hasSteps(properties) && state.steps.length > 0) {
         properties.$exception_steps = [...state.steps];

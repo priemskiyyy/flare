@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { bugsnag } from "src/bugsnag";
 import { fakeBugsnag } from "src/fakeBugsnag.fixture";
+import { expect, test } from "vitest";
 
 const create = (
   options: Partial<Parameters<typeof bugsnag>[0]> = {},

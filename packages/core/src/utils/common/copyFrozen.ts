@@ -10,7 +10,7 @@ export const copyFrozen = (value: unknown): unknown => {
     return value;
   }
 
-  const entries: Array<[string, unknown]> = [];
+  const entries: [string, unknown][] = [];
 
   for (const [key, nested] of Object.entries(value)) {
     entries.push([key, copyFrozen(nested)]);

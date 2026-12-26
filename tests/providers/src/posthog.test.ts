@@ -2,6 +2,9 @@
 import { Flare } from "@priemskiyyy/flare";
 import { posthog } from "@priemskiyyy/flare-posthog";
 import posthogJs from "posthog-js";
+import { readField } from "src/readField";
+import { readItems } from "src/readItems";
+import { startReceiver } from "src/startReceiver";
 import {
   afterAll,
   afterEach,
@@ -10,10 +13,6 @@ import {
   onTestFinished,
   test,
 } from "vitest";
-
-import { readField } from "src/readField";
-import { readItems } from "src/readItems";
-import { startReceiver } from "src/startReceiver";
 
 let receiver: Awaited<ReturnType<typeof startReceiver>>;
 let isFiltering = false;

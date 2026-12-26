@@ -1,6 +1,5 @@
 import { useFlare } from "@priemskiyyy/flare-react";
 import type React from "react";
-
 import { useObservable } from "src/hooks/useObservable";
 
 /** What Flare's diagnostics say about the session, which carries no report content. */

@@ -1,5 +1,4 @@
 import { testReporterAdapter } from "@priemskiyyy/flare/testing";
-
 import { crashlytics } from "src/crashlytics";
 import { fakeCrashlytics } from "src/fakeCrashlytics.fixture";
 

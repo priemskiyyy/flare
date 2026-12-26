@@ -1,9 +1,8 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { fireEvent, within } from "@testing-library/dom";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { FlareDevtools } from "src/FlareDevtools";
+import { afterEach, expect, test, vi } from "vitest";
 
 const SECRET = "sk_live_12345";
 const PREFERENCES_KEY = "@priemskiyyy/flare-devtools";

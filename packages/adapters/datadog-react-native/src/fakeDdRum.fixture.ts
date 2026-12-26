@@ -88,7 +88,7 @@ export const fakeDdRum = ({
     nativeFailure: Error | null;
   } = { initialized, user: undefined, discard: false, nativeFailure: null };
 
-  const buffered: Array<() => Promise<void>> = [];
+  const buffered: (() => Promise<void>)[] = [];
   const errors: RecordedError[] = [];
   const calls = { addError: 0 };
 

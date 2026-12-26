@@ -1,9 +1,8 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/dom";
-import { render } from "solid-js/web";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { startLedger } from "examples/shared/ledger/utils/startLedger";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
+import { afterEach, expect, test, vi } from "vitest";
 
 const disposals: (() => void)[] = [];
 

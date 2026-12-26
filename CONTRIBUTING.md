@@ -12,6 +12,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `examples/`: Ledger, one runnable application in React, Vue, Solid, Svelte and Expo, over the domain in `examples/shared` and, for Expo, the fixture API in `examples/server`. The web examples are tested through their buttons as their `example-<name>` vitest projects, and in Chromium by `pnpm test:examples`, which is not part of `pnpm check`. The Expo app is typechecked and bundled, not run. `examples/README.md` lists them.
 - `docs/`: the VitePress site. The sidebar in `docs/.vitepress/config.ts` is the one list of pages.
 - `scripts/`: the gates. Each has been probed with a deliberately broken input, so keep that habit when changing one. `pnpm test:lint` writes a wrong line for every ESLint rule and expects the rule to say so, and `pnpm test:any` fails on an `any` that TypeScript inferred and nobody wrote.
+- `scripts/lint-canon.mjs`: the owner's own ESLint rules, from a private package. `ASSAY_CANON=<checkout> pnpm lint:canon` needs a built checkout of it, so neither `pnpm check` nor CI runs it. A rule that does not fit here is switched off in that file, with its reason.
 - `tools/typescript-7`: TypeScript 7, beside the TypeScript 6 of the workspace. `pnpm lint:typescript` runs both, except for the Vue and Svelte examples, whose checkers run on 6. The packed consumer is checked on 5.8, 6 and 7.
 - `docs/internals/architecture.md`: the owners, the path of a report, the principles, and the test that guards each invariant.
 

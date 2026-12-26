@@ -1,6 +1,5 @@
 import { createComponent, createMemo } from "solid-js";
 import type { ParentProps } from "solid-js";
-
 import { FlareContext } from "src/context/FlareContext";
 import type { RegisteredFlare } from "src/types/Register";
 

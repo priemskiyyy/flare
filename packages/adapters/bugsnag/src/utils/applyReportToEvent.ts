@@ -1,5 +1,4 @@
 import type { FlareLevel, SanitizedReport } from "@priemskiyyy/flare";
-
 import type { BugsnagBreadcrumbConstructorLike } from "src/types/BugsnagBreadcrumbConstructorLike";
 import type { BugsnagEventLike } from "src/types/BugsnagEventLike";
 import { assertUnreachable } from "src/utils/assertUnreachable";

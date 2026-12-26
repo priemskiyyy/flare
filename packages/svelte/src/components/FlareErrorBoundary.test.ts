@@ -4,11 +4,10 @@ import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { afterEach, expect, test } from "vitest";
-
 import Harness from "./BoundaryHarness.fixture.svelte";
 import Orphan from "./Orphan.fixture.svelte";
 
-const disposals: Array<() => void> = [];
+const disposals: (() => void)[] = [];
 
 afterEach(() => {
   cleanup();
@@ -100,7 +99,7 @@ test("a second error after a reset is a new report", async () => {
 
 test("an onError callback is told after the report is made, with its receipt", async () => {
   const { flare } = create();
-  const told: Array<{ error: unknown; receipt: Receipt }> = [];
+  const told: { error: unknown; receipt: Receipt }[] = [];
 
   render(Harness, {
     flare,

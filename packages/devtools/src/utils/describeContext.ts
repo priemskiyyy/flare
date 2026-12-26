@@ -1,5 +1,4 @@
 import type { FlareDiagnosticEvent } from "@priemskiyyy/flare";
-
 import { formatContextSummary } from "src/formatting/formatContextSummary";
 import { formatContextText } from "src/formatting/formatContextText";
 import { getEventKind } from "src/utils/getEventKind";

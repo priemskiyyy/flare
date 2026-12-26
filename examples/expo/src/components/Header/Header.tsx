@@ -1,9 +1,8 @@
 import { useFlareStatus } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { FLARE_STATUS_LABELS } from "examples/shared/ledger/constants/labels";
 import { FLARE_STATUS_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { COLORS } from "src/utils/constants/colors";
 

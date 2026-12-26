@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import { Flare } from "src/utils/Flare";
+import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createMockAdapter>[0] = {}) => {
   const mock = createMockAdapter(options);

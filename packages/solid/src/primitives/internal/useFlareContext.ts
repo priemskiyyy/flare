@@ -1,6 +1,5 @@
 import { FlareError } from "@priemskiyyy/flare";
 import { useContext } from "solid-js";
-
 import { FlareContext } from "src/context/FlareContext";
 
 export const useFlareContext = (subject: string) => {

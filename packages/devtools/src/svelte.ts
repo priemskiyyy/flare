@@ -1,7 +1,7 @@
-import { FlareDevtools as Devtools } from "@priemskiyyy/flare-devtools";
-import type { FlareDevtoolsOptions } from "@priemskiyyy/flare-devtools";
 import { useFlare } from "@priemskiyyy/flare-svelte";
 import type { Attachment } from "svelte/attachments";
+import { FlareDevtools as Devtools } from "@priemskiyyy/flare-devtools";
+import type { FlareDevtoolsOptions } from "@priemskiyyy/flare-devtools";
 
 export type FlareDevtoolsProps = Omit<FlareDevtoolsOptions, "flare">;
 

@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import { Flare } from "src/utils/Flare";
+import { expect, test } from "vitest";
 
 test("an ambient integration mirrors sanitized session state, and only when it changes", () => {
   const mock = createMockAdapter({ ambient: true });

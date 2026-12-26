@@ -1,9 +1,8 @@
-import { describe, expect, test } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { ReporterAdapter } from "src/types/ReporterAdapter";
 import type { SubmissionContext } from "src/types/SubmissionContext";
 import { Flare } from "src/utils/Flare";
+import { describe, expect, test } from "vitest";
 
 export type ReporterConformanceOptions = {
   /** Label for the generated `describe` block. */

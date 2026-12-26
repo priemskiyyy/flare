@@ -1,9 +1,8 @@
 import { Flare } from "@priemskiyyy/flare";
 import type { FlareLevel } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { datadogLogs } from "src/datadogLogs";
 import { fakeDatadogLogs } from "src/fakeDatadogLogs.fixture";
+import { expect, test } from "vitest";
 
 const create = (fake = fakeDatadogLogs()) => {
   const flare = new Flare({

@@ -1,9 +1,8 @@
-import type React from "react";
-
 import {
   OUTCOME_MEANINGS,
   OUTCOME_ORDER,
 } from "examples/shared/ledger/constants/labels";
+import type React from "react";
 import { OutcomeBadge } from "src/components/Badge/OutcomeBadge";
 
 export const OutcomeLegend: React.FunctionComponent = () => (

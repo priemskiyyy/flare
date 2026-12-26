@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { FlareError } from "src/utils/FlareError";
+import { expect, test } from "vitest";
 
 test("an error Flare creates carries its code, and names itself", () => {
   const error = new FlareError({

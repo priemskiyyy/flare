@@ -2,7 +2,6 @@ import type {
   AmbientReporterContext,
   AmbientSnapshot,
 } from "@priemskiyyy/flare";
-
 import type { SentryAdapterOptions } from "src/types/SentryAdapterOptions";
 import type { SentryLike } from "src/types/SentryLike";
 import { getSentryBreadcrumb } from "src/utils/getSentryBreadcrumb";

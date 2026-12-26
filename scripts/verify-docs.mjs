@@ -132,6 +132,19 @@ console.log(
 );
 
 const output = path.join(root, "docs/.vitepress/dist");
+
+const getTargetFile = (route) => {
+  if (route === "" || route.endsWith("/")) {
+    return `${route}index.html`;
+  }
+
+  if (path.extname(route) !== "") {
+    return route;
+  }
+
+  return `${route}.html`;
+};
+
 const siteUrl = process.env.DOCS_SITE_URL;
 
 const base =
@@ -208,12 +221,7 @@ for (const file of files) {
 
     const route = decodeURIComponent(target.pathname.slice(base.length));
 
-    const targetFile =
-      route.endsWith("/") || route === ""
-        ? `${route}index.html`
-        : path.extname(route)
-          ? route
-          : `${route}.html`;
+    const targetFile = getTargetFile(route);
 
     assert.ok(
       existsSync(path.join(output, targetFile)),

@@ -1,9 +1,8 @@
 import { Flare } from "@priemskiyyy/flare";
 import type { FlareLevel } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { fakeLogger } from "src/fakeLogger.fixture";
 import { opentelemetry } from "src/opentelemetry";
+import { expect, test } from "vitest";
 
 const CAPTURED_AT = Date.UTC(2026, 8, 23, 12, 0, 0);
 

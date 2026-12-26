@@ -1,6 +1,5 @@
 import { useFlare } from "@priemskiyyy/flare-solid";
 import type { Component } from "solid-js";
-
 import { useExternalStore } from "src/primitives/useExternalStore";
 
 /** What Flare's diagnostics say about the session, which carries no report content. */

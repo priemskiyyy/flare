@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import { fitReport } from "src/utils/internal/report/fitReport";
+import { expect, test } from "vitest";
 
 const crumb = (name: string) => ({
   name,

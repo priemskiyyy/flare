@@ -1,5 +1,4 @@
 import type { DestinationOutcome } from "@priemskiyyy/flare";
-
 import type { OutcomeStatus } from "examples/shared/ledger/types/OutcomeStatus";
 
 /** A receipt leaves out a destination that routing skipped, and holds `null` for one in flight. */

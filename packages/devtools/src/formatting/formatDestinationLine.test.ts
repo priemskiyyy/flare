@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatDestinationLine } from "src/formatting/formatDestinationLine";
+import { expect, test } from "vitest";
 
 test("a destination's line names its adapter and status, and its queues only when they hold something", () => {
   expect(

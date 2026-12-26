@@ -1,7 +1,5 @@
 import { CaretRight } from "@phosphor-icons/react";
 import type { Receipt, SanitizedReport } from "@priemskiyyy/flare";
-import type React from "react";
-
 import {
   DESTINATION_GUIDES,
   DESTINATION_NAMES,
@@ -14,6 +12,7 @@ import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDesti
 import type { TrackedReceipt } from "examples/shared/ledger/types/TrackedReceipt";
 import { getOutcomeStatus } from "examples/shared/ledger/utils/getOutcomeStatus";
 import { OUTCOME_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { OutcomeIcon } from "src/components/Badge/OutcomeIcon";
 import { ReceiptStateBadge } from "src/components/Badge/ReceiptStateBadge";

@@ -1,6 +1,5 @@
-import type React from "react";
-
 import type { TrackedReceipt } from "examples/shared/ledger/types/TrackedReceipt";
+import type React from "react";
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { ReportSummary } from "src/components/ReportSummary/ReportSummary";

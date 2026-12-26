@@ -1,9 +1,6 @@
 import { ArrowsClockwise, Plugs } from "@phosphor-icons/react";
 import type { FlareFlushResult } from "@priemskiyyy/flare";
 import { useFlare } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { useState } from "react";
-
 import { DESTINATION_NAMES } from "examples/shared/ledger/constants/destinations";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import type { LedgerRuntime } from "examples/shared/ledger/types/LedgerRuntime";
@@ -11,6 +8,8 @@ import type { ReportBackend } from "examples/shared/ledger/types/ReportBackend";
 import type { SimulatedProviders } from "examples/shared/ledger/types/SimulatedProviders";
 import { assertUnreachable } from "examples/shared/ledger/utils/assertUnreachable";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import { useState } from "react";
+import type React from "react";
 import { DestinationCard } from "src/components/Destinations/DestinationCard";
 import { Panel } from "src/components/Panel/Panel";
 import { useEventLog } from "src/hooks/useEventLog";

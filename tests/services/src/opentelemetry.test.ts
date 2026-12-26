@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { OTLPLogExporter } from "@opentelemetry/exporter-logs-otlp-http";
 import {
   LoggerProvider,
@@ -5,11 +6,9 @@ import {
 } from "@opentelemetry/sdk-logs";
 import { Flare } from "@priemskiyyy/flare";
 import { opentelemetry } from "@priemskiyyy/flare-opentelemetry";
-import { existsSync, readFileSync } from "node:fs";
-import { beforeAll, expect, onTestFinished, test } from "vitest";
-
 import { decodeValue } from "src/decodeValue";
 import { readField } from "src/readField";
+import { beforeAll, expect, onTestFinished, test } from "vitest";
 
 const COLLECTOR = "http://127.0.0.1:54318";
 const HEALTH = "http://127.0.0.1:54313";

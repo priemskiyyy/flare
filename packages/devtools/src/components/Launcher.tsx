@@ -1,5 +1,4 @@
 import type { FlareStatus } from "@priemskiyyy/flare";
-
 import { FlareIcon } from "src/components/FlareIcon";
 import { useAutoFocus } from "src/hooks/useAutoFocus";
 

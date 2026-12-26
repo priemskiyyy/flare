@@ -4,7 +4,6 @@ import type {
   ReporterAdapter,
   SanitizedReport,
 } from "@priemskiyyy/flare";
-
 import type { DatadogLogsAdapterOptions } from "src/types/DatadogLogsAdapterOptions";
 import type { DatadogLogsLike } from "src/types/DatadogLogsLike";
 import { assertUnreachable } from "src/utils/assertUnreachable";

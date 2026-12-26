@@ -41,7 +41,6 @@ import {
   STARTED_FLARE_STATUS,
 } from "src/utils/constants/status";
 import { FlareError } from "src/utils/FlareError";
-import { isSensitiveKey } from "src/utils/isSensitiveKey";
 import { DestinationRuntime } from "src/utils/internal/destinations/DestinationRuntime";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
 import { createReceipt } from "src/utils/internal/dispatch/createReceipt";
@@ -60,6 +59,7 @@ import { composeReport } from "src/utils/internal/report/composeReport";
 import { createReportId } from "src/utils/internal/report/createReportId";
 import { fitReport } from "src/utils/internal/report/fitReport";
 import { SessionState } from "src/utils/internal/session/SessionState";
+import { isSensitiveKey } from "src/utils/isSensitiveKey";
 
 type BoundScope = ReturnType<typeof prepareReportLayer> & {
   generation: number;

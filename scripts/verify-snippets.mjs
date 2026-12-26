@@ -98,7 +98,7 @@ const readSnippets = (file) => {
 
   for (const [index, line] of lines.entries()) {
     if (open === null) {
-      const fence = line.match(/^```(tsx?)(?:\s+(.*))?$/);
+      const fence = line.match(/^```(tsx?)(?:\s+(\S.*)|\s*)$/);
 
       if (fence === null) {
         continue;
@@ -232,7 +232,7 @@ const verify = ({ directory, files, rootNames, overrides }) => {
       application === undefined || application === null
         ? path.join(
             directory,
-            `${snippet.file.replace(/[^a-zA-Z0-9]+/g, "_")}__L${snippet.line}.${snippet.extension}`,
+            `${snippet.file.replace(/[^a-z0-9]+/gi, "_")}__L${snippet.line}.${snippet.extension}`,
           )
         : path.join(directory, application[1]);
 

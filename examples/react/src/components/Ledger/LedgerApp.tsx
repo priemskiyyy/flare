@@ -1,12 +1,11 @@
 import { Lightning, SignOut } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/flare";
 import clsx from "clsx";
-import type React from "react";
-
 import { ACCOUNTS } from "examples/shared/ledger/constants/accounts";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { AccountSwitcher } from "src/components/Ledger/AccountSwitcher";
 import { AttachmentUpload } from "src/components/Ledger/AttachmentUpload";

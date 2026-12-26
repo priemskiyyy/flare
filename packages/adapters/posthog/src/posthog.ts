@@ -4,7 +4,6 @@ import type {
   ReporterAdapter,
   SanitizedReport,
 } from "@priemskiyyy/flare";
-
 import type { PostHogAdapterOptions } from "src/types/PostHogAdapterOptions";
 import type { PostHogLike } from "src/types/PostHogLike";
 import {

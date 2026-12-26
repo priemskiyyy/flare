@@ -1,5 +1,4 @@
 import type { DestinationStatus } from "@priemskiyyy/flare";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useFlare } from "src/hooks/useFlare";
 import type { RegisteredDestinationName } from "src/types/Register";

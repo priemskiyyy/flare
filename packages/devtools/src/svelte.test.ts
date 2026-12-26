@@ -1,10 +1,9 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { cleanup, render } from "@testing-library/svelte";
+import Fixture from "src/svelte.fixture.svelte";
 import { tick } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
-import Fixture from "src/svelte.fixture.svelte";
 
 afterEach(() => {
   cleanup();

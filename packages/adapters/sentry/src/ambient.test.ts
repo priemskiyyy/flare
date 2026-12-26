@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
-import { expect, test, vi } from "vitest";
-
 import { fakeSentry } from "src/fakeSentry.fixture";
 import { sentry } from "src/sentry";
+import { expect, test, vi } from "vitest";
 
 const create = (
   ambient: NonNullable<Parameters<typeof sentry>[0]["ambient"]>,

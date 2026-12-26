@@ -77,7 +77,7 @@ export const fakeBugsnag = ({ started = true }: { started?: boolean } = {}) => {
     holdBeforeOnError: false,
   };
 
-  const held: Array<() => void> = [];
+  const held: (() => void)[] = [];
   const calls = { start: 0 };
 
   const sdk = {

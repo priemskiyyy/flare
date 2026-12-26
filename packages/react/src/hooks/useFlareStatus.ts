@@ -1,5 +1,4 @@
 import type { FlareStatus } from "@priemskiyyy/flare";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useFlare } from "src/hooks/useFlare";
 

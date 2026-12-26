@@ -1,6 +1,3 @@
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { DESTINATION_NAMES } from "examples/shared/ledger/constants/destinations";
 import { RECEIPT_LABELS } from "examples/shared/ledger/constants/labels";
 import { explainDrop } from "examples/shared/ledger/formatting/explainDrop";
@@ -13,6 +10,8 @@ import { ICONS } from "examples/shared/ui/constants/icons";
 import { RECEIPT_TONES } from "examples/shared/ui/constants/tones";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 import { CODE_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

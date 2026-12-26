@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { NormalizedException } from "src/types/NormalizedException";
 import { SanitizedError } from "src/utils/SanitizedError";
+import { expect, test } from "vitest";
 
 const exception = (
   overrides: Partial<NormalizedException> = {},

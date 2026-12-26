@@ -1,6 +1,5 @@
 import { createMemo, createSignal } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import type { RecordedEvent } from "src/utils/EventLog";
 import { filterEvents } from "src/utils/filterEvents";
 import type { EventFilters } from "src/utils/filterEvents";

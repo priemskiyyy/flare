@@ -1,6 +1,5 @@
 import type { FlareSnapshot } from "@priemskiyyy/flare";
 import type { ParentProps } from "solid-js";
-
 import { FlareIcon } from "src/components/FlareIcon";
 import { formatCounters } from "src/formatting/formatCounters";
 

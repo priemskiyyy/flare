@@ -1,7 +1,6 @@
 import { FlareError } from "@priemskiyyy/flare";
-import { inject } from "vue";
-
 import { FLARE_CONTEXT } from "src/context/FlareContext";
+import { inject } from "vue";
 
 export const useFlareContext = (subject: string) => {
   const context = inject(FLARE_CONTEXT, undefined);

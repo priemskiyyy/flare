@@ -1,5 +1,4 @@
 import type { FlareUser } from "@priemskiyyy/flare";
-
 import type { SentryEventLike } from "src/types/SentryEventLike";
 
 export const getSentryUser = (user: FlareUser | null) => {

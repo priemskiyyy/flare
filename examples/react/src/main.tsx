@@ -1,7 +1,6 @@
+import { startLedger } from "examples/shared/ledger/utils/startLedger";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import { startLedger } from "examples/shared/ledger/utils/startLedger";
 import { Application } from "src/Application";
 import "src/styles.css";
 

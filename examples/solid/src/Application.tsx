@@ -1,15 +1,14 @@
 import type { Receipt } from "@priemskiyyy/flare";
 import { FlareDevtools } from "@priemskiyyy/flare-devtools/solid";
 import { FlareProvider } from "@priemskiyyy/flare-solid";
-import { createSignal, onCleanup } from "solid-js";
-import type { Component } from "solid-js";
-
 import { INITIAL_ACCOUNT } from "examples/shared/ledger/constants/accounts";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import type { LedgerRuntime } from "examples/shared/ledger/types/LedgerRuntime";
 import type { SimulatedProviders } from "examples/shared/ledger/types/SimulatedProviders";
 import { switchAccount } from "examples/shared/ledger/utils/switchAccount";
+import type { Component } from "solid-js";
+import { createSignal, onCleanup } from "solid-js";
 import { Header } from "src/components/Header/Header";
 import { LedgerApp } from "src/components/Ledger/LedgerApp";
 import { LatestReportPanel } from "src/components/Report/LatestReportPanel";

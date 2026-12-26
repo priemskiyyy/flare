@@ -1,14 +1,13 @@
 import type { DestinationOutcome } from "@priemskiyyy/flare";
 import type { RegisteredDestinationName } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { DESTINATION_GUIDES } from "examples/shared/ledger/constants/destinations";
 import { OUTCOME_LABELS } from "examples/shared/ledger/constants/labels";
 import { explainOutcome } from "examples/shared/ledger/formatting/explainOutcome";
 import { getOutcomeCode } from "examples/shared/ledger/utils/getOutcomeCode";
 import { getOutcomeStatus } from "examples/shared/ledger/utils/getOutcomeStatus";
 import { OUTCOME_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { COLORS } from "src/utils/constants/colors";
 

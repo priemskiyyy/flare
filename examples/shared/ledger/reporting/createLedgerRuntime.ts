@@ -1,5 +1,4 @@
 import type { Receipt } from "@priemskiyyy/flare";
-
 import { createLedgerFlare } from "examples/shared/ledger/reporting/createLedgerFlare";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 import type { ConsoleLine } from "examples/shared/ledger/types/ConsoleLine";

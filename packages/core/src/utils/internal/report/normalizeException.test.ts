@@ -1,10 +1,9 @@
 import { runInNewContext } from "node:vm";
-import { expect, test, vi } from "vitest";
-
 import type { FlareLimits } from "src/types/FlareLimits";
 import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { normalizeException } from "src/utils/internal/report/normalizeException";
+import { expect, test, vi } from "vitest";
 
 const normalize = (
   thrown: unknown,

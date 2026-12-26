@@ -1,7 +1,6 @@
 import type { CaptureOptions, Receipt } from "@priemskiyyy/flare";
 import { ErrorBoundary, createComponent } from "solid-js";
 import type { JSX, ParentProps } from "solid-js";
-
 import { useFlareContext } from "src/primitives/internal/useFlareContext";
 import type {
   RegisteredDestinationName,

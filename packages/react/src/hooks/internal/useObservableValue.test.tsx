@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 import type { ObservableValue } from "@priemskiyyy/flare";
 import { act, renderHook } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
+import { expect, test, vi } from "vitest";
 
 const createStore = (initial: number) => {
   let value = initial;

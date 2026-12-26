@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { RateWindow } from "src/utils/internal/dispatch/RateWindow";
+import { expect, test } from "vitest";
 
 test("reports within the limit are admitted and the next one is refused", () => {
   const window = new RateWindow({ perMinute: 2 });

@@ -1,11 +1,10 @@
 import { Eye } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/flare";
 import { FlareErrorBoundary } from "@priemskiyyy/flare-react";
-import type React from "react";
-import { useState } from "react";
-
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
+import { useState } from "react";
 import { InvoiceDocument } from "src/components/Ledger/InvoiceDocument";
 
 type InvoicePreviewProps = {

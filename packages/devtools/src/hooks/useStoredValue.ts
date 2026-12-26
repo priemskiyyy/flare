@@ -44,7 +44,7 @@ export const useStoredValue = <TValue>(
     try {
       localStorage.setItem(key, JSON.stringify(next));
     } catch {
-      return;
+      // A full or forbidden storage costs the preference, not the inspector.
     }
   };
 

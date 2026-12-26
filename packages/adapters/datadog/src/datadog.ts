@@ -4,7 +4,6 @@ import type {
   ReporterAdapter,
   SanitizedReport,
 } from "@priemskiyyy/flare";
-
 import type { DatadogAdapterOptions } from "src/types/DatadogAdapterOptions";
 import type { DatadogRumLike } from "src/types/DatadogRumLike";
 import { FLARE_ATTRIBUTE, PROTOTYPE_KEY } from "src/utils/constants/attributes";

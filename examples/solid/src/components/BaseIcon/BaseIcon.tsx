@@ -1,7 +1,6 @@
-import type { Component } from "solid-js";
-
 import { iconStyles } from "examples/shared/ui/styles/iconStyles";
 import type { IconSize } from "examples/shared/ui/types/IconSize";
+import type { Component } from "solid-js";
 
 type BaseIconProps = {
   src: string;

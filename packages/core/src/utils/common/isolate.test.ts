@@ -1,9 +1,8 @@
+import { isolate } from "src/utils/common/isolate";
 import { expect, test, vi } from "vitest";
 
-import { isolate } from "src/utils/common/isolate";
-
 const collectMicrotasks = () => {
-  const tasks: Array<() => void> = [];
+  const tasks: (() => void)[] = [];
 
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((task) => {
     tasks.push(task);

@@ -1,11 +1,10 @@
 import { useFlareStatus } from "@priemskiyyy/flare-solid";
-import type { Component } from "solid-js";
-
 import { FLARE_STATUS_LABELS } from "examples/shared/ledger/constants/labels";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { FLARE_STATUS_TONES } from "examples/shared/ui/constants/tones";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import { dotStyles } from "examples/shared/ui/styles/dotStyles";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { IconTile } from "src/components/IconTile/IconTile";

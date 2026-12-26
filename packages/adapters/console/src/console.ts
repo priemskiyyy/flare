@@ -1,5 +1,4 @@
 import type { ReporterAdapter } from "@priemskiyyy/flare";
-
 import { formatReportLine } from "src/formatting/formatReportLine";
 import type { ConsoleAdapterOptions } from "src/types/ConsoleAdapterOptions";
 import type { ConsoleWriter } from "src/types/ConsoleWriter";

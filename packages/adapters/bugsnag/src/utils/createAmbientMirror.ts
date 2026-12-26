@@ -2,7 +2,6 @@ import type {
   AmbientReporterContext,
   AmbientSnapshot,
 } from "@priemskiyyy/flare";
-
 import type { BugsnagAdapterOptions } from "src/types/BugsnagAdapterOptions";
 import type { BugsnagLike } from "src/types/BugsnagLike";
 import {

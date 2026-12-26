@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import type { FlareSnapshot } from "src/types/FlareSnapshot";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
 import type { RecordedEvent } from "src/utils/internal/diagnostics/Diagnostics";
+import { expect, test, vi } from "vitest";
 
 const snapshotOf = (pendingReceipts: number): FlareSnapshot => ({
   status: { state: "started" },

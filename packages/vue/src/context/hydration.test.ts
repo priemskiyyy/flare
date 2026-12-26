@@ -1,10 +1,9 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { FlareProvider, useFlareStatus } from "src/index";
 import { afterEach, expect, test, vi } from "vitest";
 import { createSSRApp, defineComponent, h, nextTick } from "vue";
 import { renderToString } from "vue/server-renderer";
-
-import { FlareProvider, useFlareStatus } from "src/index";
 
 afterEach(() => {
   document.body.replaceChildren();

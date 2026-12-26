@@ -1,5 +1,4 @@
 import type { RegisteredFlare } from "@priemskiyyy/flare-react";
-
 import { ACCOUNTS } from "examples/shared/ledger/constants/accounts";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 

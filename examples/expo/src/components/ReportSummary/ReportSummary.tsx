@@ -1,6 +1,3 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { RECEIPT_LABELS } from "examples/shared/ledger/constants/labels";
 import { explainDrop } from "examples/shared/ledger/formatting/explainDrop";
 import { formatAccount } from "examples/shared/ledger/formatting/formatAccount";
@@ -8,6 +5,8 @@ import { formatClockTime } from "examples/shared/ledger/formatting/formatClockTi
 import { formatShortId } from "examples/shared/ledger/formatting/formatShortId";
 import type { TrackedReceipt } from "examples/shared/ledger/types/TrackedReceipt";
 import { RECEIPT_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { DestinationOutcomeRow } from "src/components/DestinationOutcomeRow/DestinationOutcomeRow";
 import { useObservable } from "src/hooks/useObservable";

@@ -1,8 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
 import * as Sentry from "@sentry/browser";
-import { afterEach, expect, test } from "vitest";
-
 import { sentry } from "src/sentry";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(async () => {
   await Sentry.close();

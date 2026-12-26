@@ -1,11 +1,10 @@
-import type React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-
 import {
   ACCOUNT_IDS,
   ACCOUNTS,
 } from "examples/shared/ledger/constants/accounts";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
+import type React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type AccountSwitcherProps = {

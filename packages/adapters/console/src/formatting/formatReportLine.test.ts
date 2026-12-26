@@ -1,7 +1,6 @@
 import type { SanitizedReport } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { formatReportLine } from "src/formatting/formatReportLine";
+import { expect, test } from "vitest";
 
 const base: Omit<SanitizedReport, "kind"> = {
   id: "0b0e7a52-9c1d-4f6e-8a3b-1c2d3e4f5a6b",

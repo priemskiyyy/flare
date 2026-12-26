@@ -2,9 +2,8 @@
 import { Flare } from "@priemskiyyy/flare";
 import posthogJs from "posthog-js";
 import type { CaptureResult } from "posthog-js";
-import { afterEach, beforeAll, expect, test, vi } from "vitest";
-
 import { posthog } from "src/posthog";
+import { afterEach, beforeAll, expect, test, vi } from "vitest";
 
 const events: CaptureResult[] = [];
 let isFiltering = false;

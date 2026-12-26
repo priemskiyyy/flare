@@ -1,13 +1,12 @@
 import { CreditCard, PaperPlaneTilt } from "@phosphor-icons/react";
 import type { Receipt } from "@priemskiyyy/flare";
 import { useFlare } from "@priemskiyyy/flare-react";
-import type React from "react";
-
 import { formatMoney } from "examples/shared/ledger/formatting/formatMoney";
 import type { Invoice } from "examples/shared/ledger/types/Invoice";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
 import { PaymentDeclinedError } from "examples/shared/ledger/utils/PaymentDeclinedError";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
 
 type InvoiceRowProps = {
   invoice: Invoice;

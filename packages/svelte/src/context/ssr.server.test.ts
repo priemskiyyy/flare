@@ -2,7 +2,6 @@ import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
 import { render } from "svelte/server";
 import { expect, test, vi } from "vitest";
-
 import BoundaryHarness from "../components/BoundaryHarness.fixture.svelte";
 import StatusHarness from "../utilities/StatusHarness.fixture.svelte";
 

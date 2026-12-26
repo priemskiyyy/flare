@@ -1,7 +1,6 @@
 import type { FlareDiagnosticEvent } from "@priemskiyyy/flare";
-import { expect, test } from "vitest";
-
 import { describeContext } from "src/utils/describeContext";
+import { expect, test } from "vitest";
 
 const destinationOf = (source: FlareDiagnosticEvent["source"]) => {
   if (source !== "destination") {

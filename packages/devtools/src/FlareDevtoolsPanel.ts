@@ -1,6 +1,5 @@
 import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
-
 import { EmbeddedDevtools } from "src/components/EmbeddedDevtools";
 import type { FlareDevtoolsOptions } from "src/FlareDevtools";
 import type { FlareDevtoolsTheme } from "src/types/FlareDevtoolsTheme";

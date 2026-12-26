@@ -1,5 +1,4 @@
 import { createSignal } from "solid-js";
-
 import type { ObservedFlare } from "src/types/ObservedFlare";
 import { EventLog } from "src/utils/EventLog";
 

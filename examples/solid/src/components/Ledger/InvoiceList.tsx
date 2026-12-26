@@ -1,10 +1,9 @@
 import type { Receipt } from "@priemskiyyy/flare";
-import { For } from "solid-js";
-import type { Component } from "solid-js";
-
 import { INVOICES } from "examples/shared/ledger/constants/invoices";
 import type { AccountId } from "examples/shared/ledger/types/AccountId";
 import type { LedgerDestination } from "examples/shared/ledger/types/LedgerDestination";
+import type { Component } from "solid-js";
+import { For } from "solid-js";
 import { InvoiceRow } from "src/components/Ledger/InvoiceRow";
 
 type InvoiceListProps = {

@@ -1,11 +1,10 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockAdapterOptions } from "src/mock/createMockAdapter";
 import type { DestinationOutcome } from "src/types/DestinationOutcome";
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import { DestinationRuntime } from "src/utils/internal/destinations/DestinationRuntime";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();
