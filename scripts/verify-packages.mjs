@@ -533,7 +533,8 @@ import { renderToString as renderVueToString } from "vue/server-renderer";
 
 // Named exports only, and exactly the ones each package promises.
 const surfaces = [
-  [core, ["Flare", "FlareError", "SanitizedError", "isSensitiveKey"]],
+  [core, ["Flare", "FlareError", "SanitizedError", "isSensitiveKey",
+    "scrubSecrets"]],
   [mock, ["createMockAdapter"]],
   [consoleAdapter, ["console"]],
   [http, ["http"]],
