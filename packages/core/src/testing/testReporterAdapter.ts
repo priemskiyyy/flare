@@ -15,6 +15,9 @@ export type ReporterConformanceOptions = {
   createAdapter: () => ReporterAdapter;
 };
 
+// The core fails any other status as an answer that the contract does not allow.
+const ANSWERS = ["submitted", "dropped", "skipped", "indeterminate"];
+
 class ConformanceError extends Error {
   override name = "ConformanceError";
 }
@@ -118,7 +121,7 @@ export const testReporterAdapter = ({
 
       const result = await session.submit(report, submissionContext());
 
-      expect(result.status).not.toBe("failed");
+      expect(ANSWERS).toContain(result.status);
       expect(JSON.stringify(report)).toBe(before);
       await session.dispose?.();
     });
@@ -183,17 +186,16 @@ export const testReporterAdapter = ({
     test("every open yields an independent session", async () => {
       const adapter = createAdapter();
       const first = adapter.open();
+      const second = adapter.open();
 
       await first.dispose?.();
-
-      const second = adapter.open();
 
       const result = await second.submit(
         captureFixtures().exception,
         submissionContext(),
       );
 
-      expect(result.status).not.toBe("failed");
+      expect(ANSWERS).toContain(result.status);
       await second.dispose?.();
     });
   });
