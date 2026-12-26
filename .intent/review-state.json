@@ -3,48 +3,48 @@
   "baseline": "75c2280d49b8c3d2a9e154b701d95d1dd1b565a0",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "b8abfb43fd8654b735cb3b9794d3bee617e56ca637f47d416524aaf07635ecd1",
+      "fingerprint": "d1d9d5a60460928f5878b9608a0d234650bcf3537f2c83bba1dcfa5f509938a0",
       "snapshot": {
         "docs/http-backend.md": "f3011415084fcba1afabfdb7c3014746adbab6a74f93616dc36127ed9256bed6",
         "packages/adapters/http/README.md": "7be34794e68241d2f3a219c6daaee9c37d3c6ebf7d0ee69c384724a6b17c01be",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "b553fffb5ce74e1eb82c3d68b75093a859805fe957714dcd6072df5c8b4ac670",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "45eca76c8d221682cc1c38efcb23f3ae39d0ffca09b70668fe2bafd37e715a59",
         "packages/adapters/http/src/http.ts": "17b5345731ffc7ad1bbbdfafad9980b9c7c486423c0eaf85e68ad2a7ee896884",
         "packages/adapters/http/src/types/HttpAcknowledgement.ts": "0808761296e931aa63b99f29e888dd75dcba9078bc471330fab2d7ce1fa95f53",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "940db04951b84d014f095530bf4596a469befea6a49d4f04c556743608279adc",
         "packages/adapters/http/src/types/HttpRequest.ts": "c9a66173856c11339c3291535e471e916314b17c7ea2543a9d9c4bad50c3ae58"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/adapters/http/src/http.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "d01e985e5d7bde2193d399f12abe6a443b04adc705963d7a016a152a88dd615d",
+      "fingerprint": "75b6037e2f8bbeac8be26fe0334c11763ae491b25748dbe7f3420c900906fd95",
       "snapshot": {
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "packages/adapters/posthog/README.md": "2f9fcb53b0c397a3d2af7a18113ed3e30e003f51e898c335d65c2e8d58a72a5f",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "34fac2393960c57bbd9d8251088d91d51799c05438dd556de5191250c243b55d",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "7326a5e171961fbabcde37c1b49e45acdf40db02981b3beaf88c0fc15aa7895e",
         "packages/adapters/posthog/skills/posthog-adapter/references/event-mapping.md": "f5c6506d4d62144c0ad447da420414f56d795a9788dedcf7d1001fd26876b747",
         "packages/adapters/posthog/src/posthog.ts": "66094409b15db6ca1bc83c142766c205d27a1e57d779b42ffa8d4b8d6566f0a1",
         "packages/adapters/posthog/src/types/PostHogAdapterOptions.ts": "b470d0e217758e36f9fe932deaa555950a45c7439f88d8e10a36c92de6175c35",
         "packages/adapters/posthog/src/types/PostHogLike.ts": "68b7d06ede1f2ebe8346819f246143c06010b485af4ce3b72cef4ff519545ce8",
         "packages/adapters/posthog/src/utils/constants/properties.ts": "0d423fc77dbf5f0b56bf68c959d483efedd440f1d77eb79c6a5d1c4147e2e7b3"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/adapters/posthog/src/posthog.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/adapters/posthog/skills/posthog-adapter/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/adapters/sentry/skills/sentry-adapter/SKILL.md": {
-      "fingerprint": "85844940dcd8aab940a88b20bb4a404f891084e1715a04fca783dedbc200d763",
+      "fingerprint": "673347330b191013e980ba79beb900fe75cad49b39448d535497c9cbc3824f2a",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "packages/adapters/sentry/README.md": "01ba0a645ac2926bb02d2aef672bd2f2ef3b884cc58214a53282bfb15b19713a",
-        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "dc8e8a9b2d592041c5bf918987d494245886a57a84fb07beedde24aa7fd39bcb",
+        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "ab020083815f3fcd3fefc7c2b1963a5a8983f0e05ad8ce5d7eb2cc99a685c278",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
         "packages/adapters/sentry/src/sentry.ts": "01daeb2294510249b56cf0867f756aa36fbfc942f52bfcc70d0be67cf9717b6e",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
@@ -53,115 +53,115 @@
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "b2a134c258aa08056690904a029bd04dfb1b468ce14d8305408902a872c89a29"
       },
-      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
-      "outcome": "updated",
-      "reason": "sentry-adapter: version 11 and its data collection",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/adapters/sentry/README.md, packages/adapters/sentry/skills/sentry-adapter/SKILL.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
+        "Changed: packages/adapters/sentry/skills/sentry-adapter/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
-      "fingerprint": "53e5ec01f620858ade6fd6e8478c6405e4bfc75e6489c4ba94b6fd727aea0416",
+      "fingerprint": "3b946b9beab008421c1ddacece66d3e00e1dd71ea458c5252dc6172c6e4bee1a",
       "snapshot": {
         "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
         "docs/flush.md": "7fb1b1169d27ece2f3afaa5f00185327be3ec6cc2aadb5650ecce315714a6ee5",
         "docs/mental-model.md": "29d246cdaa1ad44138b0b353f8a38344b268dd3404be7d1d18452f478ab8834f",
         "docs/native-access.md": "2549c5ce4db16f41d541c5604a5400d7fb3d26115055d024431d682f2cca36e8",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
-        "packages/core/skills/flare-runtime/SKILL.md": "b6c8efdb1c4737571cb93927c0664eb0d5e3843f680167eefa390c75a7ccd9c8",
+        "packages/core/skills/flare-runtime/SKILL.md": "369d83626ab232c29eb6c62f15e0792ac1aef70a40f7339d1bc445e27b7f8f34",
         "packages/core/src/types/DestinationHandle.ts": "daed898b61c56372f51db4011f0cb112cd68c53fe2299386f91459e0efe0dd9a",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
         "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
       },
-      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
-      "outcome": "updated",
-      "reason": "sentry-adapter: version 11 and its data collection",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: docs/flush.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
+        "Changed: packages/core/skills/flare-runtime/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/core/skills/identity-and-metadata/SKILL.md": {
-      "fingerprint": "b47d26f91b4d657aef9f4a94de9c680b3c50b583922908bc47b932f95e2853c7",
+      "fingerprint": "d980b1de3d46ab3ab681e682c18923eb5ba70c4843335af7e756896ab5f41e55",
       "snapshot": {
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
         "docs/scopes.md": "547e89357b3f378a412f62b868c83354091757b9b80d8a02530aa2ea45615f6b",
-        "packages/core/skills/identity-and-metadata/SKILL.md": "38928ef0b464c8b47132c5683ac22c43a7d0d829b3bcf2c97e2cddd438ca1ab0",
+        "packages/core/skills/identity-and-metadata/SKILL.md": "d9ab3b50a9c08e6ecb85df26fc3b6fa85a5d90a050aaf115f015fa923e81872b",
         "packages/core/src/types/FlareSchema.ts": "f4aab3288e5bbe612b2c9e0b80dae24d8f6185b533c70645807baa1db308d719",
         "packages/core/src/types/FlareScope.ts": "4dcbcd0abd60c7db82c677f542c6335cec3a299abe864bf6ba440f4af3656cb2",
         "packages/core/src/types/FlareUser.ts": "f1177ff0fe146bdb0e7f72c3a59a4372e58ab33cf95445d1d284effe9b43d860",
         "packages/core/src/types/ReportOptions.ts": "5347f49c9dc548f538a246ca3c59b2f789944c3b451b029c1f9b08e26c532c93",
         "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
       },
-      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
-      "outcome": "updated",
-      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at 4b700f7b5571949fae092ea8c0da62d2910e824a"
+        "Changed: packages/core/skills/identity-and-metadata/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/core/skills/privacy-and-routing/SKILL.md": {
-      "fingerprint": "c96d99b1a3f5558473973b62e3e228a921aca102b7c405c301fa66f6b5e92dca",
+      "fingerprint": "da538cd3b1175675708447c0c8a4580fbb5f65052995a798611f48f4e24286d5",
       "snapshot": {
         "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
         "docs/privacy.md": "721892c9ba117bde86b1e47160f28b3a62be4bc3df84c41dba43918966f829e0",
         "docs/routing.md": "4907fff0fe250981cb317eadba9801ceab73874d23bcca92c0a1681c96599f1c",
-        "packages/core/skills/privacy-and-routing/SKILL.md": "715020fd7ad01868b6de91a68634fc01f94327457a313d82480606a1fc04a686",
+        "packages/core/skills/privacy-and-routing/SKILL.md": "d2f24cadf654ab148753a44f0f38970982e20b8f0b3bae07268313ae338a81d0",
         "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "98c09f003c64b9c2a7d6be05a7a905ea2087ef1f6e6269f2ce88af0381996ab1",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/FlarePrivacy.ts": "30c0f0e42add7daa5a862e38a78be20eecafe6737712d06808bce650433e0749",
         "packages/core/src/utils/isSensitiveKey.ts": "fb6164ba5a7db5829f10a5d77c150e13e8c0300ac437709cf1f8919a8ba8538e",
         "packages/core/src/utils/scrubSecrets.ts": "362a755bc7b495c258daa756beac8876f6f39af6f26aabac0b0a1caaa63408cc"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: docs/privacy.md at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/core/skills/privacy-and-routing/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/core/skills/report-errors/SKILL.md": {
-      "fingerprint": "47dc08c23586d00016b3c9de0425e41e99d15a184b5137158295797fd804b8f2",
+      "fingerprint": "acfd5b9f510d53b55d79534c6931333562b05cf4087c1a5116bc80fdec9ec7ae",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "0ebbe1a9b24ea2c97725fbf08bb8995408b0b76ee21c7f6aa91c955c156c92c1",
         "docs/receipts.md": "b72205885ebb65b2b27ba439ec4986803cac678758a0ef4a3a2989ed8dbdd2fe",
         "docs/scopes.md": "547e89357b3f378a412f62b868c83354091757b9b80d8a02530aa2ea45615f6b",
         "docs/troubleshooting.md": "0abca0b44fc9219c3bde99f2c6a9fc63599bc10f7d741bb92a7d029c7d99a060",
-        "packages/core/skills/report-errors/SKILL.md": "b9afe07ccc937dae6c3cac846fb600cb62333cf917a3d40f17839bcae0fd7fe7",
+        "packages/core/skills/report-errors/SKILL.md": "0908afb5426646ae71fcd9a712a09933ad4f26ccdd46620014660a96150910eb",
         "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
         "packages/core/src/types/CaptureOptions.ts": "3f0e2a663fab79f6431c15546139aaacfde542510b0d36d4c767f57f8e638bc4",
         "packages/core/src/types/DestinationOutcome.ts": "1c015763daea67b2a55e68834c5d157cc03be0c461b6983881d243c3f780aa7b",
         "packages/core/src/types/Receipt.ts": "af8d994d200bdb06e693323f892b2bdece326e3ab56241484fac91766837bb65",
         "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: docs/capture-and-message.md, docs/receipts.md, packages/core/skills/report-errors/SKILL.md at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/core/skills/report-errors/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/core/skills/test-error-reporting/SKILL.md": {
-      "fingerprint": "c76d0272b284cc8d156ec22d07e38236a9382e4ab9400b3cc3c412865d94ff70",
+      "fingerprint": "9e690830993d442f9f5990152e406d26d658e1dd83d2556a7e16c11ae665473b",
       "snapshot": {
         "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
-        "packages/core/skills/test-error-reporting/SKILL.md": "79095bd9d32c95510b8cf4149d27fa551c73edb709fcea77cbcb036e77fa2dde",
+        "packages/core/skills/test-error-reporting/SKILL.md": "7ee295cc3e116a4ed805f361787f70ce8a464fc36575c1cbae7db262eeb73c36",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6"
       },
-      "head": "4b700f7b5571949fae092ea8c0da62d2910e824a",
-      "outcome": "updated",
-      "reason": "privacy-and-routing, flare-runtime and test-error-reporting: the default scrubber and the new sensitive names",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/core/skills/test-error-reporting/SKILL.md at 4b700f7b5571949fae092ea8c0da62d2910e824a"
+        "Changed: packages/core/skills/test-error-reporting/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "061ec5fc0d0c953856512784547f4fa1e7bcd6a338897ba1829e18d12343ad31",
+      "fingerprint": "56de76c7fb149c784ae4e96e47bd79a0ff5fed947a01c9fbf645b6c05a070213",
       "snapshot": {
         "docs/writing-an-adapter.md": "36ead0fd0f7a80bb810070dbe3248ae884d4ce75ff765a456fac22250a10a0f4",
-        "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
+        "packages/core/skills/write-adapter/SKILL.md": "4561f0640f20b63b4f7545f92edfb6e4c85a4f3ed9d34eb16fdfd662c5020d82",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
         "packages/core/skills/write-adapter/references/ambient-mirror.md": "0cfc91f0a267c7292b0c6f5e7e728860a34641b7903b18b6d4074dd16d1027b3",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
@@ -173,19 +173,19 @@
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/SanitizedError.ts": "6017c57c9a10d0738b0eb714333fab6ee0230abeb722a76f469cc4578d349372"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
-      "fingerprint": "cf779ce70b7dde9dd0fc3c33d805265d4e955f774bdfa8129d17bc4ea1dd807a",
+      "fingerprint": "8ddb931a4c0a8e523ec0d0a067f51dab6e59423275d43fd6467c52602e1de2a4",
       "snapshot": {
         "docs/devtools.md": "5e04a08106b3ea0d3bcec93c4d331ca394a59e5b122b6348a5086c04c20f2886",
         "packages/devtools/README.md": "d24c794cb06f605285f2acbf6348c55f4682a8d31c935b2f8d1e9283ba8212b2",
-        "packages/devtools/skills/flare-devtools/SKILL.md": "b6db3833336fd2470e206bc38a25c44351e12767cdbba91717e30505e395b3c9",
+        "packages/devtools/skills/flare-devtools/SKILL.md": "3ba2f659f98a1daf9abf52190b59a6fd88b6939267b1c17aa1b7a1cc4f5a5783",
         "packages/devtools/src/FlareDevtools.ts": "4edea09fe8117fb6702eaea486c8139da5c9052b598b9543e0d70970a57a32d2",
         "packages/devtools/src/FlareDevtoolsPanel.ts": "0b57ec06a5a43b97d2b5118b142bba8417168e5286c4e4d21981ca8207c550f9",
         "packages/devtools/src/flareDevtoolsPlugin.ts": "7288e04ce11797dbbc5b6cec0a3fe8f717bf5dd11fadaf06d8b474c8073d9903",
@@ -195,19 +195,19 @@
         "packages/devtools/src/svelte.ts": "9cba2d0e1a740a4cce81d9e760194aaa8103e98419ad8e22e6bd8a99a2ec1752",
         "packages/devtools/src/vue.ts": "ff25e35016b31231915caaba77581c199cfb4858cd4d51fe8932742bf54abe4e"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/devtools/src/FlareDevtools.ts, packages/devtools/src/FlareDevtoolsPanel.ts, packages/devtools/src/react.ts, packages/devtools/src/solid.ts, packages/devtools/src/svelte.ts, packages/devtools/src/vue.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/devtools/skills/flare-devtools/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/react/skills/react-flare/SKILL.md": {
-      "fingerprint": "e7e2540c315e2db7059eeb059f1d4cbb19d99092ee4942f8c3c07bf9dcd760cb",
+      "fingerprint": "93b2dde698fd3126d373012f5f790a938215086330c57a0b001b53c09d7b3484",
       "snapshot": {
         "docs/react.md": "46f6f0cf8a2da73dd6f06e156aaec8df42095b1d4d55854aa4e8cfad5ca7d5c6",
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
-        "packages/react/skills/react-flare/SKILL.md": "e773709ef82bddc4de1eff8e1f241a7b2428639b062a98d5ca998295f8d2322f",
+        "packages/react/skills/react-flare/SKILL.md": "3709cc92c80a5d914a25946297708f632817a7d08ee57c4faf19c062c3a85ea0",
         "packages/react/src/components/FlareErrorBoundary.tsx": "adac8b5d78f9f35af3928e822e2c5724e560b634416b4bd14b40e14da475637e",
         "packages/react/src/context/FlareProvider.tsx": "a36f4f3119e6baf91e1c9d168f9242445e255238ebda348f33426add15783995",
         "packages/react/src/hooks/internal/useObservableValue.ts": "0695537616de3d38e2d456f07e3a6ae1c3148f78f3e24cad4035d63b69f62f60",
@@ -215,19 +215,19 @@
         "packages/react/src/hooks/useFlare.ts": "39b18349f228d639dc6894785af6a86de27f6ed29fb8de94ed0b51de3c854302",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52"
       },
-      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
       "outcome": "no-change",
-      "reason": "a type annotation, a contained callback and one more planted mistake",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.ts at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
+        "Changed: packages/react/skills/react-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/solid/skills/solid-flare/SKILL.md": {
-      "fingerprint": "bd9504252d511be33120b0a3d53dc2a019506cf268cb76b98116697729f580fc",
+      "fingerprint": "30b7b6ebf674682c60543d7147c05ad98c1f21b12967be89fc30ef6f3a7a597c",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/solid.md": "06eeef1ec62ec0b2b17fd615a98a7152075e6ee75f28ed49051c3f7cae6cdcef",
-        "packages/solid/skills/solid-flare/SKILL.md": "1df96407c8a5539f7f0b732bdb452fa7bc00a36d7c4ba5bb917e45a0a99f2983",
+        "packages/solid/skills/solid-flare/SKILL.md": "c9ba94b8fe82445f1694891cff2d28c3b629bca24448bdceb9ea13ba5b64c097",
         "packages/solid/src/components/FlareErrorBoundary.ts": "26160695d0150059ca6edcfe1c9af85dfcee8775610c86b22d92260de97e1431",
         "packages/solid/src/context/FlareProvider.ts": "961d605e29db660d8790abd221107d61e8757502cea852407284c6e4242ff248",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
@@ -235,19 +235,19 @@
         "packages/solid/src/primitives/useFlare.ts": "07fe501e854f13028b8f401d3d632fb10d99991462f998989d203fef31206a76",
         "packages/solid/src/types/Register.ts": "cf3e1fd77c590651626e7614a996d1440fdd608a25a831190b333015f4d2e861"
       },
-      "head": "9acb04fa8438069a2cb19ebdbefe374e5ba36dfa",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
       "outcome": "no-change",
-      "reason": "a type annotation, a contained callback and one more planted mistake",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/solid/src/components/FlareErrorBoundary.ts at 9acb04fa8438069a2cb19ebdbefe374e5ba36dfa"
+        "Changed: packages/solid/skills/solid-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/svelte/skills/svelte-flare/SKILL.md": {
-      "fingerprint": "df59ac30d8e429d21f530412f5fc5a7084d2b80d8ff723b5c8ad94d40ceaa7dd",
+      "fingerprint": "c806aec1c04e288a85b7552c5fda02394ab334b922c8416a2885fc7f3a855367",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/svelte.md": "17859e58eeb7c0a22050e98ce940bd1d4bc352665f35f91fc965e058b18e2264",
-        "packages/svelte/skills/svelte-flare/SKILL.md": "ae3e22f9b3adbae4e382ced79c94b79029408af7d31a1424192168bfd22732a2",
+        "packages/svelte/skills/svelte-flare/SKILL.md": "c856cda121f17de272a6a53032cd9bfc163ec612af94c669833d0399258d5bd6",
         "packages/svelte/src/components/FlareErrorBoundary.svelte": "eaefcb2e2e4325029c80a5ecc2a752d8752cc700c77fa3f7412464ffb5f14ab2",
         "packages/svelte/src/context/FlareProvider.svelte": "885e11f7751d48720ab05c7a6a1ed58ad35c414d425dbd9e4438562681e9d620",
         "packages/svelte/src/types/FlareErrorBoundaryProps.ts": "ba9c2167b764cd5808b5e7c9d0a6ad6bcbef6d2d0518ae01420249f339852e35",
@@ -257,19 +257,19 @@
         "packages/svelte/src/utilities/useDestinationStatus.ts": "70d13a4083c75b519bd836f5e30f205366d4a4cd4c284e9ff99cedd918405f31",
         "packages/svelte/src/utilities/useFlare.ts": "e74bc666e59ea4188fa0a9f49d980cfd11844fad470cf6a5433c87f24fdb3ed3"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/svelte/src/components/FlareErrorBoundary.svelte at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/svelte/skills/svelte-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "skill:packages/vue/skills/vue-flare/SKILL.md": {
-      "fingerprint": "e15506efe02174c8b5c92977b2fb07d3e9094297d2c389d07e159b8dc05751a0",
+      "fingerprint": "2902ed779ec9059a24aa770ce64c841e190da39dce11a900771a394c60d1e71b",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
-        "packages/vue/skills/vue-flare/SKILL.md": "9b0e6d83dbcdf4577715ede61d31ef8bc482eb25444bb08aad4b2050fde4a75d",
+        "packages/vue/skills/vue-flare/SKILL.md": "eebe5d4a6ccc04af6fa41f701f6d59d0adedb8c39744e5c7b99c34351a27e78e",
         "packages/vue/src/components/FlareErrorBoundary.ts": "10cf761c85b778c5e970c1f238ba3a787c4db160978020dc84c115c4fd9c9295",
         "packages/vue/src/composables/internal/useFlareContext.ts": "86958c7bb4959ab5bed27222483389d0f228f49e2fc9911cef437aedbe4965b1",
         "packages/vue/src/composables/internal/useObservableValue.ts": "ba90619178c3808aeb890ca293e13614214a8ba78a4606c710bc4de16ff4f50a",
@@ -278,15 +278,15 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: packages/vue/src/components/FlareErrorBoundary.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/vue/skills/vue-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "db7feff40abcd33d3aabf73d1daa908ef657e34fe002120262263be678add9c4",
+      "fingerprint": "9c88bbf4224b615fe9831f8ac69ee61bc5abc4e1061f3f6a38f373b6ef0efa22",
       "snapshot": {
         "_artifacts/domain_map.yaml": "02db05d30d4e73e54f1f0d3cca3718bdfb302b4b60f65c4547608fd8024703ba",
         "_artifacts/skill_spec.md": "97c37c0bdae8743407f67b71f2668d101029760db3f129c1917fa487f38e593c",
@@ -314,20 +314,20 @@
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
         "docs/writing-an-adapter.md": "36ead0fd0f7a80bb810070dbe3248ae884d4ce75ff765a456fac22250a10a0f4",
         "packages/adapters/http/README.md": "7be34794e68241d2f3a219c6daaee9c37d3c6ebf7d0ee69c384724a6b17c01be",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "b553fffb5ce74e1eb82c3d68b75093a859805fe957714dcd6072df5c8b4ac670",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "45eca76c8d221682cc1c38efcb23f3ae39d0ffca09b70668fe2bafd37e715a59",
         "packages/adapters/http/src/http.ts": "17b5345731ffc7ad1bbbdfafad9980b9c7c486423c0eaf85e68ad2a7ee896884",
         "packages/adapters/http/src/types/HttpAcknowledgement.ts": "0808761296e931aa63b99f29e888dd75dcba9078bc471330fab2d7ce1fa95f53",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "940db04951b84d014f095530bf4596a469befea6a49d4f04c556743608279adc",
         "packages/adapters/http/src/types/HttpRequest.ts": "c9a66173856c11339c3291535e471e916314b17c7ea2543a9d9c4bad50c3ae58",
         "packages/adapters/posthog/README.md": "2f9fcb53b0c397a3d2af7a18113ed3e30e003f51e898c335d65c2e8d58a72a5f",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "34fac2393960c57bbd9d8251088d91d51799c05438dd556de5191250c243b55d",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "7326a5e171961fbabcde37c1b49e45acdf40db02981b3beaf88c0fc15aa7895e",
         "packages/adapters/posthog/skills/posthog-adapter/references/event-mapping.md": "f5c6506d4d62144c0ad447da420414f56d795a9788dedcf7d1001fd26876b747",
         "packages/adapters/posthog/src/posthog.ts": "66094409b15db6ca1bc83c142766c205d27a1e57d779b42ffa8d4b8d6566f0a1",
         "packages/adapters/posthog/src/types/PostHogAdapterOptions.ts": "b470d0e217758e36f9fe932deaa555950a45c7439f88d8e10a36c92de6175c35",
         "packages/adapters/posthog/src/types/PostHogLike.ts": "68b7d06ede1f2ebe8346819f246143c06010b485af4ce3b72cef4ff519545ce8",
         "packages/adapters/posthog/src/utils/constants/properties.ts": "0d423fc77dbf5f0b56bf68c959d483efedd440f1d77eb79c6a5d1c4147e2e7b3",
         "packages/adapters/sentry/README.md": "01ba0a645ac2926bb02d2aef672bd2f2ef3b884cc58214a53282bfb15b19713a",
-        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "dc8e8a9b2d592041c5bf918987d494245886a57a84fb07beedde24aa7fd39bcb",
+        "packages/adapters/sentry/skills/sentry-adapter/SKILL.md": "ab020083815f3fcd3fefc7c2b1963a5a8983f0e05ad8ce5d7eb2cc99a685c278",
         "packages/adapters/sentry/skills/sentry-adapter/references/event-mapping.md": "98a1a0683c04861b8dbaec3f3d61fcadc41a0e7ce19e25d735788ba27958abed",
         "packages/adapters/sentry/src/sentry.ts": "01daeb2294510249b56cf0867f756aa36fbfc942f52bfcc70d0be67cf9717b6e",
         "packages/adapters/sentry/src/types/SentryAdapterOptions.ts": "7e9ee981893c52edd88dfbd2c23987b1e571344dd7c815256c0988fa1574af5a",
@@ -335,14 +335,14 @@
         "packages/adapters/sentry/src/utils/constants/event.ts": "f4f62dbd9312637fcdcb25efa4a59b513a372c1ce8b757a5d6466f493e6db0e0",
         "packages/adapters/sentry/src/utils/constants/limits.ts": "8841462240da99a0c234b5101ef6f13dc456ff6e13af4998f0f3fce31745c003",
         "packages/adapters/sentry/src/utils/createAmbientMirror.ts": "b2a134c258aa08056690904a029bd04dfb1b468ce14d8305408902a872c89a29",
-        "packages/core/skills/flare-runtime/SKILL.md": "b6c8efdb1c4737571cb93927c0664eb0d5e3843f680167eefa390c75a7ccd9c8",
-        "packages/core/skills/identity-and-metadata/SKILL.md": "38928ef0b464c8b47132c5683ac22c43a7d0d829b3bcf2c97e2cddd438ca1ab0",
-        "packages/core/skills/privacy-and-routing/SKILL.md": "715020fd7ad01868b6de91a68634fc01f94327457a313d82480606a1fc04a686",
+        "packages/core/skills/flare-runtime/SKILL.md": "369d83626ab232c29eb6c62f15e0792ac1aef70a40f7339d1bc445e27b7f8f34",
+        "packages/core/skills/identity-and-metadata/SKILL.md": "d9ab3b50a9c08e6ecb85df26fc3b6fa85a5d90a050aaf115f015fa923e81872b",
+        "packages/core/skills/privacy-and-routing/SKILL.md": "d2f24cadf654ab148753a44f0f38970982e20b8f0b3bae07268313ae338a81d0",
         "packages/core/skills/privacy-and-routing/references/limits-and-failures.md": "98c09f003c64b9c2a7d6be05a7a905ea2087ef1f6e6269f2ce88af0381996ab1",
-        "packages/core/skills/report-errors/SKILL.md": "b9afe07ccc937dae6c3cac846fb600cb62333cf917a3d40f17839bcae0fd7fe7",
+        "packages/core/skills/report-errors/SKILL.md": "0908afb5426646ae71fcd9a712a09933ad4f26ccdd46620014660a96150910eb",
         "packages/core/skills/report-errors/references/outcomes.md": "9c83286a6903bda4afcd21259e041525e4f731a1a16b75b13f566ff59a66dcb8",
-        "packages/core/skills/test-error-reporting/SKILL.md": "79095bd9d32c95510b8cf4149d27fa551c73edb709fcea77cbcb036e77fa2dde",
-        "packages/core/skills/write-adapter/SKILL.md": "169bb2a0ebd4c7b405b49dda7500e90ec231c0fa8b00fa2bb12f2676468ce7a0",
+        "packages/core/skills/test-error-reporting/SKILL.md": "7ee295cc3e116a4ed805f361787f70ce8a464fc36575c1cbae7db262eeb73c36",
+        "packages/core/skills/write-adapter/SKILL.md": "4561f0640f20b63b4f7545f92edfb6e4c85a4f3ed9d34eb16fdfd662c5020d82",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
         "packages/core/skills/write-adapter/references/ambient-mirror.md": "0cfc91f0a267c7292b0c6f5e7e728860a34641b7903b18b6d4074dd16d1027b3",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
@@ -369,7 +369,7 @@
         "packages/core/src/utils/isSensitiveKey.ts": "fb6164ba5a7db5829f10a5d77c150e13e8c0300ac437709cf1f8919a8ba8538e",
         "packages/core/src/utils/scrubSecrets.ts": "362a755bc7b495c258daa756beac8876f6f39af6f26aabac0b0a1caaa63408cc",
         "packages/devtools/README.md": "d24c794cb06f605285f2acbf6348c55f4682a8d31c935b2f8d1e9283ba8212b2",
-        "packages/devtools/skills/flare-devtools/SKILL.md": "b6db3833336fd2470e206bc38a25c44351e12767cdbba91717e30505e395b3c9",
+        "packages/devtools/skills/flare-devtools/SKILL.md": "3ba2f659f98a1daf9abf52190b59a6fd88b6939267b1c17aa1b7a1cc4f5a5783",
         "packages/devtools/src/FlareDevtools.ts": "4edea09fe8117fb6702eaea486c8139da5c9052b598b9543e0d70970a57a32d2",
         "packages/devtools/src/FlareDevtoolsPanel.ts": "0b57ec06a5a43b97d2b5118b142bba8417168e5286c4e4d21981ca8207c550f9",
         "packages/devtools/src/flareDevtoolsPlugin.ts": "7288e04ce11797dbbc5b6cec0a3fe8f717bf5dd11fadaf06d8b474c8073d9903",
@@ -378,21 +378,21 @@
         "packages/devtools/src/solid.ts": "a5d2ff7756c1205b51718a14323278990c61ca0561931b2f0cc9803c9b2d3c44",
         "packages/devtools/src/svelte.ts": "9cba2d0e1a740a4cce81d9e760194aaa8103e98419ad8e22e6bd8a99a2ec1752",
         "packages/devtools/src/vue.ts": "ff25e35016b31231915caaba77581c199cfb4858cd4d51fe8932742bf54abe4e",
-        "packages/react/skills/react-flare/SKILL.md": "e773709ef82bddc4de1eff8e1f241a7b2428639b062a98d5ca998295f8d2322f",
+        "packages/react/skills/react-flare/SKILL.md": "3709cc92c80a5d914a25946297708f632817a7d08ee57c4faf19c062c3a85ea0",
         "packages/react/src/components/FlareErrorBoundary.tsx": "adac8b5d78f9f35af3928e822e2c5724e560b634416b4bd14b40e14da475637e",
         "packages/react/src/context/FlareProvider.tsx": "a36f4f3119e6baf91e1c9d168f9242445e255238ebda348f33426add15783995",
         "packages/react/src/hooks/internal/useObservableValue.ts": "0695537616de3d38e2d456f07e3a6ae1c3148f78f3e24cad4035d63b69f62f60",
         "packages/react/src/hooks/useDestinationStatus.ts": "d6a2ce8fad5934ce777630dac3d13b98be50c32d40ed2bf2fa55ced944908fd0",
         "packages/react/src/hooks/useFlare.ts": "39b18349f228d639dc6894785af6a86de27f6ed29fb8de94ed0b51de3c854302",
         "packages/react/src/types/Register.ts": "c8f6c32fbdcd03290fd54b4d308ffed5aba3fe38e73bfc84bbfd81510bebdd52",
-        "packages/solid/skills/solid-flare/SKILL.md": "1df96407c8a5539f7f0b732bdb452fa7bc00a36d7c4ba5bb917e45a0a99f2983",
+        "packages/solid/skills/solid-flare/SKILL.md": "c9ba94b8fe82445f1694891cff2d28c3b629bca24448bdceb9ea13ba5b64c097",
         "packages/solid/src/components/FlareErrorBoundary.ts": "26160695d0150059ca6edcfe1c9af85dfcee8775610c86b22d92260de97e1431",
         "packages/solid/src/context/FlareProvider.ts": "961d605e29db660d8790abd221107d61e8757502cea852407284c6e4242ff248",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "4c4a5151ee75773b150519f899d6c73b9ac90dd972f39833b1faeb389adac0aa",
         "packages/solid/src/primitives/useDestinationStatus.ts": "e0895cd28ac672d59a4d15eea605f152f6be32f3aec0ede3c946a9bbc4a5f651",
         "packages/solid/src/primitives/useFlare.ts": "07fe501e854f13028b8f401d3d632fb10d99991462f998989d203fef31206a76",
         "packages/solid/src/types/Register.ts": "cf3e1fd77c590651626e7614a996d1440fdd608a25a831190b333015f4d2e861",
-        "packages/svelte/skills/svelte-flare/SKILL.md": "ae3e22f9b3adbae4e382ced79c94b79029408af7d31a1424192168bfd22732a2",
+        "packages/svelte/skills/svelte-flare/SKILL.md": "c856cda121f17de272a6a53032cd9bfc163ec612af94c669833d0399258d5bd6",
         "packages/svelte/src/components/FlareErrorBoundary.svelte": "eaefcb2e2e4325029c80a5ecc2a752d8752cc700c77fa3f7412464ffb5f14ab2",
         "packages/svelte/src/context/FlareProvider.svelte": "885e11f7751d48720ab05c7a6a1ed58ad35c414d425dbd9e4438562681e9d620",
         "packages/svelte/src/types/FlareErrorBoundaryProps.ts": "ba9c2167b764cd5808b5e7c9d0a6ad6bcbef6d2d0518ae01420249f339852e35",
@@ -401,7 +401,7 @@
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "438a412dfd11a6c39fffa10aa8ba9810a1c1fe4e934e6cc415329142c4623e27",
         "packages/svelte/src/utilities/useDestinationStatus.ts": "70d13a4083c75b519bd836f5e30f205366d4a4cd4c284e9ff99cedd918405f31",
         "packages/svelte/src/utilities/useFlare.ts": "e74bc666e59ea4188fa0a9f49d980cfd11844fad470cf6a5433c87f24fdb3ed3",
-        "packages/vue/skills/vue-flare/SKILL.md": "9b0e6d83dbcdf4577715ede61d31ef8bc482eb25444bb08aad4b2050fde4a75d",
+        "packages/vue/skills/vue-flare/SKILL.md": "eebe5d4a6ccc04af6fa41f701f6d59d0adedb8c39744e5c7b99c34351a27e78e",
         "packages/vue/src/components/FlareErrorBoundary.ts": "10cf761c85b778c5e970c1f238ba3a787c4db160978020dc84c115c4fd9c9295",
         "packages/vue/src/composables/internal/useFlareContext.ts": "86958c7bb4959ab5bed27222483389d0f228f49e2fc9911cef437aedbe4965b1",
         "packages/vue/src/composables/internal/useObservableValue.ts": "ba90619178c3808aeb890ca293e13614214a8ba78a4606c710bc4de16ff4f50a",
@@ -410,11 +410,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "d4314214e2277ef906694ca388e1d2d0be7d2811",
-      "outcome": "updated",
-      "reason": "sentry-adapter: version 11 and its data collection",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "outcome": "no-change",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: docs/flush.md, packages/adapters/sentry/README.md, packages/adapters/sentry/skills/sentry-adapter/SKILL.md at d4314214e2277ef906694ca388e1d2d0be7d2811"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/posthog/skills/posthog-adapter/SKILL.md, packages/adapters/sentry/skills/sentry-adapter/SKILL.md, packages/core/skills/flare-runtime/SKILL.md, packages/core/skills/identity-and-metadata/SKILL.md, packages/core/skills/privacy-and-routing/SKILL.md, packages/core/skills/report-errors/SKILL.md, packages/core/skills/test-error-reporting/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/flare-devtools/SKILL.md, packages/react/skills/react-flare/SKILL.md, packages/solid/skills/solid-flare/SKILL.md, packages/svelte/skills/svelte-flare/SKILL.md, packages/vue/skills/vue-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "source:packages/vue/README.md": {
@@ -540,15 +540,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "dc29d5af15faa27eaadf5147e849ccba9a0bba1a501ad86aec46feca3e5b1a64",
+      "fingerprint": "23e9c7568ce8caebbd7735fa745e1192bc8b95d84757465126a2e45534789264",
       "snapshot": {
-        "CHANGELOG.md": "85365acc291686c13c8580f04b126955cfe693a62c98d4638ac856ba1897ec13"
+        "CHANGELOG.md": "c7e5f3f4a07e80aea59b1c814890b07f5a6af20f33ae55c2c743deb124450d4f"
       },
-      "head": "3e6c2929685fe687db30c1a0867dd3e5c25811e1",
+      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "only the library version",
       "evidence": [
-        "Changed: CHANGELOG.md at 3e6c2929685fe687db30c1a0867dd3e5c25811e1"
+        "Changed: CHANGELOG.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
       ]
     },
     "source:scripts/verify-release.mjs": {
