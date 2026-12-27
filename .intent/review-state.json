@@ -3768,15 +3768,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.ts": {
-      "fingerprint": "5cde816445d82f536ea0dea3ce0f55aa11ba035ee5ad96b32623c0c591e942c4",
+      "fingerprint": "5384c97742c2e9196c8e39fa4eef4f552988ef13f4f75f8a58c842bfcfc24209",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "464eb63e290a705d998ed8ce96921b839e98e96d649ed86d9f3c94efd64bc1e9"
+        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "db6d39dabcd66597236950bfa00969f954bf417bd3cbfaf3db7a6c184bca4a2f"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "55fa67daf23127952ba1eec35ae5b7d256e5ba94",
+      "outcome": "no-change",
+      "reason": "A guard that no call reaches any more is gone; nothing can be seen of it",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts at 55fa67daf23127952ba1eec35ae5b7d256e5ba94"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/copySubmissionOutcome.test.ts": {
@@ -5028,15 +5028,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "472b3027858a1a5d02db0419dbd1ac84ce045082679904a8ec2124459754cf31",
+      "fingerprint": "bfef1adf3593a294fed50d83bdfe924bcc51368863e5c7d02528932c9179f0ca",
       "snapshot": {
-        "scripts/mutants.mjs": "c30bebcaf75443810a9fc6e2659ae60f60e987ddf72f65446f6357b78757e78a"
+        "scripts/mutants.mjs": "635074fd99381b3bb525f8176f94a4226adf25bb07a18df9495e567c83d52157"
       },
-      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
+      "head": "55fa67daf23127952ba1eec35ae5b7d256e5ba94",
       "outcome": "no-change",
-      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/mutants.mjs at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
+        "Changed: scripts/mutants.mjs at 55fa67daf23127952ba1eec35ae5b7d256e5ba94"
       ]
     },
     "source:scripts/mutate.config.mjs": {

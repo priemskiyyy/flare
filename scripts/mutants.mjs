@@ -83,8 +83,8 @@ export const mutants = [
     describes: "an old snapshot mirrored after a newer one",
   },
   {
-    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
-    find: "    if (this.#opening) {",
+    file: "packages/core/src/utils/Flare.ts",
+    find: "    if (this.#isStarting) {",
     replace: "    if (false) {",
     describes: "a destination opened twice",
   },
