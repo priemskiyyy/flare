@@ -4,6 +4,18 @@
 export const mutants = [
   {
     file: "packages/core/src/utils/Flare.ts",
+    find: "const isRepeated = this.#isRetryWanted && !isRetry;",
+    replace: "const isRepeated = false;",
+    describes: "a destination that an observer repaired left alone",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
+    find: "if (isRetry && this.#diagnostics.rounds <= this.#retriedThrough) {",
+    replace: "if (false) {",
+    describes: "an observer that starts at every failure holding the thread",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
     find: '      return this.#drop(id, "sanitizer-failed");',
     replace: '      return this.#drop(id, "route-failed");',
     describes: "a failed scrubber called a failed route",

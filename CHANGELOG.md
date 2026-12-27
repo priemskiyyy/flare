@@ -17,6 +17,7 @@
 - A rejected promise from `scrub`, `redact`, `defaults.to` or `open` is observed instead of ending the process.
 - `SanitizedError` gives an error with an empty stack a header, as it does without a stack.
 - `testReporterAdapter` fails an adapter that answers with an unknown status, or whose sessions share state.
+- An observer that calls `flare.start()` at every change or at every failure no longer goes on for ever. From the diagnostics it held the thread and never came back. It gets one more try for each start.
 
 ## @priemskiyyy/flare 0.1.1 - 2026-12-14
 

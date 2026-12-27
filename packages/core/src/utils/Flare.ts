@@ -193,6 +193,9 @@ export class Flare<
   #session: SessionState;
   #rate: RateWindow;
   #diagnostics: Diagnostics;
+  #isStarting = false;
+  #isRetryWanted = false;
+  #retriedThrough = 0;
   #pendingReceipts = 0;
   #submitDepth = 0;
   #ambient: AmbientSnapshot;
@@ -336,7 +339,8 @@ export class Flare<
 
   /**
    * Opens every destination. Calling it again does nothing, except that a
-   * destination whose start failed is tried again.
+   * destination whose start failed is tried again. From an observer that hears
+   * of the failure it is tried once more, and not again at every failure.
    *
    * @example
    * ```ts
@@ -350,6 +354,20 @@ export class Flare<
       return;
     }
 
+    if (this.#isStarting) {
+      this.#isRetryWanted = true;
+
+      return;
+    }
+
+    const isRetry = this.#diagnostics.isNotifying;
+
+    if (isRetry && this.#diagnostics.rounds <= this.#retriedThrough) {
+      return;
+    }
+
+    this.#isStarting = true;
+
     // A later call only retries destinations whose start failed, and tells
     // no status observer anything, because nothing about the runtime changed.
     if (state === "idle") {
@@ -357,8 +375,20 @@ export class Flare<
       this.#diagnostics.record({ source: "runtime", type: "started" });
     }
 
-    for (const runtime of this.#runtimes.values()) {
-      runtime.start();
+    this.#startDestinations();
+
+    const isRepeated = this.#isRetryWanted && !isRetry;
+
+    if (isRepeated) {
+      this.#startDestinations();
+    }
+
+    this.#isStarting = false;
+    this.#isRetryWanted = false;
+
+    // The listeners hear of the second failure too, one round later. An answer with one more start would never end.
+    if (isRetry || isRepeated) {
+      this.#retriedThrough = this.#diagnostics.rounds + 1;
     }
 
     this.#diagnostics.changed();
@@ -697,6 +727,12 @@ export class Flare<
 
   // A list is where reports go unless `to` says otherwise. Omitted, or a
   // function that decides per report, it is every destination.
+  #startDestinations() {
+    for (const runtime of this.#runtimes.values()) {
+      runtime.start();
+    }
+  }
+
   #selectDefault(to: DefaultTo<TDestinations>) {
     if (to === undefined || typeof to === "function") {
       return this.#runtimes;
