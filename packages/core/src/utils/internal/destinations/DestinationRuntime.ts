@@ -128,7 +128,6 @@ export class DestinationRuntime<TNative = unknown> {
   #expiry: ReturnType<typeof setTimeout> | null = null;
   #flights = new Set<Flight>();
   #unsettled = new Set<Entry>();
-  #opening = false;
 
   constructor(options: Options<TNative>) {
     this.#options = options;
@@ -182,20 +181,11 @@ export class DestinationRuntime<TNative = unknown> {
   start = () => {
     const current = this.#state.get();
 
-    // Called again from inside `open`, which the outer call is still finishing.
-    if (this.#opening) {
-      return;
-    }
-
     if (current.state === "ready" || current.state === "disposed") {
       return;
     }
 
-    this.#opening = true;
-
     const opened = this.#open();
-
-    this.#opening = false;
 
     if (opened.kind === "failed") {
       this.#fail(current, opened.error);

@@ -61,7 +61,7 @@
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
-      "fingerprint": "3b946b9beab008421c1ddacece66d3e00e1dd71ea458c5252dc6172c6e4bee1a",
+      "fingerprint": "d8f33e40ad2617acfdebe22de82016855c78ef56e25ebcd72a1e98b7e957c899",
       "snapshot": {
         "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
         "docs/flush.md": "7fb1b1169d27ece2f3afaa5f00185327be3ec6cc2aadb5650ecce315714a6ee5",
@@ -72,17 +72,17 @@
         "packages/core/src/types/DestinationHandle.ts": "daed898b61c56372f51db4011f0cb112cd68c53fe2299386f91459e0efe0dd9a",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
-        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
+        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
       "outcome": "no-change",
-      "reason": "only the library version",
+      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
       "evidence": [
-        "Changed: packages/core/skills/flare-runtime/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
       ]
     },
     "skill:packages/core/skills/identity-and-metadata/SKILL.md": {
-      "fingerprint": "d980b1de3d46ab3ab681e682c18923eb5ba70c4843335af7e756896ab5f41e55",
+      "fingerprint": "e015ff2f9aa30d23ee875f724759aa88016d5ec8e09b2f02843e63e7c3cfd470",
       "snapshot": {
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
@@ -92,13 +92,13 @@
         "packages/core/src/types/FlareScope.ts": "4dcbcd0abd60c7db82c677f542c6335cec3a299abe864bf6ba440f4af3656cb2",
         "packages/core/src/types/FlareUser.ts": "f1177ff0fe146bdb0e7f72c3a59a4372e58ab33cf95445d1d284effe9b43d860",
         "packages/core/src/types/ReportOptions.ts": "5347f49c9dc548f538a246ca3c59b2f789944c3b451b029c1f9b08e26c532c93",
-        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
+        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
       "outcome": "no-change",
-      "reason": "only the library version",
+      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
       "evidence": [
-        "Changed: packages/core/skills/identity-and-metadata/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
       ]
     },
     "skill:packages/core/skills/privacy-and-routing/SKILL.md": {
@@ -122,7 +122,7 @@
       ]
     },
     "skill:packages/core/skills/report-errors/SKILL.md": {
-      "fingerprint": "acfd5b9f510d53b55d79534c6931333562b05cf4087c1a5116bc80fdec9ec7ae",
+      "fingerprint": "24cedd722e7f8b79083ba9b32d05ebaaff63205d5004f5684b188de835e3ab2c",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "0ebbe1a9b24ea2c97725fbf08bb8995408b0b76ee21c7f6aa91c955c156c92c1",
@@ -134,13 +134,13 @@
         "packages/core/src/types/CaptureOptions.ts": "3f0e2a663fab79f6431c15546139aaacfde542510b0d36d4c767f57f8e638bc4",
         "packages/core/src/types/DestinationOutcome.ts": "1c015763daea67b2a55e68834c5d157cc03be0c461b6983881d243c3f780aa7b",
         "packages/core/src/types/Receipt.ts": "af8d994d200bdb06e693323f892b2bdece326e3ab56241484fac91766837bb65",
-        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151"
+        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
       "outcome": "no-change",
-      "reason": "only the library version",
+      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
       "evidence": [
-        "Changed: packages/core/skills/report-errors/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
       ]
     },
     "skill:packages/core/skills/test-error-reporting/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "bed3b34a12e3842e276099672e33e76e55d4657524be40b515d2c95bb08b6f16",
+      "fingerprint": "402ae1a70ec3dd5cac5cbab05a528adf4f3b73f51b57a0b1b515dd4d6ac1de41",
       "snapshot": {
         "_artifacts/domain_map.yaml": "02db05d30d4e73e54f1f0d3cca3718bdfb302b4b60f65c4547608fd8024703ba",
         "_artifacts/skill_spec.md": "97c37c0bdae8743407f67b71f2668d101029760db3f129c1917fa487f38e593c",
@@ -364,7 +364,7 @@
         "packages/core/src/types/ReporterSession.ts": "a4949a78bab3a01328de945c0fc7387d92391b4efcd3ebc3c6ae5083569a5104",
         "packages/core/src/types/SubmissionContext.ts": "22aacc99618ac600c091eaece2f5f735c9cd11a5fd38d38e56c80f9a88b28a99",
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
-        "packages/core/src/utils/Flare.ts": "974d85faa848581a53c199bff6ba0400b1b259e979fbfbb379ef13d8e7bd8151",
+        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1",
         "packages/core/src/utils/SanitizedError.ts": "6017c57c9a10d0738b0eb714333fab6ee0230abeb722a76f469cc4578d349372",
         "packages/core/src/utils/isSensitiveKey.ts": "fb6164ba5a7db5829f10a5d77c150e13e8c0300ac437709cf1f8919a8ba8538e",
         "packages/core/src/utils/scrubSecrets.ts": "362a755bc7b495c258daa756beac8876f6f39af6f26aabac0b0a1caaa63408cc",
@@ -410,11 +410,11 @@
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
+      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
       "outcome": "no-change",
-      "reason": "the skill promises nothing about a late change of the previous destination",
+      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.ts at 3048603cc01404788a2cee67694d46b1e78a4630"
+        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
       ]
     },
     "source:packages/vue/README.md": {
@@ -540,15 +540,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "19435cd952029d6849c01c9e1c41b5a32ebf09fabdc2108be56db83d1fcd224e",
+      "fingerprint": "b09c8383ba21d68a04e2c7defbe488c35d8d1a689194cef669ddb2b0d9575e0f",
       "snapshot": {
-        "CHANGELOG.md": "01ab12b1d81c7c2b842e7ae9eb858e145b4eb14653b8190c03295a3ad05b7ef6"
+        "CHANGELOG.md": "1638e4f01c8ecd3f19093341815a9177489a020a775fdee2cf936b16d535037e"
       },
-      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
+      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
       "outcome": "no-change",
-      "reason": "the skill promises nothing about a late change of the previous destination",
+      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
       "evidence": [
-        "Changed: CHANGELOG.md at 3048603cc01404788a2cee67694d46b1e78a4630"
+        "Changed: CHANGELOG.md at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -3768,15 +3768,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.ts": {
-      "fingerprint": "5cde816445d82f536ea0dea3ce0f55aa11ba035ee5ad96b32623c0c591e942c4",
+      "fingerprint": "5384c97742c2e9196c8e39fa4eef4f552988ef13f4f75f8a58c842bfcfc24209",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "464eb63e290a705d998ed8ce96921b839e98e96d649ed86d9f3c94efd64bc1e9"
+        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "db6d39dabcd66597236950bfa00969f954bf417bd3cbfaf3db7a6c184bca4a2f"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "55fa67daf23127952ba1eec35ae5b7d256e5ba94",
+      "outcome": "no-change",
+      "reason": "A guard that no call reaches any more is gone; nothing can be seen of it",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts at 55fa67daf23127952ba1eec35ae5b7d256e5ba94"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/copySubmissionOutcome.test.ts": {
@@ -5028,15 +5028,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "e60486213a14aa51971bf5cdf70672b5313956a543bca6b72428b7c58308e373",
+      "fingerprint": "bfef1adf3593a294fed50d83bdfe924bcc51368863e5c7d02528932c9179f0ca",
       "snapshot": {
-        "scripts/mutants.mjs": "e719603ba91d363baf3d0ef65d075e6dbed42080acb06328c3e01e22cbdc6402"
+        "scripts/mutants.mjs": "635074fd99381b3bb525f8176f94a4226adf25bb07a18df9495e567c83d52157"
       },
-      "head": "3048603cc01404788a2cee67694d46b1e78a4630",
+      "head": "55fa67daf23127952ba1eec35ae5b7d256e5ba94",
       "outcome": "no-change",
-      "reason": "the skill promises nothing about a late change of the previous destination",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 3048603cc01404788a2cee67694d46b1e78a4630"
+        "Changed: scripts/mutants.mjs at 55fa67daf23127952ba1eec35ae5b7d256e5ba94"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5757,6 +5757,30 @@
       "reason": "sentry-adapter: version 11 and its data collection",
       "evidence": [
         "Changed: packages/adapters/sentry/src/resetSentryScopes.fixture.ts at d4314214e2277ef906694ca388e1d2d0be7d2811"
+      ]
+    },
+    "source:packages/core/src/utils/internal/diagnostics/Diagnostics.ts": {
+      "fingerprint": "9386d8af39b9f664f6e89406620d37a66fc63f22034c60cfbaa8286a016db99c",
+      "snapshot": {
+        "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "05b4f824d5620ace9b89502a06757d05184ae78b3a10b27b744fcff5acebd543"
+      },
+      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
+      "outcome": "no-change",
+      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/diagnostics/Diagnostics.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
+      ]
+    },
+    "source:packages/core/src/utils/start.test.ts": {
+      "fingerprint": "3152f523ca26570ad578e57e0d9909c516f54aae9a09347289d3e053b73c20be",
+      "snapshot": {
+        "packages/core/src/utils/start.test.ts": "464c051fb90d4c4d8ee0a8b5aa928ce9e1be1b59e524237477a094bc284ec792"
+      },
+      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
+      "outcome": "no-change",
+      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
+      "evidence": [
+        "Changed: packages/core/src/utils/start.test.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
       ]
     }
   }

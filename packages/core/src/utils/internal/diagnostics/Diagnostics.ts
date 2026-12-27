@@ -28,6 +28,8 @@ export class Diagnostics {
   #listeners = new Set<() => void>();
   #eventListeners = new Set<(event: FlareDiagnosticEvent) => void>();
   #scheduled = false;
+  #rounds = 0;
+  #notifying = false;
 
   constructor({ read, now }: { read: () => FlareSnapshot; now: () => number }) {
     this.#state = { state: "ACTIVE", read, snapshot: undefined };
@@ -78,6 +80,15 @@ export class Diagnostics {
     },
   };
 
+  /** How often the listeners were told, with the round that is running. */
+  get rounds() {
+    return this.#rounds;
+  }
+
+  get isNotifying() {
+    return this.#notifying;
+  }
+
   changed = () => {
     if (this.#state.state === "DISPOSED") {
       return;
@@ -117,6 +128,9 @@ export class Diagnostics {
   };
 
   #notify() {
+    this.#rounds += 1;
+    this.#notifying = true;
+
     for (const listener of [...this.#listeners]) {
       if (!this.#listeners.has(listener)) {
         continue;
@@ -124,6 +138,8 @@ export class Diagnostics {
 
       isolate(listener);
     }
+
+    this.#notifying = false;
   }
 
   // Events are only assembled while someone listens.

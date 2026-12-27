@@ -4,6 +4,18 @@
 export const mutants = [
   {
     file: "packages/core/src/utils/Flare.ts",
+    find: "const isRepeated = this.#isRetryWanted && !isRetry;",
+    replace: "const isRepeated = false;",
+    describes: "a destination that an observer repaired left alone",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
+    find: "if (isRetry && this.#diagnostics.rounds <= this.#retriedThrough) {",
+    replace: "if (false) {",
+    describes: "an observer that starts at every failure holding the thread",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
     find: '      return this.#drop(id, "sanitizer-failed");',
     replace: '      return this.#drop(id, "route-failed");',
     describes: "a failed scrubber called a failed route",
@@ -71,8 +83,8 @@ export const mutants = [
     describes: "an old snapshot mirrored after a newer one",
   },
   {
-    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
-    find: "    if (this.#opening) {",
+    file: "packages/core/src/utils/Flare.ts",
+    find: "    if (this.#isStarting) {",
     replace: "    if (false) {",
     describes: "a destination opened twice",
   },
