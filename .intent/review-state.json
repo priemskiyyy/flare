@@ -3738,15 +3738,15 @@
       "evidence": ["Changed: packages/core/src/utils/guards.test.ts"]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": {
-      "fingerprint": "38044c23a5a1b319046b15d1a97208623c7f2bb0badc2ac418fc02ce1199262e",
+      "fingerprint": "ad74a5253611ad5dd4556d3659bbaac79c2a37bd78f502f1351e31c8b5746011",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": "e1c42a5037f688bf3475e9a9a9ad83ff76a04d03d28ac3bd13fdb91bdd6b5f41"
+        "packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": "5a36163babe966d349bdd2c886fbde813ffaa03dc83bee2cb606a14617673910"
       },
-      "head": "a0fbd2a2a9f835f98152b7ce2f295f774c359448",
+      "head": "0283dfb9386002302489d364c0566b1866f451cf",
       "outcome": "no-change",
-      "reason": "Only what a destination keeps in memory changed. Nothing that a skill says is about that.",
+      "reason": "Only the order of the imports in a test changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts at a0fbd2a2a9f835f98152b7ce2f295f774c359448"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts at 0283dfb9386002302489d364c0566b1866f451cf"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.ts": {
