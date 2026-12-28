@@ -61,7 +61,7 @@
       ]
     },
     "skill:packages/core/skills/flare-runtime/SKILL.md": {
-      "fingerprint": "d8f33e40ad2617acfdebe22de82016855c78ef56e25ebcd72a1e98b7e957c899",
+      "fingerprint": "777f1b66e34cfeb44f08a4b32b5019c8a4bae7259ce543e3669190b71e5bac79",
       "snapshot": {
         "docs/configuration.md": "5e4f1b0d887c0c132a276e8ca2bdbd8f6eace8af4c57f87f9107ca5d2abcd14d",
         "docs/flush.md": "7fb1b1169d27ece2f3afaa5f00185327be3ec6cc2aadb5650ecce315714a6ee5",
@@ -72,17 +72,15 @@
         "packages/core/src/types/DestinationHandle.ts": "daed898b61c56372f51db4011f0cb112cd68c53fe2299386f91459e0efe0dd9a",
         "packages/core/src/types/FlareOptions.ts": "50386f23cc2909c8afd2b0b8fb8bc3a44f3a4e0dc0c6bd2a4625074ed3029d98",
         "packages/core/src/types/ObservableValue.ts": "c0346ca426bede6e6324d665ff58f251968885427acc26572b41b8c80d366a63",
-        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1"
+        "packages/core/src/utils/Flare.ts": "66e6c07b5a6af3e8fb7ede43a68bfffe06e586c21cf85dce16a2da2ac6b8c7b1"
       },
-      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
       "outcome": "no-change",
-      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
-      "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
-      ]
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/utils/Flare.ts"]
     },
     "skill:packages/core/skills/identity-and-metadata/SKILL.md": {
-      "fingerprint": "e015ff2f9aa30d23ee875f724759aa88016d5ec8e09b2f02843e63e7c3cfd470",
+      "fingerprint": "b1dc1d79bbb4989c37cd2f1c5df8d5d04387754f36d716469dfde0bb625e6b54",
       "snapshot": {
         "docs/identity.md": "ac8c74650e9045b1933661a4375fbb8927520c07b0485d12392f359a790ae2f1",
         "docs/metadata.md": "89480164a232c9acc99af3b836f16d93a758a8257ea2a5d162f048ba1d3d4863",
@@ -92,14 +90,12 @@
         "packages/core/src/types/FlareScope.ts": "4dcbcd0abd60c7db82c677f542c6335cec3a299abe864bf6ba440f4af3656cb2",
         "packages/core/src/types/FlareUser.ts": "f1177ff0fe146bdb0e7f72c3a59a4372e58ab33cf95445d1d284effe9b43d860",
         "packages/core/src/types/ReportOptions.ts": "5347f49c9dc548f538a246ca3c59b2f789944c3b451b029c1f9b08e26c532c93",
-        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1"
+        "packages/core/src/utils/Flare.ts": "66e6c07b5a6af3e8fb7ede43a68bfffe06e586c21cf85dce16a2da2ac6b8c7b1"
       },
-      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
       "outcome": "no-change",
-      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
-      "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
-      ]
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/utils/Flare.ts"]
     },
     "skill:packages/core/skills/privacy-and-routing/SKILL.md": {
       "fingerprint": "da538cd3b1175675708447c0c8a4580fbb5f65052995a798611f48f4e24286d5",
@@ -122,7 +118,7 @@
       ]
     },
     "skill:packages/core/skills/report-errors/SKILL.md": {
-      "fingerprint": "24cedd722e7f8b79083ba9b32d05ebaaff63205d5004f5684b188de835e3ab2c",
+      "fingerprint": "225d3925cc084c9c750064341b4c6953e6e581e3a125a57e4ad2b92bf5008b15",
       "snapshot": {
         "docs/automatic-capture.md": "3aab8f6e122c46ecc5d68953a32b561dab8ce7a0a2a731555bd4df8ce6a2d21f",
         "docs/capture-and-message.md": "0ebbe1a9b24ea2c97725fbf08bb8995408b0b76ee21c7f6aa91c955c156c92c1",
@@ -134,14 +130,12 @@
         "packages/core/src/types/CaptureOptions.ts": "3f0e2a663fab79f6431c15546139aaacfde542510b0d36d4c767f57f8e638bc4",
         "packages/core/src/types/DestinationOutcome.ts": "1c015763daea67b2a55e68834c5d157cc03be0c461b6983881d243c3f780aa7b",
         "packages/core/src/types/Receipt.ts": "af8d994d200bdb06e693323f892b2bdece326e3ab56241484fac91766837bb65",
-        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1"
+        "packages/core/src/utils/Flare.ts": "66e6c07b5a6af3e8fb7ede43a68bfffe06e586c21cf85dce16a2da2ac6b8c7b1"
       },
-      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
       "outcome": "no-change",
-      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
-      "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
-      ]
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/utils/Flare.ts"]
     },
     "skill:packages/core/skills/test-error-reporting/SKILL.md": {
       "fingerprint": "9e690830993d442f9f5990152e406d26d658e1dd83d2556a7e16c11ae665473b",
@@ -158,12 +152,12 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "56de76c7fb149c784ae4e96e47bd79a0ff5fed947a01c9fbf645b6c05a070213",
+      "fingerprint": "1f18de027289d7db9c54b7cee792fe28d1cfa59ee4c26a7b1ef4900d5d39f38e",
       "snapshot": {
-        "docs/writing-an-adapter.md": "36ead0fd0f7a80bb810070dbe3248ae884d4ce75ff765a456fac22250a10a0f4",
+        "docs/writing-an-adapter.md": "1a889596b3c7ac99f3412a6c65885de317d9249a18e6d3193f0c7a1daa25bb86",
         "packages/core/skills/write-adapter/SKILL.md": "4561f0640f20b63b4f7545f92edfb6e4c85a4f3ed9d34eb16fdfd662c5020d82",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
-        "packages/core/skills/write-adapter/references/ambient-mirror.md": "0cfc91f0a267c7292b0c6f5e7e728860a34641b7903b18b6d4074dd16d1027b3",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "be04980d77e86315c218703e208a08f04ba37c3b4015dbc974b12aca53245345",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/testing/testReporterAdapter.ts": "dc8ad3ab3ade907d618d0c9cd58da26610332d196a6bb3ad19ad3c14f9e0530d",
         "packages/core/src/types/AmbientReporterContext.ts": "013fbe20b427205878d7a5a849bedf3120643d77d7c9c5d5bb07ead7cf55c471",
@@ -173,11 +167,11 @@
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
         "packages/core/src/utils/SanitizedError.ts": "6017c57c9a10d0738b0eb714333fab6ee0230abeb722a76f469cc4578d349372"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
-      "outcome": "no-change",
-      "reason": "only the library version",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "updated",
+      "reason": "ambient-mirror: the session comes before any report or breadcrumb of it",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md"
       ]
     },
     "skill:packages/devtools/skills/flare-devtools/SKILL.md": {
@@ -265,28 +259,28 @@
       ]
     },
     "skill:packages/vue/skills/vue-flare/SKILL.md": {
-      "fingerprint": "2902ed779ec9059a24aa770ce64c841e190da39dce11a900771a394c60d1e71b",
+      "fingerprint": "d828d7e0feda7a52e07fc914862aaead830744ed2886e7e3cf7cb35a338fd96d",
       "snapshot": {
         "docs/server-rendering.md": "a666242ae1404be7703279420d2216c8ffc910246cb01e250b1f3eb74014223f",
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
         "packages/vue/skills/vue-flare/SKILL.md": "eebe5d4a6ccc04af6fa41f701f6d59d0adedb8c39744e5c7b99c34351a27e78e",
         "packages/vue/src/components/FlareErrorBoundary.ts": "10cf761c85b778c5e970c1f238ba3a787c4db160978020dc84c115c4fd9c9295",
         "packages/vue/src/composables/internal/useFlareContext.ts": "86958c7bb4959ab5bed27222483389d0f228f49e2fc9911cef437aedbe4965b1",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "ba90619178c3808aeb890ca293e13614214a8ba78a4606c710bc4de16ff4f50a",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "f7da92b23de35b0b0ef6b0c3cf441966d413d9f69da2b895e40f7c8f882ca6b1",
         "packages/vue/src/composables/useDestinationStatus.ts": "17496104e6ce90963e0010e2f48e52c9d5b6a3bbc1c7e4c3dd4b27a28488c652",
         "packages/vue/src/composables/useFlare.ts": "4d94894354cbca378f521da7f66fb98aae49db2e120992b1b55abee105462170",
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "1781d8e7c32a28c86d972826ac68b9de35ff7a87",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
       "outcome": "no-change",
-      "reason": "only the library version",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
       "evidence": [
-        "Changed: packages/vue/skills/vue-flare/SKILL.md at 1781d8e7c32a28c86d972826ac68b9de35ff7a87"
+        "Changed: packages/vue/src/composables/internal/useObservableValue.ts"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "402ae1a70ec3dd5cac5cbab05a528adf4f3b73f51b57a0b1b515dd4d6ac1de41",
+      "fingerprint": "b86f6aede289bc178bc72e7b57251ba4b042e5d6415d8ea1474b08c48063e33f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "02db05d30d4e73e54f1f0d3cca3718bdfb302b4b60f65c4547608fd8024703ba",
         "_artifacts/skill_spec.md": "97c37c0bdae8743407f67b71f2668d101029760db3f129c1917fa487f38e593c",
@@ -312,7 +306,7 @@
         "docs/testing.md": "21b90cbf6eca69325e9d2cde9471fe09e7181227c77aba5d82b046ab057c77a1",
         "docs/troubleshooting.md": "0abca0b44fc9219c3bde99f2c6a9fc63599bc10f7d741bb92a7d029c7d99a060",
         "docs/vue.md": "14f8b840a295cc46d62e91ad90631f3bf7979289d9e34e15d3e116328ea35187",
-        "docs/writing-an-adapter.md": "36ead0fd0f7a80bb810070dbe3248ae884d4ce75ff765a456fac22250a10a0f4",
+        "docs/writing-an-adapter.md": "1a889596b3c7ac99f3412a6c65885de317d9249a18e6d3193f0c7a1daa25bb86",
         "packages/adapters/http/README.md": "7be34794e68241d2f3a219c6daaee9c37d3c6ebf7d0ee69c384724a6b17c01be",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "45eca76c8d221682cc1c38efcb23f3ae39d0ffca09b70668fe2bafd37e715a59",
         "packages/adapters/http/src/http.ts": "17b5345731ffc7ad1bbbdfafad9980b9c7c486423c0eaf85e68ad2a7ee896884",
@@ -344,7 +338,7 @@
         "packages/core/skills/test-error-reporting/SKILL.md": "7ee295cc3e116a4ed805f361787f70ce8a464fc36575c1cbae7db262eeb73c36",
         "packages/core/skills/write-adapter/SKILL.md": "4561f0640f20b63b4f7545f92edfb6e4c85a4f3ed9d34eb16fdfd662c5020d82",
         "packages/core/skills/write-adapter/references/adapter-tests.md": "8a4c147585e32dc2673ad61afe65a13d45c1f9982b1a16853901b8b766b93342",
-        "packages/core/skills/write-adapter/references/ambient-mirror.md": "0cfc91f0a267c7292b0c6f5e7e728860a34641b7903b18b6d4074dd16d1027b3",
+        "packages/core/skills/write-adapter/references/ambient-mirror.md": "be04980d77e86315c218703e208a08f04ba37c3b4015dbc974b12aca53245345",
         "packages/core/skills/write-adapter/references/awaiting-in-submit.md": "b8458f14334f5c9629ff7c554ca4d2fe7bdc32a0bb7eb6d80213ff00bed82c73",
         "packages/core/src/mock/createMockAdapter.ts": "c1eab12136dbb0531702e31ca2a76ae2feb43742390d867e2f377f94eae0d6b6",
         "packages/core/src/testing/testReporterAdapter.ts": "dc8ad3ab3ade907d618d0c9cd58da26610332d196a6bb3ad19ad3c14f9e0530d",
@@ -364,7 +358,7 @@
         "packages/core/src/types/ReporterSession.ts": "a4949a78bab3a01328de945c0fc7387d92391b4efcd3ebc3c6ae5083569a5104",
         "packages/core/src/types/SubmissionContext.ts": "22aacc99618ac600c091eaece2f5f735c9cd11a5fd38d38e56c80f9a88b28a99",
         "packages/core/src/types/SubmissionResult.ts": "c9e1ec047dfcfc90ddb58281d9ae995bb4284a6aa60c65501e628902039dfa94",
-        "packages/core/src/utils/Flare.ts": "22f74d8b5dab51ee5f98a4fcafffcaa14d58de58feb2a2f58181d2ce39dd89e1",
+        "packages/core/src/utils/Flare.ts": "66e6c07b5a6af3e8fb7ede43a68bfffe06e586c21cf85dce16a2da2ac6b8c7b1",
         "packages/core/src/utils/SanitizedError.ts": "6017c57c9a10d0738b0eb714333fab6ee0230abeb722a76f469cc4578d349372",
         "packages/core/src/utils/isSensitiveKey.ts": "fb6164ba5a7db5829f10a5d77c150e13e8c0300ac437709cf1f8919a8ba8538e",
         "packages/core/src/utils/scrubSecrets.ts": "362a755bc7b495c258daa756beac8876f6f39af6f26aabac0b0a1caaa63408cc",
@@ -404,17 +398,17 @@
         "packages/vue/skills/vue-flare/SKILL.md": "eebe5d4a6ccc04af6fa41f701f6d59d0adedb8c39744e5c7b99c34351a27e78e",
         "packages/vue/src/components/FlareErrorBoundary.ts": "10cf761c85b778c5e970c1f238ba3a787c4db160978020dc84c115c4fd9c9295",
         "packages/vue/src/composables/internal/useFlareContext.ts": "86958c7bb4959ab5bed27222483389d0f228f49e2fc9911cef437aedbe4965b1",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "ba90619178c3808aeb890ca293e13614214a8ba78a4606c710bc4de16ff4f50a",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "f7da92b23de35b0b0ef6b0c3cf441966d413d9f69da2b895e40f7c8f882ca6b1",
         "packages/vue/src/composables/useDestinationStatus.ts": "17496104e6ce90963e0010e2f48e52c9d5b6a3bbc1c7e4c3dd4b27a28488c652",
         "packages/vue/src/composables/useFlare.ts": "4d94894354cbca378f521da7f66fb98aae49db2e120992b1b55abee105462170",
         "packages/vue/src/context/FlareProvider.ts": "14cd7ce127722f4d07de018954388ca2b654c6b0b1af355f367e22c180e0c0fb",
         "packages/vue/src/types/Register.ts": "0283c052417cc48389607727fcd36a1de6452acfefaee3e49b9c1f78458add82"
       },
-      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
-      "outcome": "no-change",
-      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "updated",
+      "reason": "ambient-mirror: the session comes before any report or breadcrumb of it",
       "evidence": [
-        "Changed: packages/core/src/utils/Flare.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/references/ambient-mirror.md, packages/core/src/utils/Flare.ts, packages/vue/src/composables/internal/useObservableValue.ts"
       ]
     },
     "source:packages/vue/README.md": {
@@ -540,16 +534,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "b09c8383ba21d68a04e2c7defbe488c35d8d1a689194cef669ddb2b0d9575e0f",
+      "fingerprint": "091926e654e297df70c6df2239ee27d6a6e99cb524657e277dd52580aa1674af",
       "snapshot": {
-        "CHANGELOG.md": "1638e4f01c8ecd3f19093341815a9177489a020a775fdee2cf936b16d535037e"
+        "CHANGELOG.md": "2d15d79e2609f4f2ce760be56af60a48a3702c87b0bee5b54c15e4a103be2683"
       },
-      "head": "aa9264bd87deca11dd83e7c8af1f243b8fb8acb6",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
       "outcome": "no-change",
-      "reason": "start() still opens and still tries a failed destination again. Only an endless row of tries from an observer ends.",
-      "evidence": [
-        "Changed: CHANGELOG.md at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
-      ]
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "5ec12b162848f948eb3e841af72091a0113a6f41ef9d874c72abaabae2b2f07d",
@@ -2748,16 +2740,14 @@
       ]
     },
     "source:packages/adapters/crashlytics/src/ambient.test.ts": {
-      "fingerprint": "c728e28e4a9ef6bebd841bf13d07d608d85dcb216cd87fa4f8c33d624b1fae4a",
+      "fingerprint": "20d698cdd411b03355ee13495d657caa1e0c724254c9c58d4310618f80355c3c",
       "snapshot": {
-        "packages/adapters/crashlytics/src/ambient.test.ts": "ca6d26f32bf70a4a7466e2edd61e8bbc9dd55a2d6dc5697dbdbee025b1c49e33"
+        "packages/adapters/crashlytics/src/ambient.test.ts": "3a61fd68e10e267b4c150cf38c9e2a52011efae6370096445dd306aee64ea7dd"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
-      "evidence": [
-        "Changed: packages/adapters/crashlytics/src/ambient.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
-      ]
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/adapters/crashlytics/src/ambient.test.ts"]
     },
     "source:packages/adapters/crashlytics/src/conformance.test.ts": {
       "fingerprint": "c4707b310a237f79484ba0c0ecf6f519c3441e039c184357b34c54e0ab6ae1ff",
@@ -3432,28 +3422,24 @@
       ]
     },
     "source:packages/core/src/laws/orders.fixture.ts": {
-      "fingerprint": "e20d0c4233ade2203f55d1666d804d270b21f631bb7825e9055fc304e77bf0f2",
+      "fingerprint": "5818de31f5482950aa252b1153ef6fe6813acfa5550b901fa903944724c7d1b7",
       "snapshot": {
-        "packages/core/src/laws/orders.fixture.ts": "5cf92b36293a7948c2264d88d5e0283b4903872562acd22594583b9039d8cd86"
+        "packages/core/src/laws/orders.fixture.ts": "8bc43a817dc377624e6e336951fd52f7f9d07d63f0ce2b11c541201e2154d4f4"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
-      "evidence": [
-        "Changed: packages/core/src/laws/orders.fixture.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
-      ]
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/laws/orders.fixture.ts"]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "c21ac15fe0458c871771abb4dc2eb544c9dce8da24a6cec318cf60d886f13778",
+      "fingerprint": "3094da09b096bc75618ab553053e36938fc862b754c170907b744344a7736727",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "699ff412b16570b8c66f6180a7c47ea207bc1c1773ed1f7066a00168b3ca0b1f"
+        "packages/core/src/laws/orders.test.ts": "97a2628e1eceb2b3161ab3ca3a8519bf6465e499164f3a2b9f0ef266faa0d9cb"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
-      "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
-      ]
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/laws/orders.test.ts"]
     },
     "source:packages/core/src/laws/playStory.ts": {
       "fingerprint": "a8da9cb94d04d752c55a70715b45b6d69bb58b245c111db1bf410381b2785c83",
@@ -3612,16 +3598,14 @@
       ]
     },
     "source:packages/core/src/utils/ambient.test.ts": {
-      "fingerprint": "0f19526673631546ce6fb45cfbdc656aba51d100f63c52867f439bea484e7119",
+      "fingerprint": "d353c278a2267238d207b115100b4c7dbab2edf0910940bc753e237c978d8bc3",
       "snapshot": {
-        "packages/core/src/utils/ambient.test.ts": "11bd7d3d905e032b4ca1377e8beed54ff852ae115df4c07a4fc1b3986f1d2174"
+        "packages/core/src/utils/ambient.test.ts": "f89f7f925a8f74f6d973c1b7a80b44f7947254ef03a3aba1428c78552614c5cc"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
-      "evidence": [
-        "Changed: packages/core/src/utils/ambient.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
-      ]
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/utils/ambient.test.ts"]
     },
     "source:packages/core/src/utils/common/ValueStore.test.ts": {
       "fingerprint": "acb8661475717130d32ff93c776be30f4e4e59913988f5da9ae9acb4a9bebdd3",
@@ -3744,39 +3728,37 @@
       ]
     },
     "source:packages/core/src/utils/guards.test.ts": {
-      "fingerprint": "8f303ed35408ac4bde779a50af16c7bf1aab6eda8e1382f946d401bf350f9870",
+      "fingerprint": "592828a328a1b34ec88b2dd7bdf2e208752f506288e35eb52944530008f42a77",
       "snapshot": {
-        "packages/core/src/utils/guards.test.ts": "251d30540d45b84428c93cd65efafaa4d692ec7bbcee308c42509eab31086e37"
+        "packages/core/src/utils/guards.test.ts": "02ba762e6225dc59a7e86bc09d842c774de8e894581a34b9837c17bfc8b5817d"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
-      "evidence": [
-        "Changed: packages/core/src/utils/guards.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
-      ]
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/utils/guards.test.ts"]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": {
-      "fingerprint": "661dc8469d6cded53a04a15ea3b9f183a675e257f34cf6aebd4575f98ee29850",
+      "fingerprint": "309598b7c4e41f215e62bf631c09bc5a2e7a07f45411dabc039c5c12f4471aa0",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": "13a98db808e8a58c74ed1850be0692cb1eea9b481bc47be3fa6f3e3efb22c2cc"
+        "packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": "4578a7f454fcbbe622c9b846a1b18c4631bd5061f874ac593e0e774f511231a7"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.ts": {
-      "fingerprint": "5384c97742c2e9196c8e39fa4eef4f552988ef13f4f75f8a58c842bfcfc24209",
+      "fingerprint": "f9bd21ce7ea1c3126c706e85b0e12072b07e9787c32c891b5ff03b47ff12c14a",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "db6d39dabcd66597236950bfa00969f954bf417bd3cbfaf3db7a6c184bca4a2f"
+        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "8d190940ce0e3c19743234d47f53604c9687aec60b41486fdab41fe08d1f8cf4"
       },
-      "head": "55fa67daf23127952ba1eec35ae5b7d256e5ba94",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
       "outcome": "no-change",
-      "reason": "A guard that no call reaches any more is gone; nothing can be seen of it",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts at 55fa67daf23127952ba1eec35ae5b7d256e5ba94"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/copySubmissionOutcome.test.ts": {
@@ -3804,15 +3786,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/dispatch/DedupeIndex.test.ts": {
-      "fingerprint": "847bdb8a018d38d08f2bc130d4023957d3442043042b81c303c61efb2d5e119a",
+      "fingerprint": "865964d299bc17cf09d4f435b86453052cc144553d83e84407add2a428f3ba7e",
       "snapshot": {
-        "packages/core/src/utils/internal/dispatch/DedupeIndex.test.ts": "be95dea593384b6e27946230d716ed96b110de8e4c98fadd8e232aad1f29cde9"
+        "packages/core/src/utils/internal/dispatch/DedupeIndex.test.ts": "be46401ade6feb492fcb996e59f0e0b3d3275fb85fb834c0619ac7af99891e77"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/dispatch/DedupeIndex.test.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/core/src/utils/internal/dispatch/DedupeIndex.test.ts"
       ]
     },
     "source:packages/core/src/utils/internal/dispatch/RateWindow.test.ts": {
@@ -4128,16 +4110,14 @@
       ]
     },
     "source:packages/core/src/utils/isolation.test.ts": {
-      "fingerprint": "747f92c27f7285ac7b4928c948219ce9de639e9c0ee84ef206fcaaecf9a2f415",
+      "fingerprint": "c34ad08ce95a4c8c5dc1364ae05df649d95933e5fbaeb4d6747704adbcae27b8",
       "snapshot": {
-        "packages/core/src/utils/isolation.test.ts": "c497811329c8141d7a0954995085fa1b6437e74f7e26aff31314f6b61a0a3ca3"
+        "packages/core/src/utils/isolation.test.ts": "19d32e351e29db6c5ad22de8430aa3f3dabdd812d6b25956fa2dea7209ae500e"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
-      "evidence": [
-        "Changed: packages/core/src/utils/isolation.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
-      ]
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/core/src/utils/isolation.test.ts"]
     },
     "source:packages/core/src/utils/options.test.ts": {
       "fingerprint": "198af03d96302e6147c3b627af3af873fc35a3edbe7f6ab7d7f0422545ef3d4a",
@@ -4932,16 +4912,14 @@
       ]
     },
     "source:packages/vue/src/composables/composables.test.ts": {
-      "fingerprint": "b6f0afd4e8e2f23c9d7ae1386a5ea94c51bd2dfd50079fd6d31c13c9d2b531e4",
+      "fingerprint": "472b386db506657d7fac7b86d52ccb90e060a032896db0d198e218321a563c0d",
       "snapshot": {
-        "packages/vue/src/composables/composables.test.ts": "c7350c6a2516ce40e25ac1dfe9c66a62a94a4c9aad49297f0a8f87032bc5a638"
+        "packages/vue/src/composables/composables.test.ts": "4f7b067ac8240152f1cd4209242d7c5ca59336d738c185ad6e199236fee36f2f"
       },
-      "head": "124426a5a34101675e1dd333cb520b6a7d628f40",
-      "outcome": "updated",
-      "reason": "The ambient mirror of write-adapter keeps the application's own user, Sentry's aggregated errors are lines of text, and the shedding order names the losses. The other skills were searched for what the fixes changed and stay right.",
-      "evidence": [
-        "Changed: packages/vue/src/composables/composables.test.ts at 124426a5a34101675e1dd333cb520b6a7d628f40"
-      ]
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: packages/vue/src/composables/composables.test.ts"]
     },
     "source:packages/vue/src/composables/useFlareStatus.ts": {
       "fingerprint": "be47edc685cfbf719b7612ecc2b15ae10600e4b0c90782526579a64cdf8c221e",
@@ -5028,16 +5006,14 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "bfef1adf3593a294fed50d83bdfe924bcc51368863e5c7d02528932c9179f0ca",
+      "fingerprint": "50cb458804416b849664135499768b2899c51d15c676b8293e67b9df0cd5a53f",
       "snapshot": {
-        "scripts/mutants.mjs": "635074fd99381b3bb525f8176f94a4226adf25bb07a18df9495e567c83d52157"
+        "scripts/mutants.mjs": "5f2a2cfbc8bcc5d792fe8b38c839c4d83c3b831b3088b91eeda99ec3653faa02"
       },
-      "head": "55fa67daf23127952ba1eec35ae5b7d256e5ba94",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
-      "evidence": [
-        "Changed: scripts/mutants.mjs at 55fa67daf23127952ba1eec35ae5b7d256e5ba94"
-      ]
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "54714bb6b794f2cbaa70b1133062b7dad58f2548a2f06a715fd026bbf9645f16",
@@ -5604,15 +5580,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/dispatch/DedupeIndex.ts": {
-      "fingerprint": "863e7f3eec300d22401798ff96739ab044d1697ec08ab9685459b06b0b910557",
+      "fingerprint": "ebb787009d9cd9e8880b184f871c35071a803d48c78ec89aeee3a161acfad6ba",
       "snapshot": {
-        "packages/core/src/utils/internal/dispatch/DedupeIndex.ts": "c5a6ad1bfc214b9ce7b2ae1e57622fca37ba946d3b0761538c5eac3cec7c5bc9"
+        "packages/core/src/utils/internal/dispatch/DedupeIndex.ts": "9867aaa9e4091384d73cac590c87c44ac5d3892b7e0dec1a4309751bfeb2b4b5"
       },
-      "head": "2879a5ee6df05e9dd8c32002e10b58ca8315cb42",
-      "outcome": "updated",
-      "reason": "report-errors, solid-flare: the dedupe window and keys, and a fallback without parameters",
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/dispatch/DedupeIndex.ts at 2879a5ee6df05e9dd8c32002e10b58ca8315cb42"
+        "Changed: packages/core/src/utils/internal/dispatch/DedupeIndex.ts"
       ]
     },
     "source:packages/core/src/utils/internal/intake/readOwnValues.ts": {
@@ -5782,6 +5758,16 @@
       "evidence": [
         "Changed: packages/core/src/utils/start.test.ts at aa9264bd87deca11dd83e7c8af1f243b8fb8acb6"
       ]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "a11bb449fe3a67d6559510fc3819b4340fd1d8e1c27f28526b92700fd6c565de",
+      "snapshot": {
+        "docs/internals/architecture.md": "fded9b113ff56512fdd1deae6e0afaf4226fb4fd19f623c0cf71d1bf4883019f"
+      },
+      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "outcome": "no-change",
+      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "evidence": ["Changed: docs/internals/architecture.md"]
     }
   }
 }
