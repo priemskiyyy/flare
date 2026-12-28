@@ -5006,15 +5006,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "76d50c618210536e16c22f91c4cf7af99e033b47781dc380b0dc801ecf74e7c1",
+      "fingerprint": "6e4f417748de136ec8883e8f06061222f39b05acb29bea8b257a115dbae6cb0a",
       "snapshot": {
-        "scripts/mutants.mjs": "76745135f5e362667da68e7e89d4f9baea16fa613171334464e5f92e2d56b29c"
+        "scripts/mutants.mjs": "b6afe365be977cb01f6e6cf8b48efb5a1f4d2735de5f904907db0ef18aa6d5f6"
       },
-      "head": "a0fbd2a2a9f835f98152b7ce2f295f774c359448",
+      "head": "8c6b59d097e528964f1a77b6d41192e1b2126ed9",
       "outcome": "no-change",
-      "reason": "Only what a destination keeps in memory changed. Nothing that a skill says is about that.",
+      "reason": "Only a planted mistake changed.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at a0fbd2a2a9f835f98152b7ce2f295f774c359448"
+        "Changed: scripts/mutants.mjs at 8c6b59d097e528964f1a77b6d41192e1b2126ed9"
       ]
     },
     "source:scripts/mutate.config.mjs": {
