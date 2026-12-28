@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/flare 0.2.0 - Unreleased
+## @priemskiyyy/flare 0.2.0 - 2026-12-28
 
 - **Texts are scrubbed by default.** Without `privacy.scrub`, a bearer token, the value of a URL parameter with a sensitive name and the password in an address such as `postgres://user:password@host` become `[Redacted]`. The new export `scrubSecrets` does it, and your own `scrub` can call it. `scrub: (text) => text` turns it off.
 - **More names are redacted by default.** `isSensitiveKey` also names `iban`, `cvv`, `cvc`, `otp`, `ssn`, `pwd`, `passphrase`, `mnemonic`, seed phrases, connection strings and card numbers.
@@ -40,7 +40,7 @@
 - Flare's own errors are `FlareError`s with a `code`: `INVALID_CONFIGURATION`, `NOT_INITIALIZED`, `UNSUPPORTED`, `SUBMISSION_FAILED` or `INVALID_ANSWER`. Only misconfiguration throws.
 - Passive, payload-free diagnostics: a snapshot and an event stream that cost nothing while nobody observes them.
 
-## @priemskiyyy/flare-react 0.2.0 - Unreleased
+## @priemskiyyy/flare-react 0.2.0 - 2026-12-28
 
 - An `onError` that throws keeps the fallback, and what it threw goes to `reportError`, or to the console where the platform has none.
 - A status callback is told about a change between the first render and its effect, once, also in Strict Mode. After a switch to another destination, a late change of the previous one no longer reaches it.
@@ -56,7 +56,7 @@
 - The provider owns no lifetime: it never starts, stops or disposes anything. The status hooks observe only, and read `idle` on the server.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-vue 0.2.0 - Unreleased
+## @priemskiyyy/flare-vue 0.2.0 - 2026-12-28
 
 - When a watcher with `flush: "sync"` answers a status with another destination name, the status callback no longer hears the destination that was left.
 - When two children fail in one render, both are reported and both stop at the boundary, on the server too.
@@ -74,7 +74,7 @@
 - The provider owns no lifetime. The status composables observe only, and read `idle` on the server and until mounted, so hydration never mismatches.
 - Requires `@priemskiyyy/flare` 0.1 and Vue 3.5.
 
-## @priemskiyyy/flare-solid 0.2.0 - Unreleased
+## @priemskiyyy/flare-solid 0.2.0 - 2026-12-28
 
 - An `onError` that throws keeps the fallback, and what it threw goes to `reportError`, or to the console where the platform has none.
 - A fallback element such as `<Show>` keeps following its signals. A fallback function that declares no parameter is rendered as an element, as Solid does it.
@@ -90,7 +90,7 @@
 - The provider owns no lifetime. The status primitives observe only, and read `idle` on the server and until mounted.
 - Requires `@priemskiyyy/flare` 0.1 and Solid 1.9.
 
-## @priemskiyyy/flare-svelte 0.2.0 - Unreleased
+## @priemskiyyy/flare-svelte 0.2.0 - 2026-12-28
 
 - An `onError` that throws keeps the fallback, and what it threw goes to `reportError`, or to the console where the platform has none.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -105,7 +105,7 @@
 - The provider owns no lifetime. The status utilities observe only, and read `idle` on the server and until mounted.
 - Requires `@priemskiyyy/flare` 0.1 and Svelte 5.7.
 
-## @priemskiyyy/flare-devtools 0.2.0 - Unreleased
+## @priemskiyyy/flare-devtools 0.2.0 - 2026-12-28
 
 - No change of its own. It moves to 0.2 with the core.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -124,7 +124,7 @@
 - Wrappers under `./react`, `./vue`, `./solid` and `./svelte` that read the Flare from their provider.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-trace 0.2.0 - Unreleased
+## @priemskiyyy/flare-trace 0.2.0 - 2026-12-28
 
 - No change of its own. It moves to 0.2 with the core.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -134,7 +134,7 @@
 - First release. `traceBreadcrumbs` turns mapped Trace events into breadcrumbs, with only the data a mapper returns, the time each event occurred, and no history replayed.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-console 0.2.0 - Unreleased
+## @priemskiyyy/flare-console 0.2.0 - 2026-12-28
 
 - No change of its own. It moves to 0.2 with the core.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -144,7 +144,7 @@
 - First release. `console()` prints each report through the console or an injected writer.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-http 0.2.0 - Unreleased
+## @priemskiyyy/flare-http 0.2.0 - 2026-12-28
 
 - No change of its own. It moves to 0.2 with the core.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -158,7 +158,7 @@
 - First release. `http({ request })` sends each report once through your own client, and a resolved request is `backend-acknowledged` evidence, with the backend's id on the receipt when it gives one. A report whose account has changed since it was captured is skipped as `auth-subject-mismatch`, so it is never sent with another account's credentials.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-sentry 0.2.0 - Unreleased
+## @priemskiyyy/flare-sentry 0.2.0 - 2026-12-28
 
 - Supports `@sentry/browser` and `@sentry/react` 11. **Version 11 collects user info with the IP address, cookies, headers and bodies by default and ignores `sendDefaultPii`: set `dataCollection` in `Sentry.init`.**
 - The errors of an `AggregateError` arrive with their names and messages. They arrived as `[Object]`.
@@ -176,7 +176,7 @@
 - First release, one entry point for the browser and React Native. Event-local user, tags, contexts and breadcrumbs through a forked scope over the SDK the application initialized, and an opt-in ambient integration.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-bugsnag 0.2.0 - Unreleased
+## @priemskiyyy/flare-bugsnag 0.2.0 - 2026-12-28
 
 - Supports `@bugsnag/js` and `@bugsnag/react-native` 9.
 - On React Native, a report is sent when the native layer already holds breadcrumbs. Each one failed.
@@ -189,7 +189,7 @@
 - First release, one entry point for the browser and React Native. Event-local user, metadata, severity and breadcrumbs through `notify`'s `onError` callback over the SDK the application started, opt-in messages, and an opt-in ambient integration.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-crashlytics 0.2.0 - Unreleased
+## @priemskiyyy/flare-crashlytics 0.2.0 - 2026-12-28
 
 - Supports `@react-native-firebase/crashlytics` 27.
 - With `ambient.user`, an anonymous error after a reload of the JavaScript is no longer recorded under the account from before. Flare owns the user id from the start on and blanks it when nobody is signed in: set it through `flare.user`, or leave `ambient.user` off.
@@ -203,7 +203,7 @@
 - First release, for React Native. Non-fatal errors through `recordError`, with everything beyond the error listed as a loss, and an opt-in ambient integration for the user id, keys and logs.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-posthog 0.2.0 - Unreleased
+## @priemskiyyy/flare-posthog 0.2.0 - 2026-12-28
 
 - No change of its own. It moves to 0.2 with the core.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -217,7 +217,7 @@
 - First release, for posthog-js in the browser. Each exception is one `$exception` event whose properties are the report's own, with its breadcrumbs as exception steps, sent only while PostHog identifies the report's user. Messages are skipped.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-posthog-react-native 0.2.0 - Unreleased
+## @priemskiyyy/flare-posthog-react-native 0.2.0 - 2026-12-28
 
 - Supports `posthog-react-native` 5, where a flush also settles when it could not deliver, and `null` properties are left off.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -227,7 +227,7 @@
 - First release, for posthog-react-native. Maps each exception as `@priemskiyyy/flare-posthog` does, waits until the client has loaded its storage before it compares the report's user with the client's distinct id, and flushes the client's queue. Messages are skipped.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-datadog 0.2.0 - Unreleased
+## @priemskiyyy/flare-datadog 0.2.0 - 2026-12-28
 
 - A field named `__proto__`, which Datadog drops at any depth, is an `unsupported` loss.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -237,7 +237,7 @@
 - First release, for `@datadog/browser-rum`. Each exception is one RUM error carrying the report's own attributes under `context.flare`, sent only while RUM's user is the report's own. Messages are skipped.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-datadog-react-native 0.2.0 - Unreleased
+## @priemskiyyy/flare-datadog-react-native 0.2.0 - 2026-12-28
 
 - A field named `constructor` costs only itself, with a loss. It cost all tags or a whole context.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -247,7 +247,7 @@
 - First release, for `@datadog/mobile-react-native`. Each exception is one RUM error recorded at its capture time, with its causes and the report's own attributes under `flare`. The SDK does not reveal its user, so a report whose user has signed out since is skipped. Messages are skipped.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-datadog-logs 0.2.0 - Unreleased
+## @priemskiyyy/flare-datadog-logs 0.2.0 - 2026-12-28
 
 - A field named `__proto__`, which Datadog drops at any depth, is an `unsupported` loss.
 - Requires `@priemskiyyy/flare` 0.2.
@@ -257,7 +257,7 @@
 - First release, for `@datadog/browser-logs`. Each report, messages included, is one log with its own status and error and the report's attributes under `flare`, sent only while Datadog's user is the report's own.
 - Requires `@priemskiyyy/flare` 0.1.
 
-## @priemskiyyy/flare-opentelemetry 0.2.0 - Unreleased
+## @priemskiyyy/flare-opentelemetry 0.2.0 - 2026-12-28
 
 - A field named `constructor` costs only itself, with a loss. It cost all tags or a whole context.
 - Requires `@priemskiyyy/flare` 0.2.
