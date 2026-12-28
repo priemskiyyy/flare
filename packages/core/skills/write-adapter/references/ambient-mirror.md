@@ -42,7 +42,7 @@ export const createMirror = (
 
 - Return the mirror's `ambient` from `open`. Its `clear` becomes the session's `dispose`.
 - Each part of the mirror is opt-in and off by default.
-- `session` is called when the destination opens and whenever the user, tags or contexts change, with the frozen, sanitized session. `breadcrumb` is called for every breadcrumb.
+- `session` is called when the destination opens and whenever the user, tags or contexts change, with the frozen, sanitized session, always before a report or breadcrumb of that session. `breadcrumb` is called for every breadcrumb.
 - Clear what you wrote when the value is removed, when the account changes and on disposal. Of tags and contexts, clear nothing you did not write. Say in the README what the provider cannot take back.
 - With `ambient.user`, Flare owns the provider's user from the moment the destination opens. It writes it once then, also when nobody is signed in, because the provider may still hold an account that Flare wrote before a restart of the app or a reload of the JavaScript, and nothing tells it from the application's own. The README says so.
 - `submit` never uses this path. When the SDK merges globals into each event, clear from that event whatever the mirror wrote for a different account before writing the report's own.
