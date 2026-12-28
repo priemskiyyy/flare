@@ -718,9 +718,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
-    find: "    this.#unsettled.delete(entry.done.promise);\n",
-    replace: "",
-    describes:
-      "every report kept in memory for as long as the application runs",
+    find: "this.#unsettled.add(entry.done.promise);",
+    replace: "this.#unsettled.add(entry.done.promise.then(() => entry));",
+    describes: "a report kept in memory by what a flush waits for",
   },
 ];
