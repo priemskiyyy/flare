@@ -59,9 +59,9 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/Flare.ts",
-    find: "      this.#identityBeganAt = beganAt;\n      this.#session.identify(prepared);",
+    find: "    this.#identityBeganAt = beganAt;\n    this.#session.identify(prepared);",
     replace:
-      "      this.#session.identify(prepared);\n      this.#identityBeganAt = beganAt;",
+      "    this.#session.identify(prepared);\n    this.#identityBeganAt = beganAt;",
     describes: "the start of an account set after it was told",
   },
   {
@@ -78,9 +78,64 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/Flare.ts",
-    find: "      if (this.#ambient !== next) {",
-    replace: "      if (false) {",
-    describes: "an old snapshot mirrored after a newer one",
+    find: "      this.#changeUser(prepared, generation);\n      this.#recordLosses(prepared.losses);",
+    replace:
+      "      this.#recordLosses(prepared.losses);\n      this.#changeUser(prepared, generation);",
+    describes: "a sign out by whoever hears of a loss, undone",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
+    find: "        this.#session.setTag(key, tag);\n      }\n\n      this.#recordLosses(prepared.losses);",
+    replace:
+      "        this.#recordLosses(prepared.losses);\n        this.#session.setTag(key, tag);\n      }",
+    describes: "a tag set after its loss was told",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
+    find: "        this.#session.setContext(name, context);\n      }\n\n      this.#recordLosses(prepared.losses);",
+    replace:
+      "        this.#recordLosses(prepared.losses);\n        this.#session.setContext(name, context);\n      }",
+    describes: "a context set after its loss was told",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "    if (ambient === undefined || snapshot === this.#mirrored) {",
+    replace: "    if (ambient === undefined) {",
+    describes: "a session mirrored again to a provider that has it",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "    if (this.#mirrored === snapshot) {",
+    replace: "    if (snapshot !== null) {",
+    describes:
+      "an old snapshot left over a newer one by a provider that calls back",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "    this.syncAmbient();\n\n    const ambient = this.#readyAmbient();",
+    replace: "    const ambient = this.#readyAmbient();",
+    describes:
+      "a breadcrumb mirrored before its account, and cleared with the last one",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "    if (ambient === undefined || generation !== currentGeneration()) {",
+    replace: "    if (ambient === undefined) {",
+    describes: "a breadcrumb mirrored for the next account",
+  },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: '    this.syncAmbient();\n    this.#record("destination submit", entry.report.id);',
+    replace: '    this.#record("destination submit", entry.report.id);',
+    describes: "a report submitted before the provider holds its user",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    find: "      (current) => {\n        onWatcherCleanup(",
+    replace:
+      "      (current) => {\n        snapshot.value = current.get();\n        onWatcherCleanup(",
+    describes:
+      "a listener left on the source that a synchronous watcher has left",
   },
   {
     file: "packages/core/src/utils/Flare.ts",
@@ -236,14 +291,26 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
-    find: "    if (generation !== this.#generation) {",
-    replace: "    if (this.#generation === null) {",
+    find: "}) => `${generation} ${key}`;",
+    replace: "}) => `${typeof generation} ${key}`;",
+    describes: "a key of one account hiding the same one of the next",
+  },
+  {
+    file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
+    find: "      last?.generation === generation &&",
+    replace: "      last !== undefined &&",
     describes: "a failure of one account hiding the same one of the next",
   },
   {
     file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
-    find: "now - reportedAt < this.#window",
-    replace: "now - reportedAt <= this.#window",
+    find: "    if (last !== undefined && generation < last.generation) {",
+    replace: "    if (false) {",
+    describes: "what the next account was sent forgotten for a late report",
+  },
+  {
+    file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
+    find: "now - last.at < this.#window",
+    replace: "now - last.at <= this.#window",
     describes: "the window one millisecond too long",
   },
   {
@@ -554,9 +621,8 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/internal/dispatch/DedupeIndex.ts",
-    find: "    if (generation === this.#generation) {\n      this.#keys.delete(key);\n    }",
-    replace:
-      "    if (generation !== null) {\n      this.#keys.delete(key);\n    }",
+    find: "    this.#keys.delete(getAccountKey(sent));",
+    replace: "    this.#keys.clear();",
     describes:
       "a key of the next account freed by a report of the previous one",
   },
