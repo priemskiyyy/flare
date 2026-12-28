@@ -17,6 +17,9 @@
 - A rejected promise from `scrub`, `redact`, `defaults.to` or `open` is observed instead of ending the process.
 - `SanitizedError` gives an error with an empty stack a header, as it does without a stack.
 - `testReporterAdapter` fails an adapter that answers with an unknown status, or whose sessions share state.
+- A report or breadcrumb made from the ready notification, or by a listener while an account switch is still being told to the providers, reaches a provider with an ambient mirror after its session. Crashlytics with `ambient.user` skipped such a report as `identity-mismatch`, so it was lost, and the breadcrumb was cleared with the previous account's.
+- A `session losses` diagnostic is told after `user`, `tag` or `context` has made its change, so a listener that signs out or removes the value has the last word. The call it answered undid it, and the next reports went out under the account it had left.
+- A `dedupe.key` is sent once per account and destination, also when a listener switches the account and reports between two destinations of one report.
 - An observer that calls `flare.start()` at every change or at every failure no longer goes on for ever. From the diagnostics it held the thread and never came back. It gets one more try for each start.
 
 ## @priemskiyyy/flare 0.1.1 - 2026-12-14
@@ -55,6 +58,7 @@
 
 ## @priemskiyyy/flare-vue 0.2.0 - Unreleased
 
+- When a watcher with `flush: "sync"` answers a status with another destination name, the status callback no longer hears the destination that was left.
 - When two children fail in one render, both are reported and both stop at the boundary, on the server too.
 - An `onError` that throws keeps the fallback, and what it threw goes to `reportError`, or to the console where the platform has none.
 - Requires `@priemskiyyy/flare` 0.2.

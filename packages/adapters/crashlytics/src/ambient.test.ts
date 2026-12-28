@@ -53,6 +53,24 @@ test("without the ambient option nothing is ever written to Crashlytics' global 
   expect(fake.calls).toMatchObject({ setAttributes: 0, setUserId: 0 });
 });
 
+test("an error captured as the destination becomes ready is recorded for the user who is signed in", () => {
+  const fake = fakeCrashlytics();
+
+  const flare = new Flare({
+    destinations: {
+      crashlytics: crashlytics({ sdk: fake.sdk, ambient: { user: true } }),
+    },
+  });
+
+  flare.user({ id: "ada" });
+  flare.destination("crashlytics").status.subscribe(() => {
+    flare.capture(new Error("boom"));
+  });
+  flare.start();
+
+  expect(fake.recorded.map(({ userId }) => userId)).toEqual(["ada"]);
+});
+
 test("only the parts that were asked for are mirrored", () => {
   const onlyContexts = create({ contexts: true });
   const onlyUser = create({ user: true });

@@ -1,5 +1,9 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { MockSubmission } from "src/mock/createMockAdapter";
+import type { AmbientReporterContext } from "src/types/AmbientReporterContext";
+import type { CaptureOptions } from "src/types/CaptureOptions";
 import type { FlareScope } from "src/types/FlareScope";
+import type { FlareUser } from "src/types/FlareUser";
 import type { Receipt } from "src/types/Receipt";
 import type { ReporterAdapter } from "src/types/ReporterAdapter";
 import { Flare } from "src/utils/Flare";
@@ -12,6 +16,8 @@ export type Action =
   | "tag"
   | "crumb"
   | "capture"
+  | "capture once"
+  | "bob captures once"
   | "scope"
   | "scoped"
   | "flush"
@@ -42,6 +48,8 @@ export const ACTIONS: Action[] = [
   "tag",
   "crumb",
   "capture",
+  "capture once",
+  "bob captures once",
   "scope",
   "scoped",
   "flush",
@@ -88,6 +96,35 @@ const NAMES: ("quick" | "silent")[] = ["quick", "silent"];
 
 type Settled = { receipt: Receipt; ends: number };
 
+/** What a provider holds for itself. It is written in parts, and another account starts without breadcrumbs. */
+const createProvider = (callBack: (at: Moment) => void) => {
+  const held: {
+    generation: number | null;
+    user: string | null;
+    mark: unknown;
+    crumbs: unknown[];
+  } = { generation: null, user: null, mark: undefined, crumbs: [] };
+
+  const ambient: AmbientReporterContext = {
+    session: ({ generation, user, tags }) => {
+      if (generation !== held.generation) {
+        held.crumbs = [];
+      }
+
+      held.generation = generation;
+      held.user = user?.id ?? null;
+      callBack("ambient session");
+      held.mark = tags.mark;
+    },
+    breadcrumb: ({ data }) => {
+      held.crumbs.push(data?.value);
+      callBack("ambient breadcrumb");
+    },
+  };
+
+  return { held, ambient };
+};
+
 /**
  * One Flare over a destination that answers at once and one that never does. `ambush` runs one more
  * action from inside of a callback, the first time or a later one.
@@ -101,7 +138,10 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
   let scopes: { scope: FlareScope; generation: number }[] = [];
   let skip = ambush.skip;
   let isSprung = false;
+  let isInside = false;
   let mark = 0;
+  let account: string | null = null;
+  const crumbs: { name: "quick" | "silent"; value: number }[] = [];
 
   const spring = (at: Moment) => {
     if (isSprung || at !== ambush.at) {
@@ -115,15 +155,37 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
     }
 
     isSprung = true;
+    isInside = true;
     perform(ambush.then);
+    isInside = false;
+  };
+
+  const providers = {
+    quick: createProvider(spring),
+    silent: createProvider(() => {}),
+  };
+
+  const checkSession = (
+    name: "quick" | "silent",
+    { context }: MockSubmission,
+  ) => {
+    if (providers[name].held.generation !== context.currentGeneration()) {
+      problems.push(`${name} got a report before it was told of the account`);
+    }
   };
 
   const quick = createMockAdapter({
     onOpen: () => spring("open"),
-    onSubmit: () => spring("submit"),
+    onSubmit: (submission) => {
+      checkSession("quick", submission);
+      spring("submit");
+    },
   });
 
-  const silent = createMockAdapter({ hold: true });
+  const silent = createMockAdapter({
+    hold: true,
+    onSubmit: (submission) => checkSession("silent", submission),
+  });
 
   const adapter: ReporterAdapter = {
     name: "quick",
@@ -137,16 +199,21 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
           session.dispose?.();
           spring("close");
         },
-        ambient: {
-          session: () => spring("ambient session"),
-          breadcrumb: () => spring("ambient breadcrumb"),
-        },
+        ambient: providers.quick.ambient,
       };
     },
   };
 
+  const silentAdapter: ReporterAdapter = {
+    name: "silent",
+    open: () => ({
+      ...silent.adapter.open(),
+      ambient: providers.silent.ambient,
+    }),
+  };
+
   const flare = new Flare({
-    destinations: { quick: adapter, silent: silent.adapter },
+    destinations: { quick: adapter, silent: silentAdapter },
     defaults: {
       to: () => {
         spring("route");
@@ -165,6 +232,7 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
 
         return false;
       },
+      limits: { stringLength: 50 },
     },
     now: () => {
       spring("clock");
@@ -188,6 +256,8 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
     if (getGeneration() === before) {
       marks.set(own, before);
     }
+
+    return own;
   };
 
   const keep = (receipt: Receipt) => {
@@ -210,14 +280,101 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
     });
   };
 
+  const signIn = (user: FlareUser | null) => {
+    account = user?.id ?? null;
+    flare.user(user);
+  };
+
+  // What redaction and the clock do comes in the middle of a call, and is not later than it.
+  const isLastCallCertain = ambush.at !== "redact" && ambush.at !== "clock";
+
+  const checkReport = (
+    name: "quick" | "silent",
+    { report }: MockSubmission,
+    owner: string | null,
+  ) => {
+    const { user, generation } = report.identity;
+    const { held } = providers[name];
+    const id = user?.id ?? null;
+
+    if (isLastCallCertain && id !== owner) {
+      problems.push(
+        `${String(owner)} signed in last, and ${String(id)} reports`,
+      );
+    }
+
+    if (held.user !== id || held.mark !== report.tags.mark) {
+      problems.push(`${name} holds something older than the session`);
+    }
+
+    const isMissing = crumbs.some(
+      (crumb) =>
+        crumb.name === name &&
+        marks.get(crumb.value) === generation &&
+        !held.crumbs.includes(crumb.value),
+    );
+
+    if (isMissing) {
+      problems.push(`${name} has lost a breadcrumb of this account`);
+    }
+  };
+
+  const capture = (
+    message: string,
+    options: Pick<CaptureOptions, "dedupe"> = {},
+  ) => {
+    const owner = account;
+    const wasSprung = isSprung;
+    const receipt = flare.capture(new Error(message), options);
+
+    keep(receipt);
+
+    // Something else happened meanwhile, so what is there now can be newer than the report.
+    if (isInside || isSprung !== wasSprung) {
+      return;
+    }
+
+    for (const name of NAMES) {
+      const submission = { quick, silent }[name].submissions.find(
+        ({ report }) => report.id === receipt.id,
+      );
+
+      if (submission !== undefined) {
+        checkReport(name, submission, owner);
+      }
+    }
+  };
+
+  const captureOnce = () => capture("once", { dedupe: { key: "once" } });
+
   const actions: Record<Action, () => void> = {
     start: flare.start,
-    ada: () => flare.user({ id: "ada" }),
-    bob: () => flare.user({ id: "bob" }),
-    "sign out": () => flare.user(null),
-    tag: () => leaveMark((value) => flare.tag("mark", value)),
-    crumb: () => leaveMark((value) => flare.breadcrumb("step", { value })),
-    capture: () => keep(flare.capture(new Error("first"))),
+    ada: () => signIn({ id: "ada" }),
+    // The name is cut, which is a loss that diagnostics hear of.
+    bob: () => signIn({ id: "bob", name: "Bob".repeat(20) }),
+    "sign out": () => signIn(null),
+    tag: () => {
+      leaveMark((value) => flare.tag("mark", value));
+    },
+    crumb: () => {
+      const listening = NAMES.filter(
+        (name) => flare.destination(name).status.get().state === "ready",
+      );
+
+      const value = leaveMark((own) =>
+        flare.breadcrumb("step", { value: own }),
+      );
+
+      for (const name of listening) {
+        crumbs.push({ name, value });
+      }
+    },
+    capture: () => capture("first"),
+    "capture once": captureOnce,
+    "bob captures once": () => {
+      actions.bob();
+      captureOnce();
+    },
     scope: () => {
       const generation = getGeneration();
       const scope = flare.scope({ tags: { scope: generation } });
@@ -311,6 +468,26 @@ export const findWrongReceipt = ({ settled, quick, silent }: Played) => {
       if (times === 0 && outcome?.status === "submitted") {
         return `${name} never got a report that was submitted`;
       }
+    }
+  }
+
+  return null;
+};
+
+/** What is captured with a key goes out once for each account. */
+export const findTwice = ({ quick, silent }: Played) => {
+  const got = { quick, silent };
+
+  for (const name of NAMES) {
+    const generations = got[name].submissions
+      .filter(
+        ({ report }) =>
+          report.kind === "exception" && report.exception.message === "once",
+      )
+      .map(({ report }) => report.identity.generation);
+
+    if (new Set(generations).size !== generations.length) {
+      return `${name} got a key twice for one account`;
     }
   }
 

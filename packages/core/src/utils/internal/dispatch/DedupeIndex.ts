@@ -5,18 +5,26 @@ type Occurrence = {
   now: number;
 };
 
+// What one account was sent says nothing about the next one, whose reports can come before a late one of the first.
+const getAccountKey = ({
+  generation,
+  key,
+}: {
+  generation: number;
+  key: string;
+}) => `${generation} ${key}`;
+
 /**
- * Remembers what one destination has already been sent, for one identity at
- * a time. An explicit key is remembered in a bounded list; an object is
+ * Remembers what one destination has already been sent, for each identity
+ * apart. An explicit key is remembered in a bounded list; an object is
  * remembered only briefly, so an Error that is legitimately thrown again
  * later is reported again. Equal messages are separate occurrences.
  */
 export class DedupeIndex {
   #window: number;
   #maxKeys: number;
-  #generation: number | null = null;
   #keys = new Set<string>();
-  #objects = new WeakMap<object, number>();
+  #objects = new WeakMap<object, { generation: number; at: number }>();
 
   constructor(options: { window: number; maxKeys: number }) {
     this.#window = options.window;
@@ -24,25 +32,16 @@ export class DedupeIndex {
   }
 
   isDuplicate = ({ generation, key, thrown, now }: Occurrence) => {
-    // What one account was sent says nothing about the next one.
-    if (generation !== this.#generation) {
-      this.#generation = generation;
-      this.#keys = new Set();
-      this.#objects = new WeakMap();
-    }
-
     if (key !== null) {
-      return this.#isDuplicateKey(key);
+      return this.#isDuplicateKey(getAccountKey({ generation, key }));
     }
 
-    return this.#isDuplicateObject(thrown, now);
+    return this.#isDuplicateObject(thrown, generation, now);
   };
 
   /** For a report that never went out, so that the next one with its key can. */
-  forgetKey = ({ generation, key }: { generation: number; key: string }) => {
-    if (generation === this.#generation) {
-      this.#keys.delete(key);
-    }
+  forgetKey = (sent: { generation: number; key: string }) => {
+    this.#keys.delete(getAccountKey(sent));
   };
 
   #isDuplicateKey(key: string) {
@@ -64,7 +63,7 @@ export class DedupeIndex {
     return false;
   }
 
-  #isDuplicateObject(thrown: unknown, now: number) {
+  #isDuplicateObject(thrown: unknown, generation: number, now: number) {
     if (typeof thrown !== "object" || thrown === null) {
       return false;
     }
@@ -73,19 +72,24 @@ export class DedupeIndex {
       return false;
     }
 
-    const reportedAt = this.#objects.get(thrown);
+    const last = this.#objects.get(thrown);
+
+    // A late report of the previous account: what the next one was sent stays known.
+    if (last !== undefined && generation < last.generation) {
+      return false;
+    }
 
     // A clock that stepped back says nothing about how long ago it was seen.
     if (
-      reportedAt !== undefined &&
-      now >= reportedAt &&
-      now - reportedAt < this.#window
+      last?.generation === generation &&
+      now >= last.at &&
+      now - last.at < this.#window
     ) {
       return true;
     }
 
     // Only for the one that goes out. Repeats must not keep the window open.
-    this.#objects.set(thrown, now);
+    this.#objects.set(thrown, { generation, at: now });
 
     return false;
   }

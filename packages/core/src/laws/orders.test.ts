@@ -2,6 +2,7 @@ import {
   ACTIONS,
   findLeftOpen,
   findMixedAccounts,
+  findTwice,
   findWrongReceipt,
   listOrders,
   MOMENTS,
@@ -26,7 +27,7 @@ const DEPTH = Number(process.env.FLARE_DEPTH ?? "1");
 const BEFORE: Action[] = ["ada", "tag", "crumb", "scope", "capture", "start"];
 
 // Something to find what the order has left behind.
-const AFTER: Action[] = ["tag", "capture", "scoped"];
+const AFTER: Action[] = ["capture", "tag", "capture once", "scoped"];
 
 // Some callbacks run many times in one story, and the later ones are other places in the code.
 const getSkips = (at: Moment) => {
@@ -54,6 +55,7 @@ test.for(MOMENTS)(
             played.problems[0] ??
             findWrongReceipt(played) ??
             findMixedAccounts(played) ??
+            findTwice(played) ??
             findLeftOpen(played);
 
           if (wrong !== null) {

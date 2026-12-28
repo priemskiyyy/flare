@@ -409,32 +409,8 @@ export class Flare<
     this.#guardSession("user", (generation) => {
       const prepared = prepareUser(user, this.#policy);
 
+      this.#changeUser(prepared, generation);
       this.#recordLosses(prepared.losses);
-
-      if (!this.#isCurrentSession(generation)) {
-        return;
-      }
-
-      if (!this.#session.isSwitch(prepared.identity)) {
-        this.#session.identify(prepared);
-
-        return;
-      }
-
-      const beganAt = this.#now();
-
-      if (!this.#isCurrentSession(generation)) {
-        return;
-      }
-
-      // Before the switch is told to anyone, who could answer with a breadcrumb of the previous account.
-      this.#identityBeganAt = beganAt;
-      this.#session.identify(prepared);
-      this.#diagnostics.record({
-        source: "session",
-        type: "identity changed",
-        context: { generation: this.#session.state.get().generation },
-      });
     });
   };
 
@@ -463,19 +439,13 @@ export class Flare<
         this.#policy,
       );
 
-      this.#recordLosses(prepared.losses);
-
-      if (!this.#isCurrentSession(generation)) {
-        return;
-      }
-
       const tag = getOwnValue(prepared.value, key);
 
-      if (tag === undefined) {
-        return;
+      if (tag !== undefined && this.#isCurrentSession(generation)) {
+        this.#session.setTag(key, tag);
       }
 
-      this.#session.setTag(key, tag);
+      this.#recordLosses(prepared.losses);
     });
   };
 
@@ -505,19 +475,13 @@ export class Flare<
         this.#policy,
       );
 
-      this.#recordLosses(prepared.losses);
-
-      if (!this.#isCurrentSession(generation)) {
-        return;
-      }
-
       const context = getOwnValue(prepared.value, name);
 
-      if (context === undefined) {
-        return;
+      if (context !== undefined && this.#isCurrentSession(generation)) {
+        this.#session.setContext(name, context);
       }
 
-      this.#session.setContext(name, context);
+      this.#recordLosses(prepared.losses);
     });
   };
 
@@ -810,17 +774,10 @@ export class Flare<
       return;
     }
 
-    const next = createAmbientSnapshot(current);
-
-    this.#ambient = next;
+    this.#ambient = createAmbientSnapshot(current);
 
     for (const runtime of this.#runtimes.values()) {
-      // A provider callback may already have mirrored a newer snapshot to everyone.
-      if (this.#ambient !== next) {
-        return;
-      }
-
-      runtime.syncAmbient(next);
+      runtime.syncAmbient();
     }
   };
 
@@ -849,6 +806,34 @@ export class Flare<
     );
   }
 
+  #changeUser(prepared: ReturnType<typeof prepareUser>, generation: number) {
+    if (!this.#isCurrentSession(generation)) {
+      return;
+    }
+
+    if (!this.#session.isSwitch(prepared.identity)) {
+      this.#session.identify(prepared);
+
+      return;
+    }
+
+    const beganAt = this.#now();
+
+    if (!this.#isCurrentSession(generation)) {
+      return;
+    }
+
+    // Before the switch is told to anyone, who could answer with a breadcrumb of the previous account.
+    this.#identityBeganAt = beganAt;
+    this.#session.identify(prepared);
+    this.#diagnostics.record({
+      source: "session",
+      type: "identity changed",
+      context: { generation: this.#session.state.get().generation },
+    });
+  }
+
+  // After the change itself: a listener can answer with the same call again, and the later one has to win.
   #recordLosses(losses: readonly MappingLoss[]) {
     if (losses.length === 0) {
       return;

@@ -9,7 +9,7 @@ import {
   useFlareStatus,
 } from "src/index";
 import { afterEach, expect, test, vi } from "vitest";
-import { defineComponent, h, nextTick, shallowRef } from "vue";
+import { defineComponent, h, nextTick, shallowRef, watch } from "vue";
 
 const cleanups: (() => void)[] = [];
 
@@ -181,6 +181,56 @@ test("a destination name given as a getter is followed when it changes", async (
   await nextTick();
 
   expect(view.text()).toBe("failed");
+});
+
+test("a watcher that goes to another destination as soon as one has failed hears no more of that one", () => {
+  let isRepaired = false;
+
+  const first = createMockAdapter({
+    onOpen: () => {
+      if (!isRepaired) {
+        throw new Error("not here");
+      }
+    },
+  });
+
+  const flare = new Flare({
+    destinations: {
+      primary: first.adapter,
+      backup: createMockAdapter().adapter,
+    },
+  });
+
+  cleanups.push(flare.dispose);
+  flare.start();
+
+  const name = shallowRef("primary");
+  const changes: string[] = [];
+
+  const Named = defineComponent(() => {
+    const status = useDestinationStatus(name, ({ state }) => {
+      changes.push(`${name.value} ${state}`);
+    });
+
+    watch(
+      status,
+      ({ state }) => {
+        if (state === "failed") {
+          name.value = "backup";
+        }
+      },
+      { flush: "sync" },
+    );
+
+    return () => h("span", status.value.state);
+  });
+
+  render(flare, Named);
+  isRepaired = true;
+  flare.start();
+
+  expect(name.value).toBe("backup");
+  expect(changes).toEqual([]);
 });
 
 test("a status callback is told about later changes, and not about the value it started with", async () => {

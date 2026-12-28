@@ -19,19 +19,19 @@ export const useObservableValue = <TValue>(
     watch(
       observable,
       (current) => {
-        snapshot.value = current.get();
         onWatcherCleanup(
           current.subscribe(() => {
             snapshot.value = current.get();
           }),
         );
 
-        if (typeof onChange !== "function") {
-          return;
+        // A listener of its own, so a callback that throws cannot disturb the snapshot.
+        if (typeof onChange === "function") {
+          onWatcherCleanup(current.subscribe(() => onChange(current.get())));
         }
 
-        // A listener of its own, so a callback that throws cannot disturb the snapshot.
-        onWatcherCleanup(current.subscribe(() => onChange(current.get())));
+        // Last, because a synchronous watcher of it can ask for another source, and then nothing may be left of this one.
+        snapshot.value = current.get();
       },
       { immediate: true, flush: "sync" },
     );

@@ -129,7 +129,7 @@ An answer the contract does not allow is a failure with a `FlareError` whose cod
 
 ## Ambient state
 
-An SDK that captures crashes by itself only knows what is in its global state. An adapter may offer to mirror the session there, by returning an `ambient` member from `open`. Its `session` callback is called when the destination opens and whenever the user, tags or contexts change, and its `breadcrumb` callback for every breadcrumb.
+An SDK that captures crashes by itself only knows what is in its global state. An adapter may offer to mirror the session there, by returning an `ambient` member from `open`. Its `session` callback is called when the destination opens and whenever the user, tags or contexts change, always before a report or breadcrumb of that session, and its `breadcrumb` callback for every breadcrumb.
 
 - It is opt-in, per part, and off by default.
 - It receives session data only, which is already sanitized. It never receives a report.
