@@ -716,4 +716,11 @@ export const mutants = [
     replace: "",
     describes: "a React callback told about a destination it left",
   },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "    this.#unsettled.delete(entry.done.promise);\n",
+    replace: "",
+    describes:
+      "every report kept in memory for as long as the application runs",
+  },
 ];
