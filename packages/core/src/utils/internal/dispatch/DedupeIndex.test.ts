@@ -92,6 +92,20 @@ test("the window ends exactly when it says", () => {
   expect([999, 1_000].map(isRepeatAfter)).toEqual([true, false]);
 });
 
+test("a late report of the previous account forgets nothing of either", () => {
+  const dedupe = index();
+  const thrown = new Error("shared failure");
+
+  seen(dedupe, { key: "checkout-failed", generation: 1 });
+  seen(dedupe, { key: "checkout-failed", generation: 2 });
+  seen(dedupe, { thrown, generation: 2 });
+
+  expect(seen(dedupe, { key: "checkout-failed", generation: 1 })).toBe(true);
+  expect(seen(dedupe, { thrown, generation: 1 })).toBe(false);
+  expect(seen(dedupe, { key: "checkout-failed", generation: 2 })).toBe(true);
+  expect(seen(dedupe, { thrown, generation: 2 })).toBe(true);
+});
+
 test("a report of the previous account frees no key of the current one", () => {
   const dedupe = index();
 

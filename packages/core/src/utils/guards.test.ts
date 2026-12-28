@@ -69,6 +69,38 @@ test("an explicit dedupe key holds per destination and per identity", () => {
   ).toEqual(["ada", "grace"]);
 });
 
+test("a handler that switches the account between two destinations does not make the second one forget a key", () => {
+  const first = createMockAdapter();
+  const second = createMockAdapter();
+
+  const flare = new Flare({
+    destinations: { first: first.adapter, second: second.adapter },
+  });
+
+  const reportFallback = () =>
+    flare.capture(new Error("fallback"), { dedupe: { key: "fallback" } });
+
+  flare.start();
+  flare.user({ id: "ada" });
+
+  const unsubscribe = flare.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "destination outcome") {
+      return;
+    }
+
+    unsubscribe();
+    flare.user({ id: "grace" });
+    reportFallback();
+  });
+
+  flare.capture(new Error("boom"));
+  reportFallback();
+
+  expect([first, second].map(({ submissions }) => submissions.length)).toEqual([
+    2, 2,
+  ]);
+});
+
 test("a destination forgets an explicit dedupe key only once 100 newer ones push it out", () => {
   const mock = createMockAdapter();
   const flare = new Flare({ destinations: { primary: mock.adapter } });
