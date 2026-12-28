@@ -2,6 +2,7 @@ import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { ReporterAdapter } from "src/types/ReporterAdapter";
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import { Flare } from "src/utils/Flare";
+import { isSensitiveKey } from "src/utils/isSensitiveKey";
 import { expect, test } from "vitest";
 
 const create = (options: Parameters<typeof createMockAdapter>[0] = {}) => {
@@ -214,7 +215,13 @@ test.each(["user", "tag", "context", "breadcrumb"])(
     const flare = new Flare({
       destinations: { primary: mock.adapter },
       privacy: {
-        limits: { stringLength: 16 },
+        redact: (key, path) => {
+          if (field === "user" && path === "user.email") {
+            flare.user({ id: "account:grace" });
+          }
+
+          return isSensitiveKey(key);
+        },
         scrub: (text) => {
           if (text === "ada data") {
             flare.user({ id: "account:grace" });
@@ -225,16 +232,11 @@ test.each(["user", "tag", "context", "breadcrumb"])(
       },
     });
 
-    flare.diagnostics.events.subscribe((event) => {
-      if (field === "user" && event.type === "session losses") {
-        flare.user({ id: "account:grace" });
-      }
-    });
     flare.start();
     flare.user({ id: "account:ada" });
 
     if (field === "user") {
-      flare.user({ id: "ada data", email: "ada.long@example.com" });
+      flare.user({ id: "ada data", email: "ada@example.com" });
     }
 
     if (field === "tag") {
@@ -258,6 +260,71 @@ test.each(["user", "tag", "context", "breadcrumb"])(
     expect(reports(mock)[0]?.contexts).toEqual({});
     expect(reports(mock)[0]?.breadcrumbs).toEqual([]);
     expect(mock.sessions[0]?.ambient.breadcrumbs).toEqual([]);
+  },
+);
+
+test.each<[string, string | null, string | null]>([
+  ["signs out", null, null],
+  ["goes back to the account that is there", "ada", "ada"],
+])(
+  "a listener that %s as it hears of a loss of the next user has the last word",
+  (_does, before, after) => {
+    const mock = createMockAdapter();
+
+    const flare = new Flare({
+      destinations: { primary: mock.adapter },
+      privacy: { limits: { stringLength: 16 } },
+    });
+
+    const signIn = (id: string | null) => {
+      flare.user(id === null ? null : { id });
+    };
+
+    flare.start();
+    signIn(before);
+    flare.diagnostics.events.subscribe(({ type }) => {
+      if (type === "session losses") {
+        signIn(after);
+      }
+    });
+    flare.user({ id: "grace", email: "grace@example.com" });
+    flare.message("next report");
+
+    expect(reports(mock)[0]?.identity.user?.id ?? null).toBe(after);
+  },
+);
+
+test.each(["tag", "context"])(
+  "a listener that removes the %s it hears a loss of has the last word",
+  (field) => {
+    const mock = createMockAdapter();
+
+    const flare = new Flare({
+      destinations: { primary: mock.adapter },
+      privacy: { limits: { stringLength: 16 } },
+    });
+
+    const change = (value: string | null) => {
+      if (field === "tag") {
+        flare.tag("screen", value);
+
+        return;
+      }
+
+      flare.context("workspace", value === null ? null : { name: value });
+    };
+
+    flare.start();
+    flare.diagnostics.events.subscribe(({ type }) => {
+      if (type === "session losses") {
+        change(null);
+      }
+    });
+    change("a name that is longer than sixteen");
+    flare.message("next report");
+
+    expect(reports(mock)[0]?.tags).toEqual({});
+    expect(reports(mock)[0]?.contexts).toEqual({});
   },
 );
 
