@@ -128,7 +128,7 @@ export class DestinationRuntime<TNative = unknown> {
   #expiry: ReturnType<typeof setTimeout> | null = null;
   #flights = new Set<Flight>();
   #mirrored: AmbientSnapshot | null = null;
-  #unsettled = new Set<Entry>();
+  #unsettled = new Set<Promise<void>>();
 
   constructor(options: Options<TNative>) {
     this.#options = options;
@@ -207,7 +207,7 @@ export class DestinationRuntime<TNative = unknown> {
   accept = (accepted: Accepted, { key, thrown }: Occurrence) => {
     const entry = { ...accepted, key, done: createDeferred<void>() };
 
-    this.#unsettled.add(entry);
+    this.#unsettled.add(entry.done.promise);
 
     const duplicate = this.#dedupe.isDuplicate({
       generation: entry.report.identity.generation,
@@ -246,7 +246,7 @@ export class DestinationRuntime<TNative = unknown> {
 
     try {
       // Later reports are not in this list, so they cannot extend the wait. Asked for on ready, some still stand in the buffer.
-      const accepted = [...this.#unsettled].map((entry) => entry.done.promise);
+      const accepted = [...this.#unsettled];
 
       const drained = await Promise.race([
         Promise.all(accepted),
@@ -682,7 +682,7 @@ export class DestinationRuntime<TNative = unknown> {
       describeOutcome(outcome),
     );
     this.#options.changed();
-    this.#unsettled.delete(entry);
+    this.#unsettled.delete(entry.done.promise);
     entry.done.resolve();
   }
 

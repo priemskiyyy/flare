@@ -1,3 +1,5 @@
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockAdapterOptions } from "src/mock/createMockAdapter";
 import type { AmbientSnapshot } from "src/types/AmbientSnapshot";
@@ -585,4 +587,33 @@ test("methods stay bound when passed around", () => {
   start();
 
   expect(status.get()).toEqual({ state: "ready" });
+});
+
+test("a report that waited and has its outcome is not kept", async () => {
+  setFlagsFromString("--expose-gc");
+
+  const collectGarbage: () => void = runInNewContext("gc");
+  const { runtime } = create({}, { capacity: 1 });
+  const settled: string[] = [];
+
+  const accept = (id: string) => {
+    const report = reportOf(id);
+
+    runtime.accept(
+      { report, settle: () => settled.push(id) },
+      { key: null, thrown: undefined },
+    );
+
+    return new WeakRef(report);
+  };
+
+  const pushedOut = accept("pushed out");
+  const waiting = accept("waiting");
+
+  await flushMicrotasks();
+  collectGarbage();
+
+  expect(settled).toEqual(["pushed out"]);
+  expect(pushedOut.deref()).toBeUndefined();
+  expect(waiting.deref()?.id).toBe("waiting");
 });

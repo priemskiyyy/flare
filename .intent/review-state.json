@@ -3738,27 +3738,27 @@
       "evidence": ["Changed: packages/core/src/utils/guards.test.ts"]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": {
-      "fingerprint": "309598b7c4e41f215e62bf631c09bc5a2e7a07f45411dabc039c5c12f4471aa0",
+      "fingerprint": "ad74a5253611ad5dd4556d3659bbaac79c2a37bd78f502f1351e31c8b5746011",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": "4578a7f454fcbbe622c9b846a1b18c4631bd5061f874ac593e0e774f511231a7"
+        "packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts": "5a36163babe966d349bdd2c886fbde813ffaa03dc83bee2cb606a14617673910"
       },
-      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "head": "0283dfb9386002302489d364c0566b1866f451cf",
       "outcome": "no-change",
-      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "reason": "Only the order of the imports in a test changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.test.ts at 0283dfb9386002302489d364c0566b1866f451cf"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/DestinationRuntime.ts": {
-      "fingerprint": "f9bd21ce7ea1c3126c706e85b0e12072b07e9787c32c891b5ff03b47ff12c14a",
+      "fingerprint": "89b3a444974c6ad6ed461f20aae4b9403bfecf25e824568e0d3348f5b27a9c02",
       "snapshot": {
-        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "8d190940ce0e3c19743234d47f53604c9687aec60b41486fdab41fe08d1f8cf4"
+        "packages/core/src/utils/internal/destinations/DestinationRuntime.ts": "b4f1da1739267fd6a215085ed69cf2e68a32042adae174145d25337c3ca14231"
       },
-      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "head": "a0fbd2a2a9f835f98152b7ce2f295f774c359448",
       "outcome": "no-change",
-      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
+      "reason": "Only what a destination keeps in memory changed. Nothing that a skill says is about that.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts"
+        "Changed: packages/core/src/utils/internal/destinations/DestinationRuntime.ts at a0fbd2a2a9f835f98152b7ce2f295f774c359448"
       ]
     },
     "source:packages/core/src/utils/internal/destinations/copySubmissionOutcome.test.ts": {
@@ -5006,14 +5006,16 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "50cb458804416b849664135499768b2899c51d15c676b8293e67b9df0cd5a53f",
+      "fingerprint": "6e4f417748de136ec8883e8f06061222f39b05acb29bea8b257a115dbae6cb0a",
       "snapshot": {
-        "scripts/mutants.mjs": "5f2a2cfbc8bcc5d792fe8b38c839c4d83c3b831b3088b91eeda99ec3653faa02"
+        "scripts/mutants.mjs": "b6afe365be977cb01f6e6cf8b48efb5a1f4d2735de5f904907db0ef18aa6d5f6"
       },
-      "head": "7ee082fe13066bd6b7319b903ddd410277d53cf9",
+      "head": "8c6b59d097e528964f1a77b6d41192e1b2126ed9",
       "outcome": "no-change",
-      "reason": "Listeners have the last word and providers hear of a session first. The skills were searched for the dedupe key, the losses, the mirror and the status callback, and what they say stays right.",
-      "evidence": ["Changed: scripts/mutants.mjs"]
+      "reason": "Only a planted mistake changed.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at 8c6b59d097e528964f1a77b6d41192e1b2126ed9"
+      ]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "54714bb6b794f2cbaa70b1133062b7dad58f2548a2f06a715fd026bbf9645f16",

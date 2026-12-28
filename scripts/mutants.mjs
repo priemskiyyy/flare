@@ -716,4 +716,10 @@ export const mutants = [
     replace: "",
     describes: "a React callback told about a destination it left",
   },
+  {
+    file: "packages/core/src/utils/internal/destinations/DestinationRuntime.ts",
+    find: "this.#unsettled.add(entry.done.promise);",
+    replace: "this.#unsettled.add(entry.done.promise.then(() => entry));",
+    describes: "a report kept in memory by what a flush waits for",
+  },
 ];
