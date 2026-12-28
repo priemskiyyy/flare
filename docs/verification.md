@@ -77,7 +77,7 @@ Every binding's status readers read `idle` on the server and until the component
 ## Never exercised
 
 - No adapter has been run against its provider's real backend from this repository. The Sentry, PostHog, Bugsnag and HTTP transports have only reached loopback receivers that accept whatever arrives, and OpenTelemetry records only a local collector.
-- Nothing has run on an iOS or Android device, in a simulator or in Hermes. The Expo example is bundled for iOS and Android, and its web export was driven in Chromium against the fixture server once, by hand.
+- No provider's SDK has run on an iOS or Android device, in a simulator or in Hermes. The Expo example has, as Release builds on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) on 2026-12-28, with its own API behind `@priemskiyyy/flare-http` and the console. On both, a report was acknowledged, one that was sent right before the app went to the background arrived, and a crash of a screen was reported. On Android, a 503 settled as failed, a server that did not answer within three seconds as unconfirmed, and a report whose account changed on the way was not sent. Its web export was driven in Chromium against the fixture server once, by hand.
 - Only the example applications have run in a real browser, in Chromium, and over simulated provider SDKs. The devtools' resizing and pointer dragging have not been exercised in a browser.
 - No binding has run inside its meta-framework: Next.js, Nuxt, SolidStart or SvelteKit.
 - Crashlytics' limits of 64 custom keys and 1024 characters per value come from Firebase's documentation. They have not been observed.
@@ -87,7 +87,7 @@ Every binding's status readers read `idle` on the server and until the component
 
 ## Ten minutes with a real phone
 
-None of this has been done yet. Use a release build on one iPhone and one Android phone, with the provider of your app and `ambient: { user: true }` where the adapter has it.
+None of this has been done yet with a provider. Use a release build on one iPhone and one Android phone, with the provider of your app and `ambient: { user: true }` where the adapter has it.
 
 1. Report an error on a fresh start, before you sign in. It arrives once, without a user.
 2. Bugsnag: rotate the phone twice, then report an error. It arrives, and the rotations stand beside Flare's breadcrumbs in the order of time.
