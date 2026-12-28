@@ -810,17 +810,10 @@ export class Flare<
       return;
     }
 
-    const next = createAmbientSnapshot(current);
-
-    this.#ambient = next;
+    this.#ambient = createAmbientSnapshot(current);
 
     for (const runtime of this.#runtimes.values()) {
-      // A provider callback may already have mirrored a newer snapshot to everyone.
-      if (this.#ambient !== next) {
-        return;
-      }
-
-      runtime.syncAmbient(next);
+      runtime.syncAmbient();
     }
   };
 

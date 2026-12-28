@@ -1,4 +1,5 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { ReporterAdapter } from "src/types/ReporterAdapter";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import { Flare } from "src/utils/Flare";
 import { expect, test } from "vitest";
@@ -224,6 +225,161 @@ test("a nested metadata update reaches every provider without being overwritten 
     plan: "team",
   });
   flare.dispose();
+});
+
+const recordingAdapter = (heard: string[]): ReporterAdapter => ({
+  name: "recording",
+  open: () => ({
+    native: null,
+    submit: ({ identity }) => {
+      heard.push(`report of ${String(identity.user?.id)}`);
+
+      return { status: "submitted", evidence: "sdk-call-returned" };
+    },
+    ambient: {
+      session: ({ user }) => {
+        heard.push(`session of ${String(user?.id)}`);
+      },
+      breadcrumb: ({ name }) => {
+        heard.push(name);
+      },
+    },
+  }),
+});
+
+test("a provider hears of the session before anything that an observer does as it becomes ready", () => {
+  const heard: string[] = [];
+
+  const flare = new Flare({
+    destinations: { primary: recordingAdapter(heard) },
+  });
+
+  flare.user({ id: "ada" });
+  flare.destination("primary").status.subscribe(() => {
+    flare.breadcrumb("reporting started");
+    flare.capture(new Error("boom"));
+  });
+  flare.start();
+
+  expect(heard).toEqual([
+    "session of ada",
+    "reporting started",
+    "report of ada",
+  ]);
+});
+
+test("a provider hears of the next account before anything that a listener does when another provider refuses it", () => {
+  const heard: string[] = [];
+
+  const refusing: ReporterAdapter = {
+    name: "refusing",
+    open: () => ({
+      native: null,
+      submit: () => ({ status: "submitted", evidence: "sdk-call-returned" }),
+      ambient: {
+        session: ({ user }) => {
+          if (user?.id === "grace") {
+            throw new Error("provider global rejected");
+          }
+        },
+        breadcrumb: () => {},
+      },
+    }),
+  };
+
+  const flare = new Flare({
+    destinations: { first: refusing, second: recordingAdapter(heard) },
+  });
+
+  flare.start();
+  flare.user({ id: "ada" });
+  flare.diagnostics.events.subscribe(({ type }) => {
+    if (type === "ambient session failed") {
+      flare.breadcrumb("mirror failed");
+      flare.capture(new Error("boom"));
+    }
+  });
+  heard.length = 0;
+  flare.user({ id: "grace" });
+
+  expect(heard).toEqual([
+    "session of grace",
+    "mirror failed",
+    "report of grace",
+  ]);
+});
+
+test("a breadcrumb does not follow a provider that changes the account as it is told of the session", () => {
+  const heard: string[] = [];
+
+  const flare: Flare = new Flare({
+    destinations: {
+      primary: {
+        name: "calls back",
+        open: () => ({
+          native: null,
+          submit: () => ({
+            status: "submitted",
+            evidence: "sdk-call-returned",
+          }),
+          ambient: {
+            session: () => flare.user({ id: "grace" }),
+            breadcrumb: ({ name }) => {
+              heard.push(name);
+            },
+          },
+        }),
+      },
+    },
+  });
+
+  flare.user({ id: "ada" });
+  flare.destination("primary").status.subscribe(() => {
+    flare.breadcrumb("ada saw it start");
+  });
+  flare.start();
+
+  expect(heard).toEqual([]);
+});
+
+test("a provider that calls back while it writes is left with the newest session", () => {
+  const written: { user: string | null; tags: unknown } = {
+    user: null,
+    tags: {},
+  };
+
+  const flare: Flare = new Flare({
+    destinations: {
+      primary: {
+        name: "calls back",
+        open: () => ({
+          native: null,
+          submit: () => ({
+            status: "submitted",
+            evidence: "sdk-call-returned",
+          }),
+          ambient: {
+            session: ({ user, tags }) => {
+              written.user = user?.id ?? null;
+
+              if (tags.plan === "pro") {
+                flare.user(null);
+              }
+
+              written.tags = tags;
+            },
+            breadcrumb: () => {},
+          },
+        }),
+      },
+    },
+  });
+
+  flare.start();
+  flare.user({ id: "ada" });
+  flare.tag("plan", "pro");
+
+  expect(written).toEqual({ user: null, tags: {} });
 });
 
 test("a provider cannot replace the ambient snapshot another provider receives", () => {

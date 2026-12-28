@@ -127,6 +127,7 @@ export class DestinationRuntime<TNative = unknown> {
   #buffer: Buffered[] = [];
   #expiry: ReturnType<typeof setTimeout> | null = null;
   #flights = new Set<Flight>();
+  #mirrored: AmbientSnapshot | null = null;
   #unsettled = new Set<Entry>();
 
   constructor(options: Options<TNative>) {
@@ -287,20 +288,37 @@ export class DestinationRuntime<TNative = unknown> {
     }
   };
 
-  syncAmbient = (snapshot: AmbientSnapshot) => {
+  /** Gives the provider the current session, unless it has it. */
+  syncAmbient = () => {
     const ambient = this.#readyAmbient();
+    const snapshot = this.#options.readAmbient();
 
-    if (ambient === undefined) {
+    if (ambient === undefined || snapshot === this.#mirrored) {
       return;
     }
 
+    this.#mirrored = snapshot;
     this.#contain("ambient session failed", () => ambient.session(snapshot));
+
+    if (this.#mirrored === snapshot) {
+      return;
+    }
+
+    // It called back while it wrote, and then put the rest of this session over the newer one.
+    this.#mirrored = null;
+    this.syncAmbient();
   };
 
   ambientBreadcrumb = (breadcrumb: Breadcrumb) => {
+    const { currentGeneration } = this.#options;
+    const generation = currentGeneration();
+
+    // An observer can act before a change has reached every provider, and another account clears the breadcrumbs.
+    this.syncAmbient();
+
     const ambient = this.#readyAmbient();
 
-    if (ambient === undefined) {
+    if (ambient === undefined || generation !== currentGeneration()) {
       return;
     }
 
@@ -370,7 +388,7 @@ export class DestinationRuntime<TNative = unknown> {
     // An observer that disposes from the ready notification empties the
     // buffer, and every call below checks the state first.
     this.#become({ state: "ready", ...opened });
-    this.syncAmbient(this.#options.readAmbient());
+    this.syncAmbient();
     this.#submitBuffered();
   }
 
@@ -553,9 +571,11 @@ export class DestinationRuntime<TNative = unknown> {
     unrefTimer(flight.timer);
     this.#flights.add(flight);
 
+    // A provider that compares the report with the user it holds would refuse one that comes before its session.
+    this.syncAmbient();
     this.#record("destination submit", entry.report.id);
 
-    // A diagnostic listener has disposed the destination already.
+    // A provider or a diagnostic listener has disposed the destination already.
     if (!this.#flights.has(flight)) {
       return;
     }

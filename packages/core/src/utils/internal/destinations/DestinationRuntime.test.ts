@@ -1,5 +1,6 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { MockAdapterOptions } from "src/mock/createMockAdapter";
+import type { AmbientSnapshot } from "src/types/AmbientSnapshot";
 import type { DestinationOutcome } from "src/types/DestinationOutcome";
 import type { SanitizedReport } from "src/types/SanitizedReport";
 import type { SubmissionResult } from "src/types/SubmissionResult";
@@ -69,6 +70,10 @@ const create = (
   const mock = createMockAdapter(options);
   const depth = { enter: vi.fn(), exit: vi.fn() };
 
+  const session: { current: AmbientSnapshot } = {
+    current: { generation: 7, user: null, tags: {}, contexts: {} },
+  };
+
   const runtime = new DestinationRuntime({
     name: "primary",
     adapter: mock.adapter,
@@ -80,7 +85,7 @@ const create = (
     timeout: overrides.timeout ?? 5_000,
     now: () => Date.now(),
     currentGeneration: () => 7,
-    readAmbient: () => ({ generation: 7, user: null, tags: {}, contexts: {} }),
+    readAmbient: () => session.current,
     submitDepth: depth,
     record: () => {},
     changed: () => {},
@@ -99,7 +104,7 @@ const create = (
     );
   };
 
-  return { mock, runtime, accept, outcomes, depth };
+  return { mock, runtime, accept, outcomes, depth, session };
 };
 
 const flushMicrotasks = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -551,16 +556,17 @@ test("a held provider flush is bounded by the same timeout", async () => {
 });
 
 test("ambient state is pushed when the destination becomes ready and whenever asked", () => {
-  const { mock, runtime } = create({ ambient: true });
+  const { mock, runtime, session } = create({ ambient: true });
 
   runtime.start();
 
-  runtime.syncAmbient({
+  session.current = {
     generation: 8,
     user: { id: "ada" },
     tags: {},
     contexts: {},
-  });
+  };
+  runtime.syncAmbient();
   runtime.ambientBreadcrumb({ name: "opened", data: null, timestamp: 1 });
 
   expect(mock.sessions[0]?.ambient).toEqual({
