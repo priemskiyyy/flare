@@ -124,6 +124,7 @@ const createContainedClock = (now: () => number) => () => {
 
   try {
     time = now();
+    observeRejection(time);
   } catch {
     return Date.now();
   }

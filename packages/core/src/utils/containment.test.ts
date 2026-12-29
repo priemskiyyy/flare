@@ -523,3 +523,25 @@ test("a scrubber that answers with a rejected promise raises no unhandled reject
     'docs/mental-model.md: "Flare never takes the application down." An unhandled rejection ends a Node process.',
   ).not.toHaveBeenCalled();
 });
+
+test("a clock that answers with a rejected promise raises no unhandled rejection in the host", async () => {
+  const surfaced = vi.fn();
+
+  process.on("unhandledRejection", surfaced);
+
+  const flare = new Flare({
+    destinations: { primary: createMockAdapter().adapter },
+    // What a JavaScript application can pass.
+    now: () => JSON.parse("null") ?? Promise.reject(new Error("too late")),
+  });
+
+  flare.start();
+
+  const { status } = flare.message("boom");
+
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  process.off("unhandledRejection", surfaced);
+
+  expect(status.get().state).toBe("settled");
+  expect(surfaced).not.toHaveBeenCalled();
+});

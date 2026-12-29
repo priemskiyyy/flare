@@ -16,6 +16,12 @@ export const mutants = [
   },
   {
     file: "packages/core/src/utils/Flare.ts",
+    find: "    observeRejection(time);\n",
+    replace: "",
+    describes: "an async clock that ends the process",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
     find: "        ...losses,\n        ...payload.losses,",
     replace: "        ...payload.losses,",
     describes: "an id of the application replaced without a word",

@@ -3,6 +3,7 @@
 ## @priemskiyyy/flare 0.2.1 - 2026-12-30
 
 - New option `createId`, which makes the id of each report: `receipt.id`, and the one that every destination gets. `ids.report.create` of [Mint](https://github.com/priemskiyyy/mint) fits as it is. For an answer that an HTTP header or a Sentry tag cannot hold, and for a `createId` that throws, the report goes out with a UUID as before and an `invalid` loss at `id`. See [an id of your own](docs/receipts.md#an-id-of-your-own).
+- An async `now` that rejects no longer ends a Node process. It has to answer at once, so nobody waits for the promise.
 
 ## @priemskiyyy/flare-devtools 0.2.1 - 2026-12-30
 
