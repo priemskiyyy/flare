@@ -17,6 +17,28 @@ const status = await receipt.settled; // never rejects
 
 `settled` resolves when the report was dropped, or when every selected destination has an outcome. It never rejects: a provider failure is an outcome, not an exception.
 
+## An id of your own
+
+`receipt.id` is a random UUID, and every adapter gets it with the report. All but Crashlytics send it on, so the same report can be found in every other destination. An application that makes its ids itself passes `createId`:
+
+```ts
+import { Flare } from "@priemskiyyy/flare";
+import { http } from "@priemskiyyy/flare-http";
+
+const flare = new Flare({
+  destinations: { backend: http({ request: sendReport }) },
+  createId: ids.report.create,
+});
+
+flare.capture(error).id; // "rep_01h2xcejqtf2nbrexx3vqjhp41", also for the backend
+```
+
+`ids` are the application's own here, declared with [Mint](https://github.com/priemskiyyy/mint). Any function that answers a new text each time fits.
+
+- **It has 1 to 200 visible ASCII characters and no space.** An HTTP header and a Sentry tag hold that whole.
+- **A report never waits for its id, and never gets lost over it.** For any other answer, or when `createId` throws, the report goes out with a UUID of Flare's and the loss `{ path: "id", reason: "invalid" }`.
+- **Flare does not notice an id that comes twice.** A backend that takes it as the idempotency key drops the second report.
+
 ## The three states
 
 | State     | Meaning                                                                      |

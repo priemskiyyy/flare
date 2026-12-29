@@ -90,6 +90,21 @@ test.each(INVALID_OPTIONS)(
   },
 );
 
+test("a createId that is no function is refused at once, and not at the first error", () => {
+  const destinations = { primary: createMockAdapter().adapter };
+
+  // As a JavaScript caller, whom no type stops.
+  expect(() =>
+    Reflect.construct(Flare, [{ destinations, createId: "rep_1" }]),
+  ).toThrow(
+    expect.objectContaining({
+      name: "FlareError",
+      code: "INVALID_CONFIGURATION",
+      message: "createId must be a function.",
+    }),
+  );
+});
+
 test("an infinite flush timeout waits for the destination instead of giving up at once", async () => {
   const mock = createMockAdapter({ hold: true });
   const flare = new Flare({ destinations: { primary: mock.adapter } });

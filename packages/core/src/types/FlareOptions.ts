@@ -59,6 +59,18 @@ export type FlareOptions<
   dedupe?: { window?: number };
   /** Protection against error storms. Defaults to 120 reports a minute. */
   rateLimits?: { perMinute?: number };
+  /**
+   * Makes the id of each report, a new one every time: the receipt's `id`,
+   * which every destination gets too. Up to 200 visible ASCII characters
+   * without a space. For anything else, or when it throws, the report gets
+   * Flare's own id and an `invalid` loss at `id`. Defaults to a random UUID.
+   *
+   * @example
+   * ```ts
+   * createId: ids.report.create, // with Mint, `rep_01h2xcejqtf2nbrexx3vqjhp41`
+   * ```
+   */
+  createId?: () => string;
   /** The clock, for tests. Defaults to `Date.now`. */
   now?: () => number;
 };

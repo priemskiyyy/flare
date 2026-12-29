@@ -24,6 +24,26 @@ export const typed = new Flare({
   defaults: { to: ["sdk"], tags: { area: "upload" } },
 });
 
+// An id with a brand of its own, as Mint makes them, is a text like any other.
+declare const createReportId: () => string & { readonly brand: "report" };
+
+export const branded = new Flare({
+  destinations: { sdk: sdkAdapter },
+  createId: createReportId,
+});
+
+export const numbered = new Flare({
+  destinations: { sdk: sdkAdapter },
+  // @ts-expect-error -- an id is a text.
+  createId: () => 7,
+});
+
+export const late = new Flare({
+  destinations: { sdk: sdkAdapter },
+  // @ts-expect-error -- capture() answers at once, so an id cannot be waited for.
+  createId: async () => "rep_1",
+});
+
 // Destination names flow into routing, receipts and handles.
 typed.capture(new Error("typed"), { to: ["mock", "sdk"] });
 export const outcome = typed.capture(new Error("typed")).status.get();

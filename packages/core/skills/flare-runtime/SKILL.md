@@ -75,6 +75,7 @@ flare.start();
 | `timeout`              | 5000                             | Milliseconds before a destination's outcome is `indeterminate`                   |
 | `dedupe.window`        | 1000                             | How long the same thrown object counts as a repeat. `0` turns it off             |
 | `rateLimits.perMinute` | 120                              | Reports admitted per minute. The rest are dropped as `rate-limited`              |
+| `createId`             | A random UUID                    | Makes the id of each report. See report-errors                                   |
 | `now`                  | `Date.now`                       | The clock, for tests                                                             |
 
 An option set to `undefined` keeps its default. The constructor throws a `FlareError` with the code `INVALID_CONFIGURATION` for a configuration that cannot work:
@@ -82,7 +83,7 @@ An option set to `undefined` keeps its default. The constructor throws a `FlareE
 - a count that is not a whole number of 0 or more;
 - a duration outside 0 to 2147483647 ms;
 - a `defaults.to` list that names an unknown destination;
-- a `redact` or `scrub` that is not a function;
+- a `redact`, `scrub` or `createId` that is not a function;
 - `defaults` that fail the schema or sanitizing.
 
 ## Core Patterns
