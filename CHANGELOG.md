@@ -1,10 +1,10 @@
 # Changelog
 
-## @priemskiyyy/flare Unreleased
+## @priemskiyyy/flare 0.2.1 - 2026-12-30
 
 - New option `createId`, which makes the id of each report: `receipt.id`, and the one that every destination gets. `ids.report.create` of [Mint](https://github.com/priemskiyyy/mint) fits as it is. For an answer that an HTTP header or a Sentry tag cannot hold, and for a `createId` that throws, the report goes out with a UUID as before and an `invalid` loss at `id`. See [an id of your own](docs/receipts.md#an-id-of-your-own).
 
-## @priemskiyyy/flare-devtools Unreleased
+## @priemskiyyy/flare-devtools 0.2.1 - 2026-12-30
 
 - The timeline shows the end of a report id and no longer its beginning, because ids that sort by time all begin alike.
 
