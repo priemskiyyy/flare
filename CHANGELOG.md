@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/flare-devtools Unreleased
+
+- The timeline shows the end of a report id and no longer its beginning, because ids that sort by time all begin alike.
+
 ## @priemskiyyy/flare 0.2.0 - 2026-12-28
 
 - **Texts are scrubbed by default.** Without `privacy.scrub`, a bearer token, the value of a URL parameter with a sensitive name and the password in an address such as `postgres://user:password@host` become `[Redacted]`. The new export `scrubSecrets` does it, and your own `scrub` can call it. `scrub: (text) => text` turns it off.
