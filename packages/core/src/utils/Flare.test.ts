@@ -557,6 +557,53 @@ test("every report gets its own id", () => {
   ]);
 });
 
+test("an application's own ids are the receipts' and every destination's", () => {
+  const primary = createMockAdapter();
+  const secondary = createMockAdapter();
+  let count = 0;
+
+  const flare = new Flare({
+    destinations: { primary: primary.adapter, secondary: secondary.adapter },
+    createId: () => {
+      count += 1;
+
+      return `rep_${count}`;
+    },
+  });
+
+  flare.start();
+
+  expect(flare.capture(new Error("one")).id).toBe("rep_1");
+  expect(flare.message("two").id).toBe("rep_2");
+
+  for (const { submissions } of [primary, secondary]) {
+    expect(submissions.map(({ report }) => report.id)).toEqual([
+      "rep_1",
+      "rep_2",
+    ]);
+    expect(submissions.map(({ report }) => report.losses)).toEqual([[], []]);
+  }
+});
+
+test("a createId that fails costs the id and never the report", () => {
+  const mock = createMockAdapter();
+
+  const flare = new Flare({
+    destinations: { primary: mock.adapter },
+    createId: () => {
+      throw new Error("No random numbers here");
+    },
+  });
+
+  flare.start();
+
+  const receipt = flare.capture(new Error("boom"));
+  const report = mock.submissions[0]?.report;
+
+  expect(report?.id).toBe(receipt.id);
+  expect(report?.losses).toEqual([{ path: "id", reason: "invalid" }]);
+});
+
 test("disposing from a ready observer releases the session before a buffered report reaches it", async () => {
   const mock = createMockAdapter();
   const flare = new Flare({ destinations: { primary: mock.adapter } });

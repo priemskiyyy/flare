@@ -59,6 +59,7 @@ import { resolveLimits } from "src/utils/internal/options/resolveLimits";
 import { composeReport } from "src/utils/internal/report/composeReport";
 import { createReportId } from "src/utils/internal/report/createReportId";
 import { fitReport } from "src/utils/internal/report/fitReport";
+import { getReportId } from "src/utils/internal/report/getReportId";
 import { SessionState } from "src/utils/internal/session/SessionState";
 import { isSensitiveKey } from "src/utils/isSensitiveKey";
 import { scrubSecrets } from "src/utils/scrubSecrets";
@@ -178,6 +179,7 @@ export class Flare<
   TSchema extends FlareSchema = FlareSchema,
 > {
   #now: () => number;
+  #createId: () => string;
   #policy: PrivacyPolicy;
   #schema: FlareSchema;
   #defaults: ReportLayer;
@@ -210,6 +212,7 @@ export class Flare<
     timeout,
     dedupe,
     rateLimits,
+    createId = createReportId,
     now: readNow = Date.now,
   }: FlareOptions<TDestinations, TSchema>) {
     const now = createContainedClock(readNow);
@@ -230,7 +233,15 @@ export class Flare<
       });
     }
 
+    if (typeof createId !== "function") {
+      throw new FlareError({
+        code: "INVALID_CONFIGURATION",
+        message: "createId must be a function.",
+      });
+    }
+
     this.#now = now;
+    this.#createId = createId;
     this.#policy = {
       redact: (key, path) => {
         const answer = redact(key, path);
@@ -918,7 +929,7 @@ export class Flare<
   }
 
   #build(
-    id: string,
+    { id, losses }: ReturnType<typeof getReportId>,
     source: ReportSource,
     options: ReportOptions<TSchema>,
     scope: BoundScope | null,
@@ -943,6 +954,7 @@ export class Flare<
       scope: scoped.layer,
       options: prepared.layer,
       losses: [
+        ...losses,
         ...payload.losses,
         ...this.#defaultLosses,
         ...scoped.losses,
@@ -1000,7 +1012,8 @@ export class Flare<
     options: CaptureOptions<DestinationName<TDestinations>, TSchema>,
     scope: BoundScope | null,
   ): Receipt<DestinationName<TDestinations>> {
-    const id = createReportId();
+    const identifier = getReportId(this.#createId);
+    const { id } = identifier;
     const refusal = this.#refusal(scope);
 
     if (refusal !== null) {
@@ -1015,7 +1028,7 @@ export class Flare<
       // The caller's getters, read once and contained like the rest of intake.
       to = options.to;
       key = options.dedupe?.key ?? null;
-      report = this.#build(id, source, options, scope);
+      report = this.#build(identifier, source, options, scope);
     } catch {
       // Privacy outranks delivery: what could not be sanitized is not sent.
       return this.#drop(id, "sanitizer-failed");

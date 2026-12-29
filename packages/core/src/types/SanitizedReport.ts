@@ -6,6 +6,7 @@ import type { NormalizedException } from "src/types/NormalizedException";
 import type { TagValue } from "src/types/TagValue";
 
 type ReportBase = {
+  /** The receipt's `id` too, and the idempotency key: a random UUID, or what the application's `createId` made. */
   readonly id: string;
   /** When the report was captured, in epoch milliseconds. */
   readonly timestamp: number;

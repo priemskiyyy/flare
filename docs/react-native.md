@@ -68,7 +68,7 @@ const subscription = AppState.addEventListener("change", (state) => {
 
 ## Hermes
 
-Hermes has no `crypto.randomUUID`, so report ids fall back to `Math.random`. An id is an idempotency key, not a secret, so this is safe.
+Hermes has no `crypto.randomUUID`, so report ids fall back to `Math.random`. An id is an idempotency key, not a secret, so this is safe. An application with random numbers of the system, such as `expo-crypto`, can [make the ids itself](receipts.md#an-id-of-your-own).
 
 ## Expo
 

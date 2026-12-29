@@ -20,6 +20,8 @@ declare global {
   const error: unknown;
   /** The application's own client call that sends one report to its backend. */
   const sendReport: HttpAdapterOptions["request"];
+  /** The application's own ids, as Mint declares them. */
+  const ids: { report: { create: () => string } };
   const cartId: string;
   const apiKey: string;
   const dsn: string;

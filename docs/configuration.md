@@ -37,6 +37,7 @@ const flare = new Flare({
 | `timeout`                            | 5000                            | How long a destination may take before its outcome is `indeterminate`.                                                                            |
 | `dedupe.window`                      | 1000                            | How long the same thrown object counts as a repeat. `0` turns this check off.                                                                     |
 | `rateLimits.perMinute`               | 120                             | Reports admitted per minute. The rest are dropped as `rate-limited`.                                                                              |
+| `createId`                           | a random UUID                   | Makes the id of each report. See [an id of your own](receipts.md#an-id-of-your-own).                                                              |
 | `now`                                | `Date.now`                      | The clock, for tests. One that throws or answers no number gives way to `Date.now`.                                                               |
 
 `flare.flush({ timeout })` waits 2000 ms unless told otherwise. See [flush](flush.md).
@@ -48,7 +49,7 @@ A Flare that cannot work throws a `FlareError` with the code `INVALID_CONFIGURAT
 - A count that is not a whole number of 0 or more: `buffer.capacity`, `rateLimits.perMinute` and every entry of `privacy.limits`.
 - A duration outside 0 to 2147483647 ms, the longest delay a timer can hold: `buffer.maxAge`, `timeout` and `dedupe.window`.
 - A `defaults.to` list that names a destination you never configured.
-- A `redact` or `scrub` that is not a function.
+- A `redact`, `scrub` or `createId` that is not a function.
 - `defaults` that fail the schema, or that `redact` or `scrub` fails on.
 
 An option set to `undefined` keeps its default. `flush` never throws: it clamps its timeout into the same range.

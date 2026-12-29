@@ -3,6 +3,24 @@
 
 export const mutants = [
   {
+    file: "packages/core/src/utils/internal/report/getReportId.ts",
+    find: 'typeof id !== "string" || !USABLE_ID.test(id)',
+    replace: 'typeof id !== "string"',
+    describes: "an id that no header takes sent on",
+  },
+  {
+    file: "packages/core/src/utils/internal/report/getReportId.ts",
+    find: "    observeRejection(answer);\n",
+    replace: "",
+    describes: "an async createId that ends the process",
+  },
+  {
+    file: "packages/core/src/utils/Flare.ts",
+    find: "        ...losses,\n        ...payload.losses,",
+    replace: "        ...payload.losses,",
+    describes: "an id of the application replaced without a word",
+  },
+  {
     file: "packages/devtools/src/formatting/formatReportId.ts",
     find: "report.slice(-VISIBLE_LENGTH)",
     replace: "report.slice(0, VISIBLE_LENGTH)",

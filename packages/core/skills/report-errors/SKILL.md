@@ -165,7 +165,7 @@ export const reportAndAskForFeedback = async (error: unknown) => {
 };
 ```
 
-- `receipt.id` is the report's id and the idempotency key every destination received. `receipt.status.get()` is the state now, and `receipt.status.subscribe` reports changes.
+- `receipt.id` is the report's id and the idempotency key every destination received: a UUID, or what the Flare's `createId` made, such as `ids.report.create` of `@priemskiyyy/mint`. It has 1 to 200 visible ASCII characters without a space, and anything else gives way to a UUID with an `invalid` loss at `id`. `receipt.status.get()` is the state now, and `receipt.status.subscribe` reports changes.
 - `receipt.settled` resolves once the report was dropped or every selected destination has an outcome. It never rejects: a provider failure is an outcome.
 - The receipt's state is one of these:
   - `dropped`, with a `reason`;
