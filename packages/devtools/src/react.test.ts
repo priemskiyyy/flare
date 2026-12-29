@@ -17,7 +17,7 @@ import {
   getDevtoolsHost,
   getEventTypes,
   macrotask,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/embedded.fixture";
 import {
@@ -168,7 +168,7 @@ test("on the server the panel renders only its empty container and observes noth
 });
 
 test("a plugin created again on every render keeps its panel", async () => {
-  stubResizeObserver();
+  prepareShell();
 
   const { flare } = createFlare();
 
@@ -194,7 +194,7 @@ test("a plugin created again on every render keeps its panel", async () => {
 });
 
 test("a plugin for another Flare replaces the panel", async () => {
-  stubResizeObserver();
+  prepareShell();
 
   const { flare } = createFlare();
   const { flare: nextFlare } = createFlare();
@@ -221,7 +221,7 @@ test("a plugin for another Flare replaces the panel", async () => {
 });
 
 test("the plugin renders the inspector in a TanStack Devtools pane, closing its tab unmounts it, and reopening mounts it with the same timeline", async () => {
-  stubResizeObserver();
+  prepareShell();
 
   const { flare } = createFlare();
   const plugin: TanStackDevtoolsReactPlugin = flareDevtoolsPlugin({ flare });
