@@ -42,9 +42,27 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => process.exit(1));
 }
 
-const countFailures = (report) => {
+const describe = (name, message = "") => `${name} (${message.split("\n")[0]})`;
+
+// The red tests and the files that did not load, or `null` when Vitest wrote no report.
+const readReport = (report) => {
   try {
-    return JSON.parse(readFileSync(report, "utf8")).numFailedTests;
+    const { testResults } = JSON.parse(readFileSync(report, "utf8"));
+
+    return {
+      failed: testResults.flatMap(({ assertionResults }) =>
+        assertionResults
+          .filter(({ status }) => status === "failed")
+          .map(({ fullName, failureMessages }) =>
+            describe(fullName, failureMessages[0]),
+          ),
+      ),
+      unloaded: testResults
+        .filter(({ message }) => message !== "")
+        .map(({ name, message }) =>
+          describe(path.relative(workspace, name), message),
+        ),
+    };
   } catch {
     return null;
   }
@@ -81,7 +99,8 @@ const run = (project, number) =>
         "**/*.oracle.property.test.ts",
         "--maxWorkers",
         "1",
-        "--no-isolate",
+        // The devtools' tests take much longer when all files share one page.
+        ...(project === "devtools*" ? [] : ["--no-isolate"]),
       ],
       {
         cwd: workspace,
@@ -103,7 +122,7 @@ const run = (project, number) =>
     child.on("close", (code) => {
       clearTimeout(timer);
       running.delete(child.pid);
-      resolve({ code, hangs, failures: countFailures(report) });
+      resolve({ code, hangs, report: readReport(report) });
     });
   });
 
@@ -115,19 +134,50 @@ const count = waiting.length;
 
 const projects = [...new Set(waiting.map(([, { file }]) => getProject(file)))];
 
-const baselines = await Promise.all(
-  projects.map((project) => run(project, undefined)),
-);
+// All at once they starve each other, and the slowest one runs out of time without any mistake.
+const runAll = async (items, task) => {
+  const queue = [...items];
 
-const red = projects.filter((_, index) => {
-  const { code, failures } = baselines[index];
+  const drain = async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      await task(next);
+    }
+  };
 
-  return code !== 0 || failures !== 0;
+  await Promise.all(Array.from({ length: availableParallelism() }, drain));
+};
+
+const describeProblem = ({ code, hangs, report }) => {
+  if (hangs) {
+    return `not done after ${PATIENCE / 1000} seconds`;
+  }
+
+  if (report === null) {
+    return `no report, Vitest ended with ${code}`;
+  }
+
+  const red = [...report.failed, ...report.unloaded];
+
+  if (red.length > 0) {
+    return `red: ${red.join(", ")}`;
+  }
+
+  return code === 0 ? null : `Vitest ended with ${code}, and no test is red`;
+};
+
+const problems = [];
+
+await runAll(projects, async (project) => {
+  const problem = describeProblem(await run(project, undefined));
+
+  if (problem !== null) {
+    problems.push(`${project}: ${problem}`);
+  }
 });
 
-if (red.length > 0) {
+if (problems.length > 0) {
   console.error(
-    `These tests are red before any mistake is planted: ${red.join(", ")}. A mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
+    `Before any mistake is planted:\n  ${problems.join("\n  ")}\nA mutation run against them proves nothing. Without \`pnpm build\` the bindings are always red.`,
   );
   process.exit(1);
 }
@@ -136,28 +186,26 @@ console.log(`Baseline green. Planting ${count} mistakes.\n`);
 
 const survivors = [];
 
-const work = async () => {
-  for (let next = waiting.shift(); next; next = waiting.shift()) {
-    const [number, { file, describes }] = next;
-    const { hangs, failures } = await run(getProject(file), `${number}`);
+await runAll(waiting, async ([number, { file, describes }]) => {
+  const { hangs, report } = await run(getProject(file), `${number}`);
+  const red = report?.failed.length ?? 0;
 
-    if (hangs) {
-      console.log(`caught   ${describes} (the tests hang)`);
-      continue;
-    }
+  if (hangs) {
+    console.log(`caught   ${describes} (the tests hang)`);
 
-    // A run also fails when the mistake does not compile, and then no test has noticed it.
-    if (failures > 0) {
-      console.log(`caught   ${describes} (${failures} tests went red)`);
-      continue;
-    }
-
-    survivors.push(describes);
-    console.log(`SURVIVED ${describes}`);
+    return;
   }
-};
 
-await Promise.all(Array.from({ length: availableParallelism() }, work));
+  // A run also fails when the mistake does not compile, and then no test has noticed it.
+  if (red > 0) {
+    console.log(`caught   ${describes} (${red} tests went red)`);
+
+    return;
+  }
+
+  survivors.push(describes);
+  console.log(`SURVIVED ${describes}`);
+});
 
 console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 
