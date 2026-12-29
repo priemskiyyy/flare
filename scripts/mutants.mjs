@@ -3,6 +3,12 @@
 
 export const mutants = [
   {
+    file: "packages/devtools/src/formatting/formatReportId.ts",
+    find: "report.slice(-VISIBLE_LENGTH)",
+    replace: "report.slice(0, VISIBLE_LENGTH)",
+    describes: "ids that sort by time looking all the same",
+  },
+  {
     file: "packages/core/src/utils/Flare.ts",
     find: "const isRepeated = this.#isRetryWanted && !isRetry;",
     replace: "const isRepeated = false;",
