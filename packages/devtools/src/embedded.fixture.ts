@@ -31,8 +31,11 @@ export const getEventTypes = (inspector: HTMLElement) =>
     (element) => element.textContent,
   );
 
-/** The TanStack Devtools shell measures its panes, which jsdom cannot. */
-export const stubResizeObserver = () => {
+/** Lets the TanStack Devtools shell mount in jsdom, which cannot measure its panes. */
+export const prepareShell = () => {
+  // The shell keeps its styles in the element that a browser finds as `window._goober`. Here it found none, and added a
+  // `<style>` for each class, which jsdom parses and role queries look through. In a `<template>` they cost nothing.
+  vi.stubGlobal("_goober", document.createElement("template"));
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -43,8 +46,8 @@ export const stubResizeObserver = () => {
   );
 };
 
-// Rendering the shell takes jsdom seconds, and longer on a busy machine.
-const PANE_TIMEOUT = 15_000;
+// The shell loads its interface with a dynamic import. Less than a test may take, so that the error below is the one that shows.
+const PANE_TIMEOUT = 4_000;
 
 /** The shell loads its UI asynchronously, so a plugin's pane appears after a few turns. */
 export const waitForPluginPane = (pluginId: string) =>

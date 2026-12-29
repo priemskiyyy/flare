@@ -5,14 +5,14 @@ import {
   createFlare,
   getEventTypes,
   macrotask,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/embedded.fixture";
 import { flareDevtoolsPlugin } from "src/flareDevtoolsPlugin";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
-  stubResizeObserver();
+  prepareShell();
 });
 
 afterEach(() => {
