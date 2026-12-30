@@ -50,6 +50,9 @@ importers:
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
+      '@priemskiyyy/mint':
+        specifier: 0.1.0
+        version: 0.1.0
       '@react-native-firebase/app':
         specifier: 27.2.0
         version: 27.2.0(@types/react@19.3.4)(expo@57.0.23)(react-native@0.87.1(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
@@ -2261,6 +2264,9 @@ packages:
 
   '@posthog/types@1.430.2':
     resolution: {integrity: sha512-lArG9BNKELOS0nf2POs5muxeouUjc8ZkLx/Dy5dVk0dLoL5v8UygaySyGfMdTlw9GsbLRspNVw+0Ctz86rYwCA==}
+
+  '@priemskiyyy/mint@0.1.0':
+    resolution: {integrity: sha512-KaiLK9Ni0w1qRNswTH2vZsPslPb/P6JzY1P/ATF6W4EJc9D97Xmot4BhOdk+rLmQalaccNfLm6kPJbKkgyfQfA==}
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -8928,6 +8934,8 @@ snapshots:
       '@posthog/types': 1.430.2
 
   '@posthog/types@1.430.2': {}
+
+  '@priemskiyyy/mint@0.1.0': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 

@@ -1,5 +1,6 @@
 // Typechecked, never imported: these lines fail compilation if destination
 // names, native handles or the schema stop flowing into the public API.
+import { mint } from "@priemskiyyy/mint";
 import { z } from "zod";
 
 import { createMockAdapter } from "src/mock/createMockAdapter";
@@ -25,11 +26,11 @@ export const typed = new Flare({
 });
 
 // An id with a brand of its own, as Mint makes them, is a text like any other.
-declare const createReportId: () => string & { readonly brand: "report" };
+const ids = mint({ kinds: { report: "rep" } });
 
 export const branded = new Flare({
   destinations: { sdk: sdkAdapter },
-  createId: createReportId,
+  createId: ids.report.create,
 });
 
 export const numbered = new Flare({

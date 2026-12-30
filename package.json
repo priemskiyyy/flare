@@ -50,6 +50,7 @@
     "@opentelemetry/api-logs": "0.222.0",
     "@opentelemetry/sdk-logs": "0.222.0",
     "@playwright/test": "1.63.0",
+    "@priemskiyyy/mint": "0.1.0",
     "@react-native-firebase/app": "27.2.0",
     "@react-native-firebase/crashlytics": "27.2.0",
     "@sentry/browser": "11.29.0",
