@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/flare-trace - Unreleased
+## @priemskiyyy/flare-trace 0.2.1 - 2026-12-30
 
 - `traceBreadcrumbs({ source: trace.events, flare, map })` compiles with a real [Trace](https://github.com/priemskiyyy/trace), and each mapper knows the properties of its own event. They were `unknown`, so it took a type argument. `traceBreadcrumbs<Events>` goes on working.
 

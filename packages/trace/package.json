@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/flare-trace",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Bridge from Trace to flare: selected analytics events become error-relevant breadcrumbs, with only the properties you map, the time they occurred, and no history replayed.",
   "type": "module",
   "license": "MIT",
