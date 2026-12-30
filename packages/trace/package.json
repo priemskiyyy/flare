@@ -39,7 +39,8 @@
     "@priemskiyyy/flare": ">=0.2.0 <0.3"
   },
   "devDependencies": {
-    "@priemskiyyy/flare": "workspace:*"
+    "@priemskiyyy/flare": "workspace:*",
+    "@priemskiyyy/trace": "0.1.2"
   },
   "keywords": [
     "trace",
