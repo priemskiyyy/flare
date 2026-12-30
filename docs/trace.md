@@ -44,9 +44,9 @@ stop();
 - **Account boundaries hold.** A breadcrumb that occurred before the current account signed in is refused.
 - **A mapper that throws costs its own breadcrumb** and nothing else.
 
-## Status of Trace
+## Another source
 
-Trace has not been released. The bridge is written against a small interface that Flare owns, `TraceEventSource`: anything with a `subscribe(listener)` that returns its unsubscriber and delivers `{ name, properties, timestamp }`. Anything of that shape works today.
+The bridge takes the `events` of a [Trace](https://github.com/priemskiyyy/trace) as they are. It is written against a small interface that Flare owns, `TraceEventSource`: anything with a `subscribe(listener)` that returns its unsubscriber and delivers `{ name, properties, timestamp }`. Anything of that shape works too.
 
 ```ts
 import type { TraceEventSource } from "@priemskiyyy/flare-trace";
