@@ -2,9 +2,9 @@ import type { TraceEvent } from "src/types/TraceEvent";
 import type { TraceEventSource } from "src/types/TraceEventSource";
 
 /**
- * An event source for the tests, standing in for Trace until it exists. It
- * counts live listeners, and it can misbehave the way an analytics SDK does
- * when it flushes what was queued before it started: by handing a new
+ * An event source for the tests, standing in for Trace. It counts live
+ * listeners, and it can misbehave as Trace never does and an analytics SDK
+ * does when it flushes what was queued before it started: by handing a new
  * subscriber its history.
  */
 export const fakeTraceSource = <TEvents extends Record<string, unknown>>({

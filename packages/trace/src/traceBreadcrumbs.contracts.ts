@@ -1,6 +1,6 @@
 // Typechecked, never imported: these lines fail compilation if a mapper stops
 // being typed by its own event, or if a Flare with a typed schema stops being
-// accepted. There is no real Trace to pin `TraceEventSource` to yet.
+// accepted. `TraceEventSource.contracts.ts` does the same with a real Trace.
 import { Flare } from "@priemskiyyy/flare";
 import type { FlareSchema, StandardSchema } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";

@@ -1,3 +1,5 @@
+import type { BreadcrumbMapper } from "src/types/BreadcrumbMapper";
+import type { DeliveredEvent } from "src/types/DeliveredEvent";
 import type { TraceBreadcrumbsOptions } from "src/types/TraceBreadcrumbsOptions";
 import type { TraceEvent } from "src/types/TraceEvent";
 
@@ -23,16 +25,21 @@ import type { TraceEvent } from "src/types/TraceEvent";
  * });
  * ```
  */
-export const traceBreadcrumbs = <TEvents extends Record<string, unknown>>({
+export const traceBreadcrumbs = <
+  // Only for who names the events by hand. The events of `source` say it otherwise.
+  TEvents extends Record<string, unknown> = never,
+  TEvent extends DeliveredEvent = TraceEvent<TEvents>,
+>({
   source,
   flare,
   map,
   now = Date.now,
-}: TraceBreadcrumbsOptions<TEvents>) => {
+}: TraceBreadcrumbsOptions<TEvents, TEvent>) => {
+  const mappers: Partial<Record<string, BreadcrumbMapper>> = map;
   const bridgedSince = now();
   let stopped = false;
 
-  const handleEvent = (event: TraceEvent<TEvents>) => {
+  const handleEvent = (event: TEvent) => {
     if (stopped) {
       return;
     }
@@ -49,7 +56,7 @@ export const traceBreadcrumbs = <TEvents extends Record<string, unknown>>({
       return;
     }
 
-    const mapper = map[name];
+    const mapper = mappers[name];
 
     if (typeof mapper !== "function") {
       return;

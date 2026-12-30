@@ -1,5 +1,7 @@
 import { Flare } from "@priemskiyyy/flare";
 import { createMockAdapter } from "@priemskiyyy/flare/mock";
+import { event, Trace } from "@priemskiyyy/trace";
+import { createMockAdapter as createAnalytics } from "@priemskiyyy/trace/mock";
 import { traceBreadcrumbs } from "src/traceBreadcrumbs";
 import { fakeTraceSource } from "src/traceSource.fixture";
 import { expect, test, vi } from "vitest";
@@ -371,4 +373,39 @@ test("an event named like something every object has is ignored without a mapper
   });
 
   expect(breadcrumbs()).toEqual([]);
+});
+
+test("a real Trace leaves its trail, with the time each event occurred", () => {
+  const { flare, breadcrumbs } = create();
+
+  const trace = new Trace({
+    events: {
+      "checkout.started": event<{ cartId: string; email: string }>(),
+      "page.viewed": event<{ path: string }>(),
+    },
+    destinations: { product: createAnalytics().adapter },
+    now: () => 1_000,
+  });
+
+  const stop = traceBreadcrumbs({
+    source: trace.events,
+    flare,
+    now: () => 1_000,
+    map: {
+      "checkout.started": ({ cartId }) => ({
+        name: "checkoutStarted",
+        data: { cartId },
+      }),
+    },
+  });
+
+  trace.start();
+  trace.track("checkout.started", { cartId: "c1", email: "ada@example.com" });
+  trace.track("page.viewed", { path: "/cart" });
+  stop();
+  trace.track("checkout.started", { cartId: "c2", email: "ada@example.com" });
+
+  expect(breadcrumbs()).toEqual([
+    { name: "checkoutStarted", data: { cartId: "c1" }, timestamp: 1_000 },
+  ]);
 });

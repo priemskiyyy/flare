@@ -574,6 +574,9 @@ importers:
       '@priemskiyyy/flare':
         specifier: workspace:*
         version: link:../core
+      '@priemskiyyy/trace':
+        specifier: 0.1.2
+        version: 0.1.2(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@27.4.0)(vite@8.3.8(@types/node@22.20.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
 
   packages/vue:
     dependencies:
@@ -2267,6 +2270,14 @@ packages:
 
   '@priemskiyyy/mint@0.1.0':
     resolution: {integrity: sha512-KaiLK9Ni0w1qRNswTH2vZsPslPb/P6JzY1P/ATF6W4EJc9D97Xmot4BhOdk+rLmQalaccNfLm6kPJbKkgyfQfA==}
+
+  '@priemskiyyy/trace@0.1.2':
+    resolution: {integrity: sha512-OuNDF3Ds3bFz6xASpNoAsXMlv+m36VbuFLn3fMiZI3KrRonPAyLL2SCqqGhkaDAo2zaW08CGXP0u6Ltw73H0NA==}
+    peerDependencies:
+      vitest: '>=4.0.0 <6'
+    peerDependenciesMeta:
+      vitest:
+        optional: true
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -8936,6 +8947,10 @@ snapshots:
   '@posthog/types@1.430.2': {}
 
   '@priemskiyyy/mint@0.1.0': {}
+
+  '@priemskiyyy/trace@0.1.2(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@27.4.0)(vite@8.3.8(@types/node@22.20.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
+    optionalDependencies:
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@27.4.0)(vite@8.3.8(@types/node@22.20.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
   '@protobufjs/aspromise@1.1.2': {}
 
