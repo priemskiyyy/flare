@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/flare-trace - Unreleased
+
+- `traceBreadcrumbs({ source: trace.events, flare, map })` compiles with a real [Trace](https://github.com/priemskiyyy/trace), and each mapper knows the properties of its own event. They were `unknown`, so it took a type argument. `traceBreadcrumbs<Events>` goes on working.
+
 ## @priemskiyyy/flare 0.2.1 - 2026-12-30
 
 - New option `createId`, which makes the id of each report: `receipt.id`, and the one that every destination gets. `ids.report.create` of [Mint](https://github.com/priemskiyyy/mint) fits as it is. For an answer that an HTTP header or a Sentry tag cannot hold, and for a `createId` that throws, the report goes out with a UUID as before and an `invalid` loss at `id`. See [an id of your own](docs/receipts.md#an-id-of-your-own).

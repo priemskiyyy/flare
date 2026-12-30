@@ -2,7 +2,7 @@
 
 Turn selected Trace events into [Flare](../core) breadcrumbs, so an error report shows what the user did just before it. Neither library depends on the other: this package is the only place they meet.
 
-Trace has not been released yet. The bridge is written against a small subscription interface that Flare owns, `TraceEventSource`, which Trace is expected to satisfy. Anything else with that shape works today.
+The bridge takes the `events` of a [Trace](https://github.com/priemskiyyy/trace) as they are, and each mapper knows the properties of its own event. It is written against a small subscription interface that Flare owns, `TraceEventSource`, so anything else with that shape works too.
 
 ## Installation
 
@@ -71,7 +71,7 @@ Bridge the events that say something the provider cannot know: the product step 
 
 ## Tests
 
-The tests run against an in-process fake source, which can also misbehave: it can hand a new subscriber its history, and it can keep calling after it was told to stop. A typecheck-only contract file pins the typing of mappers and the acceptance of a Flare with a typed schema. No contract file pins `TraceEventSource` to a real Trace, because there is none yet. When Trace exists, add one that assigns a real Trace to that type, the way `silo-simulcast` does for a Simulcast channel.
+The tests run against an in-process fake source, which can also misbehave: it can hand a new subscriber its history, and it can keep calling after it was told to stop. A typecheck-only contract file pins the typing of mappers and the acceptance of a Flare with a typed schema. `TraceEventSource.contracts.ts` compiles the example above against the real `@priemskiyyy/trace`, and one test bridges the events that a real Trace tracks.
 
 ## License
 
