@@ -1,5 +1,13 @@
 # Changelog
 
+## @priemskiyyy/flare 0.2.2 - 2026-12-31
+
+- A report arrives when its text was cut in the middle of an emoji. Flare shortens an error message after 1000 characters, and half of an emoji could be left at its end. A server that reads strictly dropped the whole report for that, after Flare had said `submitted`. Half of an emoji becomes `�` now, in every text and key, also when your application left it behind.
+
+## @priemskiyyy/flare-sentry 0.2.1 - 2026-12-31
+
+- With Sentry 11, different messages of `flare.message` are different issues again. Sentry 11 turns `attachStacktrace` on, which puts a stack into every message. It was the one of Flare's delivery, the same for all, so the server filed all messages as one issue. A message carries no stack now, as the README says.
+
 ## @priemskiyyy/flare-trace 0.2.1 - 2026-12-30
 
 - `traceBreadcrumbs({ source: trace.events, flare, map })` compiles with a real [Trace](https://github.com/priemskiyyy/trace), and each mapper knows the properties of its own event. They were `unknown`, so it took a type argument. `traceBreadcrumbs<Events>` goes on working.
