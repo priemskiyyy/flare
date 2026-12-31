@@ -10,6 +10,8 @@
 export type SentryEventLike = {
   /** User attached to this event. An empty object represents an anonymous report. */
   user?: { id?: string | number; email?: string; username?: string };
+  /** What was thrown. For a message, Sentry 11 puts a stack in here. */
+  exception?: object;
   /** Severity displayed by Sentry. */
   level?: "fatal" | "error" | "warning" | "log" | "info" | "debug";
   /** Searchable attributes, including Flare's report identifier. */

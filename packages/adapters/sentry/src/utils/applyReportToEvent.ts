@@ -57,6 +57,11 @@ export const applyReportToEvent = (
     breadcrumbs,
   };
 
+  if (report.kind === "message") {
+    // Sentry 11 adds a stack by itself. It is the one of Flare's delivery, the same for every message, so different messages would become one issue.
+    delete mapped.exception;
+  }
+
   if (report.operation !== null) {
     mapped.transaction = report.operation;
   }
