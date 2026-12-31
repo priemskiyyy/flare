@@ -86,7 +86,7 @@ Every package is ESM only, side-effect free and typed. The core has no dependenc
 
 Nothing is published yet, and the API may still change before the first release.
 
-The adapters are tested against fakes that are typechecked against the real provider SDKs. None has been run against a provider's real backend or on a device from this repository. The [verification matrix](docs/verification.md) says exactly what has been exercised and what has not.
+The adapters are tested against fakes that are typechecked against the real provider SDKs. Only Sentry and PostHog have been run against a real backend, by hand, and none on a device from this repository. The [verification matrix](docs/verification.md) says exactly what has been exercised and what has not.
 
 ## Development
 
