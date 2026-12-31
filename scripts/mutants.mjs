@@ -487,6 +487,24 @@ export const mutants = [
     describes: "a PostHog report sent after its time was up",
   },
   {
+    file: "packages/adapters/posthog-react-native/src/utils/createFlush.ts",
+    find: "const undelivered = [...lost, ...getQueuedIds(sdk)];",
+    replace: "const undelivered = [...lost];",
+    describes: "a PostHog report the network kept called flushed",
+  },
+  {
+    file: "packages/adapters/posthog-react-native/src/utils/createFlush.ts",
+    find: "const undelivered = [...lost, ...getQueuedIds(sdk)];",
+    replace: "const undelivered = [...getQueuedIds(sdk)];",
+    describes: "a PostHog report the server dropped called flushed",
+  },
+  {
+    file: "packages/adapters/posthog-react-native/src/utils/createFlush.ts",
+    find: "isRefused = isRefused || isRefusal(error);",
+    replace: "",
+    describes: "a PostHog refusal of the client's own upload called flushed",
+  },
+  {
     file: "packages/adapters/datadog/src/datadog.ts",
     find: "user.id !== sdk.getUser().id",
     replace: "false",
