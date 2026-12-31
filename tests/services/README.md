@@ -49,4 +49,4 @@ docker compose -f tests/services/compose.yaml logs
 
 ## Limits
 
-The collector accepts and writes what it received; no backend behind it is tested. Bugsink is no Sentry: it files events by rules of its own, and it knows neither sampling nor rate limits. The OTLP protobuf and gRPC exporters, batching processors and TLS are not covered.
+The collector accepts and writes what it received; no backend behind it is tested. Bugsink is no Sentry: it files events by rules of its own, and it knows neither sampling nor rate limits. On 31 December 2026 the same cases also ran by hand against Sentry's own server, self-hosted 26.12.2, which needs too much memory for CI. The OTLP protobuf and gRPC exporters, batching processors and TLS are not covered.
