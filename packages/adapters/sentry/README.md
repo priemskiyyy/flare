@@ -89,7 +89,7 @@ With `ambient.user`, Flare owns the user of that scope from `flare.start()` on, 
 
 ## Tests
 
-Mapping and lifecycle tests use an in-process fake. An integration test runs the installed `@sentry/browser` SDK through `beforeSend` to verify buffered reports across an account switch, including actual scope composition. It discards the event before transport. `pnpm test:services` sends events to [Bugsink](https://www.bugsink.com), a small server for Sentry's SDKs, and reads back what it kept. A typecheck-only contract assigns the real browser and React Native SDKs to `SentryLike`. No event is sent to Sentry, and nothing here runs on a device: symbolication, delivery and the native layer are not covered.
+Mapping and lifecycle tests use an in-process fake. An integration test runs the installed `@sentry/browser` SDK through `beforeSend` to verify buffered reports across an account switch, including actual scope composition. It discards the event before transport. `pnpm test:services` sends events to [Bugsink](https://www.bugsink.com), a small server for Sentry's SDKs, and reads back what it kept. A typecheck-only contract assigns the real browser and React Native SDKs to `SentryLike`. On 31 December 2026 the same cases also ran by hand against Sentry's own server, self-hosted 26.12.2. Nothing here goes to sentry.io or runs on a device: sampling, rate limits, symbolication and the native layer are not covered.
 
 ## License
 
