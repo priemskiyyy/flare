@@ -109,6 +109,7 @@ Flare copies data without running any of it:
 - Past `depth` a value becomes `[Depth limit]`, and past `totalSize` `[Size limit]`.
 - A `Date`, also one of an iframe, becomes its ISO string, or `[Invalid Date]`. A `URL` becomes its text, scrubbed and bounded like any string, or `[Invalid URL]`.
 - A `Map`, `Set`, `WeakMap`, `WeakSet`, `Promise`, `RegExp` or `Error` becomes `[Map]`, `[Set]` and so on, and binary data becomes `[Binary]`, each with an `unsupported` loss: their content lives outside their own properties.
+- Half of an emoji, which is what `slice` can leave of one, becomes `�`, in a text and in a key. A strict server drops a whole report for it. Flare's own cuts leave none.
 - `NaN` and the infinities become their names, and a bigint or a symbol becomes its string.
 - An `undefined` property is left out, and in an array it becomes `null`.
 
