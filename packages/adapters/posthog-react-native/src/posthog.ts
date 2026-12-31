@@ -13,6 +13,7 @@ import {
   RESERVED_PROPERTIES,
   STEP_FIELDS,
 } from "src/utils/constants/properties";
+import { createFlush } from "src/utils/createFlush";
 
 type ExceptionReport = Extract<SanitizedReport, { kind: "exception" }>;
 
@@ -154,10 +155,6 @@ export const posthog = <TSdk extends PostHogLike>({
         losses: getReportLosses(report),
       };
     },
-    flush: async () => {
-      await sdk.flush();
-
-      return { status: "flushed" };
-    },
+    flush: createFlush(sdk),
   }),
 });
