@@ -13,3 +13,20 @@ services:
     ports:
       - "127.0.0.1:54318:4318"
       - "127.0.0.1:54313:13133"
+
+  # A server for Sentry's own SDKs, small enough for a test.
+  bugsink:
+    image: bugsink/bugsink:2.7.3@sha256:661e8796ae4f6e505d22ca8205bc7ad77214a5e9a18c820299e0f1aa4dc6b1ad
+    environment:
+      SECRET_KEY: only-for-these-tests-only-for-these-tests-only-for-these-tests
+      BASE_URL: "http://127.0.0.1:54320"
+      PORT: "8000"
+      BEHIND_HTTPS_PROXY: "false"
+      # It tells its makers how many events it has, once a day.
+      PHONEHOME: "false"
+    ports:
+      - "127.0.0.1:54320:8000"
+    # The image looks after itself only every 30 seconds.
+    healthcheck:
+      start_period: 60s
+      start_interval: 1s

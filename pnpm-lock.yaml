@@ -632,6 +632,12 @@ importers:
       '@priemskiyyy/flare-opentelemetry':
         specifier: workspace:*
         version: link:../../packages/adapters/opentelemetry
+      '@priemskiyyy/flare-sentry':
+        specifier: workspace:*
+        version: link:../../packages/adapters/sentry
+      '@sentry/browser':
+        specifier: 11.29.0
+        version: 11.29.0
 
   tools/typescript-7:
     devDependencies:
