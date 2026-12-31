@@ -523,3 +523,13 @@ test("a scrubber that returns something other than a string is a failure", () =>
     }),
   );
 });
+
+test("a key that holds half of an emoji becomes whole, as every text does", () => {
+  const { value } = sanitizeValue(
+    { "Ada \uD83D": "Grace \uD83D", "👩‍💻": 1 },
+    "contexts.people",
+    policy(),
+  );
+
+  expect(value).toEqual({ "Ada \uFFFD": "Grace \uFFFD", "👩‍💻": 1 });
+});

@@ -2,6 +2,7 @@ import type { PrivacyPolicy } from "src/types/internal/PrivacyPolicy";
 import type { MappingLoss } from "src/types/MappingLoss";
 import { observeRejection } from "src/utils/common/observeRejection";
 import { FlareError } from "src/utils/FlareError";
+import { toWholeText } from "src/utils/internal/privacy/toWholeText";
 
 const scrubText = (
   text: string,
@@ -42,10 +43,10 @@ export const sanitizeString = (
   }
 
   if (value.length <= maxLength) {
-    return value;
+    return toWholeText(value);
   }
 
   losses.push({ path, reason: "truncated" });
 
-  return value.slice(0, maxLength);
+  return toWholeText(value.slice(0, maxLength));
 };

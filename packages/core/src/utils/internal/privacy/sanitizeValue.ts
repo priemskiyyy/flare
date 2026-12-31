@@ -3,6 +3,7 @@ import type { MappingLoss } from "src/types/MappingLoss";
 import { isInstanceOf } from "src/utils/common/isInstanceOf";
 import { REDACTED } from "src/utils/constants/privacy";
 import { sanitizeString } from "src/utils/internal/privacy/sanitizeString";
+import { toWholeText } from "src/utils/internal/privacy/toWholeText";
 
 type Walk = {
   policy: PrivacyPolicy;
@@ -262,7 +263,7 @@ const sanitizeObject = (
       continue;
     }
 
-    entries.push([key, sanitized]);
+    entries.push([toWholeText(key), sanitized]);
   }
 
   // An ordinary object, which every provider SDK accepts, whose keys are all

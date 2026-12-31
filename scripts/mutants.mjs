@@ -302,6 +302,24 @@ export const mutants = [
     describes: "a secret cut in half before it is scrubbed",
   },
   {
+    file: "packages/core/src/utils/internal/privacy/sanitizeString.ts",
+    find: "  return toWholeText(value.slice(0, maxLength));",
+    replace: "  return value.slice(0, maxLength);",
+    describes: "a long text that ends in half of an emoji",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeString.ts",
+    find: "    return toWholeText(value);",
+    replace: "    return value;",
+    describes: "half of an emoji that the application left behind",
+  },
+  {
+    file: "packages/core/src/utils/internal/privacy/sanitizeValue.ts",
+    find: "    entries.push([toWholeText(key), sanitized]);",
+    replace: "    entries.push([key, sanitized]);",
+    describes: "a key with half of an emoji",
+  },
+  {
     file: "packages/core/src/utils/constants/privacy.ts",
     find: "session[-_]?id|",
     replace: "",
