@@ -80,4 +80,4 @@ The Flare packages are plain JavaScript and need no config plugin and no native 
 
 ## What has been verified
 
-Every adapter is tested against a fake that is typechecked against the real SDK's declarations. None has been run on a device in this repository. See [the verification matrix](verification.md).
+Every adapter is tested against a fake that is typechecked against the real SDK's declarations. Only the PostHog one has sent an error to its provider from a phone. See [the verification matrix](verification.md).

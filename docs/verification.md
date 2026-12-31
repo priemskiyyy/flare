@@ -77,13 +77,14 @@ Every binding's status readers read `idle` on the server and until the component
 ## Never exercised
 
 - No adapter runs against its provider's real backend in CI. Two have done so by hand: the Sentry adapter on Sentry's self-hosted server, and the PostHog adapter with posthog-js 1.468.1 in Chromium against PostHog EU on 2026-12-31, where an error arrived with its cause, its level and the signed-in person. The Bugsnag and HTTP transports have only reached loopback receivers that accept whatever arrives, Sentry's events also a local Bugsink, and OpenTelemetry records only a local collector.
-- No provider's SDK has run on an iOS or Android device, in a simulator or in Hermes. The Expo example has, as Release builds on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) on 2026-12-28, with its own API behind `@priemskiyyy/flare-http` and the console. On both, a report was acknowledged, one that was sent right before the app went to the background arrived, and a crash of a screen was reported. On Android, a 503 settled as failed, a server that did not answer within three seconds as unconfirmed, and a report whose account changed on the way was not sent. Its web export was driven in Chromium against the fixture server once, by hand.
+- Only posthog-react-native has run on an iOS or Android device, no other provider's SDK. The Expo example has, as Release builds on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) on 2026-12-28, with its own API behind `@priemskiyyy/flare-http` and the console. On both, a report was acknowledged, one that was sent right before the app went to the background arrived, and a crash of a screen was reported. On Android, a 503 settled as failed, a server that did not answer within three seconds as unconfirmed, and a report whose account changed on the way was not sent. Its web export was driven in Chromium against the fixture server once, by hand.
 - Only the example applications have run in a real browser, in Chromium, and over simulated provider SDKs. The devtools' resizing and pointer dragging have not been exercised in a browser.
 - No binding has run inside its meta-framework: Next.js, Nuxt, SolidStart or SvelteKit.
 - Crashlytics' limits of 64 custom keys and 1024 characters per value come from Firebase's documentation. They have not been observed.
 - The HTTP adapter has not been run against a production server.
 - The Datadog browser SDK did not start inside jsdom, so no test runs it. Its fake rests on reading the source, as does the fake of `@datadog/browser-logs`, which has not run either.
-- posthog-react-native and `@datadog/mobile-react-native` have never run: both need a React Native runtime.
+- `@datadog/mobile-react-native` has never run: it needs a React Native runtime.
+- posthog-react-native 5.6.5 ran by hand on 2026-12-31, in an Expo app on an iPhone 12 Pro and a Samsung Galaxy A14 against PostHog EU: an error arrived with its cause and tags under the signed-in person. Without a network, `flare.flush()` answered `failed`.
 
 ## Ten minutes with a real phone
 
