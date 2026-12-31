@@ -85,3 +85,14 @@ test("a message carries no stack, because Sentry 11 adds the one of its delivery
   expect(events[0]).not.toHaveProperty("exception");
   flare.dispose();
 });
+
+test("a scope is as new for the next test", () => {
+  Sentry.setTag("plan", "pro");
+  Sentry.setContext("application", { build: 7 });
+  resetSentryScopes();
+
+  const { tags, contexts } = Sentry.getIsolationScope().getScopeData();
+
+  expect(tags).toStrictEqual({});
+  expect(contexts).toStrictEqual({});
+});
