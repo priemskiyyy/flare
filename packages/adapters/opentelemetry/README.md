@@ -84,7 +84,7 @@ Tags, contexts and breadcrumbs are nested values, which the log data model allow
 
 ## Tests
 
-Mapping and lifecycle tests use an in-process fake logger. An integration test runs the installed `@opentelemetry/sdk-logs` 0.222 with an in-memory exporter, and checks that every attribute survives the SDK's validation, with the record's severity, body and capture time. A typecheck-only contract assigns the real API and SDK loggers to the structural type. No record was sent to a collector or a backend.
+Mapping and lifecycle tests use an in-process fake logger. An integration test runs the installed `@opentelemetry/sdk-logs` 0.222 with an in-memory exporter, and checks that every attribute survives the SDK's validation, with the record's severity, body and capture time. A typecheck-only contract assigns the real API and SDK loggers to the structural type. `pnpm test:services` exports records over OTLP HTTP to a real collector in Docker and reads back what it wrote. No backend behind a collector was tried.
 
 ## License
 

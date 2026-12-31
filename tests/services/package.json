@@ -13,6 +13,8 @@
     "@opentelemetry/exporter-logs-otlp-http": "0.222.0",
     "@opentelemetry/sdk-logs": "0.222.0",
     "@priemskiyyy/flare": "workspace:*",
-    "@priemskiyyy/flare-opentelemetry": "workspace:*"
+    "@priemskiyyy/flare-opentelemetry": "workspace:*",
+    "@priemskiyyy/flare-sentry": "workspace:*",
+    "@sentry/browser": "11.29.0"
   }
 }

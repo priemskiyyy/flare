@@ -46,18 +46,18 @@ import * as Sentry from "@sentry/react-native";
 
 Each report registers an event processor inside `Sentry.withScope`. The processor runs after Sentry combines its global, isolation and current scopes, and replaces Flare's fields with the captured report. Nothing a report carries reaches shared scope state.
 
-| Flare             | Sentry                                                                                          |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| exception         | `captureException` with an `Error` rebuilt from the sanitized name, message and stack           |
-| cause chain       | `cause` on the rebuilt errors, which Sentry's linked errors integration follows                 |
-| aggregated errors | the context `flare.aggregated`, one line of text for each, because Sentry has no field for them |
-| message           | `captureMessage`, never a fake exception                                                        |
-| `level`           | `event.level`, with the same four names                                                         |
-| `identity.user`   | `event.user`, with `name` as `username`; an anonymous report replaces the user with `{}`        |
-| `tags`            | `event.tags`, plus `flare.report_id` so the same report can be found in every destination       |
-| `contexts`        | `event.contexts`, replacing each report context by name                                         |
-| `breadcrumbs`     | `event.breadcrumbs` with category `flare`, the name as message, and time converted to seconds   |
-| `operation`       | `event.transaction`                                                                             |
+| Flare             | Sentry                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------ |
+| exception         | `captureException` with an `Error` rebuilt from the sanitized name, message and stack            |
+| cause chain       | `cause` on the rebuilt errors, which Sentry's linked errors integration follows                  |
+| aggregated errors | the context `flare.aggregated`, one line of text for each, because Sentry has no field for them  |
+| message           | `captureMessage`, never a fake exception, also with `attachStacktrace`, which Sentry 11 turns on |
+| `level`           | `event.level`, with the same four names                                                          |
+| `identity.user`   | `event.user`, with `name` as `username`; an anonymous report replaces the user with `{}`         |
+| `tags`            | `event.tags`, plus `flare.report_id` so the same report can be found in every destination        |
+| `contexts`        | `event.contexts`, replacing each report context by name                                          |
+| `breadcrumbs`     | `event.breadcrumbs` with category `flare`, the name as message, and time converted to seconds    |
+| `operation`       | `event.transaction`                                                                              |
 
 Losses: a tag whose key is longer than 32 characters or whose value is longer than 200 is reported as `truncated`, since Sentry cuts or refuses it. The tag `flare.report_id` is owned by the adapter; a supplied value is replaced and reported as `unsupported`. A context, or a field of any depth in a context or in breadcrumb data, that is named `__proto__` is an `unsupported` loss, because Sentry drops it. Sentry keeps three levels of data by default, counted from the list of contexts and from the data of one breadcrumb, and writes `[Object]` or `[Array]` in place of what is deeper. Each such place is a `truncated` loss. Raise `normalizeDepth` in `Sentry.init` to send more; the adapter reads it. An aggregate error also replaces a supplied `flare.aggregated` context and records that loss.
 
@@ -89,7 +89,7 @@ With `ambient.user`, Flare owns the user of that scope from `flare.start()` on, 
 
 ## Tests
 
-Mapping and lifecycle tests use an in-process fake. An integration test runs the installed `@sentry/browser` SDK through `beforeSend` to verify buffered reports across an account switch, including actual scope composition. It discards the event before transport. A typecheck-only contract assigns the real browser and React Native SDKs to `SentryLike`. No event is sent to Sentry, and nothing here runs on a device: symbolication, delivery and the native layer are not covered.
+Mapping and lifecycle tests use an in-process fake. An integration test runs the installed `@sentry/browser` SDK through `beforeSend` to verify buffered reports across an account switch, including actual scope composition. It discards the event before transport. `pnpm test:services` sends events to [Bugsink](https://www.bugsink.com), a small server for Sentry's SDKs, and reads back what it kept. A typecheck-only contract assigns the real browser and React Native SDKs to `SentryLike`. No event is sent to Sentry, and nothing here runs on a device: symbolication, delivery and the native layer are not covered.
 
 ## License
 

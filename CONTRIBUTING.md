@@ -44,7 +44,7 @@ An adapter maps one sanitized report onto one provider and nothing more. [Writin
 
 `pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time and only in what Vitest loads. A rule that is new, or a bug that is fixed, gets one. `pnpm test:mutation sentry` runs only those with that word. `pnpm attack` runs the laws at length and the mutations, and is what CI runs each night.
 
-`tests/providers` runs the real Sentry, PostHog and Bugsnag SDKs and the HTTP adapter over their own transports to receivers on loopback, as `pnpm test:providers`, which `pnpm check` includes. `tests/services` sends OpenTelemetry logs to a real collector in Docker, as `pnpm test:services`, in its own CI workflow and before every release. Each suite's README says what it covers and what it does not.
+`tests/providers` runs the real Sentry, PostHog and Bugsnag SDKs and the HTTP adapter over their own transports to receivers on loopback, as `pnpm test:providers`, which `pnpm check` includes. `tests/services` sends OpenTelemetry logs to a real collector and Sentry's events to a Bugsink, both in Docker, as `pnpm test:services`, in its own CI workflow and before every release. Each suite's README says what it covers and what it does not.
 
 ## Documentation
 

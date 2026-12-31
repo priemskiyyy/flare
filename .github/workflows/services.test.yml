@@ -7,6 +7,7 @@ on:
     paths:
       - "packages/core/**"
       - "packages/adapters/opentelemetry/**"
+      - "packages/adapters/sentry/**"
       - "tests/services/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -19,6 +20,7 @@ on:
     paths:
       - "packages/core/**"
       - "packages/adapters/opentelemetry/**"
+      - "packages/adapters/sentry/**"
       - "tests/services/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -48,16 +50,16 @@ jobs:
       - name: Build packages
         run: pnpm build
 
-      - name: Start the OpenTelemetry collector
+      - name: Start the servers
         run: pnpm --filter test-services services:up
 
       - name: Service tests
         run: pnpm --filter test-services test
 
-      - name: Collector logs
+      - name: Logs of the servers
         if: failure()
         run: docker compose -f tests/services/compose.yaml logs --no-color
 
-      - name: Stop the OpenTelemetry collector
+      - name: Stop the servers
         if: always()
         run: pnpm --filter test-services services:down
