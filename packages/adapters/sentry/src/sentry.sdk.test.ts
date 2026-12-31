@@ -54,3 +54,34 @@ test("the real SDK keeps a buffered report independent of the account mirrored a
   expect(JSON.stringify(events[0])).not.toContain("grace");
   flare.dispose();
 });
+
+test("a message carries no stack, because Sentry 11 adds the one of its delivery and files different messages as one issue", async () => {
+  const events: Sentry.Event[] = [];
+
+  Sentry.init({
+    dsn: "https://key@example.test/1",
+    defaultIntegrations: [],
+    sendClientReports: false,
+    beforeSend: (event) => {
+      events.push(event);
+
+      return null;
+    },
+  });
+
+  const flare = new Flare({
+    destinations: { sentry: sentry({ sdk: Sentry }) },
+  });
+
+  flare.start();
+  await flare.message("The reminder bounced").settled;
+  await flare.capture(new Error("upload failed")).settled;
+  await Sentry.flush(1_000);
+
+  expect(events).toMatchObject([
+    { message: "The reminder bounced" },
+    { exception: { values: [{ value: "upload failed" }] } },
+  ]);
+  expect(events[0]).not.toHaveProperty("exception");
+  flare.dispose();
+});

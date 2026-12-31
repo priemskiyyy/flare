@@ -320,6 +320,12 @@ export const mutants = [
     describes: "a key with half of an emoji",
   },
   {
+    file: "packages/adapters/sentry/src/utils/applyReportToEvent.ts",
+    find: "    delete mapped.exception;",
+    replace: "",
+    describes: "a message with the stack of its delivery",
+  },
+  {
     file: "packages/core/src/utils/constants/privacy.ts",
     find: "session[-_]?id|",
     replace: "",
