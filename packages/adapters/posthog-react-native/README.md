@@ -51,7 +51,7 @@ Each exception is one `captureException` call, mapped as [`@priemskiyyy/flare-po
 - Initialization is yours. Flare never creates the client, identifies anyone or resets anything.
 - Evidence is `sdk-call-returned`, and there is no event id. `captureException` answers nothing: a disabled or opted-out client and `before_send` drop an event without saying so.
 - Queue and offline: the client keeps its queue in the storage it finds on the device, such as AsyncStorage or expo-file-system, so events are sent later, even after a restart. With `persistence: "memory"`, or with no storage, they live in memory only.
-- Flush: `flare.flush()` sends the client's queue and settles once PostHog answered for it. A refused batch is a `failed` flush. Flare bounds the wait. With version 5, the client settles a flush also when it could not deliver and keeps the events for later, so `flushed` then means only that it tried. Listen to `on("error")` of the client for events it dropped.
+- Flush: `flare.flush()` sends the client's queue and answers `failed` when PostHog did not take every event that was in it: no network, a refusal, or, with version 5, an event PostHog dropped from a batch it took. What the network kept from it stays queued for the next flush. Version 5 settles its own flush without an error in all these cases, so the adapter compares the queue with what the client says it sent. PostHog accepts a wrong project key without a word, and that still answers `flushed`. Flare bounds the wait.
 - With version 5, properties that are `null` are left off, also those of a report, and the receipt does not list them. PostHog drops an event whose distinct id is longer than 200 bytes, so do not use a long token as the user id.
 - Automatic capture is PostHog's own. Exceptions PostHog autocaptures never pass through Flare. Give each source one owner.
 - `native` is the client, fully typed, for everything Flare does not wrap, such as `identify` and feature flags. Calls made on it bypass Flare's routing, receipts and privacy.
@@ -62,7 +62,9 @@ The user is PostHog's person, which your application sets with `identify` and `r
 
 ## Tests
 
-Mapping and lifecycle tests use an in-process fake modelled on `posthog-react-native` 4.75, whose types 5.6 satisfies as well, and `@posthog/core`, including a client that waits for its storage and attaches buffered steps only when none are passed. A typecheck-only contract assigns the real client to its structural type. The client never ran, on a device or anywhere else: delivery, storage and the native layer are not covered, and no event was sent to PostHog.
+Mapping and lifecycle tests use an in-process fake modelled on `posthog-react-native` 4.75, whose types 5.6 satisfies as well, and `@posthog/core`, including a client that waits for its storage and attaches buffered steps only when none are passed. The flush is tested against the real client, 4.77.0 and 5.6.2, in Node with only its host stubbed. A typecheck-only contract assigns the real client to its structural type.
+
+By hand, not in CI: posthog-react-native 5.6.5 in an Expo app (SDK 58, Release builds) on an iPhone 12 Pro and a Samsung Galaxy A14 against PostHog EU on 2026-12-31. An error arrived with its cause, tags and level under the signed-in person. No test proves what PostHog's servers refuse or deduplicate.
 
 ## License
 

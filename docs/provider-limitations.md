@@ -71,7 +71,7 @@ Crashlytics has the most limited client API of these providers, and the adapter 
 - **In the browser, start after `posthog.init`.** Before it, the start fails with `NOT_INITIALIZED`, and a slim bundle initialized without error tracking fails with `UNSUPPORTED`.
 - **Filtering is visible in the browser.** posthog-js answers nothing for an event its own filters drop, and the adapter reports that as `dropped` with the reason `provider-filtered`. posthog-react-native answers nothing either way, and gives no event id.
 - **On React Native, the client loads first.** The adapter waits until the client has loaded its storage, and a report whose deadline passes meanwhile is not sent.
-- **Flush only on React Native.** posthog-js sends its batches on its own schedule and offers no flush. On React Native, the flush sends the client's queue.
+- **Flush only on React Native.** posthog-js sends its batches on its own schedule and offers no flush. On React Native, the flush sends the client's queue, and answers `failed` when PostHog did not take all of it.
 
 ## Datadog
 
