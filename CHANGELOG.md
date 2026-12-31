@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/flare-posthog-react-native 0.2.1 - 2026-12-31
+
+- `flare.flush()` answers `failed` when PostHog did not take every event the client had queued: without a network, after a refusal, and, with version 5 of the client, for an event PostHog dropped. It said `flushed`, because version 5 settles its own flush without an error in all these cases. What the network kept stays queued for the next flush.
+
 ## @priemskiyyy/flare 0.2.2 - 2026-12-31
 
 - A report arrives when its text was cut in the middle of an emoji. Flare shortens an error message after 1000 characters, and half of an emoji could be left at its end. A server that reads strictly dropped the whole report for that, after Flare had said `submitted`. Half of an emoji becomes `�` now, in every text and key, also when your application left it behind.
